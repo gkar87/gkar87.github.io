@@ -654,7 +654,7 @@ def page(slug, title, lead, body, group=None, crumb='Published work', back='rese
         k = '<section>\n<h2>Skills you will use'
         body = body.replace(k, dsc + st + k, 1) if k in body else body + dsc + st
     body = fold(body, FOLD_PLANNED if planned else FOLD_PUBLISHED)
-    toc = [('live-' + DEMOS[slug][0], 'Try it')] if slug in DEMOS else []
+    toc = [('live-' + DEMOS[slug][0], 'Live demo')] if slug in DEMOS else []
     def _id(m):
         a = _anchor(m.group(1)); toc.append((a, re.sub('<.*?>', '', m.group(1)))); return f'<h2 id="{a}">{m.group(1)}</h2>'
     body = re.sub(r'<h2>(.*?)</h2>', _id, body)
@@ -2439,7 +2439,7 @@ def main():
     with open(os.path.join(OUT, 'latex-overleaf.html'), 'w') as f:
         f.write(page('latex-overleaf', GT, GL, GUIDE_BODY, group=[('latex-overleaf', GT)], crumb='Students', back='students'))
     idx = [{'t': 'Research', 'd': 'Four research directions with every published and open project.', 'u': 'research.html', 'k': 'Page'},
-           {'t': 'Try it', 'd': 'All 27 live demos on one page, one per project.', 'u': 'tryit.html', 'k': 'Page'},
+           {'t': 'Demos', 'd': 'All 27 live demos on one page, one per project.', 'u': 'tryit.html', 'k': 'Page'},
            {'t': 'Join my group', 'd': 'For students: how the first semester works, eighteen open projects with filters, and what to send.', 'u': 'join.html', 'k': 'Page'},
            {'t': 'Open projects for new students', 'd': 'Planned projects with research questions, papers to read and live demos.', 'u': 'join.html#projects', 'k': 'Section'},
            {'t': 'Publications', 'd': 'Journal articles, conference papers, theses and patent, with filters.', 'u': 'publications.html', 'k': 'Page'},

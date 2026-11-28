@@ -10,7 +10,7 @@ import os
 # The site is the folder this tools/ folder sits in.
 SITE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
-NAV = [('research.html', 'Research'), ('tryit.html', 'Try it'), ('publications.html', 'Publications'),
+NAV = [('research.html', 'Research'), ('tryit.html', 'Demos'), ('publications.html', 'Publications'),
        ('teaching.html', 'Teaching'), ('work-with-me.html', 'Work with me')]
 # Pages that light up another page's menu item (the brand link is the way home).
 ACTIVE = {'join.html': 'work-with-me.html'}
@@ -71,7 +71,7 @@ def footer(root='', when=None):
     <div class="fabout"><a class="brand" href="{root}index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
       <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
-      <li><a href="{root}index.html">Home</a></li><li><a href="{root}research.html">Research</a></li><li><a href="{root}tryit.html">Try it: live demos</a></li>
+      <li><a href="{root}index.html">Home</a></li><li><a href="{root}research.html">Research</a></li><li><a href="{root}tryit.html">Live demos</a></li>
       <li><a href="{root}publications.html">Publications</a></li><li><a href="{root}teaching.html">Teaching</a></li>
       <li><a href="{root}join.html">Join my group</a></li><li><a href="{root}work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
