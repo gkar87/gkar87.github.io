@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gkar87.github.io/research/planned-benchmark.html">
 <link rel="canonical" href="https://gkar87.github.io/research/planned-benchmark.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://gkar87.github.io/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Leak-free benchmarks for IoT traffic classifiers", "item": "https://gkar87.github.io/research/planned-benchmark.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Join my group", "item": "https://gkar87.github.io/join.html"}, {"@type": "ListItem", "position": 3, "name": "Leak-free benchmarks for IoT traffic classifiers", "item": "https://gkar87.github.io/research/planned-benchmark.html"}]}</script>
 <!-- shared head: written by site_upkeep.py -->
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=5ea62d80">
+<link rel="stylesheet" href="../style.css?v=f3176b35">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,13 +36,11 @@
     <div class="navbar">
       <nav aria-label="Main">
         <ul>
-          <li><a href="../index.html">About</a></li>
-          <li><a href="../research.html">Research</a></li>
-          <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Try it</a></li>
           <li><a href="../publications.html">Publications</a></li>
           <li><a href="../teaching.html">Teaching</a></li>
           <li><a href="../work-with-me.html">Work with me</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
       <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
@@ -52,15 +50,15 @@
   <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main" class="wrap">
-<p class="crumbs"><a href="../projects.html#open-projects">Open projects</a> / Leak-free benchmarks for IoT traffic classifiers</p>
+<p class="crumbs"><a href="../join.html#projects">Open projects</a> / Leak-free benchmarks for IoT traffic classifiers</p>
 <section class="phead">
   <span class="kicker">Planned project · core area</span>
   <h1>Leak-free benchmarks for IoT traffic classifiers</h1>
   <p class="lead">Many intrusion-detection and device-fingerprinting papers report near-perfect accuracy. This project measures how much of it survives once shortcuts in the data are removed.</p>
-  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul>
+  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-leak">Try it</a></li><li><a href="#why-this-matters">Why this matters</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach">Approach</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-leak">Try it</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>How much of the near-perfect accuracy reported for IoT traffic classifiers survives once shortcuts in the data are removed?</p></div><div><h2>Why it matters</h2><p>A model can score 99% because a field such as an IP address or a timestamp gives away the capture, not because it understands the device or the attack.</p></div><div><h2>How we will test it</h2><p>Train on each field alone to flag shortcuts, then rerun representative pipelines under random, time, network and device splits and report the gap for each.</p></div></section>
 <figure class="live" data-demo="leak" aria-labelledby="live-leak">
@@ -71,8 +69,7 @@
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The data are random.</p>
 </figure>
 
-<section>
-<h2 id="why-this-matters">Why this matters</h2>
+<section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>Machine learning on network traffic often learns the wrong thing. A model can score 99% because a field such as an IP address or a timestamp tells it which capture a packet came from, not because it understands the device or the attack. Security researchers have documented such pitfalls across top venues, and the widely used CICIDS2017 dataset turned out to contain labeling and feature-extraction errors.</p>
 <p>My group has published device fingerprinting from packet headers (ICISSP 2024) and genetic-algorithm feature selection for incident detection (Electronics 2024). This project turns the same critical eye on that kind of work, our own included, and produces a benchmark that other groups can trust.</p>
 <figure class="fig reveal"><svg viewBox="0 0 640 250" role="img" aria-label="Packet header fields; fields that identify the capture session rather than the device, such as IP address, port and timestamp, are struck out; data is split by time so the test set comes from later traffic">
@@ -93,19 +90,17 @@
   <line x1="20" y1="222" x2="620" y2="222" class="svg-line"/><circle cx="20" cy="222" r="6" class="svg-acc drive s2"/>
   <text x="20" y="246" class="svg-s">Illustration: which fields count as shortcuts is part of the research.</text>
 </svg><figcaption>Two ideas behind a leak-free benchmark: drop fields that identify the capture rather than the behavior, and test on traffic recorded after the training traffic.</figcaption></figure>
-</section>
+</div></details></section>
 <section>
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">Which packet and flow features act as shortcuts in popular IoT and intrusion datasets, and how can they be found automatically?</p><dl><dt>Hypothesis</dt><dd>Fields that describe the capture setup (addresses, ports, timestamps, TTL artifacts) explain much of the accuracy reported on some public datasets.</dd><dt>How we would test it</dt><dd>Train on each field alone; any field that predicts the label without carrying device behavior is flagged and audited.</dd></dl></li><li class="reveal"><p class="q">How much accuracy do published-style pipelines keep under time-based splits, unseen networks and unseen devices?</p><dl><dt>Hypothesis</dt><dd>Accuracy falls most for unseen networks, then unseen devices, and least for later traffic from the same network.</dd><dt>How we would test it</dt><dd>Re-run representative pipelines under random, time, network and device splits with the same tuning budget, and report the gap for each split.</dd></dl></li><li class="reveal"><p class="q">Which features stay useful after the audit, and can a model built on them run on a home or campus gateway?</p><dl><dt>Hypothesis</dt><dd>A small set of protocol-behavior features survives the audit and fits on a home or campus gateway.</dd><dt>How we would test it</dt><dd>Select features on audited data only, then measure accuracy, latency and memory on router-class hardware.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>An audit tool that flags shortcut fields in traffic datasets.</li><li>Re-measured accuracy for representative pipelines under honest splits.</li><li>A checklist for building leak-free IoT traffic benchmarks.</li></ul>
 </section>
-<section>
-<h2 id="approach">Approach</h2>
+<section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Reproduce</b><span>Re-run our fingerprinting and feature-selection pipelines on public datasets.</span></li><li><b>Audit</b><span>Search for shortcut features with ablation and simple one-feature models.</span></li><li><b>Re-split</b><span>Evaluate with time-based, network-based and device-based splits.</span></li><li><b>Rebuild</b><span>Select features again under the strict protocol and size a gateway model.</span></li><li><b>Release</b><span>Publish the protocol, code and cleaned splits for others to use.</span></li></ol>
-</section>
-<section class="discussion">
-<h2 id="discussion">Discussion</h2>
+</div></details></section>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Fingerprint, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li style="--i:1"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:1"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>This project stress-tests the fingerprints themselves: what is the model really learning?</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Others get a benchmark they can trust, and the field gets a clear account of how much reported accuracy came from shortcuts.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Removing every shortcut may also remove real signal and make the task look harder than it is.</li><li>Some public datasets lack the metadata needed to split cleanly by time or by device.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>The accuracy of standard models before and after leak removal, on the same data, with the splits published.</p></div></div>
-</section>
+</div></details></section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -128,6 +123,7 @@
 <ol class="pubs reading"><li><div class="pt">Outside the closed world: On using machine learning for network intrusion detection</div><div class="pa">R. Sommer, V. Paxson</div><div class="pv">IEEE Symposium on Security and Privacy, 2010</div><div class="why">The classic argument for why intrusion detection is harder for ML than it looks.</div><div class="pl"><a href="https://doi.org/10.1109/SP.2010.25">Read</a></div></li><li><div class="pt">Dos and don'ts of machine learning in computer security</div><div class="pa">D. Arp, E. Quiring, F. Pendlebury, A. Warnecke, F. Pierazzi, C. Wressnegger, L. Cavallaro, K. Rieck</div><div class="pv">USENIX Security Symposium, 2022</div><div class="why">A checklist of pitfalls, with evidence that they are common.</div><div class="pl"><a href="https://www.usenix.org/conference/usenixsecurity22/presentation/arp">Read</a></div></li><li><div class="pt">Troubleshooting an intrusion detection dataset: the CICIDS2017 case study</div><div class="pa">G. Engelen, V. Rimmer, W. Joosen</div><div class="pv">IEEE Security and Privacy Workshops, 2021</div><div class="why">What went wrong inside a dataset everyone uses.</div><div class="pl"><a href="https://doi.org/10.1109/SPW53761.2021.00009">Read</a></div></li><li><div class="pt">Toward generating a new intrusion detection dataset and intrusion traffic characterization</div><div class="pa">I. Sharafaldin, A. Habibi Lashkari, A. A. Ghorbani</div><div class="pv">ICISSP, 2018</div><div class="why">The CICIDS2017 paper itself, to read alongside the critique.</div><div class="pl"><a href="https://doi.org/10.5220/0006639801080116">Read</a></div></li><li><div class="pt">N-BaIoT: Network-based detection of IoT botnet attacks using deep autoencoders</div><div class="pa">Y. Meidan, M. Bohadana, Y. Mathov, Y. Mirsky, A. Shabtai, D. Breitenbacher, Y. Elovici</div><div class="pv">IEEE Pervasive Computing, 2018</div><div class="why">A widely used IoT botnet dataset that the benchmark will cover.</div><div class="pl"><a href="https://doi.org/10.1109/MPRV.2018.03367731">Read</a></div></li><li><div class="pt">Comparative analysis of feature selection algorithms for automated IoT device fingerprinting</div><div class="pa">A. Aksoy, S. Varma, G. Moorthy, E. Pan, <b>G. Kar</b></div><div class="pv">ICISSP, 2024</div><div class="why">Our own fingerprinting pipeline, the first one to audit.</div><div class="pl"><a href="https://doi.org/10.5220/0012379100003648">Read</a></div></li></ol></section><section class="join">
 <h2 id="interested">Interested?</h2>
 <p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
 </section>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">More in device identity and integrity</h2><div class="rgrid"><a class="rcard" href="iot-identity.html"><span class="kicker">Published work</span><span class="rt">IoT device identity and network incidents</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-encrypted.html"><span class="kicker">Open project</span><span class="rt">Naming the app without reading the traffic</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-blockchain.html"><span class="kicker">Open project</span><span class="rt">Tamper-evident identity for IoT devices on a blockchain</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-pqc.html"><span class="kicker">Open project</span><span class="rt">Is the Internet of Things ready for post-quantum cryptography?</span><span class="ra" aria-hidden="true">→</span></a></div></section>
 <section><nav class="pnav" aria-label="More projects"><a href="planned-gnss.html">← Catching GNSS spoofing with the car's own sensors</a><a href="planned-quantum.html">Does a quantum layer really help? Honest benchmarks for quantum intrusion detection →</a></nav></section>
@@ -139,9 +135,9 @@
     <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
       <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
-      <li><a href="../research.html">Research</a></li><li><a href="../projects.html">Projects</a></li>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Try it: live demos</a></li>
       <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
-      <li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
@@ -152,7 +148,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=5ea62d80"></script>
-<script src="../live/leak.js?v=5ea62d80"></script>
+<script src="../site.js?v=f3176b35"></script>
+<script src="../live/leak.js?v=f3176b35"></script>
 </body>
 </html>

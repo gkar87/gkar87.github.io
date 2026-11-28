@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gkar87.github.io/research/planned-rf.html">
 <link rel="canonical" href="https://gkar87.github.io/research/planned-rf.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://gkar87.github.io/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Telling radios apart by their imperfections", "item": "https://gkar87.github.io/research/planned-rf.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Join my group", "item": "https://gkar87.github.io/join.html"}, {"@type": "ListItem", "position": 3, "name": "Telling radios apart by their imperfections", "item": "https://gkar87.github.io/research/planned-rf.html"}]}</script>
 <!-- shared head: written by site_upkeep.py -->
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=5ea62d80">
+<link rel="stylesheet" href="../style.css?v=f3176b35">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,13 +36,11 @@
     <div class="navbar">
       <nav aria-label="Main">
         <ul>
-          <li><a href="../index.html">About</a></li>
-          <li><a href="../research.html">Research</a></li>
-          <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Try it</a></li>
           <li><a href="../publications.html">Publications</a></li>
           <li><a href="../teaching.html">Teaching</a></li>
           <li><a href="../work-with-me.html">Work with me</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
       <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
@@ -52,15 +50,15 @@
   <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main" class="wrap">
-<p class="crumbs"><a href="../projects.html#open-projects">Open projects</a> / Telling radios apart by their imperfections</p>
+<p class="crumbs"><a href="../join.html#projects">Open projects</a> / Telling radios apart by their imperfections</p>
 <section class="phead">
   <span class="kicker">Planned project · core area</span>
   <h1>Telling radios apart by their imperfections</h1>
   <p class="lead">No two radios are built exactly alike. Tiny flaws in each transmitter leave a signature in every signal it sends. This project asks whether those signatures can identify IoT devices reliably, even as the radio moves and conditions change.</p>
-  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul>
+  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rfp">Try it</a></li><li><a href="#why-this-matters">Why this matters</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach">Approach</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rfp">Try it</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can tiny flaws in each radio identify IoT devices reliably, even when the device moves and conditions change?</p></div><div><h2>Why it matters</h2><p>Addresses and certificates can be copied; the analog flaws of a radio are much harder to fake.</p></div><div><h2>How we will test it</h2><p>Record the same devices over days, temperatures and battery levels, train in one place and test in another, and stage cloning attacks that fake one fingerprint.</p></div></section>
 <figure class="live" data-demo="rfp" aria-labelledby="live-rfp">
@@ -71,24 +69,21 @@
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The radio flaws are invented.</p>
 </figure>
 
-<section>
-<h2 id="why-this-matters">Why this matters</h2>
+<section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>A device's address and certificates can be copied; the small analog flaws of its radio are much harder to copy. Radiometric fingerprinting uses those flaws to tell transmitters apart, and deep learning has made it far more accurate. It also made it fragile: a classifier can quietly learn the wireless channel instead of the radio, and fail as soon as the device moves.</p>
 <p>My work on device identity reads fingerprints from packet headers (ICISSP 2024), and my wireless background goes back to resource allocation in cellular networks (M.S. thesis, Bilkent University) and physical-layer security in vehicles (ACM CCS 2014). This project adds the radio layer to device identity, with low-cost software-defined radios.</p>
-</section>
+</div></details></section>
 <section>
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">Which radio imperfections give a stable fingerprint for low-cost IoT radios over days and changing conditions?</p><dl><dt>Hypothesis</dt><dd>Frequency offset and IQ imbalance give the most stable cues, but some of them shift with temperature and supply voltage.</dd><dt>How we would test it</dt><dd>Record the same devices over days, temperatures and battery levels, and measure how far each feature drifts compared with the gap between devices.</dd></dl></li><li class="reveal"><p class="q">Does a fingerprint learned in one place still work after the radio moves to another, and how can the channel be kept out of it?</p><dl><dt>Hypothesis</dt><dd>Classifiers trained in a single environment partly learn the channel; training across channels, or removing the channel first, keeps more accuracy after a move.</dd><dt>How we would test it</dt><dd>Train in one room or day and test in another, with and without channel equalization and augmentation, and report the drop in accuracy.</dd></dl></li><li class="reveal"><p class="q">Can RF fingerprints and traffic fingerprints check each other, so that a cloned device must fake both?</p><dl><dt>Hypothesis</dt><dd>Requiring both the radio signature and the packet-level behavior to match makes cloning a device much harder than either check alone.</dd><dt>How we would test it</dt><dd>Build both fingerprints for the same devices, then stage cloning and replay attacks that fake one of them and measure detection.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A multi-day, multi-place RF fingerprint dataset from low-cost IoT radios.</li><li>Measurements of which radio features stay stable as conditions change.</li><li>A joint radio-and-traffic identity check, tested against cloning.</li></ul>
 </section>
-<section>
-<h2 id="approach">Approach</h2>
+<section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Record</b><span>Capture signals from many identical IoT radios with software-defined receivers.</span></li><li><b>Vary</b><span>Repeat across days, rooms, distances, temperatures and battery levels.</span></li><li><b>Model</b><span>Compare hand-made impairment features with deep models on raw IQ samples.</span></li><li><b>Separate</b><span>Test channel equalization and augmentation to keep the channel out of the fingerprint.</span></li><li><b>Combine</b><span>Pair the radio fingerprint with the device's traffic fingerprint and test against clones.</span></li></ol>
 <p class="note">Receivers only listen to our own lab devices on unlicensed bands, within the rules for those bands.</p>
-</section>
-<section class="discussion">
-<h2 id="discussion">Discussion</h2>
+</div></details></section>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Sense, Fingerprint, Decide"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:2"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:3"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li style="--i:3"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Tiny flaws in each transmitter are the signal, read below the software layer.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Devices are recognized by their radios, which a cloned software identity cannot copy.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Signatures shift with temperature, movement and receiver, so models may not transfer.</li><li>Collecting labeled signals needs radio hardware and a careful setup.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Identification accuracy across days, positions and receivers, not only within one recording.</p></div></div>
-</section>
+</div></details></section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 4 steps. Do them in order: each one uses what the one before produced.</p>
@@ -111,6 +106,7 @@
 <ol class="pubs reading"><li><div class="pt">Wireless device identification with radiometric signatures</div><div class="pa">V. Brik, S. Banerjee, M. Gruteser, S. Oh</div><div class="pv">ACM MobiCom, 2008</div><div class="why">The founding paper on radiometric fingerprints.</div><div class="pl"><a href="https://www.winlab.rutgers.edu/~gruteser/papers/brik-paradis08.pdf">Read</a></div></li><li><div class="pt">ORACLE: Optimized radio classification through convolutional neural networks</div><div class="pa">K. Sankhe, M. Belgiovine, F. Zhou, S. Riyaz, S. Ioannidis, K. Chowdhury</div><div class="pv">IEEE INFOCOM, 2019</div><div class="why">Deep learning on raw IQ samples from identical radios.</div><div class="pl"><a href="https://arxiv.org/abs/1812.01124">Read</a></div></li><li><div class="pt">Exposing the fingerprint: Dissecting the impact of the wireless channel on radio fingerprinting</div><div class="pa">A. Al-Shawabka, F. Restuccia et al.</div><div class="pv">IEEE INFOCOM, 2020</div><div class="why">How the channel fools fingerprint classifiers, the central problem here.</div><div class="pl"><a href="https://doi.org/10.1109/INFOCOM41043.2020.9155259">Read</a></div></li><li><div class="pt">Comparative analysis of feature selection algorithms for automated IoT device fingerprinting</div><div class="pa">A. Aksoy, S. Varma, G. Moorthy, E. Pan, <b>G. Kar</b></div><div class="pv">ICISSP, 2024</div><div class="why">Our packet-level fingerprints, the other half of the joint check.</div><div class="pl"><a href="https://doi.org/10.5220/0012379100003648">Read</a></div></li><li><div class="pt">Performance of static and adaptive subchannel allocation schemes for fractional frequency reuse in WiMAX networks</div><div class="pa"><b>G. Kar</b> (advisor: E. Karaşan)</div><div class="pv">M.S. thesis, Bilkent University, 2011</div><div class="why">My wireless background, for the physical-layer side.</div><div class="pl"><a href="https://hdl.handle.net/11693/15261">Read</a></div></li></ol></section><section class="join">
 <h2 id="interested">Interested?</h2>
 <p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
 </section>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">More in device identity and integrity</h2><div class="rgrid"><a class="rcard" href="iot-identity.html"><span class="kicker">Published work</span><span class="rt">IoT device identity and network incidents</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-benchmark.html"><span class="kicker">Open project</span><span class="rt">Leak-free benchmarks for IoT traffic classifiers</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-encrypted.html"><span class="kicker">Open project</span><span class="rt">Naming the app without reading the traffic</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-blockchain.html"><span class="kicker">Open project</span><span class="rt">Tamper-evident identity for IoT devices on a blockchain</span><span class="ra" aria-hidden="true">→</span></a></div></section>
 <section><nav class="pnav" aria-label="More projects"><a href="planned-adversarial.html">← Can an attacker slip past the intrusion detector?</a><a href="planned-vprivacy.html">Sharing car data without giving away where you have been →</a></nav></section>
@@ -122,9 +118,9 @@
     <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
       <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
-      <li><a href="../research.html">Research</a></li><li><a href="../projects.html">Projects</a></li>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Try it: live demos</a></li>
       <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
-      <li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
@@ -135,7 +131,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=5ea62d80"></script>
-<script src="../live/rfp.js?v=5ea62d80"></script>
+<script src="../site.js?v=f3176b35"></script>
+<script src="../live/rfp.js?v=f3176b35"></script>
 </body>
 </html>

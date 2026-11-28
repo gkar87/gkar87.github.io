@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gkar87.github.io/research/planned-tinyml.html">
 <link rel="canonical" href="https://gkar87.github.io/research/planned-tinyml.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://gkar87.github.io/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Intrusion detection that fits on the device", "item": "https://gkar87.github.io/research/planned-tinyml.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Join my group", "item": "https://gkar87.github.io/join.html"}, {"@type": "ListItem", "position": 3, "name": "Intrusion detection that fits on the device", "item": "https://gkar87.github.io/research/planned-tinyml.html"}]}</script>
 <!-- shared head: written by site_upkeep.py -->
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=5ea62d80">
+<link rel="stylesheet" href="../style.css?v=f3176b35">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,13 +36,11 @@
     <div class="navbar">
       <nav aria-label="Main">
         <ul>
-          <li><a href="../index.html">About</a></li>
-          <li><a href="../research.html">Research</a></li>
-          <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Try it</a></li>
           <li><a href="../publications.html">Publications</a></li>
           <li><a href="../teaching.html">Teaching</a></li>
           <li><a href="../work-with-me.html">Work with me</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
       <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
@@ -52,15 +50,15 @@
   <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main" class="wrap">
-<p class="crumbs"><a href="../projects.html#open-projects">Open projects</a> / Intrusion detection that fits on the device</p>
+<p class="crumbs"><a href="../join.html#projects">Open projects</a> / Intrusion detection that fits on the device</p>
 <section class="phead">
   <span class="kicker">Planned project · new direction</span>
   <h1>Intrusion detection that fits on the device</h1>
   <p class="lead">Most IoT devices cannot run a full intrusion detector. This project shrinks detectors until they run on a microcontroller, and measures what accuracy that costs.</p>
-  <ul class="facts" aria-label="At a glance"><li>New direction</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul>
+  <ul class="facts" aria-label="At a glance"><li>New direction</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-tiny">Try it</a></li><li><a href="#why-this-matters">Why this matters</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach">Approach</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-tiny">Try it</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>How small can an intrusion detector get before it stops working, and can it run on a microcontroller?</p></div><div><h2>Why it matters</h2><p>Most IoT devices cannot run a full detector, and one on the device keeps working even when the gateway is bypassed.</p></div><div><h2>How we will test it</h2><p>Compress detectors step by step, plot detection rate and false alarms against model size, and compare model families on a microcontroller by energy per inference.</p></div></section>
 <figure class="live" data-demo="tiny" aria-labelledby="live-tiny">
@@ -71,8 +69,7 @@
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. Weights only; activations and code need room too.</p>
 </figure>
 
-<section>
-<h2 id="why-this-matters">Why this matters</h2>
+<section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>My group identifies IoT devices and attacks from packet headers alone, which keeps the input small. Today such detectors run on a server or gateway. Running them on the device itself, or on a cheap board beside it, would catch attacks even when the gateway is bypassed and would keep traffic data local. TinyML techniques such as pruning and 8-bit quantization now fit useful models into a few hundred kilobytes, but security detectors have their own needs: few false alarms, and robustness to traffic the model has not seen.</p>
 <figure class="fig reveal"><svg viewBox="0 0 640 240" role="img" aria-label="A large intrusion-detection model is pruned and quantized into a small one that fits on a microcontroller inside an IoT camera; network packets stream into the device and are checked on the spot">
   <g class="pop"><rect x="20" y="40" width="170" height="130" rx="10" class="svg-box"/>
@@ -90,19 +87,17 @@
   <g class="drive s3"><rect x="0" y="98" width="16" height="14" rx="3" class="svg-acc"/></g>
   <text x="440" y="140" class="svg-s">packets checked on the device</text>
 </svg><figcaption>Shrink a detector until it fits on a microcontroller, then check packets on the spot. Illustration.</figcaption></figure>
-</section>
+</div></details></section>
 <section>
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">How small can a packet-header detector get, through feature selection, pruning and quantization, before detection accuracy or false-alarm rate degrades?</p><dl><dt>Hypothesis</dt><dd>Header-level detectors keep their detection rate down to a few kilobytes, and quantization costs less than pruning.</dd><dt>How we would test it</dt><dd>Compress step by step and plot detection rate and false alarms against model size on fixed test sets.</dd></dl></li><li class="reveal"><p class="q">Which model families (small trees, tiny neural networks, autoencoders) give the best accuracy per kilobyte and per millijoule?</p><dl><dt>Hypothesis</dt><dd>Small trees give the best accuracy per kilobyte on header features; tiny networks win only when timing patterns matter.</dd><dt>How we would test it</dt><dd>Compare families at matched memory budgets on a microcontroller, measuring energy per inference.</dd></dl></li><li class="reveal"><p class="q">Can an on-device detector keep learning normal traffic without being taught to accept an attack?</p><dl><dt>Hypothesis</dt><dd>Unguarded online updates can be poisoned by a slow attack; gating updates on confidence prevents most of it.</dd><dt>How we would test it</dt><dd>Simulate slow poisoning during online learning and compare gated and ungated update rules.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>Detectors compressed to microcontroller size, with code.</li><li>Accuracy per kilobyte and per millijoule across model families.</li><li>An update rule that keeps learning without being poisoned.</li></ul>
 </section>
-<section>
-<h2 id="approach">Approach</h2>
+<section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Baseline</b><span>Train detectors on public IoT attack datasets with our feature selection pipeline.</span></li><li><b>Compress</b><span>Prune, quantize to 8 bits and distill into small models.</span></li><li><b>Deploy</b><span>Run them on boards such as an ESP32 or an Arm Cortex-M with TensorFlow Lite Micro.</span></li><li><b>Measure</b><span>Accuracy, false alarms, memory, latency and energy on the board.</span></li><li><b>Report</b><span>An accuracy-per-kilobyte table that others can reproduce.</span></li></ol>
-</section>
-<section class="discussion">
-<h2 id="discussion">Discussion</h2>
+</div></details></section>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Decide, Deploy"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li class="on" style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li style="--i:2"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>The same detector, made small enough to run on the device it protects.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Even small networks get intrusion detection that runs on the devices themselves.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Compression can hide a drop in accuracy on rare attacks, which are often the ones that matter.</li><li>Microcontrollers differ widely, so results on one board may not transfer.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Accuracy for each attack class, plus memory, energy and latency on real microcontrollers.</p></div></div>
-</section>
+</div></details></section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -125,6 +120,7 @@
 <ol class="pubs reading"><li><div class="pt">Kitsune: an ensemble of autoencoders for online network intrusion detection</div><div class="pa">Y. Mirsky, T. Doitshman, Y. Elovici, A. Shabtai</div><div class="pv">NDSS, 2018</div><div class="why">A lightweight online detector designed to run near the network edge.</div><div class="pl"><a href="https://doi.org/10.14722/ndss.2018.23204">Read</a></div></li><li><div class="pt">N-BaIoT: Network-based detection of IoT botnet attacks using deep autoencoders</div><div class="pa">Y. Meidan, M. Bohadana, Y. Mathov, Y. Mirsky, A. Shabtai, D. Breitenbacher, Y. Elovici</div><div class="pv">IEEE Pervasive Computing, 2018</div><div class="why">A widely used IoT botnet dataset to start from.</div><div class="pl"><a href="https://doi.org/10.1109/MPRV.2018.03367731">Read</a></div></li><li><div class="pt">Deep compression: compressing deep neural networks with pruning, trained quantization and Huffman coding</div><div class="pa">S. Han, H. Mao, W. J. Dally</div><div class="pv">ICLR, 2016</div><div class="why">The classic recipe for making models small.</div><div class="pl"><a href="https://arxiv.org/abs/1510.00149">Read</a></div></li><li><div class="pt">Quantization and training of neural networks for efficient integer-arithmetic-only inference</div><div class="pa">B. Jacob, S. Kligys, B. Chen, M. Zhu, M. Tang, A. Howard, H. Adam, D. Kalenichenko</div><div class="pv">IEEE/CVF CVPR, 2018</div><div class="why">The 8-bit integer approach behind most microcontroller deployments.</div><div class="pl"><a href="https://doi.org/10.1109/CVPR.2018.00286">Read</a></div></li><li><div class="pt">MCUNet: tiny deep learning on IoT devices</div><div class="pa">J. Lin, W.-M. Chen, Y. Lin, J. Cohn, C. Gan, S. Han</div><div class="pv">NeurIPS, 2020</div><div class="why">Shows how far careful design can push models on microcontrollers.</div><div class="pl"><a href="https://arxiv.org/abs/2007.10319">Read</a></div></li><li><div class="pt">MLPerf Tiny benchmark</div><div class="pa">C. Banbury, V. J. Reddi, P. Torelli, et al.</div><div class="pv">arXiv preprint, 2021</div><div class="why">How to measure accuracy, latency and energy fairly on tiny devices.</div><div class="pl"><a href="https://arxiv.org/abs/2106.07597">Read</a></div></li><li><div class="pt">Comparative analysis of feature selection algorithms for automated IoT device fingerprinting</div><div class="pa">A. Aksoy, S. Varma, G. Moorthy, E. Pan, <b>G. Kar</b></div><div class="pv">ICISSP, 2024</div><div class="why">Our header-only features, a natural fit for tiny models.</div><div class="pl"><a href="https://doi.org/10.5220/0012379100003648">Read</a></div></li></ol></section><section class="join">
 <h2 id="interested">Interested?</h2>
 <p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
 </section>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">More in lightweight and quantum detection</h2><div class="rgrid"><a class="rcard" href="quantum-ids.html"><span class="kicker">Published work</span><span class="rt">Hybrid quantum-classical intrusion detection</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="quantum-spectra.html"><span class="kicker">Published work</span><span class="rt">Quantum machine learning for Raman spectroscopy</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-quantum.html"><span class="kicker">Open project</span><span class="rt">Does a quantum layer really help? Honest benchmarks for quantum intrusion detection</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-xai.html"><span class="kicker">Open project</span><span class="rt">Explanations you can check: explainable intrusion and malware detection</span><span class="ra" aria-hidden="true">→</span></a></div></section>
 <section><nav class="pnav" aria-label="More projects"><a href="planned-rag.html">← Attacking and defending a campus chatbot</a><a href="planned-pqc.html">Is the Internet of Things ready for post-quantum cryptography? →</a></nav></section>
@@ -136,9 +132,9 @@
     <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
       <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
-      <li><a href="../research.html">Research</a></li><li><a href="../projects.html">Projects</a></li>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Try it: live demos</a></li>
       <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
-      <li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
@@ -149,7 +145,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=5ea62d80"></script>
-<script src="../live/tiny.js?v=5ea62d80"></script>
+<script src="../site.js?v=f3176b35"></script>
+<script src="../live/tiny.js?v=f3176b35"></script>
 </body>
 </html>

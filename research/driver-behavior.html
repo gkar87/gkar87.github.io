@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gkar87.github.io/research/driver-behavior.html">
 <link rel="canonical" href="https://gkar87.github.io/research/driver-behavior.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://gkar87.github.io/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Scoring and coaching drivers from in-vehicle data", "item": "https://gkar87.github.io/research/driver-behavior.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://gkar87.github.io/research.html"}, {"@type": "ListItem", "position": 3, "name": "Scoring and coaching drivers from in-vehicle data", "item": "https://gkar87.github.io/research/driver-behavior.html"}]}</script>
 <!-- shared head: written by site_upkeep.py -->
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=5ea62d80">
+<link rel="stylesheet" href="../style.css?v=f3176b35">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,13 +36,11 @@
     <div class="navbar">
       <nav aria-label="Main">
         <ul>
-          <li><a href="../index.html">About</a></li>
-          <li><a href="../research.html">Research</a></li>
-          <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Try it</a></li>
           <li><a href="../publications.html">Publications</a></li>
           <li><a href="../teaching.html">Teaching</a></li>
           <li><a href="../work-with-me.html">Work with me</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
       <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
@@ -52,7 +50,7 @@
   <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main" class="wrap">
-<p class="crumbs"><a href="../projects.html#projects-in-depth">Published work</a> / Scoring and coaching drivers from in-vehicle data</p>
+<p class="crumbs"><a href="../research.html#dirs">Published work</a> / Scoring and coaching drivers from in-vehicle data</p>
 <section class="phead">
   <span class="kicker">Published work</span>
   <h1>Scoring and coaching drivers from in-vehicle data</h1>
@@ -83,10 +81,9 @@
 <p>Distracted-driving detection, which combines driver-facing cameras with in-vehicle sensor data, is on the <a href="vehicles.html">connected vehicles</a> page.</p>
 </section>
 
-<section class="discussion">
-<h2 id="discussion">Discussion</h2>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Sense, Fingerprint, Decide, Deploy"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:2"><small>03</small><b>Decide</b><span>with a small model</span></li><li class="on" style="--i:3"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li style="--i:4"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Scoring reads the car's own data during the trip and gives feedback while it still matters.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>What it shows</h3><p>In-vehicle data can score driving as it happens, and simulated trips agreed closely with real ones. Wrapping the score in achievements gives drivers a reason to act on it.</p></div><div class="dc d-b reveal"><h3>Where it falls short</h3><ul><li>The gamification study tested two real-world trips, so lasting behavior change needs longer field studies.</li><li>What counts as safe driving depends on the road and the traffic, so thresholds need care.</li><li>Driving data is personal, which makes it matter where the scoring runs.</li></ul></div><div class="dc d-c reveal"><h3>What it means</h3><p>Insurers and fleets already want driver scores. Computing them on the vehicle keeps the raw data in the car.</p></div></div>
-</section>
+</div></details></section>
 <section>
 <h2 id="open-research-questions">Open research questions</h2>
 <p class="muted">Questions this work leaves open. They are directions, not results; each links to the planned project that takes it up.</p>
@@ -118,9 +115,9 @@
     <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
       <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
-      <li><a href="../research.html">Research</a></li><li><a href="../projects.html">Projects</a></li>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Try it: live demos</a></li>
       <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
-      <li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
@@ -131,7 +128,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=5ea62d80"></script>
-<script src="../live/score.js?v=5ea62d80"></script>
+<script src="../site.js?v=f3176b35"></script>
+<script src="../live/score.js?v=f3176b35"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gkar87.github.io/research/planned-quantum.html">
 <link rel="canonical" href="https://gkar87.github.io/research/planned-quantum.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://gkar87.github.io/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Does a quantum layer really help? Honest benchmarks for quantum intrusion detection", "item": "https://gkar87.github.io/research/planned-quantum.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Join my group", "item": "https://gkar87.github.io/join.html"}, {"@type": "ListItem", "position": 3, "name": "Does a quantum layer really help? Honest benchmarks for quantum intrusion detection", "item": "https://gkar87.github.io/research/planned-quantum.html"}]}</script>
 <!-- shared head: written by site_upkeep.py -->
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=5ea62d80">
+<link rel="stylesheet" href="../style.css?v=f3176b35">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,13 +36,11 @@
     <div class="navbar">
       <nav aria-label="Main">
         <ul>
-          <li><a href="../index.html">About</a></li>
-          <li><a href="../research.html">Research</a></li>
-          <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Try it</a></li>
           <li><a href="../publications.html">Publications</a></li>
           <li><a href="../teaching.html">Teaching</a></li>
           <li><a href="../work-with-me.html">Work with me</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
       <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
@@ -52,15 +50,15 @@
   <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main" class="wrap">
-<p class="crumbs"><a href="../projects.html#open-projects">Open projects</a> / Does a quantum layer really help? Honest benchmarks for quantum intrusion detection</p>
+<p class="crumbs"><a href="../join.html#projects">Open projects</a> / Does a quantum layer really help? Honest benchmarks for quantum intrusion detection</p>
 <section class="phead">
   <span class="kicker">Planned project · core area</span>
   <h1>Does a quantum layer really help? Honest benchmarks for quantum intrusion detection</h1>
   <p class="lead">Hybrid quantum-classical models have reported strong intrusion-detection results in simulation. This project asks which part of that comes from the quantum layer, and what survives on real quantum hardware.</p>
-  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul>
+  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-ci">Try it</a></li><li><a href="#why-this-matters">Why this matters</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach">Approach</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-ci">Try it</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Does a quantum layer really improve intrusion detection, and what survives on real quantum hardware?</p></div><div><h2>Why it matters</h2><p>A large 2024 benchmark found classical models often beat quantum classifiers on small tasks, so a quantum security result has to clear a high bar.</p></div><div><h2>How we will test it</h2><p>Compare quantum layers with classical twins of the same size over many random seeds, then run the same circuits on a noisy simulator and on a quantum processor.</p></div></section>
 <figure class="live" data-demo="ci" aria-labelledby="live-ci">
@@ -71,8 +69,7 @@
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The two accuracies are invented.</p>
 </figure>
 
-<section>
-<h2 id="why-this-matters">Why this matters</h2>
+<section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>Our hybrid quantum-classical framework (EPJ Quantum Technology, 2025) detected DDoS traffic and classified Android malware with high accuracy in simulation, and a 2026 paper I co-authored ran a hybrid model on an IonQ quantum processor. A large 2024 benchmark study found that, on the small tasks it tested, out-of-the-box classical models outperformed the quantum classifiers overall, and that removing entanglement often did not hurt. Those findings set a high bar, and meeting it honestly is what makes a quantum security result credible.</p>
 <figure class="fig reveal"><svg viewBox="0 0 640 250" role="img" aria-label="The same traffic features go into two models: one with a small quantum circuit layer and one with a classical layer of the same size; the two are compared on simulator and on real quantum hardware">
   <rect x="20" y="95" width="110" height="56" rx="8" class="svg-box"/><text x="38" y="120" class="svg-t">traffic</text><text x="38" y="140" class="svg-s">features</text>
@@ -90,19 +87,17 @@
   <path d="M420 62 L510 112" class="svg-line dash"/><path d="M420 184 L510 134" class="svg-line dash"/>
   <g class="blink"><rect x="510" y="96" width="112" height="56" rx="8" class="svg-acc2"/><text x="528" y="122" class="svg-t" style="fill:#fff">compare</text><text x="524" y="142" class="svg-s" style="fill:#fff">sim vs QPU</text></g>
 </svg><figcaption>The core experiment: give a quantum circuit layer and a classical layer with the same number of trainable parameters the same features, then compare them in simulation and on a real quantum processor.</figcaption></figure>
-</section>
+</div></details></section>
 <section>
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">Against classical twins with matched parameter counts and the same tuning budget, where does the quantum layer change detection accuracy, if anywhere?</p><dl><dt>Hypothesis</dt><dd>Once size, tuning budget and preprocessing are matched, most of the gap between quantum and classical layers falls within test-set noise.</dd><dt>How we would test it</dt><dd>Paired comparisons over many random seeds, with confidence intervals and McNemar's test, and the classical twin tuned as hard as the quantum model.</dd></dl></li><li class="reveal"><p class="q">How do the data encoding, the circuit depth and the number of qubits affect what the model can learn and whether it still trains?</p><dl><dt>Hypothesis</dt><dd>The encoding matters more than depth; deeper circuits run into flat training landscapes (barren plateaus) before they help.</dd><dt>How we would test it</dt><dd>Sweep encodings, depths and qubit counts, and track gradient variance during training next to accuracy.</dd></dl></li><li class="reveal"><p class="q">How much of the simulator result survives real hardware noise, and what does a run cost in time and money?</p><dl><dt>Hypothesis</dt><dd>Shallow circuits keep most of their simulated accuracy on current hardware, but cost and queue time rule out frequent retraining.</dd><dt>How we would test it</dt><dd>Run the same trained circuits on an ideal simulator, a noisy simulator and a quantum processor, and report accuracy, shots, wall time and cost.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A fair comparison protocol for quantum and classical detectors, with matched budgets and statistics.</li><li>An open benchmark that runs on simulators and real quantum hardware.</li><li>Practical guidance on when a quantum layer is worth its cost.</li></ul>
 </section>
-<section>
-<h2 id="approach">Approach</h2>
+<section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Reproduce</b><span>Rebuild our EPJ QT pipeline and its datasets in PennyLane or Qiskit.</span></li><li><b>Twin models</b><span>Swap the quantum layer for classical layers of equal size; remove entanglement.</span></li><li><b>Sweep</b><span>Vary encodings, depth and qubit count; watch for vanishing gradients.</span></li><li><b>Add noise</b><span>Use hardware noise models, then run the best settings on a cloud QPU.</span></li><li><b>Report</b><span>Accuracy, variance across seeds, wall-clock time and cost.</span></li></ol>
-</section>
-<section class="discussion">
-<h2 id="discussion">Discussion</h2>
+</div></details></section>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Decide, Deploy, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li class="on" style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:2"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Matched hybrid and classical models, run in simulation and on real quantum hardware.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>A clear answer, whichever way it goes, on whether a quantum layer earns its place in intrusion detection.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>A null result is likely, and it is still worth publishing clearly.</li><li>Hardware noise and a small number of runs make comparisons statistically weak.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Matched classical and hybrid models compared with confidence intervals, in simulation and on hardware.</p></div></div>
-</section>
+</div></details></section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -125,6 +120,7 @@
 <ol class="pubs reading"><li><div class="pt">Supervised learning with quantum-enhanced feature spaces</div><div class="pa">V. Havlíček, A. D. Córcoles, K. Temme, A. W. Harrow, A. Kandala, J. M. Chow, J. M. Gambetta</div><div class="pv">Nature, 2019</div><div class="why">The paper that started quantum kernel and feature-map classifiers on real hardware.</div><div class="pl"><a href="https://doi.org/10.1038/s41586-019-0980-2">Read</a></div></li><li><div class="pt">Quanvolutional neural networks: powering image recognition with quantum circuits</div><div class="pa">M. Henderson, S. Shakya, S. Pradhan, T. Cook</div><div class="pv">Quantum Machine Intelligence, 2020</div><div class="why">The quanvolutional layer, a building block of hybrid models like ours.</div><div class="pl"><a href="https://doi.org/10.1007/s42484-020-00012-y">Read</a></div></li><li><div class="pt">Effect of data encoding on the expressive power of variational quantum machine-learning models</div><div class="pa">M. Schuld, R. Sweke, J. J. Meyer</div><div class="pv">Physical Review A, 2021</div><div class="why">Why the way you load data into qubits limits what the model can learn.</div><div class="pl"><a href="https://doi.org/10.1103/PhysRevA.103.032430">Read</a></div></li><li><div class="pt">Barren plateaus in quantum neural network training landscapes</div><div class="pa">J. R. McClean, S. Boixo, V. N. Smelyanskiy, R. Babbush, H. Neven</div><div class="pv">Nature Communications, 2018</div><div class="why">Why gradients vanish as circuits grow, and what that means for scaling.</div><div class="pl"><a href="https://doi.org/10.1038/s41467-018-07090-4">Read</a></div></li><li><div class="pt">Variational quantum algorithms</div><div class="pa">M. Cerezo, A. Arrasmith, R. Babbush, S. C. Benjamin, S. Endo, K. Fujii, J. R. McClean, K. Mitarai, X. Yuan, L. Cincio, P. J. Coles</div><div class="pv">Nature Reviews Physics, 2021</div><div class="why">A readable overview of the model family this project uses.</div><div class="pl"><a href="https://doi.org/10.1038/s42254-021-00348-9">Read</a></div></li><li><div class="pt">Better than classical? The subtle art of benchmarking quantum machine learning models</div><div class="pa">J. Bowles, S. Ahmed, M. Schuld</div><div class="pv">arXiv preprint, 2024</div><div class="why">The benchmark study whose standard this project adopts.</div><div class="pl"><a href="https://arxiv.org/abs/2403.07059">Read</a></div></li><li><div class="pt">Unified hybrid quantum classical neural network framework for detecting distributed denial of service and Android mobile malware attacks</div><div class="pa">S. Sridevi, B. Indira, S. Geetha, S. Balachandran, <b>G. Kar</b>, S. Kharbanda</div><div class="pv">EPJ Quantum Technology, 2025</div><div class="why">Our framework, the starting point of the project.</div><div class="pl"><a href="https://doi.org/10.1140/epjqt/s40507-025-00380-z">Read</a></div></li></ol></section><section class="join">
 <h2 id="interested">Interested?</h2>
 <p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
 </section>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">More in lightweight and quantum detection</h2><div class="rgrid"><a class="rcard" href="quantum-ids.html"><span class="kicker">Published work</span><span class="rt">Hybrid quantum-classical intrusion detection</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="quantum-spectra.html"><span class="kicker">Published work</span><span class="rt">Quantum machine learning for Raman spectroscopy</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-tinyml.html"><span class="kicker">Open project</span><span class="rt">Intrusion detection that fits on the device</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-xai.html"><span class="kicker">Open project</span><span class="rt">Explanations you can check: explainable intrusion and malware detection</span><span class="ra" aria-hidden="true">→</span></a></div></section>
 <section><nav class="pnav" aria-label="More projects"><a href="planned-benchmark.html">← Leak-free benchmarks for IoT traffic classifiers</a><a href="planned-xai.html">Explanations you can check: explainable intrusion and malware detection →</a></nav></section>
@@ -136,9 +132,9 @@
     <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
       <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
-      <li><a href="../research.html">Research</a></li><li><a href="../projects.html">Projects</a></li>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Try it: live demos</a></li>
       <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
-      <li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
@@ -149,7 +145,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=5ea62d80"></script>
-<script src="../live/ci.js?v=5ea62d80"></script>
+<script src="../site.js?v=f3176b35"></script>
+<script src="../live/ci.js?v=f3176b35"></script>
 </body>
 </html>

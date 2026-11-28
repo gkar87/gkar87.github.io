@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gkar87.github.io/research/planned-blockchain.html">
 <link rel="canonical" href="https://gkar87.github.io/research/planned-blockchain.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://gkar87.github.io/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Tamper-evident identity for IoT devices on a blockchain", "item": "https://gkar87.github.io/research/planned-blockchain.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Join my group", "item": "https://gkar87.github.io/join.html"}, {"@type": "ListItem", "position": 3, "name": "Tamper-evident identity for IoT devices on a blockchain", "item": "https://gkar87.github.io/research/planned-blockchain.html"}]}</script>
 <!-- shared head: written by site_upkeep.py -->
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=5ea62d80">
+<link rel="stylesheet" href="../style.css?v=f3176b35">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,13 +36,11 @@
     <div class="navbar">
       <nav aria-label="Main">
         <ul>
-          <li><a href="../index.html">About</a></li>
-          <li><a href="../research.html">Research</a></li>
-          <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Try it</a></li>
           <li><a href="../publications.html">Publications</a></li>
           <li><a href="../teaching.html">Teaching</a></li>
           <li><a href="../work-with-me.html">Work with me</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
       <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
@@ -52,15 +50,15 @@
   <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main" class="wrap">
-<p class="crumbs"><a href="../projects.html#open-projects">Open projects</a> / Tamper-evident identity for IoT devices on a blockchain</p>
+<p class="crumbs"><a href="../join.html#projects">Open projects</a> / Tamper-evident identity for IoT devices on a blockchain</p>
 <section class="phead">
   <span class="kicker">Planned project · new direction</span>
   <h1>Tamper-evident identity for IoT devices on a blockchain</h1>
   <p class="lead">A network should know which devices are allowed on it and notice when one is cloned or tampered with. This project records device identities on a permissioned blockchain and checks live traffic against them.</p>
-  <ul class="facts" aria-label="At a glance"><li>New direction</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul>
+  <ul class="facts" aria-label="At a glance"><li>New direction</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-chain">Try it</a></li><li><a href="#why-this-matters">Why this matters</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach">Approach</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-chain">Try it</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can a ledger of device identities, checked against live traffic, catch cloned or tampered IoT devices?</p></div><div><h2>Why it matters</h2><p>A cloned device can present a valid credential; the network should notice that it behaves like something else and revoke it everywhere.</p></div><div><h2>How we will test it</h2><p>Stage cloning, spoofing and tampering attacks in an IoT testbed, compare detection by the ledger check, the traffic check and both, and load-test the ledger on fog-class hardware.</p></div></section>
 <figure class="live" data-demo="chain" aria-labelledby="live-chain">
@@ -71,8 +69,7 @@
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet.</p>
 </figure>
 
-<section>
-<h2 id="why-this-matters">Why this matters</h2>
+<section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>Our systematic review of hybrid blockchain platforms for IoT (Sensors, 2022) found a fast-growing field in which most systems pair the ledger with cloud or fog computing, but few test how identity checks hold up against real attacks. Separately, my group identifies an IoT device's vendor and type from a single packet header. Putting the two together gives a concrete idea: a ledger that every gateway can read records each device's credential, firmware hash and expected traffic fingerprint, so a device that claims the right name but behaves like something else can be caught and revoked network-wide.</p>
 <figure class="fig reveal"><svg viewBox="0 0 640 240" role="img" aria-label="A chain of blocks records each IoT device's identity: its packet fingerprint and firmware hash; a new block is added; below, three devices talk to a gateway that checks them against the ledger, and a cloned camera whose fingerprint does not match is flagged">
   <rect x="30" y="24" width="110" height="56" rx="8" class="svg-box"/><text x="46" y="50" class="svg-s">block 41</text><text x="46" y="70" class="svg-s">thermostat</text>
@@ -87,19 +84,17 @@
   <rect x="480" y="186" width="120" height="36" rx="8" class="svg-acc2 blink"/><text x="492" y="209" class="svg-s" style="fill:#fff">camera (clone)</text>
   <path d="M110 186 L290 154" class="svg-line dash"/><path d="M320 186 L320 154" class="svg-line dash"/><path d="M540 186 L350 154" stroke="var(--accent-2)" stroke-width="2" fill="none" class="dash"/>
 </svg><figcaption>The ledger records who each device is; the gateway checks behavior against it and flags a clone. Illustration.</figcaption></figure>
-</section>
+</div></details></section>
 <section>
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">Does combining a ledger credential with a traffic fingerprint catch cloned, spoofed or tampered devices better than either check alone?</p><dl><dt>Hypothesis</dt><dd>The two checks fail in different ways, so together they catch clones that pass either one alone.</dd><dt>How we would test it</dt><dd>Stage cloning, spoofing and tampering attacks in an IoT testbed and compare detection by each check and by both.</dd></dl></li><li class="reveal"><p class="q">How many devices and identity checks per second can a permissioned ledger on fog nodes handle before it becomes the bottleneck?</p><dl><dt>Hypothesis</dt><dd>Edge identity checks fit within a permissioned ledger's capacity if fingerprint baselines are updated in batches.</dd><dt>How we would test it</dt><dd>Load-test the ledger on fog-class hardware with growing device counts and update rates.</dd></dl></li><li class="reveal"><p class="q">Which attacks on the smart contracts and on the gateways themselves undermine the scheme, and which design rules prevent them?</p><dl><dt>Hypothesis</dt><dd>A compromised gateway, not the ledger, is the weak point.</dd><dt>How we would test it</dt><dd>Threat-model the system, run known contract and gateway attacks, and turn what succeeds into design rules.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A prototype that pairs ledger credentials with traffic fingerprints.</li><li>Capacity measurements on fog-class hardware.</li><li>Design rules from attacks on the contracts and gateways.</li></ul>
 </section>
-<section>
-<h2 id="approach">Approach</h2>
+<section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Design</b><span>Choose what goes on the ledger: credential, firmware hash, fingerprint summary.</span></li><li><b>Build</b><span>Smart contracts on Hyperledger Fabric, with Raspberry Pi gateways and real IoT devices.</span></li><li><b>Attack</b><span>Clone, spoof and reflash devices; attack the contracts.</span></li><li><b>Measure</b><span>Detection rate, false alarms, latency and throughput as devices scale.</span></li><li><b>Report</b><span>Open code and a threat model others can reuse.</span></li></ol>
-</section>
-<section class="discussion">
-<h2 id="discussion">Discussion</h2>
+</div></details></section>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Fingerprint, Deploy, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li style="--i:1"><small>03</small><b>Decide</b><span>with a small model</span></li><li class="on" style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:2"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Device fingerprints anchored in a tamper-evident record that the network checks.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>The network notices a cloned or tampered device by checking its behavior against a record nobody can quietly change.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Ledger overhead may be too high for small networks.</li><li>Fingerprints drift, so updates must be authorized without opening a door for attackers.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>How often clones are caught, ledger latency, and the cost per device.</p></div></div>
-</section>
+</div></details></section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -122,6 +117,7 @@
 <ol class="pubs reading"><li><div class="pt">Blockchains and smart contracts for the Internet of Things</div><div class="pa">K. Christidis, M. Devetsikiotis</div><div class="pv">IEEE Access, 2016</div><div class="why">The early case for combining the two.</div><div class="pl"><a href="https://doi.org/10.1109/ACCESS.2016.2566339">Read</a></div></li><li><div class="pt">Blockchain for IoT security and privacy: the case study of a smart home</div><div class="pa">A. Dorri, S. S. Kanhere, R. Jurdak, P. Gauravaram</div><div class="pv">IEEE PerCom Workshops, 2017</div><div class="why">A lightweight design for resource-limited home devices.</div><div class="pl"><a href="https://doi.org/10.1109/PERCOMW.2017.7917634">Read</a></div></li><li><div class="pt">Hyperledger Fabric: a distributed operating system for permissioned blockchains</div><div class="pa">E. Androulaki, A. Barger, V. Bortnikov, C. Cachin, et al.</div><div class="pv">ACM EuroSys, 2018</div><div class="why">The permissioned platform this project builds on.</div><div class="pl"><a href="https://doi.org/10.1145/3190508.3190538">Read</a></div></li><li><div class="pt">A survey of attacks on Ethereum smart contracts (SoK)</div><div class="pa">N. Atzei, M. Bartoletti, T. Cimoli</div><div class="pv">POST, 2017</div><div class="why">The classic catalog of smart-contract mistakes to avoid.</div><div class="pl"><a href="https://doi.org/10.1007/978-3-662-54455-6_8">Read</a></div></li><li><div class="pt">Hybrid blockchain platforms for the Internet of Things (IoT): a systematic literature review</div><div class="pa">A. Alkhateeb, C. Catal, <b>G. Kar</b>, A. Mishra</div><div class="pv">Sensors, 2022</div><div class="why">Our review of the field; start here.</div><div class="pl"><a href="https://doi.org/10.3390/s22041304">Read</a></div></li><li><div class="pt">Comparative analysis of feature selection algorithms for automated IoT device fingerprinting</div><div class="pa">A. Aksoy, S. Varma, G. Moorthy, E. Pan, <b>G. Kar</b></div><div class="pv">ICISSP, 2024</div><div class="why">Our single-packet fingerprints, the behavior side of the check.</div><div class="pl"><a href="https://doi.org/10.5220/0012379100003648">Read</a></div></li></ol></section><section class="join">
 <h2 id="interested">Interested?</h2>
 <p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
 </section>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">More in device identity and integrity</h2><div class="rgrid"><a class="rcard" href="iot-identity.html"><span class="kicker">Published work</span><span class="rt">IoT device identity and network incidents</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-benchmark.html"><span class="kicker">Open project</span><span class="rt">Leak-free benchmarks for IoT traffic classifiers</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-encrypted.html"><span class="kicker">Open project</span><span class="rt">Naming the app without reading the traffic</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-pqc.html"><span class="kicker">Open project</span><span class="rt">Is the Internet of Things ready for post-quantum cryptography?</span><span class="ra" aria-hidden="true">→</span></a></div></section>
 <section><nav class="pnav" aria-label="More projects"><a href="planned-pqc.html">← Is the Internet of Things ready for post-quantum cryptography?</a><a href="planned-ev.html">Securing the EV charging network →</a></nav></section>
@@ -133,9 +129,9 @@
     <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
       <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
-      <li><a href="../research.html">Research</a></li><li><a href="../projects.html">Projects</a></li>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Try it: live demos</a></li>
       <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
-      <li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
@@ -146,7 +142,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=5ea62d80"></script>
-<script src="../live/chain.js?v=5ea62d80"></script>
+<script src="../site.js?v=f3176b35"></script>
+<script src="../live/chain.js?v=f3176b35"></script>
 </body>
 </html>

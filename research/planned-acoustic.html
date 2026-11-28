@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gkar87.github.io/research/planned-acoustic.html">
 <link rel="canonical" href="https://gkar87.github.io/research/planned-acoustic.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://gkar87.github.io/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Do earbuds, smart speakers and video calls leak what you type?", "item": "https://gkar87.github.io/research/planned-acoustic.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Join my group", "item": "https://gkar87.github.io/join.html"}, {"@type": "ListItem", "position": 3, "name": "Do earbuds, smart speakers and video calls leak what you type?", "item": "https://gkar87.github.io/research/planned-acoustic.html"}]}</script>
 <!-- shared head: written by site_upkeep.py -->
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=5ea62d80">
+<link rel="stylesheet" href="../style.css?v=f3176b35">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,13 +36,11 @@
     <div class="navbar">
       <nav aria-label="Main">
         <ul>
-          <li><a href="../index.html">About</a></li>
-          <li><a href="../research.html">Research</a></li>
-          <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Try it</a></li>
           <li><a href="../publications.html">Publications</a></li>
           <li><a href="../teaching.html">Teaching</a></li>
           <li><a href="../work-with-me.html">Work with me</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
       <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
@@ -52,15 +50,15 @@
   <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main" class="wrap">
-<p class="crumbs"><a href="../projects.html#open-projects">Open projects</a> / Do earbuds, smart speakers and video calls leak what you type?</p>
+<p class="crumbs"><a href="../join.html#projects">Open projects</a> / Do earbuds, smart speakers and video calls leak what you type?</p>
 <section class="phead">
   <span class="kicker">Planned project · core area</span>
   <h1>Do earbuds, smart speakers and video calls leak what you type?</h1>
   <p class="lead">We showed in 2015 that one phone can tell which keys you press from their sound. Microphones are now in earbuds, speakers and every video call. This project measures how much they leak, and what stops it.</p>
-  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul>
+  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rate">Try it</a></li><li><a href="#why-this-matters">Why this matters</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach">Approach</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rate">Try it</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Do earbuds, smart speakers and video calls leak what you type, the way a phone did in our 2015 attack?</p></div><div><h2>Why it matters</h2><p>People type passwords during calls every day, surrounded by more microphones than ever.</p></div><div><h2>How we will test it</h2><p>Record the same typing through each device and app, run a timing attack and a deep-learning attack, and switch each audio-processing stage on and off to see which one removes the leak.</p></div></section>
 <figure class="live" data-demo="rate" aria-labelledby="live-rate">
@@ -71,8 +69,7 @@
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The keystroke waveform and spectrum are invented; real attacks refine timing below one sample.</p>
 </figure>
 
-<section>
-<h2 id="why-this-matters">Why this matters</h2>
+<section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>Our MobiCom 2015 attack placed each keystroke by the tiny difference in when its sound reached a phone's two microphones, with no training data. Since then, deep learning has made keystroke recognition from recorded audio much easier, and the microphones around a keyboard have multiplied: wireless earbuds, smart speakers, laptops on video calls. Each of these processes sound differently, and some of that processing may blur or preserve the clues an attacker needs. Knowing which settings leak, and which simple defenses work, matters for anyone typing a password on a call.</p>
 <figure class="fig reveal"><svg viewBox="0 0 640 240" role="img" aria-label="Fingers press keys on a keyboard; sound waves spread from the pressed key to nearby devices: earbuds, a smart speaker and a laptop on a video call; each device picks up the sound">
   <rect x="40" y="130" width="300" height="80" rx="10" class="svg-box"/>
@@ -84,19 +81,17 @@
   <rect x="420" y="150" width="150" height="70" rx="6" class="svg-box"/><circle cx="495" cy="185" r="12" class="svg-acc2"/><text x="440" y="236" class="svg-s">video call</text>
   <path d="M220 110 L400 60" class="svg-line dash"/><path d="M230 120 L520 70" class="svg-line dash"/><path d="M240 160 L420 180" class="svg-line dash"/>
 </svg><figcaption>Every key press makes a sound that reaches the microphones around it. Illustration.</figcaption></figure>
-</section>
+</div></details></section>
 <section>
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">How accurately can keystrokes be recovered from audio captured by earbuds, smart speakers and common video-call apps, compared with a phone next to the keyboard?</p><dl><dt>Hypothesis</dt><dd>Call compression and lower sample rates remove much of the timing detail ranging needs; attacks on spectral features degrade less.</dd><dt>How we would test it</dt><dd>Record the same typing sessions through each device and app, and run ranging and learning attacks on identical keyboards and typists.</dd></dl></li><li class="reveal"><p class="q">Which parts of each pipeline (compression, noise suppression, echo cancellation, stereo or mono) remove the clues that ranging and learning attacks need?</p><dl><dt>Hypothesis</dt><dd>Noise suppression and resampling remove the most; mixing down to mono removes ranging entirely.</dd><dt>How we would test it</dt><dd>Switch each processing stage on and off in an open audio pipeline and measure attack accuracy after each.</dd></dl></li><li class="reveal"><p class="q">Which cheap defenses, such as masking sounds or app settings, cut leakage without hurting the call?</p><dl><dt>Hypothesis</dt><dd>Quiet masking noise in the keystroke band cuts leakage with little cost to call quality.</dd><dt>How we would test it</dt><dd>Measure attack accuracy and a standard speech-quality score with each defense on.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A side-by-side measurement of keystroke leakage through earbuds, smart speakers and call apps.</li><li>An account of which audio-processing stages remove the leak.</li><li>Cheap defenses with their cost to call quality.</li></ul>
 </section>
-<section>
-<h2 id="approach">Approach</h2>
+<section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Record</b><span>Collect typing sounds on several keyboards with consenting volunteers and an IRB-approved protocol.</span></li><li><b>Pipelines</b><span>Capture the same typing through earbuds, a smart speaker and video-call software.</span></li><li><b>Attacks</b><span>Run a ranging attack like ours and a deep learning attack from the reading list.</span></li><li><b>Defenses</b><span>Test masking noise and app settings.</span></li><li><b>Report</b><span>Recovery rates per device and setting, with clear advice for users.</span></li></ol>
-</section>
-<section class="discussion">
-<h2 id="discussion">Discussion</h2>
+</div></details></section>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Sense, Fingerprint, Stress-test"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li style="--i:2"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:2"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:2"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>The 2015 attack, rerun against the audio pipelines people use today.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>A measured answer to whether everyday audio leaks typing, and which settings stop it.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Compression and noise suppression may remove the cues entirely, which would itself be good news.</li><li>Experiments must use consenting volunteers and made-up text.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Keystroke recovery across devices, codecs and noise settings, next to the original phone attack.</p></div></div>
-</section>
+</div></details></section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -119,6 +114,7 @@
 <ol class="pubs reading"><li><div class="pt">Keyboard acoustic emanations</div><div class="pa">D. Asonov, R. Agrawal</div><div class="pv">IEEE S&amp;P, 2004</div><div class="why">The first paper to show keys can be told apart by sound.</div><div class="pl"><a href="https://doi.org/10.1109/SECPRI.2004.1301311">Read</a></div></li><li><div class="pt">Keyboard acoustic emanations revisited</div><div class="pa">L. Zhuang, F. Zhou, J. D. Tygar</div><div class="pv">ACM CCS, 2005</div><div class="why">Recovers typed text without labeled training data, using language patterns.</div><div class="pl"><a href="https://doi.org/10.1145/1102120.1102169">Read</a></div></li><li><div class="pt">Context-free attacks using keyboard acoustic emanations</div><div class="pa">T. Zhu, Q. Ma, S. Zhang, Y. Liu</div><div class="pv">ACM CCS, 2014</div><div class="why">Uses several phones and timing differences, a close cousin of our work.</div><div class="pl"><a href="https://doi.org/10.1145/2660267.2660296">Read</a></div></li><li><div class="pt">Snooping keystrokes with mm-level audio ranging on a single phone</div><div class="pa">J. Liu, Y. Wang, <b>G. Kar</b>, Y. Chen, J. Yang, M. Gruteser</div><div class="pv">ACM MobiCom, 2015</div><div class="why">Our single-phone ranging attack, the starting point.</div><div class="pl"><a href="https://doi.org/10.1145/2789168.2790122">Read</a></div></li><li><div class="pt">A practical deep learning-based acoustic side channel attack on keyboards</div><div class="pa">J. Harrison, E. Toreini, M. Mehrnezhad</div><div class="pv">IEEE EuroS&amp;P Workshops, 2023</div><div class="why">A recent attack that includes audio recorded over a video call.</div><div class="pl"><a href="https://doi.org/10.1109/EuroSPW59978.2023.00034">Read</a></div></li></ol></section><section class="join">
 <h2 id="interested">Interested?</h2>
 <p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
 </section>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">More in side channels and applied AI</h2><div class="rgrid"><a class="rcard" href="side-channels.html"><span class="kicker">Published work</span><span class="rt">Acoustic side channels on phones</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="applied-ai.html"><span class="kicker">Published work</span><span class="rt">Explainable and applied AI</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="wireless-ffr.html"><span class="kicker">Published work</span><span class="rt">Sharing spectrum fairly: fractional frequency reuse</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-rag.html"><span class="kicker">Open project</span><span class="rt">Attacking and defending a campus chatbot</span><span class="ra" aria-hidden="true">→</span></a></div></section>
 <section><nav class="pnav" aria-label="More projects"><a href="planned-can.html">← Spotting intruders on the car's internal network</a><a href="planned-encrypted.html">Naming the app without reading the traffic →</a></nav></section>
@@ -130,9 +126,9 @@
     <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
       <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
-      <li><a href="../research.html">Research</a></li><li><a href="../projects.html">Projects</a></li>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Try it: live demos</a></li>
       <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
-      <li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
@@ -143,7 +139,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=5ea62d80"></script>
-<script src="../live/rate.js?v=5ea62d80"></script>
+<script src="../site.js?v=f3176b35"></script>
+<script src="../live/rate.js?v=f3176b35"></script>
 </body>
 </html>

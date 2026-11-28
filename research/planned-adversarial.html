@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gkar87.github.io/research/planned-adversarial.html">
 <link rel="canonical" href="https://gkar87.github.io/research/planned-adversarial.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://gkar87.github.io/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Can an attacker slip past the intrusion detector?", "item": "https://gkar87.github.io/research/planned-adversarial.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Join my group", "item": "https://gkar87.github.io/join.html"}, {"@type": "ListItem", "position": 3, "name": "Can an attacker slip past the intrusion detector?", "item": "https://gkar87.github.io/research/planned-adversarial.html"}]}</script>
 <!-- shared head: written by site_upkeep.py -->
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=5ea62d80">
+<link rel="stylesheet" href="../style.css?v=f3176b35">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,13 +36,11 @@
     <div class="navbar">
       <nav aria-label="Main">
         <ul>
-          <li><a href="../index.html">About</a></li>
-          <li><a href="../research.html">Research</a></li>
-          <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Try it</a></li>
           <li><a href="../publications.html">Publications</a></li>
           <li><a href="../teaching.html">Teaching</a></li>
           <li><a href="../work-with-me.html">Work with me</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
       <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
@@ -52,15 +50,15 @@
   <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main" class="wrap">
-<p class="crumbs"><a href="../projects.html#open-projects">Open projects</a> / Can an attacker slip past the intrusion detector?</p>
+<p class="crumbs"><a href="../join.html#projects">Open projects</a> / Can an attacker slip past the intrusion detector?</p>
 <section class="phead">
   <span class="kicker">Planned project · core area</span>
   <h1>Can an attacker slip past the intrusion detector?</h1>
   <p class="lead">Machine-learning detectors can be fooled by small changes to their input. For network traffic, the attacker cannot change just anything: packets must stay valid and the attack must still work. This project measures how robust detectors really are against attackers who play by those rules.</p>
-  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul>
+  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-adv">Try it</a></li><li><a href="#why-this-matters">Why this matters</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach">Approach</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-adv">Try it</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can an attacker fool a network intrusion detector when the traffic must stay valid and the attack must still work?</p></div><div><h2>Why it matters</h2><p>Attacks that change features freely can overstate the risk, and defenses tested only against them give false comfort.</p></div><div><h2>How we will test it</h2><p>Attack the same detectors once in feature space and once under realistic constraints, compare evasion rates, then test defenses against adaptive attacks they have not seen.</p></div></section>
 <figure class="live" data-demo="adv" aria-labelledby="live-adv">
@@ -71,24 +69,21 @@
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The flows and detector are invented.</p>
 </figure>
 
-<section>
-<h2 id="why-this-matters">Why this matters</h2>
+<section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>Much of the work on adversarial attacks against intrusion detectors changes feature values freely, as if traffic were an image. Real traffic is not like that. A flood that is slowed down to evade a detector may no longer be a flood, and a packet field cannot take any value it likes. Results from unconstrained attacks can overstate the risk, and defenses tested only against them can give false comfort.</p>
 <p>Our hybrid quantum-classical detector (EPJ Quantum Technology, 2025) showed a measured robustness advantage against adversarial perturbation. This project asks how much of that, and of the robustness claimed for other detectors, holds once attacks must respect what traffic can actually look like.</p>
-</section>
+</div></details></section>
 <section>
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">How much of the reported weakness of network intrusion detectors survives when attacks must keep the traffic valid and the attack working?</p><dl><dt>Hypothesis</dt><dd>Many feature-space attacks that look successful break the traffic they describe; once packets must stay valid and the attack must still work, far fewer evasions remain.</dd><dt>How we would test it</dt><dd>Attack the same detectors twice, once in feature space and once with constraints that keep the traffic valid and the attack functional, and compare evasion rates.</dd></dl></li><li class="reveal"><p class="q">Which defenses survive realistic attackers who adapt to them, and what do they cost in false alarms?</p><dl><dt>Hypothesis</dt><dd>Training on realistic adversarial traffic hardens a detector against the attacks it saw at a modest cost in false alarms; adaptive attackers will still find gaps.</dd><dt>How we would test it</dt><dd>Train detectors with and without adversarial examples, then attack them with adaptive attacks they did not see, reporting evasion and false-alarm rates together.</dd></dl></li><li class="reveal"><p class="q">Do compact and hybrid quantum-classical detectors resist evasion better than classical models of the same size?</p><dl><dt>Hypothesis</dt><dd>Our hybrid quantum work measured a robustness advantage against adversarial perturbation; part of it may come from model size and input encoding rather than the quantum layer.</dd><dt>How we would test it</dt><dd>Compare hybrid models against classical models with matched parameter counts and encodings under the same realistic attacks.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A library of realistic, constraint-respecting evasion attacks on network traffic.</li><li>Re-measured robustness of common detectors when attacks must keep traffic valid.</li><li>Evidence on which defenses hold against adaptive attackers, and at what false-alarm cost.</li></ul>
 </section>
-<section>
-<h2 id="approach">Approach</h2>
+<section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Detectors</b><span>Train representative detectors on public intrusion datasets, including our hybrid models.</span></li><li><b>Constraints</b><span>Write down what an attacker can change in each feature without breaking the traffic or the attack.</span></li><li><b>Attack</b><span>Run feature-space and constrained attacks side by side.</span></li><li><b>Defend</b><span>Retrain with adversarial examples and test against adaptive attacks.</span></li><li><b>Replay</b><span>Turn the strongest attacks into real packets in a lab network and confirm they still work.</span></li></ol>
 <p class="note">All attack traffic stays inside an isolated lab network.</p>
-</section>
-<section class="discussion">
-<h2 id="discussion">Discussion</h2>
+</div></details></section>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Decide, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:1"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>The detector is attacked by someone who has to keep the traffic valid.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Intrusion detectors get an honest robustness number under realistic attacker rules.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>The rules that keep traffic valid are hard to encode completely.</li><li>Training for robustness can lower accuracy on normal traffic.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Evasion success under constrained attacks, before and after defenses, and what each defense costs in accuracy.</p></div></div>
-</section>
+</div></details></section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -111,6 +106,7 @@
 <ol class="pubs reading"><li><div class="pt">Evasion attacks against machine learning at test time</div><div class="pa">B. Biggio, I. Corona, D. Maiorca, B. Nelson, N. Šrndić, P. Laskov, G. Giacinto, F. Roli</div><div class="pv">ECML PKDD, 2013</div><div class="why">The classic formulation of evasion attacks.</div><div class="pl"><a href="https://doi.org/10.1007/978-3-642-40994-3_25">Read</a></div></li><li><div class="pt">Intriguing properties of adversarial ML attacks in the problem space</div><div class="pa">F. Pierazzi, F. Pendlebury, J. Cortellazzi, L. Cavallaro</div><div class="pv">IEEE Symposium on Security and Privacy, 2020</div><div class="why">Why attacks must respect what real inputs can look like.</div><div class="pl"><a href="https://arxiv.org/abs/1911.02142">Read</a></div></li><li><div class="pt">Modeling realistic adversarial attacks against network intrusion detection systems</div><div class="pa">G. Apruzzese, M. Andreolini, L. Ferretti, M. Marchetti, M. Colajanni</div><div class="pv">Digital Threats: Research and Practice, 2022</div><div class="why">A framework for realistic attackers against network detectors.</div><div class="pl"><a href="https://doi.org/10.1145/3469659">Read</a></div></li><li><div class="pt">Outside the closed world: On using machine learning for network intrusion detection</div><div class="pa">R. Sommer, V. Paxson</div><div class="pv">IEEE Symposium on Security and Privacy, 2010</div><div class="why">Why network detection is harder for machine learning than it looks.</div><div class="pl"><a href="https://doi.org/10.1109/SP.2010.25">Read</a></div></li><li><div class="pt">Unified hybrid quantum classical neural network framework for detecting distributed denial of service and Android mobile malware attacks</div><div class="pa">S. Sridevi, B. Indira, S. Geetha, S. Balachandran, <b>G. Kar</b>, S. Kharbanda</div><div class="pv">EPJ Quantum Technology, 2025</div><div class="why">Our hybrid detector, one of the models to test.</div><div class="pl"><a href="https://doi.org/10.1140/epjqt/s40507-025-00380-z">Read</a></div></li></ol></section><section class="join">
 <h2 id="interested">Interested?</h2>
 <p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
 </section>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">More in lightweight and quantum detection</h2><div class="rgrid"><a class="rcard" href="quantum-ids.html"><span class="kicker">Published work</span><span class="rt">Hybrid quantum-classical intrusion detection</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="quantum-spectra.html"><span class="kicker">Published work</span><span class="rt">Quantum machine learning for Raman spectroscopy</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-quantum.html"><span class="kicker">Open project</span><span class="rt">Does a quantum layer really help? Honest benchmarks for quantum intrusion detection</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-tinyml.html"><span class="kicker">Open project</span><span class="rt">Intrusion detection that fits on the device</span><span class="ra" aria-hidden="true">→</span></a></div></section>
 <section><nav class="pnav" aria-label="More projects"><a href="planned-federated.html">← Training intrusion detectors without pooling the data</a><a href="planned-rf.html">Telling radios apart by their imperfections →</a></nav></section>
@@ -122,9 +118,9 @@
     <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
       <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
-      <li><a href="../research.html">Research</a></li><li><a href="../projects.html">Projects</a></li>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Try it: live demos</a></li>
       <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
-      <li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
@@ -135,7 +131,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=5ea62d80"></script>
-<script src="../live/adv.js?v=5ea62d80"></script>
+<script src="../site.js?v=f3176b35"></script>
+<script src="../live/adv.js?v=f3176b35"></script>
 </body>
 </html>

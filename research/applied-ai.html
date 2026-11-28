@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gkar87.github.io/research/applied-ai.html">
 <link rel="canonical" href="https://gkar87.github.io/research/applied-ai.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://gkar87.github.io/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Explainable and applied AI", "item": "https://gkar87.github.io/research/applied-ai.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://gkar87.github.io/research.html"}, {"@type": "ListItem", "position": 3, "name": "Explainable and applied AI", "item": "https://gkar87.github.io/research/applied-ai.html"}]}</script>
 <!-- shared head: written by site_upkeep.py -->
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=5ea62d80">
+<link rel="stylesheet" href="../style.css?v=f3176b35">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,13 +36,11 @@
     <div class="navbar">
       <nav aria-label="Main">
         <ul>
-          <li><a href="../index.html">About</a></li>
-          <li><a href="../research.html">Research</a></li>
-          <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Try it</a></li>
           <li><a href="../publications.html">Publications</a></li>
           <li><a href="../teaching.html">Teaching</a></li>
           <li><a href="../work-with-me.html">Work with me</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
       <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
@@ -52,7 +50,7 @@
   <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main" class="wrap">
-<p class="crumbs"><a href="../projects.html#projects-in-depth">Published work</a> / Explainable and applied AI</p>
+<p class="crumbs"><a href="../research.html#dirs">Published work</a> / Explainable and applied AI</p>
 <section class="phead">
   <span class="kicker">Published work</span>
   <h1>Explainable and applied AI</h1>
@@ -99,10 +97,9 @@
 <p>For the Turkish text classifier, what the model reads matters most: a title alone is too short, while the abstract carries most of the signal.</p>
 <figure class="chart reveal" aria-label="F1 score by what the model reads (higher is better)"><h3>F1 score by what the model reads (higher is better)</h3><div class="bar"><span class="bl">Title only</span><span class="bt"><span class="bf" style="--v:76.2"></span></span><span class="bv">0.762</span></div><div class="bar"><span class="bl">Abstract only</span><span class="bt"><span class="bf" style="--v:94.0"></span></span><span class="bv">0.940</span></div><div class="bar hi"><span class="bl">Title and abstract</span><span class="bt"><span class="bf" style="--v:96.1"></span></span><span class="bv">0.961</span></div><figcaption class="src">Reported results: Özkan and Kar, J. Engineering Sciences and Design 10(2), 2022, Table 10 (85/15 train/validation split, after preprocessing). 1,560 Turkish theses and patents in five fields.</figcaption></figure><figure class="chart reveal" aria-label="Accuracy in each field"><h3>Accuracy in each field</h3><div class="bar"><span class="bl">Communication and signal processing</span><span class="bt"><span class="bf" style="--v:97"></span></span><span class="bv">0.97</span></div><div class="bar"><span class="bl">Internet of Things</span><span class="bt"><span class="bf" style="--v:97"></span></span><span class="bv">0.97</span></div><div class="bar"><span class="bl">Augmented and virtual reality</span><span class="bt"><span class="bf" style="--v:96"></span></span><span class="bv">0.96</span></div><div class="bar"><span class="bl">AI and machine learning</span><span class="bt"><span class="bf" style="--v:95"></span></span><span class="bv">0.95</span></div><div class="bar"><span class="bl">Image processing</span><span class="bt"><span class="bf" style="--v:94"></span></span><span class="bv">0.94</span></div><figcaption class="src">Reported results: same paper, Table 7.</figcaption></figure>
 </section>
-<section class="discussion">
-<h2 id="discussion">Discussion</h2>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Decide, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:1"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>The same modeling habits applied to new domains, with explanation tools showing which inputs drove each prediction.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>What it shows</h3><p>The methods carry across food fraud, employee attrition, crime prediction and Turkish scientific text, and comparing LIME, SHAP and the What-If Tool showed what each can tell an analyst.</p></div><div class="dc d-b reveal"><h3>Where it falls short</h3><ul><li>Explanation tools can disagree with each other and with what the model really relies on.</li><li>Each model was built on the data studied, and new data needs new validation.</li><li>Predictions about people, such as attrition or crime, raise fairness questions that accuracy does not answer.</li></ul></div><div class="dc d-c reveal"><h3>What it means</h3><p>An explanation should be checked before anyone acts on it. The checkable-explanations project turns that into a test.</p></div></div>
-</section>
+</div></details></section>
 <section>
 <h2 id="open-research-questions">Open research questions</h2>
 <p class="muted">Questions this work leaves open. They are directions, not results; each links to the planned project that takes it up.</p>
@@ -132,9 +129,9 @@
     <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
       <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
-      <li><a href="../research.html">Research</a></li><li><a href="../projects.html">Projects</a></li>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Try it: live demos</a></li>
       <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
-      <li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
@@ -145,7 +142,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=5ea62d80"></script>
-<script src="../live/shap.js?v=5ea62d80"></script>
+<script src="../site.js?v=f3176b35"></script>
+<script src="../live/shap.js?v=f3176b35"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gkar87.github.io/research/planned-federated.html">
 <link rel="canonical" href="https://gkar87.github.io/research/planned-federated.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://gkar87.github.io/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Training intrusion detectors without pooling the data", "item": "https://gkar87.github.io/research/planned-federated.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Join my group", "item": "https://gkar87.github.io/join.html"}, {"@type": "ListItem", "position": 3, "name": "Training intrusion detectors without pooling the data", "item": "https://gkar87.github.io/research/planned-federated.html"}]}</script>
 <!-- shared head: written by site_upkeep.py -->
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=5ea62d80">
+<link rel="stylesheet" href="../style.css?v=f3176b35">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,13 +36,11 @@
     <div class="navbar">
       <nav aria-label="Main">
         <ul>
-          <li><a href="../index.html">About</a></li>
-          <li><a href="../research.html">Research</a></li>
-          <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Try it</a></li>
           <li><a href="../publications.html">Publications</a></li>
           <li><a href="../teaching.html">Teaching</a></li>
           <li><a href="../work-with-me.html">Work with me</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
       <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
@@ -52,15 +50,15 @@
   <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main" class="wrap">
-<p class="crumbs"><a href="../projects.html#open-projects">Open projects</a> / Training intrusion detectors without pooling the data</p>
+<p class="crumbs"><a href="../join.html#projects">Open projects</a> / Training intrusion detectors without pooling the data</p>
 <section class="phead">
   <span class="kicker">Planned project · core area</span>
   <h1>Training intrusion detectors without pooling the data</h1>
   <p class="lead">Every gateway sees different traffic, and most cannot share it. This project trains a shared intrusion detector across many sites while the data stays where it was collected, and asks what happens when one of those sites is malicious.</p>
-  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul>
+  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-fed">Try it</a></li><li><a href="#why-this-matters">Why this matters</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach">Approach</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-fed">Try it</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can gateways train one intrusion detector together without pooling their traffic, even when one of them is malicious?</p></div><div><h2>Why it matters</h2><p>Traffic is private and often cannot leave the site that recorded it, and any site can send a poisoned update.</p></div><div><h2>How we will test it</h2><p>Split public IoT intrusion datasets across simulated gateways, compare federated, local and pooled models, and measure how few poisoned sites it takes to plant a backdoor under each aggregation rule.</p></div></section>
 <figure class="live" data-demo="fed" aria-labelledby="live-fed">
@@ -71,24 +69,21 @@
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The sites and updates are invented.</p>
 </figure>
 
-<section>
-<h2 id="why-this-matters">Why this matters</h2>
+<section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>An intrusion detector learns best from many networks, but traffic is private and often cannot leave the site that recorded it. Federated learning trains one model across sites by sending model updates instead of data. It brings two new problems. Sites see very different traffic, so one shared model may serve some of them badly, and any site can send a poisoned update that plants a backdoor in everyone's detector.</p>
 <p>My group's detectors are built to be small enough for IoT gateways (EPJ Quantum Technology, 2025; ICISSP 2024). Gateways are also the natural places to train federated models, so this project connects the lightweight-detection line with the device-identity line: who sends an update matters as much as what is in it.</p>
-</section>
+</div></details></section>
 <section>
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">Does a federated intrusion detector trained across many gateways match one trained on pooled data, and how does that change as sites see more different traffic?</p><dl><dt>Hypothesis</dt><dd>With mildly skewed data the federated model comes close to one trained on pooled data; as each site's traffic becomes more distinct, the gap widens unless each site keeps a small local layer.</dd><dt>How we would test it</dt><dd>Split public IoT intrusion datasets across simulated gateways with controlled skew, and compare federated, local-only and pooled models on held-out sites and held-out attack types.</dd></dl></li><li class="reveal"><p class="q">How few poisoned clients does it take to plant a backdoor in a federated detector, and which aggregation rules stop it without hurting honest sites that look unusual?</p><dl><dt>Hypothesis</dt><dd>A single client that scales its update can steer plain averaging; median-style rules resist it, but they also drift away from minority sites whose normal traffic looks unusual.</dd><dt>How we would test it</dt><dd>Run poisoning and backdoor attacks with a growing share of malicious clients, and measure attack success and clean accuracy for each aggregation rule, including on minority sites.</dd></dl></li><li class="reveal"><p class="q">Can federated training fit the bandwidth and compute of real IoT gateways?</p><dl><dt>Hypothesis</dt><dd>Compressed updates and fewer, larger local steps keep traffic small enough for gateway uplinks with little loss in detection.</dd><dt>How we would test it</dt><dd>Profile training rounds on gateway-class boards and measure upload size, round time and energy against detection quality.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A federated intrusion-detection benchmark with controlled data skew across sites.</li><li>A measured comparison of aggregation rules under poisoning and backdoor attacks, including their cost to minority sites.</li><li>Gateway-level profiles of training traffic, time and energy.</li></ul>
 </section>
-<section>
-<h2 id="approach">Approach</h2>
+<section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Split</b><span>Divide public IoT intrusion datasets across simulated sites with controlled skew.</span></li><li><b>Train</b><span>Run federated averaging and robust aggregation rules in an open-source framework.</span></li><li><b>Attack</b><span>Add poisoning and backdoor clients with growing share and stealth.</span></li><li><b>Defend</b><span>Compare robust aggregation, update checks and client reputation.</span></li><li><b>Deploy</b><span>Profile rounds on gateway-class boards.</span></li></ol>
 <p class="note">Attacks run only inside our own simulations and lab devices.</p>
-</section>
-<section class="discussion">
-<h2 id="discussion">Discussion</h2>
+</div></details></section>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Decide, Deploy, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li class="on" style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:2"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>One shared detector, trained where the data lives, and attacked by a dishonest site.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Sites share what they learn without sharing their traffic.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Sites see very different traffic, which can stall training.</li><li>A malicious site can poison the shared model.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Accuracy against a model trained on pooled data, robustness with poisoned sites, and communication cost.</p></div></div>
-</section>
+</div></details></section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -111,6 +106,7 @@
 <ol class="pubs reading"><li><div class="pt">Communication-efficient learning of deep networks from decentralized data</div><div class="pa">H. B. McMahan, E. Moore, D. Ramage, S. Hampson, B. Agüera y Arcas</div><div class="pv">AISTATS, 2017</div><div class="why">Federated averaging, the method everything else modifies.</div><div class="pl"><a href="https://arxiv.org/abs/1602.05629">Read</a></div></li><li><div class="pt">DÏoT: A federated self-learning anomaly detection system for IoT</div><div class="pa">T. D. Nguyen, S. Marchal, M. Miettinen, H. Fereidooni, N. Asokan, A.-R. Sadeghi</div><div class="pv">IEEE ICDCS, 2019</div><div class="why">An early federated detector for IoT devices, close to our setting.</div><div class="pl"><a href="https://arxiv.org/abs/1804.07474">Read</a></div></li><li><div class="pt">How to backdoor federated learning</div><div class="pa">E. Bagdasaryan, A. Veit, Y. Hua, D. Estrin, V. Shmatikov</div><div class="pv">AISTATS, 2020</div><div class="why">Why one malicious client is enough against plain averaging.</div><div class="pl"><a href="https://proceedings.mlr.press/v108/bagdasaryan20a.html">Read</a></div></li><li><div class="pt">Machine learning with adversaries: Byzantine tolerant gradient descent</div><div class="pa">P. Blanchard, E. M. El Mhamdi, R. Guerraoui, J. Stainer</div><div class="pv">NeurIPS, 2017</div><div class="why">Robust aggregation, the first line of defense.</div><div class="pl"><a href="https://proceedings.neurips.cc/paper/2017/hash/f4b9ec30ad9f68f89b29639786cb62ef-Abstract.html">Read</a></div></li><li><div class="pt">Evaluating federated learning for intrusion detection in Internet of Things: Review and challenges</div><div class="pa">E. M. Campos et al.</div><div class="pv">Computer Networks, 2022</div><div class="why">What has been tried for federated IoT intrusion detection, and the open gaps.</div><div class="pl"><a href="https://doi.org/10.1016/j.comnet.2021.108661">Read</a></div></li><li><div class="pt">Comparative analysis of feature selection algorithms for automated IoT device fingerprinting</div><div class="pa">A. Aksoy, S. Varma, G. Moorthy, E. Pan, <b>G. Kar</b></div><div class="pv">ICISSP, 2024</div><div class="why">Our compact header features, a good input for models trained at the gateway.</div><div class="pl"><a href="https://doi.org/10.5220/0012379100003648">Read</a></div></li></ol></section><section class="join">
 <h2 id="interested">Interested?</h2>
 <p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
 </section>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">More in lightweight and quantum detection</h2><div class="rgrid"><a class="rcard" href="quantum-ids.html"><span class="kicker">Published work</span><span class="rt">Hybrid quantum-classical intrusion detection</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="quantum-spectra.html"><span class="kicker">Published work</span><span class="rt">Quantum machine learning for Raman spectroscopy</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-quantum.html"><span class="kicker">Open project</span><span class="rt">Does a quantum layer really help? Honest benchmarks for quantum intrusion detection</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-tinyml.html"><span class="kicker">Open project</span><span class="rt">Intrusion detection that fits on the device</span><span class="ra" aria-hidden="true">→</span></a></div></section>
 <section><nav class="pnav" aria-label="More projects"><a href="planned-v2x.html">← Catching ghost vehicles in V2X messages</a><a href="planned-adversarial.html">Can an attacker slip past the intrusion detector? →</a></nav></section>
@@ -122,9 +118,9 @@
     <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
       <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
-      <li><a href="../research.html">Research</a></li><li><a href="../projects.html">Projects</a></li>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Try it: live demos</a></li>
       <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
-      <li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
@@ -135,7 +131,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=5ea62d80"></script>
-<script src="../live/fed.js?v=5ea62d80"></script>
+<script src="../site.js?v=f3176b35"></script>
+<script src="../live/fed.js?v=f3176b35"></script>
 </body>
 </html>

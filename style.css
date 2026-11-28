@@ -703,3 +703,106 @@ ol.pubs li:target{background:color-mix(in srgb,var(--accent) 7%,transparent);bor
   .navbar nav a{padding:.3rem .5rem;font-size:.9rem}
 }
 @media (prefers-reduced-motion: reduce){.toc summary::after{transition:none}}
+
+/* =====================================================================
+   Site structure (Nov 28, 2026): visitor paths on the home page, folded
+   sections, research directions with their projects, filters, the demo
+   gallery and its player.
+   ===================================================================== */
+.small{font-size:.88rem}
+/* three ways in, under the hero */
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1.5rem}
+a.path{position:relative;display:flex;flex-direction:column;gap:.2rem;padding:.95rem 1.05rem 1rem;border:1px solid var(--line);
+  border-radius:var(--radius);background:color-mix(in srgb,var(--surface) 88%,transparent);color:var(--fg);
+  transition:border-color .2s,transform .2s,box-shadow .2s;backdrop-filter:blur(3px)}
+a.path:hover,a.path:focus-visible{text-decoration:none;border-color:var(--c);transform:translateY(-2px);box-shadow:var(--shadow)}
+a.path .pk{font:600 .66rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+a.path b{font-family:var(--serif);font-size:1.13rem;font-weight:600}
+a.path b::after{content:" →";color:var(--c)}
+a.path span:last-child{color:var(--muted);font-size:.88rem;line-height:1.45}
+a.path.p1{--c:var(--accent)} a.path.p2{--c:var(--accent-3)} a.path.p3{--c:var(--accent-2)}
+@media (max-width:860px){.paths{grid-template-columns:1fr}}
+/* the featured demo on the home page */
+.feature-demo .lede{margin-bottom:.4rem}
+.feature-demo .live{margin-top:1.1rem}
+.feature-demo .lhead h3{margin:0;font-size:1.05rem}
+.more a + a{margin-left:1.2rem}
+/* folded sections: one tap to open */
+details.fold{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin:1.2rem 0 0}
+details.fold > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.8rem;padding:.85rem 1.1rem;font-weight:600}
+details.fold > summary::-webkit-details-marker{display:none}
+details.fold > summary::after{content:"";flex:none;margin-left:auto;width:.55rem;height:.55rem;border-right:2px solid var(--accent);
+  border-bottom:2px solid var(--accent);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+details.fold[open] > summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+details.fold > summary:hover{color:var(--accent)}
+details.fold > summary h2{margin:0;font-size:clamp(1.2rem,1rem + .8vw,1.5rem)}
+details.fold .ftag{display:none}
+details.fold > .foldbody{padding:0 1.1rem 1.1rem;border-top:1px solid var(--line)}
+details.fold.small{margin-top:.9rem;font-size:.95rem;background:var(--soft)}
+details.fold.small > summary{padding:.6rem .9rem;font-size:.9rem}
+details.fold.small > .foldbody{padding:0 .9rem .8rem}
+details.fold.small h4{margin:.9rem 0 .3rem;font-size:.95rem}
+details.fold.cv{margin-top:1.4rem}
+details.fold.cv h3{margin:1.2rem 0 .6rem}
+body.proj section.folded{padding-top:1rem;padding-bottom:1rem}
+body.proj section.folded + section.folded{padding-top:0}
+/* research directions, each with its projects */
+.dir2{position:relative;margin:2.2rem 0 0;padding:0 0 2.2rem;border-bottom:1px dashed var(--line)}
+.dir2:last-of-type{border-bottom:0}
+.dir2 .dtop{position:relative;padding-left:1.1rem;border-left:4px solid var(--c,var(--accent));max-width:52rem}
+.dir2 .num{font:600 .8rem/1 var(--mono);color:var(--c,var(--accent))}
+.dir2 h3{margin:.35rem 0 .45rem;font-size:clamp(1.25rem,1rem + 1vw,1.55rem)}
+.dir2 .what{font-size:1.05rem;margin:0 0 .5rem}
+.dir2 .conn{color:var(--muted);margin:0}
+.dir2.d1{--c:var(--accent)} .dir2.d2{--c:var(--accent-3)} .dir2.d3{--c:var(--accent-2)} .dir2.d4{--c:var(--accent-4)}
+.grp{display:flex;align-items:center;gap:.5rem;margin:1.5rem 0 0;font:600 .74rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.grp .dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--accent)}
+.grp .dot.open{background:transparent;border:2px dashed var(--accent-2)}
+.pcard h4{margin:.3rem 0 0;font-size:1.07rem;font-family:var(--serif);font-weight:600;line-height:1.3;text-wrap:balance}
+/* filter buttons over a set of cards */
+.cardbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin:.4rem 0 .6rem}
+.cardbar p{margin:0}
+.cfilter{display:flex;flex-wrap:wrap;gap:.4rem}
+.cfilter button{font:inherit;font-size:.84rem;font-weight:600;border:1px solid var(--line);border-radius:999px;background:var(--surface);
+  color:var(--fg);padding:.3rem .85rem;cursor:pointer}
+.cfilter button:hover{border-color:var(--accent);color:var(--accent)}
+.cfilter button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.filtered-out{display:none!important}
+/* next steps at the end of a page */
+section.next-steps{padding-top:1.2rem}
+a.ncard{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--fg)}
+a.ncard:hover{text-decoration:none;border-color:var(--accent)}
+a.ncard b{font-family:var(--serif);font-size:1.08rem}
+a.ncard b::after{content:" →";color:var(--accent)}
+a.ncard span{color:var(--muted);font-size:.9rem}
+@media (max-width:760px){.grid3{grid-template-columns:1fr}}
+/* open-project pages: a quiet link to how to start */
+.hero-join{margin:.9rem 0 0;font-size:.92rem;font-weight:600}
+/* demo gallery */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:1rem;margin:1rem 0 1.4rem}
+.tcard{position:relative;display:flex;flex-direction:column;gap:.35rem;padding:1.1rem 1.15rem;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);overflow:hidden;transition:border-color .2s,transform .2s}
+.tcard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c,var(--accent))}
+.tcard:hover{border-color:var(--c,var(--accent));transform:translateY(-2px)}
+.tcard .ico{width:38px;height:38px;color:var(--c,var(--accent));padding:7px;border-radius:11px;background:var(--chip)}
+.tcard .tk{font:600 .64rem/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tcard h3{margin:0;font-size:1.12rem}
+.tcard p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
+.tcard .ta{display:flex;align-items:center;gap:1rem;margin-top:auto;padding-top:.7rem}
+.tcard .ta .btn{padding:.38rem 1rem}
+.tcard .ta .btn::before{content:"▶";font-size:.7em}
+.tcard .tp{font-size:.86rem;font-weight:600}
+.tcard.d1{--c:var(--accent)} .tcard.d2{--c:var(--accent-3)} .tcard.d3{--c:var(--accent-2)} .tcard.d4{--c:var(--accent-4)}
+@media (prefers-reduced-motion: reduce){.tcard,a.path{transition:none}.tcard:hover,a.path:hover{transform:none}}
+dialog.demo-dlg{width:min(820px,calc(100vw - 1.5rem));max-height:calc(100dvh - 1.5rem);padding:1rem 1.2rem 1.1rem;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--bg);color:var(--fg);box-shadow:0 24px 70px rgba(0,0,0,.35);overflow:auto}
+dialog.demo-dlg::backdrop{background:rgba(8,12,20,.6);backdrop-filter:blur(2px)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between}
+.dlg-head .kicker{margin:0}
+.dlg-x{font:600 1.6rem/1 var(--sans);width:2.3rem;height:2.3rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.dlg-x:hover{border-color:var(--accent);color:var(--accent)}
+dialog.demo-dlg h2{margin:.3rem 0 .2rem;font-size:1.4rem}
+dialog.demo-dlg .live{margin:.6rem 0 .4rem}
+dialog.demo-dlg .live .lhead{display:none}
+.dlg-foot{margin:.4rem 0 0;font-weight:600}
+body.dlg-open{overflow:hidden}

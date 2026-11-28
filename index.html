@@ -33,7 +33,7 @@
 <meta property="og:site_name" content="Gorkem Kar">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /shared head -->
-<link rel="stylesheet" href="style.css?v=5ea62d80">
+<link rel="stylesheet" href="style.css?v=f3176b35">
 </head>
 <body class="home" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,13 +44,11 @@
     <div class="navbar">
       <nav aria-label="Main">
         <ul>
-          <li><a href="index.html" class="active" aria-current="page">About</a></li>
           <li><a href="research.html">Research</a></li>
-          <li><a href="projects.html">Projects</a></li>
+          <li><a href="tryit.html">Try it</a></li>
           <li><a href="publications.html">Publications</a></li>
           <li><a href="teaching.html">Teaching</a></li>
           <li><a href="work-with-me.html">Work with me</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
         </ul>
       </nav>
       <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
@@ -71,10 +69,10 @@
     <h1>Gorkem Kar, Ph.D.</h1>
     <p class="title">Assistant Professor of Computer Science and Cybersecurity</p>
     <p class="thesis">Can the signals a system ignores, read by models small enough for the edge, tell us which devices, drivers and networks to trust?</p>
-    <div class="cta">
-      <a class="btn primary" href="research.html">Explore the research</a>
-      <a class="btn" href="work-with-me.html">Work with me</a>
-      <a class="btn" href="projects.html#open-projects">Projects for new students</a>
+    <div class="paths" role="list" aria-label="Where to start">
+      <a class="path p1" role="listitem" href="join.html"><span class="pk">Students</span><b>Join my group</b><span>18 open projects, a first-semester plan and what to send me.</span></a>
+      <a class="path p2" role="listitem" href="work-with-me.html"><span class="pk">Collaborators and employers</span><b>Work together</b><span>Expertise with the evidence, and what my students can do.</span></a>
+      <a class="path p3" role="listitem" href="tryit.html"><span class="pk">Just curious</span><b>Try a live demo</b><span>27 of them: hear which key was pressed, find the GPS jammer.</span></a>
     </div>
     <ul class="links">
       <li><a href="mailto:kar@ucmo.edu">Email</a></li>
@@ -99,34 +97,27 @@
   <div class="stat-t"><b>1,200+</b><span>citations on Google Scholar, h-index 14</span></div>
 </div>
 
-
-<section id="about">
-  <span class="kicker">Who I am</span>
-  <h2>About</h2>
-  <div class="split">
-  <div class="prose">
-  <p>I am an Assistant Professor in the Department of Computer Science and Cybersecurity at the University of Central Missouri. My research asks how networked, mobile, and cyber-physical systems can sense, decide, and defend themselves using machine learning that is fast enough for the edge and robust enough to trust. I come to security and applied AI from an electrical and computer engineering foundation in wireless and vehicular networks.</p>
-  <p>I trained in electrical engineering at Bilkent University and earned my Ph.D. at Rutgers University, where my dissertation treated the connected car as a networked sensor platform. Driver-identification research with General Motors led to U.S. Patent No. 10,332,020. Before joining UCM in 2023, I was an Assistant Professor at Bahçeşehir University and Yeditepe University in Istanbul.</p>
-  <p>Across these roles the work has kept one habit: take a signal that a system treats as noise, ask what it gives away, and build a model that can use it on modest hardware. That habit carried from the dissertation's GPS-interference work, through acoustic side channels on phones, to the intrusion-detection and IoT-identity work my group does now.</p>
-  </div>
-  <div>
-  <h3 class="first">Appointments</h3>
-  <dl class="timeline">
-    <dt>2023 – present</dt><dd>Assistant Professor, Computer Science and Cybersecurity, University of Central Missouri</dd>
-    <dt>2019 – 2023</dt><dd>Assistant Professor, Bahçeşehir University, Istanbul</dd>
-    <dt>2018 – 2019</dt><dd>Assistant Professor, Yeditepe University, Istanbul</dd>
-  </dl>
-
-  <h3>Education</h3>
-  <dl class="timeline">
-    <dt>2017</dt><dd>Ph.D., Electrical and Computer Engineering, Rutgers University (advisor: Marco Gruteser). Dissertation: <a href="https://doi.org/10.7282/T3SB48MK"><em>Enhancing vehicle data availability and privacy for connected cars</em></a></dd>
-    <dt>2011</dt><dd>M.S., Electrical and Electronics Engineering, Bilkent University. Thesis: <a href="https://hdl.handle.net/11693/15261"><em>Performance of static and adaptive subchannel allocation schemes for fractional frequency reuse in WiMAX networks</em></a></dd>
-    <dt>2009</dt><dd>B.S., Electrical and Electronics Engineering, Bilkent University</dd>
-  </dl>
-  </div>
-  </div>
+<section id="research-brief">
+  <span class="kicker">What my group works on</span>
+  <h2>Research in brief</h2>
+  <p class="lede">One question runs through the work: can the signals a system ignores, read by small models, tell us which devices, drivers and networks to trust? It splits into four directions.</p>
+  <div class="dtiles"><a class="dtile d1" href="research.html#dir-1"><span class="num">01</span><b>Trustworthy edge AI for connected vehicles</b><span>Making GPS, sensor and vehicle-to-vehicle data trustworthy, with models small enough to run in the car.</span><small>3 published · 5 open</small></a><a class="dtile d2" href="research.html#dir-2"><span class="num">02</span><b>Lightweight and quantum-enhanced intrusion detection</b><span>Detecting attacks with models that fit a gateway, and testing honestly whether a quantum layer helps.</span><small>2 published · 5 open</small></a><a class="dtile d3" href="research.html#dir-3"><span class="num">03</span><b>Device identity and integrity in IoT</b><span>Knowing which physical device sent each packet, and whether it is still the device it claims to be.</span><small>1 published · 5 open</small></a><a class="dtile d4" href="research.html#dir-4"><span class="num">04</span><b>Side channels and applied AI</b><span>What the sound of a keyboard gives away, and AI models whose decisions people can check.</span><small>3 published · 3 open</small></a></div>
+  <p class="more"><a href="research.html">How the research fits together →</a> <a href="research.html#dirs">All 27 projects →</a></p>
 </section>
-<section id="news">
+<section id="try" class="feature-demo">
+  <span class="kicker">Try one now</span>
+  <h2>Can a phone hear what you type?</h2>
+  <p class="lede">In our MobiCom paper, a phone lying behind a keyboard recovered 94% of keystrokes from sound alone. Here is a simplified model of how: press a key and watch the sound reach the phone's two microphones.</p>
+  <figure class="live" data-demo="tdoa" aria-labelledby="live-tdoa">
+  <div class="lhead"><h3 id="live-tdoa">Hear which key was pressed</h3><span class="kicker">Live illustration</span></div>
+  <p class="how">Click a key, or click the figure and type. The sound reaches the phone&#x27;s two microphones a few microseconds apart. That one time difference places the key on a curve, not a point, so every key on the shaded band sounds the same to the timing step; the paper then tells those keys apart by their sound.</p>
+  <canvas width="720" height="340" role="img" aria-label="A keyboard above a phone with two microphones; the pressed key sends sound to both microphones, a shaded band marks every point with the same time difference, and a small timeline shows the two arrivals"></canvas>
+  <div class="ctrl"></div>
+  <p class="disc">A simplified model of the idea, for illustration. It does not reproduce the paper&#x27;s data or results.</p>
+  </figure>
+  <p class="more"><a href="research/side-channels.html">Read the project →</a> <a href="tryit.html">Play 26 more demos →</a></p>
+</section>
+<section id="news" class="tight">
   <h2 id="recent">Recent</h2>
   <ul class="recent">
     <li><span class="yr">2026</span><span>Course sites for Spring 2027 <a href="teaching.html">Database Theory and Applications and Artificial Intelligence</a> are live, with interactive notes.</span></li>
@@ -136,31 +127,7 @@
     <li><span class="yr">2025</span><span>Explainable AI for food fraud, led by my M.Sc. student, in <em>Expert Systems</em>.</span></li>
   </ul>
 
-  <div class="grid2" style="margin-top:1.4rem">
-  <div class="card">
-
-  <h3 style="margin-top:0">Honors</h3>
-  <ul class="plain">
-    <li>MLK Week “From Dream to Reality: Building the Beloved Community” Faculty Award, University of Central Missouri, 2026</li>
-    <li>Teaching Assistant of the Year Award, Rutgers University, 2015</li>
-  </ul>
-  </div>
-  <div class="card">
-  <h3 style="margin-top:0">Service</h3>
-  <ul class="plain">
-    <li>Department Assessment Coordinator for ABET accreditation, Computer Science and Cybersecurity, UCM</li>
-    <li>Member of IEEE and ACM</li>
-  </ul>
-  </div>
-  </div>
-</section>
-<section id="research-brief">
-  <span class="kicker">What my group works on</span>
-  <h2>Research in brief</h2>
-  <p class="lede">One question runs through the work: can the signals a system ignores, read by small models, tell us which devices, drivers and networks to trust? It splits into four directions.</p>
-  <div class="dtiles"><a class="dtile d1" href="research.html#dir-1"><span class="num">01</span><b>Trustworthy edge AI for connected vehicles</b><span>Making GPS, sensor and vehicle-to-vehicle data trustworthy, with models small enough to run in the car.</span><small>3 published · 5 open</small></a><a class="dtile d2" href="research.html#dir-2"><span class="num">02</span><b>Lightweight and quantum-enhanced intrusion detection</b><span>Detecting attacks with models that fit a gateway, and testing honestly whether a quantum layer helps.</span><small>2 published · 5 open</small></a><a class="dtile d3" href="research.html#dir-3"><span class="num">03</span><b>Device identity and integrity in IoT</b><span>Knowing which physical device sent each packet, and whether it is still the device it claims to be.</span><small>1 published · 5 open</small></a><a class="dtile d4" href="research.html#dir-4"><span class="num">04</span><b>Side channels and applied AI</b><span>What the sound of a keyboard gives away, and AI models whose decisions people can check.</span><small>3 published · 3 open</small></a></div>
-  <p class="more"><a href="research.html">How the research fits together →</a> <a href="projects.html">All 27 projects →</a></p>
-</section>
+  </section>
 <section id="selected">
   <span class="kicker">Start reading here</span>
   <h2>Selected papers</h2>
@@ -173,6 +140,46 @@
     <a href="https://doi.org/10.1007/s12652-023-04530-y"><span class="venue">J. Ambient Intell. Humaniz. Comput. 2023</span><span class="t">Machine learning in crime prediction</span><span class="w">A review of 68 studies on predicting crime with machine learning.</span></a>
   </div>
   <p class="more"><a href="publications.html">All publications →</a></p>
+</section>
+<section id="about">
+  <span class="kicker">Who I am</span>
+  <h2>About</h2>
+  <div class="prose">
+  <p>I am an Assistant Professor in the Department of Computer Science and Cybersecurity at the University of Central Missouri. My research asks how networked, mobile, and cyber-physical systems can sense, decide, and defend themselves using machine learning that is fast enough for the edge and robust enough to trust. I come to security and applied AI from an electrical and computer engineering foundation in wireless and vehicular networks.</p>
+<p>I trained in electrical engineering at Bilkent University and earned my Ph.D. at Rutgers University, where my dissertation treated the connected car as a networked sensor platform. Driver-identification research with General Motors led to U.S. Patent No. 10,332,020. Before joining UCM in 2023, I was an Assistant Professor at Bahçeşehir University and Yeditepe University in Istanbul.</p>
+<p>Across these roles the work has kept one habit: take a signal that a system treats as noise, ask what it gives away, and build a model that can use it on modest hardware. That habit carried from the dissertation's GPS-interference work, through acoustic side channels on phones, to the intrusion-detection and IoT-identity work my group does now.</p>
+  </div>
+  <details class="fold cv">
+    <summary>Appointments, education, honors and service</summary>
+    <div class="foldbody grid2">
+      <div>
+        <h3>Appointments</h3>
+        <dl class="timeline">
+    <dt>2023 – present</dt><dd>Assistant Professor, Computer Science and Cybersecurity, University of Central Missouri</dd>
+    <dt>2019 – 2023</dt><dd>Assistant Professor, Bahçeşehir University, Istanbul</dd>
+    <dt>2018 – 2019</dt><dd>Assistant Professor, Yeditepe University, Istanbul</dd>
+  </dl>
+        <h3>Education</h3>
+        <dl class="timeline">
+    <dt>2017</dt><dd>Ph.D., Electrical and Computer Engineering, Rutgers University (advisor: Marco Gruteser). Dissertation: <a href="https://doi.org/10.7282/T3SB48MK"><em>Enhancing vehicle data availability and privacy for connected cars</em></a></dd>
+    <dt>2011</dt><dd>M.S., Electrical and Electronics Engineering, Bilkent University. Thesis: <a href="https://hdl.handle.net/11693/15261"><em>Performance of static and adaptive subchannel allocation schemes for fractional frequency reuse in WiMAX networks</em></a></dd>
+    <dt>2009</dt><dd>B.S., Electrical and Electronics Engineering, Bilkent University</dd>
+  </dl>
+      </div>
+      <div>
+        <h3>Honors</h3>
+        <ul class="plain">
+    <li>MLK Week “From Dream to Reality: Building the Beloved Community” Faculty Award, University of Central Missouri, 2026</li>
+    <li>Teaching Assistant of the Year Award, Rutgers University, 2015</li>
+  </ul>
+        <h3>Service</h3>
+        <ul class="plain">
+    <li>Department Assessment Coordinator for ABET accreditation, Computer Science and Cybersecurity, UCM</li>
+    <li>Member of IEEE and ACM</li>
+  </ul>
+      </div>
+    </div>
+  </details>
 </section>
 <section id="contact">
   <span class="kicker">Get in touch</span>
@@ -194,8 +201,8 @@
       </ul>
     </div>
   </div>
-</section></div>
-
+</section>
+</div>
 </main>
 
 <footer class="site-foot">
@@ -203,9 +210,9 @@
     <div class="fabout"><a class="brand" href="index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
       <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
-      <li><a href="research.html">Research</a></li><li><a href="projects.html">Projects</a></li>
+      <li><a href="index.html">Home</a></li><li><a href="research.html">Research</a></li><li><a href="tryit.html">Try it: live demos</a></li>
       <li><a href="publications.html">Publications</a></li><li><a href="teaching.html">Teaching</a></li>
-      <li><a href="work-with-me.html">Work with me</a></li></ul></nav>
+      <li><a href="join.html">Join my group</a></li><li><a href="work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
@@ -216,6 +223,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="site.js?v=5ea62d80"></script>
+<script src="live/tdoa.js?v=f3176b35"></script>
+<script src="site.js?v=f3176b35"></script>
 </body>
 </html>

@@ -10,9 +10,10 @@ import os
 # The site is the folder this tools/ folder sits in.
 SITE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
-NAV = [('index.html', 'About'), ('research.html', 'Research'), ('projects.html', 'Projects'),
-       ('publications.html', 'Publications'), ('teaching.html', 'Teaching'),
-       ('work-with-me.html', 'Work with me'), ('index.html#contact', 'Contact')]
+NAV = [('research.html', 'Research'), ('tryit.html', 'Try it'), ('publications.html', 'Publications'),
+       ('teaching.html', 'Teaching'), ('work-with-me.html', 'Work with me')]
+# Pages that light up another page's menu item (the brand link is the way home).
+ACTIVE = {'join.html': 'work-with-me.html'}
 
 ASSETS = ['style.css', 'site.js', 'live.js']
 
@@ -42,6 +43,7 @@ THEME_BTN = ('<button class="theme" type="button" aria-label="Switch theme"><svg
 def header(root='', active=None):
     """root is '' for top-level pages and '../' for research/ pages; active is the nav href to mark."""
     items = []
+    active = ACTIVE.get(active, active)
     for href, label in NAV:
         cur = ' class="active" aria-current="page"' if href == active else ''
         items.append(f'          <li><a href="{root}{href}"{cur}>{label}</a></li>')
@@ -69,9 +71,9 @@ def footer(root='', when=None):
     <div class="fabout"><a class="brand" href="{root}index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
       <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
-      <li><a href="{root}research.html">Research</a></li><li><a href="{root}projects.html">Projects</a></li>
+      <li><a href="{root}index.html">Home</a></li><li><a href="{root}research.html">Research</a></li><li><a href="{root}tryit.html">Try it: live demos</a></li>
       <li><a href="{root}publications.html">Publications</a></li><li><a href="{root}teaching.html">Teaching</a></li>
-      <li><a href="{root}work-with-me.html">Work with me</a></li></ul></nav>
+      <li><a href="{root}join.html">Join my group</a></li><li><a href="{root}work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>

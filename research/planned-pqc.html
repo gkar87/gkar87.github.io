@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gkar87.github.io/research/planned-pqc.html">
 <link rel="canonical" href="https://gkar87.github.io/research/planned-pqc.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://gkar87.github.io/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Is the Internet of Things ready for post-quantum cryptography?", "item": "https://gkar87.github.io/research/planned-pqc.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Join my group", "item": "https://gkar87.github.io/join.html"}, {"@type": "ListItem", "position": 3, "name": "Is the Internet of Things ready for post-quantum cryptography?", "item": "https://gkar87.github.io/research/planned-pqc.html"}]}</script>
 <!-- shared head: written by site_upkeep.py -->
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=5ea62d80">
+<link rel="stylesheet" href="../style.css?v=f3176b35">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,13 +36,11 @@
     <div class="navbar">
       <nav aria-label="Main">
         <ul>
-          <li><a href="../index.html">About</a></li>
-          <li><a href="../research.html">Research</a></li>
-          <li><a href="../projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Try it</a></li>
           <li><a href="../publications.html">Publications</a></li>
           <li><a href="../teaching.html">Teaching</a></li>
           <li><a href="../work-with-me.html">Work with me</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
       <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
@@ -52,15 +50,15 @@
   <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main" class="wrap">
-<p class="crumbs"><a href="../projects.html#open-projects">Open projects</a> / Is the Internet of Things ready for post-quantum cryptography?</p>
+<p class="crumbs"><a href="../join.html#projects">Open projects</a> / Is the Internet of Things ready for post-quantum cryptography?</p>
 <section class="phead">
   <span class="kicker">Planned project · new direction</span>
   <h1>Is the Internet of Things ready for post-quantum cryptography?</h1>
   <p class="lead">NIST published its first post-quantum cryptography standards in 2024. This project measures what moving to them costs on small IoT devices, and whether it quietly breaks the security tools that watch their traffic.</p>
-  <ul class="facts" aria-label="At a glance"><li>New direction</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul>
+  <ul class="facts" aria-label="At a glance"><li>New direction</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-pqc">Try it</a></li><li><a href="#why-this-matters">Why this matters</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach">Approach</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-and-standards-to-read-first">Papers and standards to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-pqc">Try it</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-and-standards-to-read-first">Papers and standards to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>What does moving to post-quantum cryptography cost on small IoT devices, and does it break the tools that watch their traffic?</p></div><div><h2>Why it matters</h2><p>Traffic recorded today can be decrypted later, and the new standards use much larger keys and signatures than small sensors were built for.</p></div><div><h2>How we will test it</h2><p>Measure TLS and MQTT-over-TLS handshakes on several boards with an energy meter, and run traffic models on captures from before and after the switch.</p></div></section>
 <figure class="live" data-demo="pqc" aria-labelledby="live-pqc">
@@ -71,8 +69,7 @@
   <p class="disc">Sizes are from the algorithm standards (NIST FIPS 203 and 204, RFC 7748 and 8032). Frame counts ignore headers and retransmissions. This project has not started; there are no results yet.</p>
 </figure>
 
-<section>
-<h2 id="why-this-matters">Why this matters</h2>
+<section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>A large enough quantum computer running Shor's algorithm would break the RSA and elliptic-curve cryptography that protects almost all device traffic today. Because traffic can be recorded now and decrypted later, data with a long shelf life is already at risk. NIST's new standards, ML-KEM for key exchange (FIPS 203) and ML-DSA for signatures (FIPS 204), are built on lattices and use much larger keys and signatures. Servers and browsers can absorb that. Battery-powered sensors with a few hundred kilobytes of memory may not. My group works on both sides of this question: quantum machine learning for security, and identifying IoT devices and attacks from their packet headers, which change when handshakes grow.</p>
 <figure class="fig reveal"><svg viewBox="0 0 640 240" role="img" aria-label="An IoT sensor and a server perform a key exchange; today's small elliptic-curve key crosses quickly, while the post-quantum key is several times larger; an eavesdropper records the traffic to decrypt later with a future quantum computer">
   <rect x="20" y="70" width="110" height="70" rx="10" class="svg-box"/><text x="42" y="102" class="svg-t">sensor</text><text x="40" y="124" class="svg-s">few KB RAM</text>
@@ -86,19 +83,17 @@
   <g class="blink"><circle cx="430" cy="198" r="16" fill="none" stroke="var(--accent-2)" stroke-width="3"/><circle cx="430" cy="198" r="5" class="svg-acc2"/><text x="456" y="204" class="svg-s" fill="var(--accent-2)">decrypt later?</text></g>
   <text x="20" y="30" class="svg-t">Harvest now, decrypt later</text>
 </svg><figcaption>Post-quantum keys are larger, and recorded traffic can be attacked later. Illustration, sizes not to scale.</figcaption></figure>
-</section>
+</div></details></section>
 <section>
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">What do ML-KEM and ML-DSA cost on common IoT boards in a real protocol (TLS or MQTT over TLS): handshake time, memory, energy and bytes on the air, alone and in hybrid with today's algorithms?</p><dl><dt>Hypothesis</dt><dd>Post-quantum key exchange is affordable on mid-range boards; signatures and certificate chains dominate the bytes on the air.</dd><dt>How we would test it</dt><dd>Measure TLS and MQTT-over-TLS handshakes on several boards with an energy meter, alone and in hybrid mode.</dd></dl></li><li class="reveal"><p class="q">Which devices and protocols cannot make the move without hardware changes, and what is the cheapest workable path for them?</p><dl><dt>Hypothesis</dt><dd>For the smallest radios, protocol changes such as cached or compressed certificates matter more than faster cryptography.</dd><dt>How we would test it</dt><dd>Map device classes against measured costs and test cheaper protocol options on the hardest cases.</dd></dl></li><li class="reveal"><p class="q">Do larger post-quantum handshakes confuse traffic-based tools, such as device fingerprinting and intrusion detectors trained on today's traffic?</p><dl><dt>Hypothesis</dt><dd>Fingerprinting and intrusion models trained on today's handshakes misread post-quantum ones until retrained.</dd><dt>How we would test it</dt><dd>Run trained models on traffic captured before and after the switch, and measure the drop and the retraining needed.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>Measured post-quantum handshake costs on common IoT boards.</li><li>A map of which devices can move now and which need protocol changes.</li><li>A test of how traffic-based security tools cope with post-quantum traffic.</li></ul>
 </section>
-<section>
-<h2 id="approach">Approach</h2>
+<section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Testbed</b><span>Set up ESP32 and Arm Cortex-M boards and a Raspberry Pi gateway running MQTT over TLS.</span></li><li><b>Integrate</b><span>Add ML-KEM and ML-DSA with open libraries such as liboqs and pqm4, alone and in hybrid mode.</span></li><li><b>Measure</b><span>Handshake time, memory, energy and packet sizes per device.</span></li><li><b>Check the watchers</b><span>Rerun our fingerprinting and intrusion detectors on post-quantum traffic.</span></li><li><b>Report</b><span>A migration guide for IoT deployments, with open measurements.</span></li></ol>
-</section>
-<section class="discussion">
-<h2 id="discussion">Discussion</h2>
+</div></details></section>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Deploy, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li class="on" style="--i:0"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:1"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>New cryptography on small devices, and its side effects on the tools that watch them.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>IoT makers get concrete numbers on what moving to the post-quantum standards costs, and which monitoring tools need updating.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Library implementations change fast, so measurements age.</li><li>Larger keys and messages may break traffic fingerprints in ways that are hard to predict.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Handshake time, energy, memory and message sizes on real devices, and the accuracy of traffic-based tools before and after.</p></div></div>
-</section>
+</div></details></section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -121,6 +116,7 @@
 <ol class="pubs reading"><li><div class="pt">Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer</div><div class="pa">P. W. Shor</div><div class="pv">SIAM Journal on Computing, 1997</div><div class="why">Why quantum computers threaten today's public-key cryptography.</div><div class="pl"><a href="https://doi.org/10.1137/S0097539795293172">Read</a></div></li><li><div class="pt">Post-quantum cryptography</div><div class="pa">D. J. Bernstein, T. Lange</div><div class="pv">Nature, 2017</div><div class="why">A short, readable overview of the replacement families.</div><div class="pl"><a href="https://doi.org/10.1038/nature23461">Read</a></div></li><li><div class="pt">CRYSTALS-Kyber: a CCA-secure module-lattice-based KEM</div><div class="pa">J. Bos, L. Ducas, E. Kiltz, T. Lepoint, V. Lyubashevsky, J. M. Schanck, P. Schwabe, G. Seiler, D. Stehlé</div><div class="pv">IEEE EuroS&amp;P, 2018</div><div class="why">The scheme that became ML-KEM.</div><div class="pl"><a href="https://doi.org/10.1109/EuroSP.2018.00032">Read</a></div></li><li><div class="pt">Module-lattice-based key-encapsulation mechanism standard (FIPS 203)</div><div class="pa">National Institute of Standards and Technology</div><div class="pv">NIST, 2024</div><div class="why">The key-exchange standard this project deploys.</div><div class="pl"><a href="https://doi.org/10.6028/NIST.FIPS.203">Read</a></div></li><li><div class="pt">Module-lattice-based digital signature standard (FIPS 204)</div><div class="pa">National Institute of Standards and Technology</div><div class="pv">NIST, 2024</div><div class="why">The signature standard, which matters for firmware updates.</div><div class="pl"><a href="https://doi.org/10.6028/NIST.FIPS.204">Read</a></div></li><li><div class="pt">pqm4: testing and benchmarking NIST PQC on ARM Cortex-M4</div><div class="pa">M. J. Kannwischer, J. Rijneveld, P. Schwabe, K. Stoffelen</div><div class="pv">IACR Cryptology ePrint Archive, 2019</div><div class="why">How to benchmark post-quantum schemes on a microcontroller.</div><div class="pl"><a href="https://eprint.iacr.org/2019/844">Read</a></div></li><li><div class="pt">Benchmarking post-quantum cryptography in TLS</div><div class="pa">C. Paquin, D. Stebila, G. Tamvada</div><div class="pv">PQCrypto, 2020</div><div class="why">How network conditions change the cost of post-quantum TLS.</div><div class="pl"><a href="https://doi.org/10.1007/978-3-030-44223-1_5">Read</a></div></li></ol></section><section class="join">
 <h2 id="interested">Interested?</h2>
 <p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
 </section>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">More in device identity and integrity</h2><div class="rgrid"><a class="rcard" href="iot-identity.html"><span class="kicker">Published work</span><span class="rt">IoT device identity and network incidents</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-benchmark.html"><span class="kicker">Open project</span><span class="rt">Leak-free benchmarks for IoT traffic classifiers</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-encrypted.html"><span class="kicker">Open project</span><span class="rt">Naming the app without reading the traffic</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-blockchain.html"><span class="kicker">Open project</span><span class="rt">Tamper-evident identity for IoT devices on a blockchain</span><span class="ra" aria-hidden="true">→</span></a></div></section>
 <section><nav class="pnav" aria-label="More projects"><a href="planned-tinyml.html">← Intrusion detection that fits on the device</a><a href="planned-blockchain.html">Tamper-evident identity for IoT devices on a blockchain →</a></nav></section>
@@ -132,9 +128,9 @@
     <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
       <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
-      <li><a href="../research.html">Research</a></li><li><a href="../projects.html">Projects</a></li>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Try it: live demos</a></li>
       <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
-      <li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
@@ -145,7 +141,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=5ea62d80"></script>
-<script src="../live/pqc.js?v=5ea62d80"></script>
+<script src="../site.js?v=f3176b35"></script>
+<script src="../live/pqc.js?v=f3176b35"></script>
 </body>
 </html>

@@ -259,6 +259,73 @@
     addEventListener('scroll', () => { if (!tt) tt = requestAnimationFrame(spy); }, { passive: true }); spy();
   }
 
+  // ---- card filters: buttons in a .cfilter show only the cards whose data-<attr> holds the value
+  document.querySelectorAll('.cardbar[data-target]').forEach(bar => {
+    const scope = document.querySelector(bar.dataset.target); if (!scope) return;
+    const state = {};
+    const run = () => {
+      scope.querySelectorAll('[data-k],[data-t],[data-d]').forEach(el => {
+        if (el.classList.contains('grp')) return;
+        const ok = Object.entries(state).every(([a, v]) => v === 'all' || (el.dataset[a] || '').split(' ').includes(v));
+        el.classList.toggle('filtered-out', !ok);
+      });
+      // hide a group label and its grid when nothing in it is left
+      scope.querySelectorAll('.grp').forEach(g => {
+        const grid = g.nextElementSibling;
+        const left = grid ? grid.querySelectorAll(':scope > :not(.filtered-out)').length : 1;
+        g.classList.toggle('filtered-out', !left); if (grid) grid.classList.toggle('filtered-out', !left);
+      });
+    };
+    bar.querySelectorAll('.cfilter').forEach(f => {
+      const a = f.dataset.attr, bs = [...f.querySelectorAll('button')];
+      state[a] = 'all';
+      bs.forEach(b => b.addEventListener('click', () => {
+        state[a] = b.dataset.v; bs.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); run();
+      }));
+    });
+  });
+
+  // ---- folded sections open by themselves when a link or the address points inside them
+  const unfold = id => {
+    const t = id && document.getElementById(decodeURIComponent(id));
+    for (let d = t && t.closest('details.fold'); d; d = d.parentElement && d.parentElement.closest('details.fold')) d.open = true;
+  };
+  unfold(location.hash.slice(1));
+  addEventListener('hashchange', () => unfold(location.hash.slice(1)));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (a) unfold(a.getAttribute('href').slice(1));
+  });
+
+  // ---- demo gallery: play a project's live demo in a window over the page
+  const dlg = document.querySelector('dialog.demo-dlg'), dd = document.getElementById('demo-data');
+  if (dlg && dd && dlg.showModal) {
+    let D = {}; try { D = JSON.parse(dd.textContent); } catch (e) {}
+    const ver = (document.querySelector('script[src*="site.js"]').src.match(/\?v=[^&#]+/) || [''])[0];
+    const body = dlg.querySelector('.dlg-body'), link = dlg.querySelector('#dlg-link');
+    const t = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    const close = () => { dlg.close(); };
+    dlg.addEventListener('close', () => { body.textContent = ''; document.body.classList.remove('dlg-open'); });
+    dlg.querySelector('.dlg-x').addEventListener('click', close);
+    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+    document.querySelectorAll('a.play[data-slug]').forEach(a => a.addEventListener('click', e => {
+      const x = D[a.dataset.slug]; if (!x) return;
+      e.preventDefault();
+      dlg.querySelector('#dlg-title').textContent = x.title;
+      dlg.querySelector('#dlg-kicker').textContent = x.project;
+      link.href = 'research/' + a.dataset.slug + '.html';
+      const fig = t('figure', 'live'); fig.dataset.demo = x.demo;
+      const hd = t('div', 'lhead'); hd.append(t('span', 'kicker', 'Live illustration')); fig.append(hd);
+      fig.append(t('p', 'how', x.how));
+      const cv = t('canvas'); cv.width = x.w; cv.height = x.h; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', x.alt); fig.append(cv);
+      fig.append(t('div', 'ctrl'), t('p', 'disc', x.disc));
+      body.textContent = ''; body.append(fig);
+      document.body.classList.add('dlg-open');
+      dlg.showModal();
+      const sc = document.createElement('script'); sc.src = 'live/' + x.demo + '.js' + ver;
+      sc.onload = () => sc.remove(); document.body.append(sc);
+    }));
+  }
+
   // ---- floating back-to-top button
   const top = document.querySelector('.totop');
   if (top) {

@@ -254,7 +254,7 @@ def _hero(slug, title, lead, body, planned):
   <span class="kicker">{kicker}</span>
   <h1>{title}</h1>
   <p class="lead">{lead}</p>
-  <ul class="facts" aria-label="At a glance">{chips}</ul>
+  <ul class="facts" aria-label="At a glance">{chips}</ul>{'<p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>' if planned and slug not in HERO_OVERRIDE else ''}
 </section>'''
 
 
@@ -603,13 +603,30 @@ def related(slug):
 
 
 
-# Where the old one-page anchors now live (site split into pages, Nov 27, 2026).
-BACK = {'research': 'projects.html#projects-in-depth', 'open-projects': 'projects.html#open-projects',
-        'students': 'work-with-me.html#students'}
+# Where each kind of page links back to (site restructured Nov 28, 2026: Projects merged into
+# Research; open projects and the student guide live on Join my group).
+BACK = {'research': 'research.html#dirs', 'open-projects': 'join.html#projects',
+        'students': 'join.html'}
 
 
-CRUMB_LD = {'research': ('Projects', 'projects.html'), 'open-projects': ('Projects', 'projects.html'),
-            'students': ('Work with me', 'work-with-me.html')}
+CRUMB_LD = {'research': ('Research', 'research.html'), 'open-projects': ('Join my group', 'join.html'),
+            'students': ('Join my group', 'join.html')}
+
+# Long sections folded behind one tap, so a page reads as summary, demo, questions and plan first.
+# The background section is renamed: the short "Why it matters" card at the top already says why.
+FOLD_PLANNED = {'Why this matters': 'Background', 'Approach': 'Approach, step by step', 'Discussion': 'Discussion'}
+FOLD_PUBLISHED = {'Discussion': 'Discussion'}
+
+
+def fold(body, names):
+    for old, new in names.items():
+        pat = re.compile(r'<section( class="([^"]*)")?>\s*<h2>' + re.escape(old) + r'</h2>(.*?)</section>', re.S)
+        def rep(m, new=new):
+            cls = ('folded ' + m.group(2)) if m.group(2) else 'folded'
+            return (f'<section class="{cls}"><details class="fold"><summary><h2>{new}</h2><span class="ftag" aria-hidden="true"></span></summary>'
+                    f'<div class="foldbody">{m.group(3)}</div></details></section>')
+        body = pat.sub(rep, body, count=1)
+    return body
 
 
 def crumbs_ld(slug, title, back):
@@ -636,6 +653,7 @@ def page(slug, title, lead, body, group=None, crumb='Published work', back='rese
     elif st or dsc:
         k = '<section>\n<h2>Skills you will use'
         body = body.replace(k, dsc + st + k, 1) if k in body else body + dsc + st
+    body = fold(body, FOLD_PLANNED if planned else FOLD_PUBLISHED)
     toc = [('live-' + DEMOS[slug][0], 'Try it')] if slug in DEMOS else []
     def _id(m):
         a = _anchor(m.group(1)); toc.append((a, re.sub('<.*?>', '', m.group(1)))); return f'<h2 id="{a}">{m.group(1)}</h2>'
@@ -648,7 +666,7 @@ def page(slug, title, lead, body, group=None, crumb='Published work', back='rese
     nxt = group[i + 1] if i + 1 < len(group) else None
     pn = '<nav class="pnav" aria-label="More projects">'
     pn += f'<a href="{prev[0]}.html">← {prev[1]}</a>' if prev else '<span></span>'
-    endl = 'Back to students and mentoring →' if slug in HERO_OVERRIDE else f'All {crumb.lower()} →'
+    endl = 'Back to Join my group →' if slug in HERO_OVERRIDE else f'All {crumb.lower()} →'
     pn += f'<a href="{nxt[0]}.html">{nxt[1]} →</a>' if nxt else f'<a href="../{BACK[back]}">{endl}</a>'
     pn += '</nav>'
     return f'''<!DOCTYPE html>
@@ -671,7 +689,7 @@ def page(slug, title, lead, body, group=None, crumb='Published work', back='rese
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
-{header('../', 'work-with-me.html' if back == 'students' else 'projects.html')}
+{header('../', 'join.html' if back == 'students' else 'research.html')}
 <main id="main" class="wrap">
 <p class="crumbs"><a href="../{BACK[back]}">{crumb}</a> / {title}</p>
 {_hero(slug, title, lead, body, planned)}
@@ -1231,6 +1249,7 @@ def skills(items):
 JOIN = '''<section class="join">
 <h2>Interested?</h2>
 <p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
 </section>'''
 
 SVG_SPOOF = '''<svg viewBox="0 0 640 260" role="img" aria-label="A car drives along a road; satellites send real signals while a spoofer sends fake ones; the GPS position (dashed) drifts away from where the wheel-speed and steering data say the car really is, and an alarm lights up">
@@ -2419,13 +2438,14 @@ def main():
     GL = 'A practical guide for my students: start from the official IEEE or ACM template, organize the project, cite with BibTeX, make clean figures and tables, write together on Overleaf, and check everything before you submit.'
     with open(os.path.join(OUT, 'latex-overleaf.html'), 'w') as f:
         f.write(page('latex-overleaf', GT, GL, GUIDE_BODY, group=[('latex-overleaf', GT)], crumb='Students', back='students'))
-    idx = [{'t': 'Research', 'd': 'Four research directions and how the work fits together.', 'u': 'research.html', 'k': 'Page'},
-           {'t': 'Projects', 'd': 'All published projects and open projects, by direction.', 'u': 'projects.html', 'k': 'Page'},
-           {'t': 'Open projects for new students', 'd': 'Planned projects with research questions, papers to read and live demos.', 'u': 'projects.html#open-projects', 'k': 'Section'},
+    idx = [{'t': 'Research', 'd': 'Four research directions with every published and open project.', 'u': 'research.html', 'k': 'Page'},
+           {'t': 'Try it', 'd': 'All 27 live demos on one page, one per project.', 'u': 'tryit.html', 'k': 'Page'},
+           {'t': 'Join my group', 'd': 'For students: how the first semester works, eighteen open projects with filters, and what to send.', 'u': 'join.html', 'k': 'Page'},
+           {'t': 'Open projects for new students', 'd': 'Planned projects with research questions, papers to read and live demos.', 'u': 'join.html#projects', 'k': 'Section'},
            {'t': 'Publications', 'd': 'Journal articles, conference papers, theses and patent, with filters.', 'u': 'publications.html', 'k': 'Page'},
            {'t': 'Teaching', 'd': 'Courses at the University of Central Missouri.', 'u': 'teaching.html', 'k': 'Page'},
            {'t': 'About', 'd': 'Background, appointments, education, honors and service.', 'u': 'index.html#about', 'k': 'Section'},
-           {'t': 'Work with me', 'd': 'For students, employers and collaborators: first-semester steps, track record and expertise with evidence.', 'u': 'work-with-me.html', 'k': 'Page'},
+           {'t': 'Work with me', 'd': 'For collaborators, industry and employers: what my students can do and expertise with evidence.', 'u': 'work-with-me.html', 'k': 'Page'},
            {'t': 'How I work', 'd': 'Five steps every project follows: sense, fingerprint, decide, deploy, stress-test.', 'u': 'research.html#method', 'k': 'Section'},
            {'t': 'Contact', 'd': 'Email, office and profiles.', 'u': 'index.html#contact', 'k': 'Section'}]
     idx.append({'t': 'LaTeX and Overleaf for your first paper', 'd': 'Student guide: templates, BibTeX, figures, collaboration and a checklist before you submit.', 'u': 'research/latex-overleaf.html', 'k': 'Student guide'})
