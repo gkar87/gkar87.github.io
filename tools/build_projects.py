@@ -9,6 +9,7 @@ import os, html, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from directions import start_here_detailed  # detailed Start here steps (Nov 27)
 from discuss import discussion
+import headstart  # milestones, starter code and recent papers for open projects (Nov 28)
 import json
 import seo  # search-result titles and descriptions
 from chrome import header, footer, asset_version, head_extras, SITE  # shared header, footer and asset version
@@ -651,8 +652,15 @@ def page(slug, title, lead, body, group=None, crumb='Published work', back='rese
         m = re.search(r'<section>\s*<h2>(Papers|Paper|Thesis)</h2>', body)
         body = body[:m.start()] + oq + body[m.start():] if m else body + oq
     elif st or dsc:
+        # Head start (Nov 28): milestones after the research questions, starter code and
+        # recent papers just before the first-month plan.
+        cpath = os.path.join(OUT, 'code', slug + '.py')
+        hs = headstart.headstart(slug, open(cpath, encoding='utf-8').read()) if os.path.exists(cpath) else ''
+        ms = headstart.milestones(slug)
+        ka = '<section>\n<h2>Approach'
+        body = body.replace(ka, ms + ka, 1) if ka in body else body + ms
         k = '<section>\n<h2>Skills you will use'
-        body = body.replace(k, dsc + st + k, 1) if k in body else body + dsc + st
+        body = body.replace(k, dsc + hs + st + k, 1) if k in body else body + dsc + hs + st
     body = fold(body, FOLD_PLANNED if planned else FOLD_PUBLISHED)
     toc = [('live-' + DEMOS[slug][0], 'Live demo')] if slug in DEMOS else []
     def _id(m):
@@ -2422,7 +2430,11 @@ PL['planned-llmsoc'] = ('Can a language model help triage security alerts?',
  ('Automated network incident identification through genetic algorithm-driven feature selection', 'A. Aksoy, L. Valle, <b>G. Kar</b>', 'Electronics, 2024', 'https://doi.org/10.3390/electronics13020293', 'Our incident identification, the classical baseline to beat.'),
 ]) + '</section>' + JOIN)
 
-PLANNED = PLANNED + PLANNED_CORE_MORE + PLANNED_NEW
+# ---------------------------------------------------------------- seven explainability projects (Nov 28, 2026)
+import newxai
+PLANNED_XAI = newxai.add(globals())
+
+PLANNED = PLANNED + PLANNED_CORE_MORE + PLANNED_NEW + PLANNED_XAI
 
 
 def main():
@@ -2438,9 +2450,9 @@ def main():
     with open(os.path.join(OUT, 'latex-overleaf.html'), 'w') as f:
         f.write(page('latex-overleaf', GT, GL, GUIDE_BODY, group=[('latex-overleaf', GT)], crumb='Students', back='students'))
     idx = [{'t': 'Research', 'd': 'Four research directions with every published and open project.', 'u': 'research.html', 'k': 'Page'},
-           {'t': 'Demos', 'd': 'All 27 live demos on one page, one per project.', 'u': 'tryit.html', 'k': 'Page'},
-           {'t': 'Join my group', 'd': 'For students: how the first semester works, eighteen open projects with filters, and what to send.', 'u': 'join.html', 'k': 'Page'},
-           {'t': 'Open projects for new students', 'd': 'Planned projects with research questions, papers to read and live demos.', 'u': 'join.html#projects', 'k': 'Section'},
+           {'t': 'Demos', 'd': 'All 27 live demos on one page.', 'u': 'tryit.html', 'k': 'Page'},
+           {'t': 'Join my group', 'd': 'For students: how the first semester works, twenty-five open projects with milestones and starter code, and what to send.', 'u': 'join.html', 'k': 'Page'},
+           {'t': 'Open projects for new students', 'd': 'Planned projects with research questions, milestones, starter code and papers to read.', 'u': 'join.html#projects', 'k': 'Section'},
            {'t': 'Publications', 'd': 'Journal articles, conference papers, theses and patent, with filters.', 'u': 'publications.html', 'k': 'Page'},
            {'t': 'Teaching', 'd': 'Courses at the University of Central Missouri.', 'u': 'teaching.html', 'k': 'Page'},
            {'t': 'About', 'd': 'Background, appointments, education, honors and service.', 'u': 'index.html#about', 'k': 'Section'},

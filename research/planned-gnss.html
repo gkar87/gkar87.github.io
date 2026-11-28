@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-gnss">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-gnss">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can a car notice that its GPS is lying, using only the motion data it already has?</p></div><div><h2>Why it matters</h2><p>A spoofer feeds the receiver fake signals and quietly moves the car to the wrong place.</p></div><div><h2>How we will test it</h2><p>Replay recorded drives with injected attacks of graded speed, plot detection delay against false alarms per hour, and run the detector in real time on a phone and an embedded board.</p></div></section>
 <figure class="live" data-demo="gnss" aria-labelledby="live-gnss">
@@ -92,6 +92,11 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">How quickly can wheel-speed, steering and yaw-rate data expose a GPS position that disagrees with how the car really moved, and at what false-alarm rate?</p><dl><dt>Hypothesis</dt><dd>Crude position jumps show up within seconds; slow drift is caught only once it outgrows the dead-reckoning error, which itself grows with distance driven.</dd><dt>How we would test it</dt><dd>Replay recorded drives with injected attacks of graded speed, and plot detection delay against false alarms per hour for each attack type.</dd></dl></li><li class="reveal"><p class="q">Can the detector run on a phone or an in-vehicle processor in real time, with a memory and power budget an automaker would accept?</p><dl><dt>Hypothesis</dt><dd>A Kalman-filter residual test is cheap; any learned component is what has to be sized carefully.</dd><dt>How we would test it</dt><dd>Replay drives in real time on a phone and an embedded board, and profile latency, memory and energy per fix.</dd></dl></li><li class="reveal"><p class="q">How does a careful attacker who drifts the position slowly, or follows the real road network, evade it, and what does it take to catch them?</p><dl><dt>Hypothesis</dt><dd>To stay under the alarm, a road-following attacker has to mirror the car's real turns, which limits how far it can take the car.</dd><dt>How we would test it</dt><dd>Build an adaptive attacker that knows the detector, and measure how far off route it gets before the alarm.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A spoofing detector that uses only data the car already has, with its code.</li><li>A set of recorded drives with simulated attacks, from crude jumps to road-following drift, for others to test against.</li><li>Measured detection delay, false alarms and phone run time for each attack type.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Baseline</strong><ul class="do"><li>The starter running on three real comma2k19 drives, with plots of GPS against dead reckoning.</li></ul><p class="done"><span>Done when</span> the two paths overlay closely on every clean drive.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Attack set</strong><ul class="do"><li>Jump, slow-drift and road-following attacks injected into the drives, with the true start time of each.</li></ul><p class="done"><span>Done when</span> one script regenerates every attacked drive from a seed.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Detector</strong><ul class="do"><li>Detection delay and false alarms per attack, for the CUSUM detector and one learned model.</li></ul><p class="done"><span>Done when</span> a table and one ROC-style chart per attack type, with the slow drift included.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A workshop-length paper and the released code and attacked drives.</li></ul><p class="done"><span>Done when</span> every figure regenerates with one command and the draft is ready for my review.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Collect drives</b><span>Log GNSS fixes and bus data with an OBD-II dongle and a phone, as in PredriveID.</span></li><li><b>Simulate attacks</b><span>Replay recorded traces with injected spoofing paths, from crude jumps to slow, road-following drift.</span></li><li><b>Model motion</b><span>Dead reckoning and a Kalman filter turn bus data into an independent path.</span></li><li><b>Detect</b><span>Compare the two paths with a residual test and a small learned model.</span></li><li><b>Measure</b><span>Time to detect, false alarms per hour, and run time on a phone.</span></li></ol>
 <p class="note">All spoofing is simulated in recorded data or in a shielded lab. Transmitting on GPS frequencies on the road is illegal and is never part of this project.</p>
@@ -99,6 +104,19 @@
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Sense, Decide, Deploy, Stress-test"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:1"><small>03</small><b>Decide</b><span>with a small model</span></li><li class="on" style="--i:2"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:3"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>The car's own motion data is the signal; the check has to run on in-vehicle hardware and survive a careful spoofer.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>A car could flag a spoofed position with data it already has, on cheap hardware, before navigation or driver assistance acts on it.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>A patient spoofer can drift the position slowly enough to stay inside normal sensor error.</li><li>Wheel-speed and steering data drift too, on wet roads or with tire wear, which can cause false alarms.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Detection rate and time to detect against spoofing of rising subtlety, false alarms per hour of normal driving, and run time on in-vehicle-class hardware.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Rebuilds the car's path from wheel speed and yaw rate, compares it with each GPS fix window by window, and raises an alarm with a CUSUM test. Includes a slow-drift spoofing attack to test against.</p>
+<p><strong>Real data:</strong> comma2k19 drives, exported to a CSV of time, position, speed and yaw rate.</p>
+<p><a class="btn" href="code/planned-gnss.py" download>Download planned-gnss.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>How fast does dead-reckoning error grow on a real drive, per minute and per km?</li><li>Which drift rate is the slowest one this detector catches within 30 s?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">Deep sequence-to-sequence models for GNSS spoofing detection</div><div class="pa">Zelinka, Kost, Hrúz</div><div class="pv">arXiv preprint, 2025</div><div class="why">A learned detector to compare against a physics-based one.</div><div class="pl"><a href="https://arxiv.org/abs/2510.19890">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 4 steps. Do them in order: each one uses what the one before produced.</p>
@@ -146,7 +164,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/gnss.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/gnss.js?v=1a9f6c42"></script>
 </body>
 </html>

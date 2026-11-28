@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>Core area</li><li>4 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-deletion">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-deletion">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Do today&#x27;s explanation methods tell a security analyst the truth about why a detector fired?</p></div><div><h2>Why it matters</h2><p>Analysts must act on alerts quickly, explanation methods can disagree, and a convincing explanation can still be wrong about what the model used.</p></div><div><h2>How we will test it</h2><p>Measure agreement and faithfulness of LIME, SHAP and gradient methods on several detectors, plant known shortcuts to see which explainers find them, and run a study with analysts.</p></div></section>
 <figure class="live" data-demo="deletion" aria-labelledby="live-deletion">
@@ -90,12 +90,30 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">For the same intrusion or malware detector, how often do LIME, SHAP and gradient-based explanations agree on the top reasons for an alert, and which of them are faithful to what the model really uses?</p><dl><dt>Hypothesis</dt><dd>Explainers agree on the top reason far more often than on the full ranking, and how faithful they are depends on the model family.</dd><dt>How we would test it</dt><dd>Measure rank agreement across explainers, and faithfulness with deletion and insertion tests, on several detectors and datasets.</dd></dl></li><li class="reveal"><p class="q">Can explanations reliably expose shortcuts, such as a detector keying on capture artifacts instead of attack behavior?</p><dl><dt>Hypothesis</dt><dd>Faithful explainers surface a planted shortcut reliably; unfaithful ones can hide it.</dd><dt>How we would test it</dt><dd>Plant known shortcuts in training data and count how often each explainer names them as a top reason.</dd></dl></li><li class="reveal"><p class="q">Where does a small interpretable model (rules or a shallow tree) match a black-box detector closely enough to replace it?</p><dl><dt>Hypothesis</dt><dd>On header-level features, a shallow tree or rule list matches the black box on most traffic types.</dd><dt>How we would test it</dt><dd>Distill each detector into trees and rule lists, and report fidelity to the original, accuracy and model size.</dd></dl></li><li class="reveal"><p class="q">Do explanations help analysts triage alerts faster and more accurately, or only make them more confident?</p><dl><dt>Hypothesis</dt><dd>Explanations speed up triage but can also make analysts more confident in wrong alerts.</dd><dt>How we would test it</dt><dd>A controlled study with students and practitioners triaging alerts with and without explanations, measuring time, accuracy and confidence.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A faithfulness test suite for explanations of security models.</li><li>Evidence on whether explanations reveal shortcuts.</li><li>Small, readable detectors that match black boxes where they can, and a user study on analyst triage.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Explain</strong><ul class="do"><li>A malware or intrusion detector with two explanation methods on twenty alerts.</li></ul><p class="done"><span>Done when</span> each alert has two saved feature rankings.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Faithfulness</strong><ul class="do"><li>Deletion tests and sanity checks for every method on two detectors.</li></ul><p class="done"><span>Done when</span> one chart per method shows ranked against random deletion.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Shortcut hunt</strong><ul class="do"><li>A planted artifact in the training data, and which methods find it.</li></ul><p class="done"><span>Done when</span> you can say which method caught the planted shortcut and how often.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A paper draft and the test suite as a small library.</li></ul><p class="done"><span>Done when</span> the suite runs on a new model and dataset with one command.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Detectors</b><span>Train intrusion and Android malware detectors on public datasets from our earlier work.</span></li><li><b>Explain</b><span>Generate LIME, SHAP and gradient-based explanations for the same alerts.</span></li><li><b>Measure</b><span>Score faithfulness by removing top features, plus stability and sparsity.</span></li><li><b>Shortcut hunt</b><span>Plant known artifacts in the data and see which methods find them.</span></li><li><b>Analyst study</b><span>A small, IRB-approved study with student analysts triaging alerts.</span></li></ol>
 </div></details></section>
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Decide, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:1"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Explanations are put to the test the same way detectors are.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Analysts get explanations they can verify, and learn when not to trust one.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Faithfulness is hard to measure without ground truth; planted features help but are artificial.</li><li>A faithful explanation can still be too complex to act on.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Whether explanations recover planted features, how far different methods agree, and whether they help an analyst decide.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Trains a detector, explains alerts with occlusion and SHAP, and runs a deletion test: if an explanation is faithful, removing its top features should hurt the model more than removing random ones.</p>
+<p><strong>Real data:</strong> CIC-AndMal2020 or CIC-IDS2017 features.</p>
+<p><a class="btn" href="code/planned-xai.py" download>Download planned-xai.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>On your detector, does the ranked deletion curve fall clearly faster than random?</li><li>How often do the methods share a top-3 feature, and on which alerts do they disagree?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">SoK: Explainable machine learning in adversarial environments</div><div class="pa">Noppel, Wressnegger</div><div class="pv">IEEE Symposium on Security and Privacy, 2024</div><div class="why">How explanations themselves can be attacked or fooled.</div><div class="pl"><a href="https://oaklandsok.github.io/papers/noppel2024.pdf">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -143,7 +161,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/deletion.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/deletion.js?v=1a9f6c42"></script>
 </body>
 </html>

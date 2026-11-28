@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which gates matter in quantum classifiers? · Gorkem Kar</title>
+<meta name="description" content="An open student project: measure how much each gate in a quantum classifier contributes, with Shapley values.">
+<meta property="og:title" content="Which gates matter? Explaining quantum classifiers">
+<meta property="og:description" content="Quantum machine learning models are hard to look inside, even for the people who design them. This project measures how much each gate in a small quantum classifier contributes, and uses that to test claims about entanglement and to shorten circuits.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gkar87.github.io/research/planned-xai-quantum.html">
+<link rel="canonical" href="https://gkar87.github.io/research/planned-xai-quantum.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Join my group", "item": "https://gkar87.github.io/join.html"}, {"@type": "ListItem", "position": 3, "name": "Which gates matter? Explaining quantum classifiers", "item": "https://gkar87.github.io/research/planned-xai-quantum.html"}]}</script>
+<!-- shared head: written by site_upkeep.py -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:image" content="https://gkar87.github.io/images/og/p-planned-xai-quantum.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share card: Which gates matter? Explaining quantum classifiers">
+<meta property="og:site_name" content="Gorkem Kar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /shared head -->
+<meta name="theme-color" content="#1d4f91">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
+</head>
+<body class="proj" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
+    <div class="navbar">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Demos</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../teaching.html">Teaching</a></li>
+          <li><a href="../work-with-me.html">Work with me</a></li>
+        </ul>
+      </nav>
+      <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
+      <button class="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../join.html#projects">Open projects</a> / Which gates matter? Explaining quantum classifiers</p>
+<section class="phead">
+  <span class="kicker">Planned project · core area</span>
+  <h1>Which gates matter? Explaining quantum classifiers</h1>
+  <p class="lead">Quantum machine learning models are hard to look inside, even for the people who design them. This project measures how much each gate in a small quantum classifier contributes, and uses that to test claims about entanglement and to shorten circuits.</p>
+  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
+</section>
+<div class="pgrid">
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<div class="pcontent">
+<section class="brief" aria-label="In short"><div><h2>The question</h2><p>Which gates in a quantum classifier actually matter?</p></div><div><h2>Why it matters</h2><p>Quantum models are hard to inspect, and claims about what entanglement adds are rarely tested.</p></div><div><h2>How we will test it</h2><p>Measure each gate&#x27;s contribution with Shapley values, check the ranking is stable, and prune low-value gates.</p></div></section>
+
+<section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<p>Our hybrid quantum-classical detectors reached good accuracy with very few parameters, and the honest-benchmark project asks whether the quantum part helps. This project asks a complementary question: inside the circuit, which gates do the work? Heese and colleagues showed how to measure each gate's contribution with Shapley values. A four-qubit circuit can be simulated on a laptop, so students can learn quantum machine learning and explainability at the same time, and test whether the entangling gates matter.</p>
+</div></details></section>
+<section>
+<h2 id="research-questions">Research questions</h2>
+<ol class="rqx"><li class="reveal"><p class="q">Which gates in a small variational quantum classifier contribute most to its accuracy, and is the ranking stable across random starts?</p><dl><dt>Hypothesis</dt><dd>A few rotation gates carry most of the accuracy, and the ranking is stable across random starts.</dd><dt>How we would test it</dt><dd>Estimate gate Shapley values over several random starts and value functions, and compare rankings.</dd></dl></li><li class="reveal"><p class="q">Do the entangling gates add value, or could a circuit without them do as well?</p><dl><dt>Hypothesis</dt><dd>In small classifiers on simple data, entangling gates add little.</dd><dt>How we would test it</dt><dd>Compare the entangling gates' values with the rotations', and retrain a circuit without them.</dd></dl></li><li class="reveal"><p class="q">Can gates with low value be removed to make circuits shorter and less noisy on real hardware, without losing accuracy?</p><dl><dt>Hypothesis</dt><dd>Pruning low-value gates keeps accuracy while cutting depth.</dd><dt>How we would test it</dt><dd>Prune by value, retrain, and compare accuracy and depth in simulation and under a hardware noise model.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>Gate-level Shapley values for small quantum classifiers, with stability checks.</li><li>A test of whether entangling gates add value in these models.</li><li>Pruned circuits with their accuracy and depth.</li></ul>
+</section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Re-run</strong><ul class="do"><li>The starter run, then the same circuit in PennyLane, with gate values that match.</li></ul><p class="done"><span>Done when</span> both give the same ranking of gates.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Compare</strong><ul class="do"><li>Gate values for accuracy and for loss, over several random starts.</li></ul><p class="done"><span>Done when</span> you can say whether the ranking is stable.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Prune</strong><ul class="do"><li>Remove the least valuable gates and retrain.</li></ul><p class="done"><span>Done when</span> a chart shows accuracy against the number of gates kept.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A short paper or poster and the notebook.</li></ul><p class="done"><span>Done when</span> every figure regenerates with one command.</p></li></ol>
+</section>
+<section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<ol class="flow" aria-label="Project steps"><li><b>Simulate</b><span>A four-qubit classifier in plain numpy, then PennyLane.</span></li><li><b>Train</b><span>On iris, then on a small security dataset.</span></li><li><b>Gate values</b><span>Monte Carlo Shapley values per gate.</span></li><li><b>Prune</b><span>Drop low-value gates and retrain.</span></li><li><b>Hardware</b><span>Run the pruned circuit under a noise model or on IBM Quantum.</span></li></ol>
+</div></details></section>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<figure class="pipe" aria-label="Where this work sits in the method: Decide, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:1"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>A quantum circuit decides; Shapley values ask which parts of it matter.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Shorter circuits that keep their accuracy, and evidence on what entanglement adds.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Shapley values take many circuit runs, which limits circuit size.</li><li>Toy data may favor simple circuits.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Stable gate rankings across starts, and accuracy against depth after pruning.</p></div></div>
+</div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Simulates a four-qubit classifier in plain numpy, trains it on two iris classes, and estimates how much each gate contributes with Monte Carlo Shapley values. No quantum library needed.</p>
+<p><strong>Real data:</strong> The iris data that ships with scikit-learn, then a small security dataset.</p>
+<p><a class="btn" href="code/planned-xai-quantum.py" download>Download planned-xai-quantum.py</a></p>
+<p class="note">One Python file; the instructions are at the top. It runs on the iris data built into scikit-learn; that is a toy, so treat its numbers as a check of the method, not a finding.</p>
+<h3>First open questions</h3>
+<ul><li>Are the CNOT (entangling) gates worth anything here, or do single-qubit rotations do it all?</li><li>Does the ranking stay the same with another value function (loss instead of accuracy) or another random start?</li></ul>
+</section>
+<section class="start">
+<h2 id="start-here">Start here</h2>
+<p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
+<p class="goal"><strong>Goal for the month:</strong> Gate values for a small quantum classifier, checked in two simulators.</p>
+<details class="setup">
+<summary>Before you start: setup for every project</summary>
+<ol class="setup-list"><li><strong>Set up a workspace.</strong> Create a private Git repository for the project with folders for <code>data/</code>, <code>src/</code>, <code>figures/</code> and <code>notes/</code>. Make a Python virtual environment (<code>python -m venv .venv</code>) and record every package you install in <code>requirements.txt</code>.</li><li><strong>Keep a lab notebook.</strong> Add a dated entry to <code>notes/log.md</code> each time you work: what you ran (the exact command), what came out, and what surprised you. This log is the first thing to share when you ask for help, and most of your paper's method section comes from it.</li><li><strong>Make every number reproducible.</strong> Fix random seeds, write down the dataset version and how you split it, and keep the script that produced each figure next to the figure. If you cannot regenerate a number with one command, it is not finished.</li><li><strong>Stay legal and ethical.</strong> Work only with public datasets, data you recorded yourself with everyone's consent, or systems you own. Never test an attack on a network, car, radio band or service that is not yours, and follow the safety note on this page.</li><li><strong>When you get stuck.</strong> Spend about an hour, then write down what you tried, what you expected and the exact error or plot, and ask. A precise question is much easier to answer than "it does not work".</li></ol>
+</details>
+<ol class="steps steps-detailed"><li><span class="sn">Step 1 · Week 1</span><strong class="st">Run the starter</strong><ul class="do"><li>Run <code>planned-xai-quantum.py</code> and open <code>quantum_gate_shapley.png</code>.</li><li>Read the Shapley-values paper below and match the starter's steps to theirs.</li></ul><p class="done"><span>You are done when</span> you can explain each step of the starter in your own words.</p></li><li><span class="sn">Step 2 · Weeks 2 and 3</span><strong class="st">Rebuild in PennyLane</strong><ul class="do"><li>Build the same circuit in PennyLane and train it on the same split.</li><li>Check that both versions give the same accuracy and the same top gates.</li></ul><p class="done"><span>You are done when</span> the two rankings match.</p></li><li><span class="sn">Step 3 · Week 4</span><strong class="st">Test stability</strong><ul class="do"><li>Repeat with five random starts and with loss instead of accuracy as the value.</li><li>Plot the gate rankings side by side.</li></ul><p class="done"><span>You are done when</span> you can say whether the ranking is stable.</p></li></ol>
+<h3>Tools and data</h3>
+<ul class="res"><li><a href="https://pennylane.ai/qml/">PennyLane</a><span>Quantum machine learning tutorials and library.</span></li><li><a href="https://quantum.cloud.ibm.com/docs/en/guides">Qiskit and IBM Quantum documentation</a><span>Build and run circuits on simulators and IBM hardware.</span></li><li><a href="https://scikit-learn.org/stable/getting_started.html">scikit-learn</a><span>Classical machine learning, pipelines and cross-validation.</span></li></ul>
+<p class="note">Finished the month? Email me your log, your figures and one paragraph on what you would do next. Writing it up? Follow the <a href="latex-overleaf.html">LaTeX and Overleaf guide</a> for templates, citations, figures and the checks to run before you submit.</p>
+</section>
+<section>
+<h2 id="skills-you-will-use-and-learn">Skills you will use and learn</h2>
+<ul class="chips" aria-label="Skills"><li>Python, numpy</li><li>Quantum circuits, PennyLane</li><li>Shapley values</li><li>Experiment design</li></ul>
+</section>
+<section>
+<h2 id="papers-to-read-first">Papers to read first</h2>
+<ol class="pubs reading"><li><div class="pt">Explaining quantum circuits with Shapley values: towards explainable quantum machine learning</div><div class="pa">R. Heese, T. Gerlach, S. Mücke, S. Müller, M. Jakobs, N. Piatkowski</div><div class="pv">Quantum Machine Intelligence, 2025</div><div class="why">Gate-level Shapley values, the method the starter re-implements.</div><div class="pl"><a href="https://doi.org/10.1007/s42484-025-00254-8">Read</a></div></li><li><div class="pt">Opportunities and limitations of explaining quantum machine learning</div><div class="pa">Gil-Fuster, Naujoks, Montavon, Wiegand, Samek, Eisert</div><div class="pv">arXiv preprint, 2024</div><div class="why">What explanation methods can and cannot say about quantum models.</div><div class="pl"><a href="https://arxiv.org/abs/2412.14753">Read</a></div></li><li><div class="pt">A unified approach to interpreting model predictions</div><div class="pa">S. M. Lundberg, S.-I. Lee</div><div class="pv">NeurIPS (NIPS), 2017</div><div class="why">SHAP: feature contributions grounded in Shapley values.</div><div class="pl"><a href="https://arxiv.org/abs/1705.07874">Read</a></div></li></ol></section><section class="join">
+<h2 id="interested">Interested?</h2>
+<p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
+</section>
+<section class="related" aria-labelledby="related-h"><h2 id="related-h">More in lightweight and quantum detection</h2><div class="rgrid"><a class="rcard" href="quantum-ids.html"><span class="kicker">Published work</span><span class="rt">Hybrid quantum-classical intrusion detection</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="quantum-spectra.html"><span class="kicker">Published work</span><span class="rt">Quantum machine learning for Raman spectroscopy</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-quantum.html"><span class="kicker">Open project</span><span class="rt">Does a quantum layer really help? Honest benchmarks for quantum intrusion detection</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-tinyml.html"><span class="kicker">Open project</span><span class="rt">Intrusion detection that fits on the device</span><span class="ra" aria-hidden="true">→</span></a></div></section>
+<section><nav class="pnav" aria-label="More projects"><a href="planned-xai-iot.html">← What gives an IoT device away? Explaining device fingerprints</a><a href="../join.html#projects">All open projects →</a></nav></section>
+</div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap fgrid">
+    <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
+      <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
+    <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Live demos</a></li>
+      <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+    <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
+      <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
+      <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
+    <nav aria-label="Contact"><h2 class="fh">Contact</h2><ul>
+      <li><a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a></li><li>MIC D159, University of Central Missouri</li>
+      <li><a href="../research/latex-overleaf.html">LaTeX and Overleaf guide</a></li></ul></nav>
+  </div>
+  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script src="../site.js?v=1a9f6c42"></script>
+
+</body>
+</html>

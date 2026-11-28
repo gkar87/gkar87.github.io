@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-ci">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-ci">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Does a quantum layer really improve intrusion detection, and what survives on real quantum hardware?</p></div><div><h2>Why it matters</h2><p>A large 2024 benchmark found classical models often beat quantum classifiers on small tasks, so a quantum security result has to clear a high bar.</p></div><div><h2>How we will test it</h2><p>Compare quantum layers with classical twins of the same size over many random seeds, then run the same circuits on a noisy simulator and on a quantum processor.</p></div></section>
 <figure class="live" data-demo="ci" aria-labelledby="live-ci">
@@ -92,12 +92,30 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">Against classical twins with matched parameter counts and the same tuning budget, where does the quantum layer change detection accuracy, if anywhere?</p><dl><dt>Hypothesis</dt><dd>Once size, tuning budget and preprocessing are matched, most of the gap between quantum and classical layers falls within test-set noise.</dd><dt>How we would test it</dt><dd>Paired comparisons over many random seeds, with confidence intervals and McNemar's test, and the classical twin tuned as hard as the quantum model.</dd></dl></li><li class="reveal"><p class="q">How do the data encoding, the circuit depth and the number of qubits affect what the model can learn and whether it still trains?</p><dl><dt>Hypothesis</dt><dd>The encoding matters more than depth; deeper circuits run into flat training landscapes (barren plateaus) before they help.</dd><dt>How we would test it</dt><dd>Sweep encodings, depths and qubit counts, and track gradient variance during training next to accuracy.</dd></dl></li><li class="reveal"><p class="q">How much of the simulator result survives real hardware noise, and what does a run cost in time and money?</p><dl><dt>Hypothesis</dt><dd>Shallow circuits keep most of their simulated accuracy on current hardware, but cost and queue time rule out frequent retraining.</dd><dt>How we would test it</dt><dd>Run the same trained circuits on an ideal simulator, a noisy simulator and a quantum processor, and report accuracy, shots, wall time and cost.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A fair comparison protocol for quantum and classical detectors, with matched budgets and statistics.</li><li>An open benchmark that runs on simulators and real quantum hardware.</li><li>Practical guidance on when a quantum layer is worth its cost.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Reproduce</strong><ul class="do"><li>One result from our EPJ Quantum Technology paper reproduced in simulation.</li></ul><p class="done"><span>Done when</span> your number falls inside the spread the paper reports.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Twins</strong><ul class="do"><li>Quantum and classical twins with matched parameters and tuning budget, ten seeds each.</li></ul><p class="done"><span>Done when</span> a chart shows both with confidence intervals on two datasets.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Sweep and noise</strong><ul class="do"><li>Encoding, depth and qubit sweeps, then the best setting under a hardware noise model.</li></ul><p class="done"><span>Done when</span> you can say which settings matter and how much noise costs.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A paper draft with the comparison protocol, whatever the answer turns out to be.</li></ul><p class="done"><span>Done when</span> the draft states plainly where, if anywhere, the quantum layer helped.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Reproduce</b><span>Rebuild our EPJ QT pipeline and its datasets in PennyLane or Qiskit.</span></li><li><b>Twin models</b><span>Swap the quantum layer for classical layers of equal size; remove entanglement.</span></li><li><b>Sweep</b><span>Vary encodings, depth and qubit count; watch for vanishing gradients.</span></li><li><b>Add noise</b><span>Use hardware noise models, then run the best settings on a cloud QPU.</span></li><li><b>Report</b><span>Accuracy, variance across seeds, wall-clock time and cost.</span></li></ol>
 </div></details></section>
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Decide, Deploy, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li class="on" style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:2"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Matched hybrid and classical models, run in simulation and on real quantum hardware.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>A clear answer, whichever way it goes, on whether a quantum layer earns its place in intrusion detection.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>A null result is likely, and it is still worth publishing clearly.</li><li>Hardware noise and a small number of runs make comparisons statistically weak.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Matched classical and hybrid models compared with confidence intervals, in simulation and on hardware.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Trains a small variational quantum classifier in PennyLane and a classical network with the same number of parameters, over several seeds, and reports both with confidence intervals.</p>
+<p><strong>Real data:</strong> CIC-IDS2017 or CICIoT2023 flows, reduced to a few features.</p>
+<p><a class="btn" href="code/planned-quantum.py" download>Download planned-quantum.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>With matched parameters and tuning, is there any gap between the two at all?</li><li>Does removing the entangling gates change the quantum model&#x27;s accuracy?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">How quantum is the advantage? A fair, calibration- and noise-aware benchmark and attribution audit of quantum machine learning for network intrusion detection</div><div class="pa">Gillani, Baig, Shah, Ali, Siddiqui</div><div class="pv">arXiv preprint, 2026</div><div class="why">The same question this project asks, posed this year.</div><div class="pl"><a href="https://arxiv.org/abs/2608.18155">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -145,7 +163,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/ci.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/ci.js?v=1a9f6c42"></script>
 </body>
 </html>

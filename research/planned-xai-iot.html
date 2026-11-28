@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explaining IoT device fingerprints · Gorkem Kar</title>
+<meta name="description" content="An open student project: explain what identifies IoT devices in network traffic, with and without addresses.">
+<meta property="og:title" content="What gives an IoT device away? Explaining device fingerprints">
+<meta property="og:description" content="A network can often tell a camera from a smart plug by its traffic alone. This project explains what device classifiers rely on and checks whether they learned the device&#x27;s behavior or just its addresses, which decides whether they work in another home.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gkar87.github.io/research/planned-xai-iot.html">
+<link rel="canonical" href="https://gkar87.github.io/research/planned-xai-iot.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Join my group", "item": "https://gkar87.github.io/join.html"}, {"@type": "ListItem", "position": 3, "name": "What gives an IoT device away? Explaining device fingerprints", "item": "https://gkar87.github.io/research/planned-xai-iot.html"}]}</script>
+<!-- shared head: written by site_upkeep.py -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:image" content="https://gkar87.github.io/images/og/p-planned-xai-iot.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share card: What gives an IoT device away? Explaining device fingerprints">
+<meta property="og:site_name" content="Gorkem Kar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /shared head -->
+<meta name="theme-color" content="#1d4f91">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
+</head>
+<body class="proj" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
+    <div class="navbar">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Demos</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../teaching.html">Teaching</a></li>
+          <li><a href="../work-with-me.html">Work with me</a></li>
+        </ul>
+      </nav>
+      <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
+      <button class="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../join.html#projects">Open projects</a> / What gives an IoT device away? Explaining device fingerprints</p>
+<section class="phead">
+  <span class="kicker">Planned project · core area</span>
+  <h1>What gives an IoT device away? Explaining device fingerprints</h1>
+  <p class="lead">A network can often tell a camera from a smart plug by its traffic alone. This project explains what device classifiers rely on and checks whether they learned the device's behavior or just its addresses, which decides whether they work in another home.</p>
+  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
+</section>
+<div class="pgrid">
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<div class="pcontent">
+<section class="brief" aria-label="In short"><div><h2>The question</h2><p>What does a network use to tell a camera from a smart plug?</p></div><div><h2>Why it matters</h2><p>If a device classifier learned addresses instead of behavior, it will fail in the next home it is used in.</p></div><div><h2>How we will test it</h2><p>Explain a device classifier on public smart-home traffic, remove identifier fields, and see what the model relies on then.</p></div></section>
+
+<section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<p>My IoT identity work fingerprints devices from their traffic. A known risk with such classifiers is that they learn where a device talks (its addresses and servers) rather than how it behaves, and then fail in a different network. Explanations can show which it is. The public UNSW smart-home traces give students real devices to start from without building a lab first.</p>
+</div></details></section>
+<section>
+<h2 id="research-questions">Research questions</h2>
+<ol class="rqx"><li class="reveal"><p class="q">Which traffic features identify each type of IoT device, and do explanation methods agree on them?</p><dl><dt>Hypothesis</dt><dd>Packet sizes and timing identify most devices, and the methods agree on the top features.</dd><dt>How we would test it</dt><dd>Train a device classifier on flows from the UNSW traces and compare SHAP with permutation importance.</dd></dl></li><li class="reveal"><p class="q">How much accuracy is left once addresses, ports and server names are removed, and what does the model use then?</p><dl><dt>Hypothesis</dt><dd>Accuracy drops for some devices, and the model shifts to sizes and timing.</dd><dt>How we would test it</dt><dd>Retrain without identifier fields and compare accuracy and top features per device.</dd></dl></li><li class="reveal"><p class="q">Do a device's explanations stay the same across months and firmware updates?</p><dl><dt>Hypothesis</dt><dd>Explanations drift after firmware updates, which signals when a classifier needs retraining.</dd><dt>How we would test it</dt><dd>Train on one month of traces and explain predictions on a later month.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>An explained account of what identifies each device type, with and without identifier fields.</li><li>A check of whether those explanations hold over time.</li><li>A notebook that later students can start from.</li></ul>
+</section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Flows</strong><ul class="do"><li>Flow features from the UNSW traces, with device labels from the MAC list.</li></ul><p class="done"><span>Done when</span> you have a flow table for at least ten devices.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Explain</strong><ul class="do"><li>A device classifier and the top features per device.</li></ul><p class="done"><span>Done when</span> a chart per device shows its top features.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Shortcuts</strong><ul class="do"><li>Accuracy without addresses, ports and server names, and the new top features.</li></ul><p class="done"><span>Done when</span> you can say what a device is recognized by once identifiers are gone.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A short paper or poster and the notebook.</li></ul><p class="done"><span>Done when</span> every figure regenerates with one command.</p></li></ol>
+</section>
+<section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<ol class="flow" aria-label="Project steps"><li><b>Flows</b><span>Turn smart-home captures into labeled flows.</span></li><li><b>Identify</b><span>Train a device classifier.</span></li><li><b>Explain</b><span>Top features per device with SHAP.</span></li><li><b>Remove identifiers</b><span>Drop addresses, ports and server names, and retrain.</span></li><li><b>Over time</b><span>Explain a later month with the earlier model.</span></li></ol>
+</div></details></section>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<figure class="pipe" aria-label="Where this work sits in the method: Sense, Fingerprint, Decide, Stress-test"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:2"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:3"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:3"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Traffic is the signal; a device's behavior is its fingerprint.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Device classifiers that rely on behavior and keep working in a new network.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>One lab's smart home is a small, specific sample.</li><li>Flow features depend on the tool used to extract them.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Accuracy and top features with and without identifier fields, and over months.</p></div></div>
+</div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Names the device type from each flow, explains which features identify each device with SHAP, and checks how much accuracy is left once addresses and ports are removed.</p>
+<p><strong>Real data:</strong> UNSW IoT traffic traces, turned into one row per flow.</p>
+<p><a class="btn" href="code/planned-xai-iot.py" download>Download planned-xai-iot.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>Which features identify a device once addresses and server names are removed?</li><li>Do the explanations stay the same for a device recorded in a different month?</li></ul>
+</section>
+<section class="start">
+<h2 id="start-here">Start here</h2>
+<p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
+<p class="goal"><strong>Goal for the month:</strong> A device classifier on real smart-home traffic, explained with and without address fields.</p>
+<details class="setup">
+<summary>Before you start: setup for every project</summary>
+<ol class="setup-list"><li><strong>Set up a workspace.</strong> Create a private Git repository for the project with folders for <code>data/</code>, <code>src/</code>, <code>figures/</code> and <code>notes/</code>. Make a Python virtual environment (<code>python -m venv .venv</code>) and record every package you install in <code>requirements.txt</code>.</li><li><strong>Keep a lab notebook.</strong> Add a dated entry to <code>notes/log.md</code> each time you work: what you ran (the exact command), what came out, and what surprised you. This log is the first thing to share when you ask for help, and most of your paper's method section comes from it.</li><li><strong>Make every number reproducible.</strong> Fix random seeds, write down the dataset version and how you split it, and keep the script that produced each figure next to the figure. If you cannot regenerate a number with one command, it is not finished.</li><li><strong>Stay legal and ethical.</strong> Work only with public datasets, data you recorded yourself with everyone's consent, or systems you own. Never test an attack on a network, car, radio band or service that is not yours, and follow the safety note on this page.</li><li><strong>When you get stuck.</strong> Spend about an hour, then write down what you tried, what you expected and the exact error or plot, and ask. A precise question is much easier to answer than "it does not work".</li></ol>
+</details>
+<ol class="steps steps-detailed"><li><span class="sn">Step 1 · Week 1</span><strong class="st">Make the flow table</strong><ul class="do"><li>Download a day of the UNSW traces and the device list.</li><li>Turn the captures into one row per flow with a device label, and drop the MAC address column.</li></ul><p class="done"><span>You are done when</span> you have a flow table for at least ten devices.</p></li><li><span class="sn">Step 2 · Weeks 2 and 3</span><strong class="st">Run the starter</strong><ul class="do"><li>Run <code>planned-xai-iot.py --data</code> on the flow table.</li><li>Check that every identifier-like column is caught by the shortcut check; add names to the list if not.</li></ul><p class="done"><span>You are done when</span> you have accuracy and top features with and without identifiers.</p></li><li><span class="sn">Step 3 · Week 4</span><strong class="st">Look across time</strong><ul class="do"><li>Train on the first week, test on a later week.</li><li>Compare the top features per device between the two.</li></ul><p class="done"><span>You are done when</span> you can name the devices whose explanations changed.</p></li></ol>
+<h3>Tools and data</h3>
+<ul class="res"><li><a href="https://iotanalytics.unsw.edu.au/iottraces.html">UNSW IoT traffic traces</a><span>Packet captures from a smart home with a list of each device's address.</span></li><li><a href="https://scapy.readthedocs.io/en/latest/">Scapy</a><span>Python library to read, build and send packets.</span></li><li><a href="https://shap.readthedocs.io/en/latest/">SHAP</a><span>Explanations based on Shapley values.</span></li></ul>
+<p class="note">Finished the month? Email me your log, your figures and one paragraph on what you would do next. Writing it up? Follow the <a href="latex-overleaf.html">LaTeX and Overleaf guide</a> for templates, citations, figures and the checks to run before you submit.</p>
+</section>
+<section>
+<h2 id="skills-you-will-use-and-learn">Skills you will use and learn</h2>
+<ul class="chips" aria-label="Skills"><li>Python, scikit-learn</li><li>Packet captures and flows</li><li>SHAP</li><li>IoT networking</li></ul>
+</section>
+<section>
+<h2 id="papers-to-read-first">Papers to read first</h2>
+<ol class="pubs reading"><li><div class="pt">Classifying IoT devices in smart environments using network traffic characteristics</div><div class="pa">A. Sivanathan et al.</div><div class="pv">IEEE Transactions on Mobile Computing, 2019</div><div class="why">The UNSW traces this project uses, and the features they found useful.</div><div class="pl"><a href="https://www2.ee.unsw.edu.au/~hhabibi/pubs/jrnl/19TMC.pdf">Read</a></div></li><li><div class="pt">IoT Sentinel: automated device-type identification for security enforcement in IoT</div><div class="pa">M. Miettinen, S. Marchal, I. Hafeez, N. Asokan, A.-R. Sadeghi, S. Tarkoma</div><div class="pv">IEEE ICDCS, 2017</div><div class="why">Device identification from the first packets a device sends.</div><div class="pl"><a href="https://doi.org/10.1109/ICDCS.2017.283">Read</a></div></li><li><div class="pt">A unified approach to interpreting model predictions</div><div class="pa">S. M. Lundberg, S.-I. Lee</div><div class="pv">NeurIPS (NIPS), 2017</div><div class="why">SHAP: feature contributions grounded in Shapley values.</div><div class="pl"><a href="https://arxiv.org/abs/1705.07874">Read</a></div></li></ol></section><section class="join">
+<h2 id="interested">Interested?</h2>
+<p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
+</section>
+<section class="related" aria-labelledby="related-h"><h2 id="related-h">More in device identity and integrity</h2><div class="rgrid"><a class="rcard" href="iot-identity.html"><span class="kicker">Published work</span><span class="rt">IoT device identity and network incidents</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-benchmark.html"><span class="kicker">Open project</span><span class="rt">Leak-free benchmarks for IoT traffic classifiers</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-encrypted.html"><span class="kicker">Open project</span><span class="rt">Naming the app without reading the traffic</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-blockchain.html"><span class="kicker">Open project</span><span class="rt">Tamper-evident identity for IoT devices on a blockchain</span><span class="ra" aria-hidden="true">→</span></a></div></section>
+<section><nav class="pnav" aria-label="More projects"><a href="planned-xai-spam.html">← Which words make a message spam? Explaining a text filter</a><a href="planned-xai-quantum.html">Which gates matter? Explaining quantum classifiers →</a></nav></section>
+</div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap fgrid">
+    <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
+      <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
+    <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Live demos</a></li>
+      <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+    <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
+      <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
+      <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
+    <nav aria-label="Contact"><h2 class="fh">Contact</h2><ul>
+      <li><a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a></li><li>MIC D159, University of Central Missouri</li>
+      <li><a href="../research/latex-overleaf.html">LaTeX and Overleaf guide</a></li></ul></nav>
+  </div>
+  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script src="../site.js?v=1a9f6c42"></script>
+
+</body>
+</html>

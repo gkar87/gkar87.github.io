@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>New direction</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-soc">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-soc">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can a language model that reads the records around each alert put real incidents ahead of false alarms?</p></div><div><h2>Why it matters</h2><p>Analysts are buried in false positives, and a confident wrong answer can close a real incident.</p></div><div><h2>How we will test it</h2><p>Replay labeled alerts, rank them by rule severity, by a model alone and by a model with retrieved context, and check every claim the model makes against the records.</p></div></section>
 <figure class="live" data-demo="soc" aria-labelledby="live-soc">
@@ -77,6 +77,11 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">Does retrieving context for each alert make a language model rank alerts better than rule severity, within a fixed analyst budget?</p><dl><dt>Hypothesis</dt><dd>Adding asset records, recent tickets and related alerts lets the model separate real incidents from noisy rule hits better than severity labels alone.</dd><dt>How we would test it</dt><dd>Replay labeled alerts from public datasets and lab attacks, rank them with rules, a model without context and a model with retrieved context, and compare how many real incidents fall within a fixed analyst budget.</dd></dl></li><li class="reveal"><p class="q">How often does the model invent or misread context, and can a check against the source records catch it?</p><dl><dt>Hypothesis</dt><dd>Most errors come from context the model claims but the records do not contain; checking each claim against the retrieved records catches many of them.</dd><dt>How we would test it</dt><dd>Label every factual claim in the model's triage notes against the source records, then measure how many unsupported claims a second-pass checker flags.</dd></dl></li><li class="reveal"><p class="q">Can an attacker steer the triage model through the alert data itself, and how well does isolating untrusted fields defend against it?</p><dl><dt>Hypothesis</dt><dd>Text an attacker controls, such as a file name or a log message, can carry instructions into the model; isolating untrusted fields reduces this.</dd><dt>How we would test it</dt><dd>Plant instruction-like strings in log fields and measure how often alerts are wrongly closed, with and without input isolation.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>An alert-triage test set with labeled incidents and analyst-style context records.</li><li>A measured comparison of rule, model and retrieval-based triage at fixed analyst budgets.</li><li>A claim checker for triage notes, and tests of prompt injection through alert fields.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Labeled alerts</strong><ul class="do"><li>Twenty to fifty alerts from Boss of the SOC v3, labeled with ATT&amp;CK techniques.</li></ul><p class="done"><span>Done when</span> two people agree on every label.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Rank</strong><ul class="do"><li>Severity, context score and a language model with retrieved context, compared.</li></ul><p class="done"><span>Done when</span> one chart shows how many incidents each puts in the top five.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Check and attack</strong><ul class="do"><li>Every claim in the model's notes checked against the records, then planted instructions in log fields.</li></ul><p class="done"><span>Done when</span> you report how often the model is wrong and how often it is steered.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A paper draft and the labeled alert set.</li></ul><p class="done"><span>Done when</span> the evaluation runs on a new alert file with one command.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Alerts</b><span>Build a labeled alert set from public datasets and attacks staged in our lab.</span></li><li><b>Context</b><span>Add the records an analyst would check: assets, tickets, related alerts.</span></li><li><b>Rank</b><span>Compare rules, a model alone and a model with retrieved context.</span></li><li><b>Check</b><span>Verify every claim in the model's notes against the records.</span></li><li><b>Attack</b><span>Plant instruction-like text in log fields and measure the effect.</span></li></ol>
 <p class="note">The project uses lab and public data only; no real organization's alerts or logs.</p>
@@ -84,6 +89,19 @@
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Decide, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:1"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>A language model ranks alerts; the stress test is catching it when it gets facts wrong.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Analysts read the real incidents first, and the model's mistakes are caught before they matter.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Language models can state wrong facts with confidence.</li><li>Alert data is sensitive, so models may need to run locally.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>How high real incidents rank, how often the model's stated facts are wrong, and analyst time saved in a simulated queue.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Ranks alerts by rule severity and by a context score (bursts of alerts on the same host), and has a stub where your language-model ranker plugs in.</p>
+<p><strong>Real data:</strong> Boss of the SOC v3, with twenty or more alerts labeled by hand.</p>
+<p><a class="btn" href="code/planned-llmsoc.py" download>Download planned-llmsoc.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>Which context (host history, asset value, rule precision) moves real incidents up most?</li><li>What would a language model need to see to beat the context baseline?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">CORTEX: Collaborative LLM agents for high-stakes alert triage</div><div class="pa">Wei, Tay, Liu, Pan, Luo, Zhu, Jordan</div><div class="pv">arXiv preprint, 2025</div><div class="why">A recent language-model triage design to measure against.</div><div class="pl"><a href="https://arxiv.org/abs/2510.00311">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 4 steps. Do them in order: each one uses what the one before produced.</p>
@@ -109,7 +127,7 @@
 <p><a class="btn" href="../join.html">How joining my group works →</a></p>
 </section>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">More in side channels and applied AI</h2><div class="rgrid"><a class="rcard" href="side-channels.html"><span class="kicker">Published work</span><span class="rt">Acoustic side channels on phones</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="applied-ai.html"><span class="kicker">Published work</span><span class="rt">Explainable and applied AI</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="wireless-ffr.html"><span class="kicker">Published work</span><span class="rt">Sharing spectrum fairly: fractional frequency reuse</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-acoustic.html"><span class="kicker">Open project</span><span class="rt">Do earbuds, smart speakers and video calls leak what you type?</span><span class="ra" aria-hidden="true">→</span></a></div></section>
-<section><nav class="pnav" aria-label="More projects"><a href="planned-ev.html">← Securing the EV charging network</a><a href="../join.html#projects">All open projects →</a></nav></section>
+<section><nav class="pnav" aria-label="More projects"><a href="planned-ev.html">← Securing the EV charging network</a><a href="planned-xai-signs.html">What does a traffic-sign classifier look at? →</a></nav></section>
 </div>
 </div>
 </main>
@@ -131,7 +149,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/soc.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/soc.js?v=1a9f6c42"></script>
 </body>
 </html>

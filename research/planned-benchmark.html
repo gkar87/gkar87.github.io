@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-leak">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-leak">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>How much of the near-perfect accuracy reported for IoT traffic classifiers survives once shortcuts in the data are removed?</p></div><div><h2>Why it matters</h2><p>A model can score 99% because a field such as an IP address or a timestamp gives away the capture, not because it understands the device or the attack.</p></div><div><h2>How we will test it</h2><p>Train on each field alone to flag shortcuts, then rerun representative pipelines under random, time, network and device splits and report the gap for each.</p></div></section>
 <figure class="live" data-demo="leak" aria-labelledby="live-leak">
@@ -95,12 +95,30 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">Which packet and flow features act as shortcuts in popular IoT and intrusion datasets, and how can they be found automatically?</p><dl><dt>Hypothesis</dt><dd>Fields that describe the capture setup (addresses, ports, timestamps, TTL artifacts) explain much of the accuracy reported on some public datasets.</dd><dt>How we would test it</dt><dd>Train on each field alone; any field that predicts the label without carrying device behavior is flagged and audited.</dd></dl></li><li class="reveal"><p class="q">How much accuracy do published-style pipelines keep under time-based splits, unseen networks and unseen devices?</p><dl><dt>Hypothesis</dt><dd>Accuracy falls most for unseen networks, then unseen devices, and least for later traffic from the same network.</dd><dt>How we would test it</dt><dd>Re-run representative pipelines under random, time, network and device splits with the same tuning budget, and report the gap for each split.</dd></dl></li><li class="reveal"><p class="q">Which features stay useful after the audit, and can a model built on them run on a home or campus gateway?</p><dl><dt>Hypothesis</dt><dd>A small set of protocol-behavior features survives the audit and fits on a home or campus gateway.</dd><dt>How we would test it</dt><dd>Select features on audited data only, then measure accuracy, latency and memory on router-class hardware.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>An audit tool that flags shortcut fields in traffic datasets.</li><li>Re-measured accuracy for representative pipelines under honest splits.</li><li>A checklist for building leak-free IoT traffic benchmarks.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Reproduce</strong><ul class="do"><li>One published-style pipeline reproduced on CICIoT2023 with a random split.</li></ul><p class="done"><span>Done when</span> your accuracy is within a few points of what the paper reports.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Audit</strong><ul class="do"><li>The shortcut audit run on two datasets, with every flagged field explained.</li></ul><p class="done"><span>Done when</span> each flagged field has a one-line reason it leaks (an address, a time, a tool artifact).</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Honest splits</strong><ul class="do"><li>Accuracy under time, network and device splits for three pipelines.</li></ul><p class="done"><span>Done when</span> one table shows the drop from random to honest splits for each pipeline.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A paper draft, the audit tool and a short checklist for dataset builders.</li></ul><p class="done"><span>Done when</span> someone else can run the audit on a new dataset from the README alone.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Reproduce</b><span>Re-run our fingerprinting and feature-selection pipelines on public datasets.</span></li><li><b>Audit</b><span>Search for shortcut features with ablation and simple one-feature models.</span></li><li><b>Re-split</b><span>Evaluate with time-based, network-based and device-based splits.</span></li><li><b>Rebuild</b><span>Select features again under the strict protocol and size a gateway model.</span></li><li><b>Release</b><span>Publish the protocol, code and cleaned splits for others to use.</span></li></ol>
 </div></details></section>
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Fingerprint, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li style="--i:1"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:1"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>This project stress-tests the fingerprints themselves: what is the model really learning?</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Others get a benchmark they can trust, and the field gets a clear account of how much reported accuracy came from shortcuts.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Removing every shortcut may also remove real signal and make the task look harder than it is.</li><li>Some public datasets lack the metadata needed to split cleanly by time or by device.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>The accuracy of standard models before and after leak removal, on the same data, with the splits published.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Trains a classifier with a random split and with a split by capture, and flags features that predict the capture better than the attack: the usual shortcut suspects.</p>
+<p><strong>Real data:</strong> CICIoT2023 or TON_IoT flows, with a column that says which capture each flow came from.</p>
+<p><a class="btn" href="code/planned-benchmark.py" download>Download planned-benchmark.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>Which columns of your dataset identify the capture session rather than behavior?</li><li>How large is the gap between random-split and group-split accuracy on it?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">Errors in the CICIDS2017 dataset and the significant differences in detection performances it makes</div><div class="pa">M. Lanvin, P.-F. Gimenez, Y. Han, F. Majorczyk, L. Mé, É. Totel</div><div class="pv">CRiSIS 2022 (LNCS, 2023)</div><div class="why">Shows how dataset errors alone change reported accuracy.</div><div class="pl"><a href="https://doi.org/10.1007/978-3-031-31108-6_2">Read</a></div></li><li><div class="pt">The sweet danger of sugar: debunking representation learning for encrypted traffic classification</div><div class="pa">Zhao, Dettori, Boffa, Vassio, Mellia</div><div class="pv">ACM SIGCOMM, 2025</div><div class="why">Strong reported results that fall apart under honest splits.</div><div class="pl"><a href="https://doi.org/10.1145/3718958.3750498">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -148,7 +166,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/leak.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/leak.js?v=1a9f6c42"></script>
 </body>
 </html>

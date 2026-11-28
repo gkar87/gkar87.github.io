@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-vpriv">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-vpriv">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can connected cars share position data for traffic services without revealing where their drivers live and work?</p></div><div><h2>Why it matters</h2><p>A few points in space and time are enough to single out most people, and every morning trace starts at the same house.</p></div><div><h2>How we will test it</h2><p>Re-identify pseudonymous traces in public mobility datasets, then apply noise, cloaking and trip-end hiding and plot re-identification against traffic-estimate error.</p></div></section>
 <figure class="live" data-demo="vpriv" aria-labelledby="live-vpriv">
@@ -77,6 +77,11 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">How identifying are the traces that connected cars share, and how many points does an attacker need to link one to a home or workplace?</p><dl><dt>Hypothesis</dt><dd>A few points near the start and end of a trip are enough to link most traces to a home or workplace, even when names are removed.</dd><dt>How we would test it</dt><dd>Re-identify pseudonymous traces in public mobility datasets with simple home-and-work linking attacks, and report how the success rate grows with the number of points.</dd></dl></li><li class="reveal"><p class="q">Which protections keep traffic estimates useful while blocking re-identification: noise, cloaking, hiding trip ends or changing pseudonyms?</p><dl><dt>Hypothesis</dt><dd>Hiding trip ends and adding calibrated noise lowers re-identification sharply while road-level traffic estimates degrade only slowly.</dd><dt>How we would test it</dt><dd>Apply noise, cloaking, trip-end suppression and pseudonym changes at several strengths, and plot re-identification against the error of the traffic estimates built from the same data.</dd></dl></li><li class="reveal"><p class="q">Can the protection run on the car or at the roadside edge, so no central collector ever holds raw traces?</p><dl><dt>Hypothesis</dt><dd>Privacy filtering at the vehicle or roadside unit costs little compute and removes the need to trust a central collector with raw traces.</dd><dt>How we would test it</dt><dd>Implement the filters on embedded boards and measure delay and memory at realistic message rates.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A re-identification test for shared vehicle traces.</li><li>A privacy-versus-utility map for common protections on traffic estimation tasks.</li><li>Edge implementations of the protections with run-time profiles.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Attack</strong><ul class="do"><li>Home-location guesses for GeoLife users, and how many points they need.</li></ul><p class="done"><span>Done when</span> you report the share of users found within a few hundred meters.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Protect</strong><ul class="do"><li>Noise, cloaking and trip-end hiding, each at several strengths.</li></ul><p class="done"><span>Done when</span> one chart shows attack success against protection strength.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Utility</strong><ul class="do"><li>Traffic counts from protected data compared with the truth.</li></ul><p class="done"><span>Done when</span> you can name the setting that keeps counts useful and stops the attack.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A paper draft and an edge-side version of the best protection.</li></ul><p class="done"><span>Done when</span> the protection runs on a small board on a stream of points.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Data</b><span>Start from public vehicle and mobility trace datasets.</span></li><li><b>Attack</b><span>Link pseudonymous traces to homes and workplaces with simple, realistic attacks.</span></li><li><b>Protect</b><span>Apply each protection at several strengths.</span></li><li><b>Measure utility</b><span>Rebuild traffic estimates from the protected data and measure their error.</span></li><li><b>Edge</b><span>Run the best protections on embedded boards at realistic message rates.</span></li></ol>
 <p class="note">The project uses public datasets and simulated traces only, never data that could identify a real person.</p>
@@ -84,6 +89,19 @@
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Sense, Stress-test"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li style="--i:1"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:1"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Shared positions are the signal; the stress test is how much they reveal.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Shared car data stays useful for traffic and safety while protecting where drivers go.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Every privacy protection costs some usefulness, and the right balance depends on the use.</li><li>Re-identification attacks keep improving.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Re-identification risk and usefulness for traffic tasks, for each protection setting.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Guesses each person's home from their night-time points, then tests how much noise or grid cloaking it takes to stop the guess, and how much that blurs traffic counts.</p>
+<p><strong>Real data:</strong> GeoLife GPS trajectories.</p>
+<p><a class="btn" href="code/planned-vprivacy.py" download>Download planned-vprivacy.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>How many nights of data does the home guess need?</li><li>At what noise level does the traffic statistic become useless?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">Investigating vulnerabilities of GPS trip data to trajectory-user linking attacks</div><div class="pa">Ströbl, Kapp</div><div class="pv">arXiv preprint, 2025</div><div class="why">How trips are linked back to people today.</div><div class="pl"><a href="https://arxiv.org/abs/2502.08217">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -131,7 +149,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/vpriv.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/vpriv.js?v=1a9f6c42"></script>
 </body>
 </html>

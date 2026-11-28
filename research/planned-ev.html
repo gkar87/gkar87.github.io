@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>New direction</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-evc">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-evc">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Could an attacker who controls many EV chargers stress the local power grid, and can the attack be caught early?</p></div><div><h2>Why it matters</h2><p>One compromised management server can reach thousands of chargers, and switching them together changes a feeder&#x27;s load in seconds.</p></div><div><h2>How we will test it</h2><p>Simulate charging on standard distribution test feeders as the share of compromised chargers grows, then test detectors on graded attacks for detection delay and false alarms.</p></div></section>
 <figure class="live" data-demo="evc" aria-labelledby="live-evc">
@@ -77,6 +77,11 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">How much can a coordinated attack on many chargers move the load on a local grid, and which attack patterns matter most?</p><dl><dt>Hypothesis</dt><dd>Switching a modest share of chargers at once produces load swings large enough to matter for a local feeder, and the timing of the switching matters more than its size.</dd><dt>How we would test it</dt><dd>Simulate charging stations on standard distribution test feeders with realistic charging sessions, and measure voltage and load violations as the share of compromised chargers grows.</dd></dl></li><li class="reveal"><p class="q">Can anomaly detection on charging sessions and load data catch such attacks early, with few false alarms?</p><dl><dt>Hypothesis</dt><dd>Coordinated switching leaves sharp, synchronized steps that normal charging does not; a detector on per-station session data catches them sooner than one on total load alone.</dd><dt>How we would test it</dt><dd>Train detectors on simulated normal days and test them on graded attacks, reporting detection delay and false alarms per day.</dd></dl></li><li class="reveal"><p class="q">Where are the weak points in the protocol stack between charger, operator and vehicle, and which hardening steps matter most?</p><dl><dt>Hypothesis</dt><dd>The management link between charger and operator is the easiest place to start a coordinated attack, because one compromised server reaches many chargers.</dd><dt>How we would test it</dt><dd>Model the charger management protocol in a lab test bed with open-source charger and server software, and run a structured threat analysis with attack trees.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A simulation test bed that couples charging stations with a distribution feeder model.</li><li>Detectors for coordinated charging attacks, with detection delay and false alarms.</li><li>A threat analysis of the charger management link with concrete hardening steps.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Load model</strong><ul class="do"><li>Daily load from ACN-Data sessions on a simple feeder model.</li></ul><p class="done"><span>Done when</span> the normal day stays within voltage limits.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Attack</strong><ul class="do"><li>Coordinated switching attacks of different sizes and timing on a pandapower test feeder.</li></ul><p class="done"><span>Done when</span> you can say how many chargers it takes to break a limit.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Detect</strong><ul class="do"><li>An anomaly detector on session and load data, with time to detect and false alarms.</li></ul><p class="done"><span>Done when</span> the detector flags each attack before the limit breaks, or you show why it cannot.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A paper draft with protocol hardening steps.</li></ul><p class="done"><span>Done when</span> each hardening step is tied to an attack you ran.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Model the grid</b><span>Attach simulated charging stations to standard distribution test feeders.</span></li><li><b>Model charging</b><span>Generate realistic sessions from public charging datasets.</span></li><li><b>Attack</b><span>Simulate coordinated switching and data-manipulation attacks of growing scale.</span></li><li><b>Detect</b><span>Train detectors on station and feeder data and measure delay and false alarms.</span></li><li><b>Harden</b><span>Build a lab test bed with open-source charger and server software and analyze the management link.</span></li></ol>
 <p class="note">All attacks run in simulation or in an isolated lab test bed, never on real chargers or grids.</p>
@@ -84,6 +89,19 @@
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Sense, Decide, Stress-test"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:1"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:2"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:2"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Charger behavior is the signal; the danger is many chargers acting together.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>An early warning when many chargers act together in a way that could stress the grid.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Real charger data is hard to obtain, so the work relies on simulation and public data.</li><li>Legitimate demand spikes can look like attacks.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Time to detect and false alarms in grid simulations with coordinated and normal charging.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Builds a charging load profile from sessions, switches many chargers on at once, and checks the voltage along a simple feeder.</p>
+<p><strong>Real data:</strong> ACN-Data charging sessions.</p>
+<p><a class="btn" href="code/planned-ev.py" download>Download planned-ev.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>What share of chargers must be switched together to push the feeder end below 0.95 pu?</li><li>Which OCPP messages could start or stop many sessions at once?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">OCPP in the spotlight: threats and countermeasures for electric vehicle charging infrastructures 4.0</div><div class="pa">C. Alcaraz, J. Cumplido, A. Triviño</div><div class="pv">International Journal of Information Security, 2023</div><div class="why">Threats to the charger protocol, one by one.</div><div class="pl"><a href="https://doi.org/10.1007/s10207-023-00698-8">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 4 steps. Do them in order: each one uses what the one before produced.</p>
@@ -131,7 +149,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/evc.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/evc.js?v=1a9f6c42"></script>
 </body>
 </html>

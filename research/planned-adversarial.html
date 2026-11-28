@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-adv">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-adv">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can an attacker fool a network intrusion detector when the traffic must stay valid and the attack must still work?</p></div><div><h2>Why it matters</h2><p>Attacks that change features freely can overstate the risk, and defenses tested only against them give false comfort.</p></div><div><h2>How we will test it</h2><p>Attack the same detectors once in feature space and once under realistic constraints, compare evasion rates, then test defenses against adaptive attacks they have not seen.</p></div></section>
 <figure class="live" data-demo="adv" aria-labelledby="live-adv">
@@ -77,6 +77,11 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">How much of the reported weakness of network intrusion detectors survives when attacks must keep the traffic valid and the attack working?</p><dl><dt>Hypothesis</dt><dd>Many feature-space attacks that look successful break the traffic they describe; once packets must stay valid and the attack must still work, far fewer evasions remain.</dd><dt>How we would test it</dt><dd>Attack the same detectors twice, once in feature space and once with constraints that keep the traffic valid and the attack functional, and compare evasion rates.</dd></dl></li><li class="reveal"><p class="q">Which defenses survive realistic attackers who adapt to them, and what do they cost in false alarms?</p><dl><dt>Hypothesis</dt><dd>Training on realistic adversarial traffic hardens a detector against the attacks it saw at a modest cost in false alarms; adaptive attackers will still find gaps.</dd><dt>How we would test it</dt><dd>Train detectors with and without adversarial examples, then attack them with adaptive attacks they did not see, reporting evasion and false-alarm rates together.</dd></dl></li><li class="reveal"><p class="q">Do compact and hybrid quantum-classical detectors resist evasion better than classical models of the same size?</p><dl><dt>Hypothesis</dt><dd>Our hybrid quantum work measured a robustness advantage against adversarial perturbation; part of it may come from model size and input encoding rather than the quantum layer.</dd><dt>How we would test it</dt><dd>Compare hybrid models against classical models with matched parameter counts and encodings under the same realistic attacks.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A library of realistic, constraint-respecting evasion attacks on network traffic.</li><li>Re-measured robustness of common detectors when attacks must keep traffic valid.</li><li>Evidence on which defenses hold against adaptive attackers, and at what false-alarm cost.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Detectors</strong><ul class="do"><li>Two detectors on CIC-IDS2017, and the list of features an attacker can really change.</li></ul><p class="done"><span>Done when</span> each feature is marked controllable or not, with a reason.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Constrained attack</strong><ul class="do"><li>Evasion under those limits, compared with unconstrained attacks.</li></ul><p class="done"><span>Done when</span> one table shows how much of the reported weakness survives.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Defenses</strong><ul class="do"><li>Two defenses, against attackers who know about them.</li></ul><p class="done"><span>Done when</span> a table shows evasion and false alarms before and after.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A paper draft and the attacked traffic, replayed through a real detector.</li></ul><p class="done"><span>Done when</span> the replay confirms or contradicts the offline numbers.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Detectors</b><span>Train representative detectors on public intrusion datasets, including our hybrid models.</span></li><li><b>Constraints</b><span>Write down what an attacker can change in each feature without breaking the traffic or the attack.</span></li><li><b>Attack</b><span>Run feature-space and constrained attacks side by side.</span></li><li><b>Defend</b><span>Retrain with adversarial examples and test against adaptive attacks.</span></li><li><b>Replay</b><span>Turn the strongest attacks into real packets in a lab network and confirm they still work.</span></li></ol>
 <p class="note">All attack traffic stays inside an isolated lab network.</p>
@@ -84,6 +89,19 @@
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Decide, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:1"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>The detector is attacked by someone who has to keep the traffic valid.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Intrusion detectors get an honest robustness number under realistic attacker rules.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>The rules that keep traffic valid are hard to encode completely.</li><li>Training for robustness can lower accuracy on normal traffic.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Evasion success under constrained attacks, before and after defenses, and what each defense costs in accuracy.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Trains a detector, then nudges only the features an attacker controls, within limits that keep the traffic valid, and reports how many attacks slip through.</p>
+<p><strong>Real data:</strong> CIC-IDS2017 flows.</p>
+<p><a class="btn" href="code/planned-adversarial.py" download>Download planned-adversarial.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>Which columns of your dataset can an attacker change without breaking the attack?</li><li>How much lower is evasion when only those columns may move?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">Review on the feasibility of adversarial evasion attacks and defenses for network intrusion detection systems</div><div class="pa">Debicha, Cochez, Kenaza, Debatty, Dricot, Mees</div><div class="pv">arXiv preprint, 2023</div><div class="why">Which published evasion attacks would work on real traffic.</div><div class="pl"><a href="https://arxiv.org/abs/2303.07003">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -131,7 +149,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/adv.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/adv.js?v=1a9f6c42"></script>
 </body>
 </html>

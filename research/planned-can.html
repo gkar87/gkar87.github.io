@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-can">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-can">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can a detector notice when a message on a car&#x27;s internal bus does not belong there?</p></div><div><h2>Why it matters</h2><p>Dozens of control units share one bus with no sender authentication, and an attacker who reaches it can control brakes, engine and locks.</p></div><div><h2>How we will test it</h2><p>Benchmark timing, content and learning detectors on public in-vehicle datasets, test them on another car or software version, and profile them on gateway-class hardware.</p></div></section>
 <figure class="live" data-demo="can" aria-labelledby="live-can">
@@ -88,12 +88,30 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">How well do timing-based, content-based and learning-based detectors catch injection, flooding and impersonation attacks on public in-vehicle datasets?</p><dl><dt>Hypothesis</dt><dd>Timing detectors catch flooding and most injections cheaply; impersonation that keeps the rhythm needs content or sender features.</dd><dt>How we would test it</dt><dd>Benchmark the three families on public in-vehicle datasets with one common split and per-attack metrics.</dd></dl></li><li class="reveal"><p class="q">Do detectors trained on one car still work on another model, or after a software update changes the message rhythm?</p><dl><dt>Hypothesis</dt><dd>Learned detectors transfer poorly across vehicles; timing baselines recover after recalibrating on a short drive.</dd><dt>How we would test it</dt><dd>Train on one vehicle or software version, test on another, and measure how much clean driving each detector needs to recover.</dd></dl></li><li class="reveal"><p class="q">Can a detector small enough for an in-vehicle gateway also say which control unit sent the bad message?</p><dl><dt>Hypothesis</dt><dd>Timing and electrical traits together can point to the sending control unit for many attacks.</dd><dt>How we would test it</dt><dd>Add sender attribution and test it on data with known sources, then profile it on gateway-class hardware.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A common benchmark of in-vehicle intrusion detectors across attack types.</li><li>Measurements of how detectors transfer across vehicles and software updates.</li><li>A gateway-sized detector that also points to the sending control unit.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Timing baseline</strong><ul class="do"><li>The timing detector run on HCRL Car-Hacking, with results per attack type.</li></ul><p class="done"><span>Done when</span> one table covers flooding, fuzzing and spoofing.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Harder data</strong><ul class="do"><li>The same detector and one learned model on ROAD, where attacks are stealthier.</li></ul><p class="done"><span>Done when</span> you can explain each attack the timing detector misses.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Cross-car</strong><ul class="do"><li>Train on one vehicle or capture, test on another, and a gateway-sized model.</li></ul><p class="done"><span>Done when</span> a table shows how much accuracy survives the move, with memory and time per frame.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A paper draft and a replay demo on a virtual CAN bus.</li></ul><p class="done"><span>Done when</span> the demo replays an attack live and the detector flags it.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Datasets</b><span>Start from public in-vehicle attack datasets, then log our own drives with an OBD-II interface.</span></li><li><b>Baselines</b><span>Reimplement entropy, clock-skew and neural detectors from the reading list.</span></li><li><b>Cross-car tests</b><span>Train on one vehicle or time period, test on another.</span></li><li><b>Lightweight model</b><span>Shrink the best detector for a low-cost embedded board.</span></li><li><b>Report</b><span>Detection rate, false alarms per hour of driving and attribution accuracy.</span></li></ol>
 </div></details></section>
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Sense, Fingerprint, Decide, Deploy"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:2"><small>03</small><b>Decide</b><span>with a small model</span></li><li class="on" style="--i:3"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li style="--i:4"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Message timing on the bus is the signal, and the detector must fit the car's gateway.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>A detector small enough for a car's gateway catches injected messages quickly.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Public bus datasets cover few cars and simple attacks, and a careful attacker can copy normal timing.</li><li>A false alarm in a car is costly, so thresholds have to be conservative.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Detection and false-alarm rates across attack types, and latency on embedded hardware.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Learns the normal period of every CAN identifier and flags frames that arrive much too early, then reports detection and false alarms per attack type.</p>
+<p><strong>Real data:</strong> HCRL Car-Hacking or ROAD captures, converted to time, identifier and label.</p>
+<p><a class="btn" href="code/planned-can.py" download>Download planned-can.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>Which attack types does timing alone catch, and which (masquerade) does it miss?</li><li>How stable is each ID&#x27;s period across drives and after an ignition cycle?</li><li>Why are some normal frames right after an injection flagged too, and how would you avoid it?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">A comprehensive guide to CAN IDS data and introduction of the ROAD dataset</div><div class="pa">Verma et al.</div><div class="pv">PLOS ONE, 2024</div><div class="why">Why older CAN datasets mislead, and a more realistic one.</div><div class="pl"><a href="https://doi.org/10.1371/journal.pone.0296879">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 4 steps. Do them in order: each one uses what the one before produced.</p>
@@ -141,7 +159,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/can.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/can.js?v=1a9f6c42"></script>
 </body>
 </html>

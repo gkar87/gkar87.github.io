@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-flows">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-flows">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>How much do packet sizes and timing reveal about the app behind encrypted traffic, and how can users be protected?</p></div><div><h2>Why it matters</h2><p>Operators need to manage networks without breaking encryption, and the same metadata is a privacy risk for users.</p></div><div><h2>How we will test it</h2><p>Evolve small feature sets on labeled encrypted captures, compare classical models with fine-tuned language models, and measure what padding and timing defenses cost.</p></div></section>
 <figure class="live" data-demo="flows" aria-labelledby="live-flows">
@@ -77,6 +77,11 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">Which flow metadata (packet sizes, timing, direction, handshake fields) identifies an app or service from encrypted traffic, and how few features are needed?</p><dl><dt>Hypothesis</dt><dd>A small, evolved subset of size and timing features identifies most apps, as feature selection did for device fingerprints.</dd><dt>How we would test it</dt><dd>Run evolutionary feature selection on labeled encrypted captures and compare accuracy and feature count with using every feature.</dd></dl></li><li class="reveal"><p class="q">Can explanations and language models fine-tuned on traffic make these classifiers more accurate on unseen apps, or easier to audit, and at what cost?</p><dl><dt>Hypothesis</dt><dd>Explanations show which flow traits drive each decision, and fine-tuned language models help most on apps not seen in training.</dd><dt>How we would test it</dt><dd>Compare classical, sequence and fine-tuned language models on the same splits, auditing each one's top features with explanations.</dd></dl></li><li class="reveal"><p class="q">Which defenses (padding, timing changes, traffic shaping) protect users against these classifiers, and what do they cost in bandwidth and delay?</p><dl><dt>Hypothesis</dt><dd>Padding alone leaves timing leaks; combined defenses cut accuracy sharply but cost bandwidth and delay.</dd><dt>How we would test it</dt><dd>Apply each defense to captured traffic, retrain the classifier on defended traffic, and report accuracy against overhead.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A traffic classifier that never decrypts payloads, built on evolved features.</li><li>An explanation-based audit of what such classifiers rely on.</li><li>A measured privacy-versus-overhead trade-off for padding and shaping defenses.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Baseline</strong><ul class="do"><li>An app classifier on ISCX VPN-nonVPN with an honest split by capture.</li></ul><p class="done"><span>Done when</span> you report accuracy for random and capture splits.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Fewest features</strong><ul class="do"><li>The smallest feature set that keeps accuracy, with explanations of what it uses.</li></ul><p class="done"><span>Done when</span> you can name the five features doing most of the work.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Defenses</strong><ul class="do"><li>Padding and timing defenses, with accuracy left against bytes and delay added.</li></ul><p class="done"><span>Done when</span> one chart plots privacy against overhead for each defense.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A paper draft and the feature pipeline.</li></ul><p class="done"><span>Done when</span> the pipeline runs on a new capture with one command.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Capture</b><span>Record labeled encrypted traffic from phones, laptops and IoT devices in a lab network we control.</span></li><li><b>Extract</b><span>Turn each flow into sizes, timing, direction and handshake fields; never read payloads.</span></li><li><b>Evolve</b><span>Select compact feature sets with a genetic algorithm, as in our incident-identification work.</span></li><li><b>Model and explain</b><span>Compare classical models, sequence models and fine-tuned language models, and audit each with explanations.</span></li><li><b>Defend</b><span>Apply padding and shaping, retrain the classifier, and measure accuracy against overhead.</span></li></ol>
 <p class="note">Only traffic from our own lab devices or from public datasets is used. The project never decrypts other people's traffic.</p>
@@ -84,6 +89,19 @@
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Sense, Fingerprint, Decide, Stress-test"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:2"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:3"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:3"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Sizes, timing and direction of encrypted packets are the signal.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Networks can be managed and secured from metadata alone, and users can be protected from the same leak.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Padding and newer protocols may hide most of the signal.</li><li>The same methods could be used for surveillance, so defenses are part of the project.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Identification accuracy from encrypted flows, with and without padding defenses, and the bandwidth each defense costs.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Turns each encrypted flow into size, timing and direction features, names the app, and tests a padding defense to see how much it hides and what it costs in bytes.</p>
+<p><strong>Real data:</strong> ISCX VPN-nonVPN, one row per packet with a flow id and label.</p>
+<p><a class="btn" href="code/planned-encrypted.py" download>Download planned-encrypted.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>Which feature group (sizes, timing, direction) carries most of the accuracy?</li><li>Which bucket size halves accuracy, and at what byte overhead?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">The sweet danger of sugar: debunking representation learning for encrypted traffic classification</div><div class="pa">Zhao, Dettori, Boffa, Vassio, Mellia</div><div class="pv">ACM SIGCOMM, 2025</div><div class="why">Strong reported results that fall apart under honest splits.</div><div class="pl"><a href="https://doi.org/10.1145/3718958.3750498">Read</a></div></li><li><div class="pt">I still see you: why existing IoT traffic reshaping fails</div><div class="pa">Wang, Yu, Li, Chen</div><div class="pv">EWSN, 2024</div><div class="why">Why padding and shaping defenses leak more than expected.</div><div class="pl"><a href="https://arxiv.org/abs/2406.10358">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -131,7 +149,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/flows.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/flows.js?v=1a9f6c42"></script>
 </body>
 </html>

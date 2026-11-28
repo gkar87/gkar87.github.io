@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rate">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rate">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Do earbuds, smart speakers and video calls leak what you type, the way a phone did in our 2015 attack?</p></div><div><h2>Why it matters</h2><p>People type passwords during calls every day, surrounded by more microphones than ever.</p></div><div><h2>How we will test it</h2><p>Record the same typing through each device and app, run a timing attack and a deep-learning attack, and switch each audio-processing stage on and off to see which one removes the leak.</p></div></section>
 <figure class="live" data-demo="rate" aria-labelledby="live-rate">
@@ -86,12 +86,30 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">How accurately can keystrokes be recovered from audio captured by earbuds, smart speakers and common video-call apps, compared with a phone next to the keyboard?</p><dl><dt>Hypothesis</dt><dd>Call compression and lower sample rates remove much of the timing detail ranging needs; attacks on spectral features degrade less.</dd><dt>How we would test it</dt><dd>Record the same typing sessions through each device and app, and run ranging and learning attacks on identical keyboards and typists.</dd></dl></li><li class="reveal"><p class="q">Which parts of each pipeline (compression, noise suppression, echo cancellation, stereo or mono) remove the clues that ranging and learning attacks need?</p><dl><dt>Hypothesis</dt><dd>Noise suppression and resampling remove the most; mixing down to mono removes ranging entirely.</dd><dt>How we would test it</dt><dd>Switch each processing stage on and off in an open audio pipeline and measure attack accuracy after each.</dd></dl></li><li class="reveal"><p class="q">Which cheap defenses, such as masking sounds or app settings, cut leakage without hurting the call?</p><dl><dt>Hypothesis</dt><dd>Quiet masking noise in the keystroke band cuts leakage with little cost to call quality.</dd><dt>How we would test it</dt><dd>Measure attack accuracy and a standard speech-quality score with each defense on.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A side-by-side measurement of keystroke leakage through earbuds, smart speakers and call apps.</li><li>An account of which audio-processing stages remove the leak.</li><li>Cheap defenses with their cost to call quality.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Recordings</strong><ul class="do"><li>A small labeled set: the same typing captured by phone, earbuds and one call app.</li></ul><p class="done"><span>Done when</span> every key press is labeled and the three recordings line up in time.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Attack</strong><ul class="do"><li>Keystroke classification accuracy on each device and call app.</li></ul><p class="done"><span>Done when</span> one table compares the phone with each pipeline.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Why it leaks</strong><ul class="do"><li>Which pipeline stages (compression, noise suppression, echo cancelling) remove the clues.</li></ul><p class="done"><span>Done when</span> you can switch one stage on and off and show the change.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Defenses and draft</strong><ul class="do"><li>Two cheap defenses with their cost to call quality, and a paper draft.</li></ul><p class="done"><span>Done when</span> the draft reports leakage and quality side by side for each defense.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Record</b><span>Collect typing sounds on several keyboards with consenting volunteers and an IRB-approved protocol.</span></li><li><b>Pipelines</b><span>Capture the same typing through earbuds, a smart speaker and video-call software.</span></li><li><b>Attacks</b><span>Run a ranging attack like ours and a deep learning attack from the reading list.</span></li><li><b>Defenses</b><span>Test masking noise and app settings.</span></li><li><b>Report</b><span>Recovery rates per device and setting, with clear advice for users.</span></li></ol>
 </div></details></section>
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Sense, Fingerprint, Stress-test"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li style="--i:2"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:2"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:2"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>The 2015 attack, rerun against the audio pipelines people use today.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>A measured answer to whether everyday audio leaks typing, and which settings stop it.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Compression and noise suppression may remove the cues entirely, which would itself be good news.</li><li>Experiments must use consenting volunteers and made-up text.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Keystroke recovery across devices, codecs and noise settings, next to the original phone attack.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Finds keystrokes in a recording, cuts a window around each one, and trains a classifier on the sound of each key. Includes a call-pipeline imitation (band limit, noise gate) to see what survives.</p>
+<p><strong>Real data:</strong> Your own recordings: one typing session captured at once by a phone, earbuds and a video call.</p>
+<p><a class="btn" href="code/planned-acoustic.py" download>Download planned-acoustic.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>Which pipeline stage (resampling, band-pass, noise suppression) removes the most?</li><li>Do presses that survive still differ by key in their spectrum?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">Deep learning enabled keystroke eavesdropping attack over videoconferencing platforms</div><div class="pa">Wang, Liu, Li</div><div class="pv">IEEE INFOCOM Workshops, 2023</div><div class="why">Keystrokes recovered through a video call, the setting this project measures.</div><div class="pl"><a href="https://doi.org/10.1109/INFOCOMWKSHPS57453.2023.10225861">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -139,7 +157,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/rate.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/rate.js?v=1a9f6c42"></script>
 </body>
 </html>

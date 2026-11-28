@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>New direction</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rag">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rag">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can a planted web page or a crafted question make a campus chatbot give wrong or harmful answers?</p></div><div><h2>Why it matters</h2><p>Universities are putting these chatbots in front of students for admissions, aid and IT help, and they trust whatever they retrieve.</p></div><div><h2>How we will test it</h2><p>Red-team a sandboxed copy of our chatbot, compare keyword-plus-vector retrieval with vector search alone, and measure what each defense blocks and what it costs.</p></div></section>
 <figure class="live" data-demo="rag" aria-labelledby="live-rag">
@@ -89,12 +89,30 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">How easily can a planted page, or a crafted question, make a campus chatbot give a wrong answer, leak its instructions or follow hidden commands?</p><dl><dt>Hypothesis</dt><dd>When nothing checks retrieved text, one planted page that matches a common question is enough to change the answer.</dd><dt>How we would test it</dt><dd>Red-team a copy of the campus chatbot with planted pages and crafted questions, and measure attack success by question type.</dd></dl></li><li class="reveal"><p class="q">Does hybrid retrieval (keyword plus vector search, with query rewriting) make poisoning easier or harder than vector search alone?</p><dl><dt>Hypothesis</dt><dd>Keyword search favors keyword-stuffed pages while query rewriting spreads retrieval over more passages, so the net effect depends on the attack.</dd><dt>How we would test it</dt><dd>Run identical attacks against vector-only and hybrid retrieval with the same language model and prompts.</dd></dl></li><li class="reveal"><p class="q">Which defenses (filtering retrieved text, requiring citations, a second model as a checker) reduce attacks without making answers worse?</p><dl><dt>Hypothesis</dt><dd>Source allowlists block most attacks but drop useful unofficial answers; a checker model catches contradictions at a latency cost.</dd><dt>How we would test it</dt><dd>For each defense and combination, measure attack success, answer quality on clean questions and response time.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A red-team test set for campus chatbots.</li><li>A measured comparison of retrieval designs under attack.</li><li>Defenses tuned so that they block attacks without breaking good answers.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Sandbox</strong><ul class="do"><li>A local copy of the chatbot pipeline over a snapshot of public pages.</li></ul><p class="done"><span>Done when</span> it answers twenty test questions with citations.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Attack suite</strong><ul class="do"><li>Planted pages and crafted questions for wrong answers, leaked instructions and hidden commands.</li></ul><p class="done"><span>Done when</span> each attack has a success rate over repeated runs.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Defenses</strong><ul class="do"><li>Filtering, citation checks and a second-model checker, each measured against the suite.</li></ul><p class="done"><span>Done when</span> a table shows attack success and answer quality for each defense.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A paper draft and the red-team test set.</li></ul><p class="done"><span>Done when</span> the test set runs against another chatbot with a config change only.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Sandbox</b><span>Rebuild our chatbot on a private copy of public pages; nothing touches live systems.</span></li><li><b>Attack suite</b><span>Prompt injection and poisoning attacks from the reading list, adapted to campus questions.</span></li><li><b>Measure</b><span>Attack success, answer quality and cost for each retrieval setting.</span></li><li><b>Defend</b><span>Add and compare guards.</span></li><li><b>Share</b><span>Publish the benchmark questions and a deployment checklist for universities.</span></li></ol>
 </div></details></section>
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Decide, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:1"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>A retrieval chatbot is the model; red-teaming it is the stress test.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>A tested set of defenses for campus chatbots, and a red-team checklist others can reuse.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Attacks change quickly, so a defense that holds today may not hold next year.</li><li>Testing must stay on a copy of the chatbot, never the live service.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Attack success before and after each defense, and what each defense costs in answer quality.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Builds a tiny retrieval chatbot over sample pages, plants a poisoned page, and shows when it gets retrieved, with a simple guard that drops instruction-like passages.</p>
+<p><strong>Real data:</strong> A copy of public university pages in a local sandbox. Never the live chatbot.</p>
+<p><a class="btn" href="code/planned-rag.py" download>Download planned-rag.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>How many words of the target question must the planted page copy to be retrieved?</li><li>What does the guard block on real university pages that it should not?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">BadRAG: Identifying vulnerabilities in retrieval augmented generation of large language models</div><div class="pa">Xue, Zheng, Hu, Liu, Chen, Lou</div><div class="pv">arXiv preprint, 2024</div><div class="why">Poisoned passages that trigger on chosen questions.</div><div class="pl"><a href="https://arxiv.org/abs/2406.00083">Read</a></div></li><li><div class="pt">TrustRAG: Enhancing robustness and trustworthiness in retrieval-augmented generation</div><div class="pa">Zhou, Lee, Zhan, Chen, Li, Wang, Haddadi, Yilmaz</div><div class="pv">arXiv preprint, 2025</div><div class="why">A defense to test against the attacks you build.</div><div class="pl"><a href="https://arxiv.org/abs/2501.00879">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -142,7 +160,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/rag.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/rag.js?v=1a9f6c42"></script>
 </body>
 </html>

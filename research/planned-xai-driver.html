@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explaining driver identification from car data · Gorkem Kar</title>
+<meta name="description" content="An open student project: which in-car signals identify the driver, explained, and how much a dongle or app could learn.">
+<meta property="og:title" content="Who is driving, and what gives them away?">
+<meta property="og:description" content="Cars log dozens of signals every second, and those signals can identify the driver. This project trains a driver-identification model on a public dataset and explains which signals give each driver away, which matters for theft protection and for privacy.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gkar87.github.io/research/planned-xai-driver.html">
+<link rel="canonical" href="https://gkar87.github.io/research/planned-xai-driver.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Join my group", "item": "https://gkar87.github.io/join.html"}, {"@type": "ListItem", "position": 3, "name": "Who is driving, and what gives them away?", "item": "https://gkar87.github.io/research/planned-xai-driver.html"}]}</script>
+<!-- shared head: written by site_upkeep.py -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:image" content="https://gkar87.github.io/images/og/p-planned-xai-driver.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share card: Who is driving, and what gives them away?">
+<meta property="og:site_name" content="Gorkem Kar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /shared head -->
+<meta name="theme-color" content="#1d4f91">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
+</head>
+<body class="proj" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
+    <div class="navbar">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Demos</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../teaching.html">Teaching</a></li>
+          <li><a href="../work-with-me.html">Work with me</a></li>
+        </ul>
+      </nav>
+      <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
+      <button class="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../join.html#projects">Open projects</a> / Who is driving, and what gives them away?</p>
+<section class="phead">
+  <span class="kicker">Planned project · core area</span>
+  <h1>Who is driving, and what gives them away?</h1>
+  <p class="lead">Cars log dozens of signals every second, and those signals can identify the driver. This project trains a driver-identification model on a public dataset and explains which signals give each driver away, which matters for theft protection and for privacy.</p>
+  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
+</section>
+<div class="pgrid">
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<div class="pcontent">
+<section class="brief" aria-label="In short"><div><h2>The question</h2><p>Which of a car&#x27;s signals give away who is driving?</p></div><div><h2>Why it matters</h2><p>Telling drivers apart protects against theft, but the same signals can identify people who never agreed to it.</p></div><div><h2>How we will test it</h2><p>Train a driver classifier on a public dataset, explain it, and check how much a dongle or phone app could learn.</p></div></section>
+
+<section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<p>Our PredriveID work showed that the rhythm of starting a car is enough to tell drivers apart. A public dataset of ten drivers lets students take the next step: train a driver classifier on in-car signals, then explain which signals carry the identity. That answer matters twice. It helps anti-theft systems pick reliable signals, and it tells privacy rules which signals should not leave the car, because a dongle or app that sees them can identify people.</p>
+</div></details></section>
+<section>
+<h2 id="research-questions">Research questions</h2>
+<ol class="rqx"><li class="reveal"><p class="q">Which in-car signals identify a driver, and do different explanation methods agree on them?</p><dl><dt>Hypothesis</dt><dd>Pedal and steering behavior carry most of the identity, and the methods agree on the top few signals.</dd><dt>How we would test it</dt><dd>Compare permutation importance, SHAP and drop-and-retrain on the HCRL data with a split in time.</dd></dl></li><li class="reveal"><p class="q">Is the driver recognized by habits, or by the route and the car's state on that trip?</p><dl><dt>Hypothesis</dt><dd>Some top signals describe the trip (engine temperature, fuel) rather than the person, and lose value on new trips.</dd><dt>How we would test it</dt><dd>Explain models tested on nearby and on separate stretches of driving, and compare which signals stay on top.</dd></dl></li><li class="reveal"><p class="q">How much of a driver's identity leaks through the few signals an insurance dongle or phone app collects?</p><dl><dt>Hypothesis</dt><dd>A handful of signals still tells drivers apart well above chance.</dd><dt>How we would test it</dt><dd>Retrain with only the signals a dongle or phone app would see and report accuracy and the signals it uses.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A ranked, explained list of the signals that identify drivers.</li><li>A measured answer to how much a dongle or app could learn about who drives.</li><li>A notebook that later students can start from.</li></ul>
+</section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Identify</strong><ul class="do"><li>Driver identification on the HCRL data with a split in time.</li></ul><p class="done"><span>Done when</span> you report accuracy for neighboring and separated windows.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Explain</strong><ul class="do"><li>Which signals identify each driver, from two explanation methods.</li></ul><p class="done"><span>Done when</span> a chart per driver shows the top signals, and the methods are compared.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Privacy</strong><ul class="do"><li>How well drivers are identified from the few signals a dongle or app sees.</li></ul><p class="done"><span>Done when</span> you can say whether a dongle alone gives drivers away.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A short paper or poster and the notebook.</li></ul><p class="done"><span>Done when</span> every figure regenerates with one command.</p></li></ol>
+</section>
+<section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<ol class="flow" aria-label="Project steps"><li><b>Windows</b><span>Cut each drive into one-minute windows of summary statistics.</span></li><li><b>Identify</b><span>Train a driver classifier with a split in time.</span></li><li><b>Explain</b><span>Rank signals per driver with three methods.</span></li><li><b>Habits or trips</b><span>Test which signals survive on separate stretches of driving.</span></li><li><b>Privacy check</b><span>Retrain on dongle-visible signals only.</span></li></ol><p class="note">The project uses the public dataset only; record no one's driving without their written consent.</p>
+</div></details></section>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<figure class="pipe" aria-label="Where this work sits in the method: Sense, Fingerprint, Decide, Stress-test"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:2"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:3"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:3"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>In-car signals are the input; the driver's habits are the fingerprint.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>A clear account of which signals identify drivers, useful for anti-theft design and for privacy rules.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Ten drivers on fixed routes is a small, tidy sample.</li><li>Explanations of correlated signals can split credit in confusing ways.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Accuracy on separated stretches of driving, agreement between methods, and accuracy from dongle signals alone.</p></div></div>
+</div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Cuts drives into one-minute windows, names the driver from each, and shows which signals give each driver away. A privacy check asks how well it works with only what an insurance dongle sees.</p>
+<p><strong>Real data:</strong> HCRL driving dataset: ten drivers, 51 in-car signals at one sample per second.</p>
+<p><a class="btn" href="code/planned-xai-driver.py" download>Download planned-xai-driver.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>Is the driver recognized by habits (pedals, steering) or by the route and the car&#x27;s state?</li><li>Do the explanations stay the same when you train on one week and test on another?</li></ul>
+</section>
+<section class="start">
+<h2 id="start-here">Start here</h2>
+<p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
+<p class="goal"><strong>Goal for the month:</strong> A driver classifier with explanations, and a first answer to how much a dongle could learn.</p>
+<details class="setup">
+<summary>Before you start: setup for every project</summary>
+<ol class="setup-list"><li><strong>Set up a workspace.</strong> Create a private Git repository for the project with folders for <code>data/</code>, <code>src/</code>, <code>figures/</code> and <code>notes/</code>. Make a Python virtual environment (<code>python -m venv .venv</code>) and record every package you install in <code>requirements.txt</code>.</li><li><strong>Keep a lab notebook.</strong> Add a dated entry to <code>notes/log.md</code> each time you work: what you ran (the exact command), what came out, and what surprised you. This log is the first thing to share when you ask for help, and most of your paper's method section comes from it.</li><li><strong>Make every number reproducible.</strong> Fix random seeds, write down the dataset version and how you split it, and keep the script that produced each figure next to the figure. If you cannot regenerate a number with one command, it is not finished.</li><li><strong>Stay legal and ethical.</strong> Work only with public datasets, data you recorded yourself with everyone's consent, or systems you own. Never test an attack on a network, car, radio band or service that is not yours, and follow the safety note on this page.</li><li><strong>When you get stuck.</strong> Spend about an hour, then write down what you tried, what you expected and the exact error or plot, and ask. A precise question is much easier to answer than "it does not work".</li></ol>
+</details>
+<ol class="steps steps-detailed"><li><span class="sn">Step 1 · Week 1</span><strong class="st">Run the starter</strong><ul class="do"><li>Download the HCRL driving dataset and run <code>planned-xai-driver.py --data</code> on it.</li><li>Rename the dongle signal list in the script to the real column names.</li></ul><p class="done"><span>You are done when</span> the script reports accuracy, top signals and the dongle-only accuracy.</p></li><li><span class="sn">Step 2 · Weeks 2 and 3</span><strong class="st">Make the split honest</strong><ul class="do"><li>Leave a gap of several minutes between training and test windows for each driver.</li><li>Compare accuracy and top signals with and without the gap.</li></ul><p class="done"><span>You are done when</span> you can say which signals survive the stricter split.</p></li><li><span class="sn">Step 3 · Week 4</span><strong class="st">Compare explanations</strong><ul class="do"><li>Add SHAP and drop-and-retrain importance.</li><li>Make one chart per driver with the top signals from each method.</li></ul><p class="done"><span>You are done when</span> the charts are saved and you have written what they agree on.</p></li></ol>
+<h3>Tools and data</h3>
+<ul class="res"><li><a href="https://sites.google.com/hksecurity.net/hcrl/Datasets/driving-dataset">HCRL driving dataset</a><span>Ten drivers, 51 in-car signals logged once a second; cite the paper when you use it.</span></li><li><a href="https://scikit-learn.org/stable/getting_started.html">scikit-learn</a><span>Classical machine learning, pipelines and cross-validation.</span></li><li><a href="https://shap.readthedocs.io/en/latest/">SHAP</a><span>Explanations based on Shapley values.</span></li></ul>
+<p class="note">Finished the month? Email me your log, your figures and one paragraph on what you would do next. Writing it up? Follow the <a href="latex-overleaf.html">LaTeX and Overleaf guide</a> for templates, citations, figures and the checks to run before you submit.</p>
+</section>
+<section>
+<h2 id="skills-you-will-use-and-learn">Skills you will use and learn</h2>
+<ul class="chips" aria-label="Skills"><li>Python, pandas, scikit-learn</li><li>Time-series features</li><li>SHAP and permutation importance</li><li>Privacy thinking</li></ul>
+</section>
+<section>
+<h2 id="papers-to-read-first">Papers to read first</h2>
+<ol class="pubs reading"><li><div class="pt">Know your master: driver profiling-based anti-theft method</div><div class="pa">B. I. Kwak, J. Woo, H. K. Kim</div><div class="pv">PST, 2016</div><div class="why">The driving dataset this project uses, and its first driver classifier.</div><div class="pl"><a href="https://doi.org/10.1109/PST.2016.7906929">Read</a></div></li><li><div class="pt">Automobile driver fingerprinting</div><div class="pa">M. Enev, A. Takakuwa, K. Koscher, T. Kohno</div><div class="pv">Proceedings on Privacy Enhancing Technologies, 2016</div><div class="why">How few signals it takes to tell drivers apart, and why that is a privacy risk.</div><div class="pl"><a href="https://doi.org/10.1515/popets-2015-0029">Read</a></div></li><li><div class="pt">A unified approach to interpreting model predictions</div><div class="pa">S. M. Lundberg, S.-I. Lee</div><div class="pv">NeurIPS (NIPS), 2017</div><div class="why">SHAP: feature contributions grounded in Shapley values.</div><div class="pl"><a href="https://arxiv.org/abs/1705.07874">Read</a></div></li><li><div class="pt">"Why should I trust you?" Explaining the predictions of any classifier</div><div class="pa">M. T. Ribeiro, S. Singh, C. Guestrin</div><div class="pv">ACM SIGKDD (KDD), 2016</div><div class="why">LIME: explain one prediction by fitting a simple model around it.</div><div class="pl"><a href="https://doi.org/10.1145/2939672.2939778">Read</a></div></li></ol></section><section class="join">
+<h2 id="interested">Interested?</h2>
+<p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
+</section>
+<section class="related" aria-labelledby="related-h"><h2 id="related-h">More in connected vehicles</h2><div class="rgrid"><a class="rcard" href="vehicles.html"><span class="kicker">Published work</span><span class="rt">Connected vehicles: sensing, identity and trust</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="perception.html"><span class="kicker">Published work</span><span class="rt">Extending what a car can see and sense</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="driver-behavior.html"><span class="kicker">Published work</span><span class="rt">Scoring and coaching drivers from in-vehicle data</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-gnss.html"><span class="kicker">Open project</span><span class="rt">Catching GNSS spoofing with the car's own sensors</span><span class="ra" aria-hidden="true">→</span></a></div></section>
+<section><nav class="pnav" aria-label="More projects"><a href="planned-xai-signs.html">← What does a traffic-sign classifier look at?</a><a href="planned-xai-phishing.html">Why is this link phishing? Explaining phishing detectors →</a></nav></section>
+</div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap fgrid">
+    <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
+      <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
+    <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Live demos</a></li>
+      <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+    <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
+      <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
+      <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
+    <nav aria-label="Contact"><h2 class="fh">Contact</h2><ul>
+      <li><a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a></li><li>MIC D159, University of Central Missouri</li>
+      <li><a href="../research/latex-overleaf.html">LaTeX and Overleaf guide</a></li></ul></nav>
+  </div>
+  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script src="../site.js?v=1a9f6c42"></script>
+
+</body>
+</html>

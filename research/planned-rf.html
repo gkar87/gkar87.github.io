@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rfp">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rfp">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can tiny flaws in each radio identify IoT devices reliably, even when the device moves and conditions change?</p></div><div><h2>Why it matters</h2><p>Addresses and certificates can be copied; the analog flaws of a radio are much harder to fake.</p></div><div><h2>How we will test it</h2><p>Record the same devices over days, temperatures and battery levels, train in one place and test in another, and stage cloning attacks that fake one fingerprint.</p></div></section>
 <figure class="live" data-demo="rfp" aria-labelledby="live-rfp">
@@ -77,6 +77,11 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">Which radio imperfections give a stable fingerprint for low-cost IoT radios over days and changing conditions?</p><dl><dt>Hypothesis</dt><dd>Frequency offset and IQ imbalance give the most stable cues, but some of them shift with temperature and supply voltage.</dd><dt>How we would test it</dt><dd>Record the same devices over days, temperatures and battery levels, and measure how far each feature drifts compared with the gap between devices.</dd></dl></li><li class="reveal"><p class="q">Does a fingerprint learned in one place still work after the radio moves to another, and how can the channel be kept out of it?</p><dl><dt>Hypothesis</dt><dd>Classifiers trained in a single environment partly learn the channel; training across channels, or removing the channel first, keeps more accuracy after a move.</dd><dt>How we would test it</dt><dd>Train in one room or day and test in another, with and without channel equalization and augmentation, and report the drop in accuracy.</dd></dl></li><li class="reveal"><p class="q">Can RF fingerprints and traffic fingerprints check each other, so that a cloned device must fake both?</p><dl><dt>Hypothesis</dt><dd>Requiring both the radio signature and the packet-level behavior to match makes cloning a device much harder than either check alone.</dd><dt>How we would test it</dt><dd>Build both fingerprints for the same devices, then stage cloning and replay attacks that fake one of them and measure detection.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A multi-day, multi-place RF fingerprint dataset from low-cost IoT radios.</li><li>Measurements of which radio features stay stable as conditions change.</li><li>A joint radio-and-traffic identity check, tested against cloning.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Features</strong><ul class="do"><li>Radio identification on ORACLE within one session and across sessions.</li></ul><p class="done"><span>Done when</span> you report both accuracies side by side.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Record</strong><ul class="do"><li>Your own recordings of a few low-cost radios over several days and positions.</li></ul><p class="done"><span>Done when</span> the recordings are labeled by radio, day and position.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Channel-robust</strong><ul class="do"><li>A model that holds across days and positions, and what it gives up.</li></ul><p class="done"><span>Done when</span> accuracy across positions is close to accuracy within one.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A paper draft and a check of RF against traffic fingerprints.</li></ul><p class="done"><span>Done when</span> the draft shows a clone that passes one check and fails the other.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Record</b><span>Capture signals from many identical IoT radios with software-defined receivers.</span></li><li><b>Vary</b><span>Repeat across days, rooms, distances, temperatures and battery levels.</span></li><li><b>Model</b><span>Compare hand-made impairment features with deep models on raw IQ samples.</span></li><li><b>Separate</b><span>Test channel equalization and augmentation to keep the channel out of the fingerprint.</span></li><li><b>Combine</b><span>Pair the radio fingerprint with the device's traffic fingerprint and test against clones.</span></li></ol>
 <p class="note">Receivers only listen to our own lab devices on unlicensed bands, within the rules for those bands.</p>
@@ -84,6 +89,19 @@
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Sense, Fingerprint, Decide"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:2"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:3"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li style="--i:3"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Tiny flaws in each transmitter are the signal, read below the software layer.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Devices are recognized by their radios, which a cloned software identity cannot copy.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Signatures shift with temperature, movement and receiver, so models may not transfer.</li><li>Collecting labeled signals needs radio hardware and a careful setup.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Identification accuracy across days, positions and receivers, not only within one recording.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Pulls frequency offset and IQ imbalance features from each burst and names the radio, testing on a different recording session than it trained on.</p>
+<p><strong>Real data:</strong> ORACLE recordings, or bursts you record with GNU Radio.</p>
+<p><a class="btn" href="code/planned-rf.py" download>Download planned-rf.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>Which features stay stable across sessions, and which mostly describe the channel?</li><li>How many bursts per radio does a classifier need before cross-session accuracy levels off?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">Towards scalable and channel-robust radio frequency fingerprint identification for LoRa</div><div class="pa">Shen, Zhang, Marshall, Cavallaro</div><div class="pv">IEEE Transactions on Information Forensics and Security, 2022</div><div class="why">How to keep the channel out of a radio fingerprint.</div><div class="pl"><a href="https://arxiv.org/abs/2107.02867">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 4 steps. Do them in order: each one uses what the one before produced.</p>
@@ -131,7 +149,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/rfp.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/rfp.js?v=1a9f6c42"></script>
 </body>
 </html>

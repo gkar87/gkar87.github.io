@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-v2x">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-v2x">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can a connected car tell when a V2X message describes a vehicle that is not there?</p></div><div><h2>Why it matters</h2><p>A signature proves who sent a message, not that it is true, and a fake car braking hard ahead can trigger emergency braking behind it.</p></div><div><h2>How we will test it</h2><p>Evaluate plausibility checks on public misbehavior datasets and simulated attacks, add roadside and on-board sensors, and profile each detector on embedded boards.</p></div></section>
 <figure class="live" data-demo="v2x" aria-labelledby="live-v2x">
@@ -77,6 +77,11 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">Which plausibility checks on position, speed and heading catch fake vehicles in V2X messages, and how do they trade detection against false alarms?</p><dl><dt>Hypothesis</dt><dd>Simple physical checks catch crude ghosts; attackers who obey physics can only be caught with evidence from independent sensors.</dd><dt>How we would test it</dt><dd>Evaluate checks on public misbehavior datasets and on simulated attacks of rising sophistication.</dd></dl></li><li class="reveal"><p class="q">How much do roadside cameras, radar and other cars' reports add, and where are the coverage gaps an attacker can use?</p><dl><dt>Hypothesis</dt><dd>Fusing independent sensors closes most gaps, and the remaining risk sits where no independent sensor looks.</dd><dt>How we would test it</dt><dd>Simulate traffic with roadside and on-board sensor coverage, place attacks inside and outside it, and measure detection.</dd></dl></li><li class="reveal"><p class="q">Can misbehavior detection run within the latency and memory budget of roadside and on-board units?</p><dl><dt>Hypothesis</dt><dd>Single-message checks fit easily on board; fusing several sensors is the costly step and belongs on roadside edge computers.</dd><dt>How we would test it</dt><dd>Profile each detector on embedded boards at realistic message rates.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A layered ghost-vehicle detector combining plausibility checks with roadside and on-board sensors.</li><li>A coverage analysis showing where attacks can still hide.</li><li>Run-time profiles on roadside and on-board hardware.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Checks</strong><ul class="do"><li>Plausibility checks on VeReMi, with detection per attack type.</li></ul><p class="done"><span>Done when</span> one table gives detection and false alarms per attack.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Simulate</strong><ul class="do"><li>A SUMO and Veins scenario with roadside sensors and ghost vehicles.</li></ul><p class="done"><span>Done when</span> the scenario runs and logs messages and sensor views.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Fuse</strong><ul class="do"><li>Checks combined with roadside and other cars' views, and the gaps that remain.</li></ul><p class="done"><span>Done when</span> a map shows where a ghost can still hide.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A paper draft with run-time figures on embedded hardware.</li></ul><p class="done"><span>Done when</span> the draft reports detection and per-message time on the target board.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Start from data</b><span>Use public misbehavior datasets with labeled attacks.</span></li><li><b>Simulate</b><span>Add ghost vehicles of rising sophistication in a traffic and network simulator.</span></li><li><b>Check plausibility</b><span>Test each message against physics and the sender's own history.</span></li><li><b>Fuse sensors</b><span>Cross-check against simulated roadside cameras and on-board radar.</span></li><li><b>Deploy</b><span>Profile the detectors on embedded boards at realistic message rates.</span></li></ol>
 <p class="note">All attacks run in simulation or on recorded data. Nothing is broadcast on real V2X channels.</p>
@@ -84,6 +89,19 @@
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Sense, Decide, Stress-test"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:1"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:2"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:2"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Broadcast positions and speeds are the signal; the check is whether they describe a car that is really there.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Cars can ignore messages about vehicles that do not exist, before acting on them.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Simulated traffic is cleaner than real roads.</li><li>Several coordinated fake senders are much harder to catch than one.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Detection rate and time to detect across traffic densities and attack types, with false alarms on honest traffic.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Runs plausibility checks on each V2X message (impossible speed, jumps between messages, position off the road) and scores them against labeled attacks.</p>
+<p><strong>Real data:</strong> VeReMi or VeReMi Extension logs, flattened to CSV.</p>
+<p><a class="btn" href="code/planned-v2x.py" download>Download planned-v2x.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>Which VeReMi attack types pass both checks, and why?</li><li>How should the jump tolerance depend on GNSS error and message rate?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">A survey on machine learning-based misbehavior detection systems for 5G and beyond vehicular networks</div><div class="pa">A. Boualouache, T. Engel</div><div class="pv">arXiv preprint, 2022</div><div class="why">The detectors to compare against, in one survey.</div><div class="pl"><a href="https://arxiv.org/abs/2201.10500">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -131,7 +149,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/v2x.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/v2x.js?v=1a9f6c42"></script>
 </body>
 </html>

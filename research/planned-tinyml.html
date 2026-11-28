@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=ed052083">
+<link rel="stylesheet" href="../style.css?v=1a9f6c42">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <ul class="facts" aria-label="At a glance"><li>New direction</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-tiny">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-tiny">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>How small can an intrusion detector get before it stops working, and can it run on a microcontroller?</p></div><div><h2>Why it matters</h2><p>Most IoT devices cannot run a full detector, and one on the device keeps working even when the gateway is bypassed.</p></div><div><h2>How we will test it</h2><p>Compress detectors step by step, plot detection rate and false alarms against model size, and compare model families on a microcontroller by energy per inference.</p></div></section>
 <figure class="live" data-demo="tiny" aria-labelledby="live-tiny">
@@ -92,12 +92,30 @@
 <h2 id="research-questions">Research questions</h2>
 <ol class="rqx"><li class="reveal"><p class="q">How small can a packet-header detector get, through feature selection, pruning and quantization, before detection accuracy or false-alarm rate degrades?</p><dl><dt>Hypothesis</dt><dd>Header-level detectors keep their detection rate down to a few kilobytes, and quantization costs less than pruning.</dd><dt>How we would test it</dt><dd>Compress step by step and plot detection rate and false alarms against model size on fixed test sets.</dd></dl></li><li class="reveal"><p class="q">Which model families (small trees, tiny neural networks, autoencoders) give the best accuracy per kilobyte and per millijoule?</p><dl><dt>Hypothesis</dt><dd>Small trees give the best accuracy per kilobyte on header features; tiny networks win only when timing patterns matter.</dd><dt>How we would test it</dt><dd>Compare families at matched memory budgets on a microcontroller, measuring energy per inference.</dd></dl></li><li class="reveal"><p class="q">Can an on-device detector keep learning normal traffic without being taught to accept an attack?</p><dl><dt>Hypothesis</dt><dd>Unguarded online updates can be poisoned by a slow attack; gating updates on confidence prevents most of it.</dd><dt>How we would test it</dt><dd>Simulate slow poisoning during online learning and compare gated and ungated update rules.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>Detectors compressed to microcontroller size, with code.</li><li>Accuracy per kilobyte and per millijoule across model families.</li><li>An update rule that keeps learning without being poisoned.</li></ul>
 </section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Baseline</strong><ul class="do"><li>A full-size detector and the 8-bit version, with accuracy and size for both.</li></ul><p class="done"><span>Done when</span> you know how much accuracy quantization alone costs.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Compress</strong><ul class="do"><li>Feature selection, pruning and three model families, accuracy per kilobyte.</li></ul><p class="done"><span>Done when</span> one chart plots accuracy against model size for every family.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">On the board</strong><ul class="do"><li>The best two models running on a microcontroller, with latency and energy measured.</li></ul><p class="done"><span>Done when</span> the board classifies replayed traffic and you have per-packet timings.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A paper draft and the deployable models.</li></ul><p class="done"><span>Done when</span> someone else can flash the board from the README.</p></li></ol>
+</section>
 <section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <ol class="flow" aria-label="Project steps"><li><b>Baseline</b><span>Train detectors on public IoT attack datasets with our feature selection pipeline.</span></li><li><b>Compress</b><span>Prune, quantize to 8 bits and distill into small models.</span></li><li><b>Deploy</b><span>Run them on boards such as an ESP32 or an Arm Cortex-M with TensorFlow Lite Micro.</span></li><li><b>Measure</b><span>Accuracy, false alarms, memory, latency and energy on the board.</span></li><li><b>Report</b><span>An accuracy-per-kilobyte table that others can reproduce.</span></li></ol>
 </div></details></section>
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Decide, Deploy"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li class="on" style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li style="--i:2"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>The same detector, made small enough to run on the device it protects.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>Even small networks get intrusion detection that runs on the devices themselves.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Compression can hide a drop in accuracy on rare attacks, which are often the ones that matter.</li><li>Microcontrollers differ widely, so results on one board may not transfer.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>Accuracy for each attack class, plus memory, energy and latency on real microcontrollers.</p></div></div>
 </div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Trains a small network on packet-header features, quantizes it to 8-bit integers, and compares accuracy and size before and after.</p>
+<p><strong>Real data:</strong> TON_IoT network data.</p>
+<p><a class="btn" href="code/planned-tinyml.py" download>Download planned-tinyml.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>How small can the network get before accuracy drops by more than one point?</li><li>Does 8-bit quantization cost anything at that size?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">Reliable federated TinyML deployment for IoT security</div><div class="pa">Park, Bae, Ramachandran Prabhu, Saha, Li</div><div class="pv">arXiv preprint, 2026</div><div class="why">Recent work on keeping tiny on-device detectors up to date.</div><div class="pl"><a href="https://arxiv.org/abs/2609.27202">Read</a></div></li></ol>
+</section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
 <p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
@@ -145,7 +163,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=ed052083"></script>
-<script src="../live/tiny.js?v=ed052083"></script>
+<script src="../site.js?v=1a9f6c42"></script>
+<script src="../live/tiny.js?v=1a9f6c42"></script>
 </body>
 </html>
