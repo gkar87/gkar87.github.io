@@ -722,32 +722,32 @@ SVG_JAM = '''<svg viewBox="0 0 640 250" role="img" aria-label="Animated highway 
     <circle cx="27" cy="147" r="60" class="wave"/><circle cx="27" cy="147" r="60" class="wave d2"/><circle cx="27" cy="147" r="60" class="wave d3"/></g>
   <g class="drive s3">''' + car(0, 178) + '''</g>
   <g><line x1="170" y1="30" x2="170" y2="80" class="svg-line"/><rect x="152" y="14" width="36" height="20" rx="4" class="svg-acc"/>
-     <text x="140" y="240" class="svg-s">Monitoring point 1</text></g>
+     <text x="170" y="240" class="svg-s" text-anchor="middle">Monitoring point 1</text></g>
   <g><line x1="470" y1="30" x2="470" y2="80" class="svg-line"/><rect x="452" y="14" width="36" height="20" rx="4" class="svg-acc"/>
-     <text x="440" y="240" class="svg-s">Monitoring point 2</text></g>
-  <text x="200" y="30" class="svg-s">radio + directional antenna + camera</text>
+     <text x="470" y="240" class="svg-s" text-anchor="middle">Monitoring point 2</text></g>
+  <text x="320" y="30" class="svg-s" text-anchor="middle">radio + antenna + camera</text>
 </svg>'''
 
 SVG_SETS = '''<svg viewBox="0 0 600 240" role="img" aria-label="Two overlapping candidate sets; only the jamming vehicle J is in both">
   <circle cx="230" cy="120" r="95" fill="var(--accent)" opacity=".12" stroke="var(--accent)" stroke-width="2"/>
   <circle cx="370" cy="120" r="95" fill="var(--accent)" opacity=".12" stroke="var(--accent)" stroke-width="2"/>
-  <text x="150" y="28" class="svg-t">Near point 1</text><text x="370" y="28" class="svg-t">Near point 2</text>
+  <text x="215" y="22" class="svg-t" text-anchor="middle">Near point 1</text><text x="385" y="22" class="svg-t" text-anchor="middle">Near point 2</text>
   <text x="170" y="110" class="svg-s">car A</text><text x="175" y="150" class="svg-s">car B</text>
   <text x="400" y="110" class="svg-s">car C</text><text x="395" y="150" class="svg-s">car D</text>
-  <circle cx="300" cy="125" r="24" class="svg-acc2 blink"/><text x="292" y="131" class="svg-t" style="fill:#fff">J</text>
-  <text x="95" y="232" class="svg-s">Cars drift apart at different speeds; only J is near the peak twice.</text>
+  <circle cx="300" cy="125" r="24" class="svg-acc2 blink"/><text x="300" y="131" class="svg-t" style="fill:#fff" text-anchor="middle">J</text>
+  <text x="300" y="234" class="svg-s" text-anchor="middle">Cars drift apart at different speeds; only J is near the peak twice.</text>
 </svg>'''
 
 SVG_TIMELINE = '''<svg viewBox="0 0 640 200" role="img" aria-label="Timeline of pre-trip events: door closes, ignition, shift out of park, seat belt, brake released; gaps between them form a driver fingerprint">
   <line x1="30" y1="100" x2="610" y2="100" class="svg-line"/>
-  <g class="pop" style="animation-delay:0s"><circle cx="60" cy="100" r="11" class="svg-acc"/><text x="20" y="70" class="svg-s">door closes</text></g>
-  <g class="pop" style="animation-delay:.9s"><circle cx="190" cy="100" r="11" class="svg-acc"/><text x="150" y="140" class="svg-s">ignition on</text></g>
-  <g class="pop" style="animation-delay:1.8s"><circle cx="300" cy="100" r="11" class="svg-acc"/><text x="250" y="70" class="svg-s">shift from park</text></g>
-  <g class="pop" style="animation-delay:2.7s"><circle cx="420" cy="100" r="11" class="svg-acc"/><text x="380" y="140" class="svg-s">seat belt on</text></g>
-  <g class="pop" style="animation-delay:3.6s"><circle cx="560" cy="100" r="11" class="svg-acc2"/><text x="505" y="70" class="svg-s">brake released</text></g>
+  <g class="pop" style="animation-delay:0s"><circle cx="60" cy="100" r="11" class="svg-acc"/><text x="60" y="76" class="svg-s" text-anchor="middle">door closes</text></g>
+  <g class="pop" style="animation-delay:.9s"><circle cx="190" cy="100" r="11" class="svg-acc"/><text x="190" y="136" class="svg-s" text-anchor="middle">ignition on</text></g>
+  <g class="pop" style="animation-delay:1.8s"><circle cx="300" cy="100" r="11" class="svg-acc"/><text x="300" y="76" class="svg-s" text-anchor="middle">shift from park</text></g>
+  <g class="pop" style="animation-delay:2.7s"><circle cx="420" cy="100" r="11" class="svg-acc"/><text x="420" y="136" class="svg-s" text-anchor="middle">seat belt on</text></g>
+  <g class="pop" style="animation-delay:3.6s"><circle cx="560" cy="100" r="11" class="svg-acc2"/><text x="560" y="76" class="svg-s" text-anchor="middle">brake released</text></g>
   <g class="pop" style="animation-delay:4.5s">
     <path d="M60 165 H190 M190 175 H300 M300 165 H420 M420 175 H560" stroke="var(--accent-2)" stroke-width="4" fill="none"/>
-    <text x="160" y="196" class="svg-s">time gaps → feature vector → classifier</text></g>
+    <text x="310" y="196" class="svg-s" text-anchor="middle">time gaps → feature vector → classifier</text></g>
 </svg>'''
 
 SVG_CIRCUIT = '''<svg viewBox="0 0 640 200" role="img" aria-label="Two-qubit variational circuit: encoding rotations, entangling CNOT, trainable rotations, measurement; a pulse travels along the wires">
@@ -755,39 +755,39 @@ SVG_CIRCUIT = '''<svg viewBox="0 0 640 200" role="img" aria-label="Two-qubit var
   <line x1="50" y1="64" x2="610" y2="64" class="svg-line"/><line x1="50" y1="144" x2="610" y2="144" class="svg-line"/>
   <line x1="50" y1="64" x2="610" y2="64" stroke="var(--accent)" stroke-width="3" class="dash"/>
   <line x1="50" y1="144" x2="610" y2="144" stroke="var(--accent)" stroke-width="3" class="dash"/>
-  <g><rect x="90" y="44" width="70" height="40" rx="6" class="svg-box"/><text x="103" y="70" class="svg-s">H·RY(x)</text>
-     <rect x="90" y="124" width="70" height="40" rx="6" class="svg-box"/><text x="103" y="150" class="svg-s">H·RY(x)</text></g>
+  <g><rect x="90" y="44" width="70" height="40" rx="6" class="svg-box"/><text x="125" y="70" class="svg-s" text-anchor="middle">H·RY(x)</text>
+     <rect x="90" y="124" width="70" height="40" rx="6" class="svg-box"/><text x="125" y="150" class="svg-s" text-anchor="middle">H·RY(x)</text></g>
   <g><circle cx="250" cy="64" r="7" fill="var(--fg)"/><line x1="250" y1="64" x2="250" y2="144" stroke="var(--fg)" stroke-width="2"/>
      <circle cx="250" cy="144" r="14" fill="none" stroke="var(--fg)" stroke-width="2"/><line x1="236" y1="144" x2="264" y2="144" stroke="var(--fg)" stroke-width="2"/></g>
-  <g><rect x="320" y="44" width="70" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="337" y="70" class="svg-s" style="fill:#fff">RY(θ)</text>
-     <rect x="320" y="124" width="70" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="337" y="150" class="svg-s" style="fill:#fff">RY(θ)</text></g>
+  <g><rect x="320" y="44" width="70" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="355" y="70" class="svg-s" style="fill:#fff" text-anchor="middle">RY(θ)</text>
+     <rect x="320" y="124" width="70" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="355" y="150" class="svg-s" style="fill:#fff" text-anchor="middle">RY(θ)</text></g>
   <g><rect x="470" y="44" width="60" height="40" rx="6" class="svg-box"/><path d="M480 76 Q500 52 520 76" class="svg-line"/>
      <rect x="470" y="124" width="60" height="40" rx="6" class="svg-box"/><path d="M480 156 Q500 132 520 156" class="svg-line"/></g>
-  <text x="95" y="195" class="svg-s">encode features</text><text x="215" y="195" class="svg-s">entangle</text>
-  <text x="310" y="195" class="svg-s">trainable layer</text><text x="465" y="195" class="svg-s">measure</text>
+  <text x="125" y="195" class="svg-s" text-anchor="middle">encode</text><text x="250" y="195" class="svg-s" text-anchor="middle">entangle</text>
+  <text x="355" y="195" class="svg-s" text-anchor="middle">train</text><text x="500" y="195" class="svg-s" text-anchor="middle">measure</text>
 </svg>'''
 
 SVG_GA = '''<svg viewBox="0 0 600 300" role="img" aria-label="Genetic algorithm loop: population of feature subsets, fitness, selection, crossover and mutation, repeated">
   <circle cx="300" cy="150" r="105" fill="none" stroke="var(--line)" stroke-width="10"/>
   <g class="spin"><circle cx="300" cy="45" r="9" class="svg-acc2"/></g>
-  <g><rect x="225" y="14" width="150" height="40" rx="8" class="svg-box"/><text x="243" y="40" class="svg-s">population: 50</text></g>
-  <g><rect x="410" y="128" width="170" height="44" rx="8" class="svg-box"/><text x="420" y="148" class="svg-s">fitness = 0.7·accuracy</text><text x="420" y="166" class="svg-s">+ 0.3·fewer features</text></g>
-  <g><rect x="215" y="246" width="170" height="40" rx="8" class="svg-box"/><text x="230" y="272" class="svg-s">roulette + elitism</text></g>
-  <g><rect x="15" y="128" width="175" height="44" rx="8" class="svg-box"/><text x="25" y="148" class="svg-s">uniform crossover 0.5</text><text x="25" y="166" class="svg-s">mutation 0.015</text></g>
+  <g><rect x="225" y="14" width="150" height="40" rx="8" class="svg-box"/><text x="300" y="40" class="svg-s" text-anchor="middle">population: 50</text></g>
+  <g><rect x="398" y="126" width="196" height="48" rx="8" class="svg-box"/><text x="496" y="148" class="svg-s" text-anchor="middle">fitness = 0.7·accuracy</text><text x="496" y="167" class="svg-s" text-anchor="middle">+ 0.3·fewer features</text></g>
+  <g><rect x="215" y="246" width="170" height="40" rx="8" class="svg-box"/><text x="300" y="272" class="svg-s" text-anchor="middle">roulette + elitism</text></g>
+  <g><rect x="6" y="126" width="196" height="48" rx="8" class="svg-box"/><text x="104" y="148" class="svg-s" text-anchor="middle">uniform crossover 0.5</text><text x="104" y="167" class="svg-s" text-anchor="middle">mutation 0.015</text></g>
   <text x="250" y="145" class="svg-t">up to 100</text><text x="245" y="168" class="svg-t">generations</text>
 </svg>'''
 
 SVG_PACKET = '''<svg viewBox="0 0 640 170" role="img" aria-label="Illustration: header fields of one TCP/IP packet, with a few highlighted as the selected fingerprint features">
   <g class="svg-s">
-  <rect x="10" y="20" width="110" height="44" rx="6" class="svg-box"/><text x="22" y="47">version</text>
-  <rect x="130" y="20" width="110" height="44" rx="6" class="svg-acc2 blink"/><text x="148" y="47" style="fill:#fff">TTL</text>
-  <rect x="250" y="20" width="130" height="44" rx="6" class="svg-box"/><text x="262" y="47">total length</text>
-  <rect x="390" y="20" width="110" height="44" rx="6" class="svg-acc2 blink" style="animation-delay:.6s"/><text x="402" y="47" style="fill:#fff">protocol</text>
-  <rect x="510" y="20" width="120" height="44" rx="6" class="svg-box"/><text x="522" y="47">checksum</text>
-  <rect x="10" y="76" width="150" height="44" rx="6" class="svg-box"/><text x="22" y="103">source port</text>
-  <rect x="170" y="76" width="150" height="44" rx="6" class="svg-acc2 blink" style="animation-delay:1.2s"/><text x="182" y="103" style="fill:#fff">window size</text>
-  <rect x="330" y="76" width="120" height="44" rx="6" class="svg-box"/><text x="342" y="103">seq number</text>
-  <rect x="460" y="76" width="170" height="44" rx="6" class="svg-acc2 blink" style="animation-delay:1.8s"/><text x="472" y="103" style="fill:#fff">TCP flags/options</text>
+  <rect x="10" y="20" width="110" height="44" rx="6" class="svg-box"/><text x="65" y="47" text-anchor="middle">version</text>
+  <rect x="130" y="20" width="110" height="44" rx="6" class="svg-acc2 blink"/><text x="185" y="47" style="fill:#fff" text-anchor="middle">TTL</text>
+  <rect x="250" y="20" width="130" height="44" rx="6" class="svg-box"/><text x="315" y="47" text-anchor="middle">total length</text>
+  <rect x="390" y="20" width="110" height="44" rx="6" class="svg-acc2 blink" style="animation-delay:.6s"/><text x="445" y="47" style="fill:#fff" text-anchor="middle">protocol</text>
+  <rect x="510" y="20" width="120" height="44" rx="6" class="svg-box"/><text x="570" y="47" text-anchor="middle">checksum</text>
+  <rect x="10" y="76" width="150" height="44" rx="6" class="svg-box"/><text x="85" y="103" text-anchor="middle">source port</text>
+  <rect x="170" y="76" width="150" height="44" rx="6" class="svg-acc2 blink" style="animation-delay:1.2s"/><text x="245" y="103" style="fill:#fff" text-anchor="middle">window size</text>
+  <rect x="330" y="76" width="120" height="44" rx="6" class="svg-box"/><text x="390" y="103" text-anchor="middle">seq number</text>
+  <rect x="460" y="76" width="170" height="44" rx="6" class="svg-acc2 blink" style="animation-delay:1.8s"/><text x="545" y="103" style="fill:#fff" text-anchor="middle">TCP flags/options</text>
   </g>
   <text x="10" y="155" class="svg-s">Illustration only: which fields matter is what feature selection decides.</text>
 </svg>'''
@@ -795,8 +795,8 @@ SVG_PACKET = '''<svg viewBox="0 0 640 170" role="img" aria-label="Illustration: 
 SVG_KEYS = '''<svg viewBox="0 0 640 280" role="img" aria-label="A phone behind a keyboard; a key press sends sound to the phone's two microphones, which arrive at slightly different times">
   <rect x="170" y="10" width="300" height="46" rx="12" class="svg-box"/>
   <circle cx="188" cy="33" r="7" class="svg-acc"/><circle cx="452" cy="33" r="7" class="svg-acc"/>
-  <text x="270" y="39" class="svg-s">phone</text>
-  <text x="140" y="80" class="svg-s">mic 1</text><text x="455" y="80" class="svg-s">mic 2</text>
+  <text x="320" y="39" class="svg-s" text-anchor="middle">phone</text>
+  <text x="188" y="80" class="svg-s" text-anchor="middle">mic 1</text><text x="452" y="80" class="svg-s" text-anchor="middle">mic 2</text>
   <g>''' + ''.join(
     f'<rect x="{60 + c * 52}" y="{110 + r * 46}" width="44" height="38" rx="5" class="svg-box"/>'
     for r in range(3) for c in range(10)) + '''</g>
@@ -804,20 +804,20 @@ SVG_KEYS = '''<svg viewBox="0 0 640 280" role="img" aria-label="A phone behind a
   <circle cx="238" cy="175" r="200" class="wave"/><circle cx="238" cy="175" r="200" class="wave d2"/>
   <path d="M238 175 L188 40" stroke="var(--accent-2)" stroke-width="2" class="dash"/>
   <path d="M238 175 L452 40" stroke="var(--accent-2)" stroke-width="2" class="dash"/>
-  <text x="300" y="275" class="svg-s">different path lengths → time difference of arrival</text>
+  <text x="320" y="274" class="svg-s" text-anchor="middle">different path lengths → time difference of arrival</text>
 </svg>'''
 
 SVG_XAI = '''<svg viewBox="0 0 640 220" role="img" aria-label="Illustration: data goes into a deep learning model; explanation tools show which inputs drove each prediction">
-  <rect x="10" y="80" width="120" height="60" rx="8" class="svg-box"/><text x="30" y="115" class="svg-s">records</text>
+  <rect x="10" y="80" width="120" height="60" rx="8" class="svg-box"/><text x="70" y="115" class="svg-s" text-anchor="middle">records</text>
   <line x1="130" y1="110" x2="220" y2="110" stroke="var(--accent)" stroke-width="3" class="dash"/>
-  <rect x="220" y="60" width="160" height="100" rx="10" class="svg-acc" opacity=".85"/><text x="245" y="105" class="svg-t" style="fill:#fff">deep model</text><text x="245" y="130" class="svg-s" style="fill:#fff">prediction</text>
+  <rect x="220" y="60" width="160" height="100" rx="10" class="svg-acc" opacity=".85"/><text x="300" y="105" class="svg-t" style="fill:#fff" text-anchor="middle">deep model</text><text x="300" y="130" class="svg-s" style="fill:#fff" text-anchor="middle">prediction</text>
   <line x1="380" y1="110" x2="440" y2="110" stroke="var(--accent)" stroke-width="3" class="dash"/>
-  <text x="450" y="40" class="svg-s">why? (SHAP, LIME, WIT)</text>
+  <text x="630" y="40" class="svg-s" text-anchor="end">why? SHAP, LIME, WIT</text>
   <rect x="450" y="60" width="150" height="18" rx="4" class="svg-acc2 pop" style="animation-delay:0s"/>
   <rect x="450" y="90" width="105" height="18" rx="4" class="svg-acc2 pop" style="animation-delay:.6s"/>
   <rect x="450" y="120" width="70" height="18" rx="4" class="svg-acc2 pop" style="animation-delay:1.2s"/>
   <rect x="450" y="150" width="40" height="18" rx="4" class="svg-acc2 pop" style="animation-delay:1.8s"/>
-  <text x="450" y="200" class="svg-s">Illustration, not results</text>
+  <text x="630" y="200" class="svg-s" text-anchor="end">Illustration, not results</text>
 </svg>'''
 
 # ---------------------------------------------------------------- pages
@@ -1265,30 +1265,30 @@ SVG_SPOOF = '''<svg viewBox="0 0 640 260" role="img" aria-label="A car drives al
      <text x="490" y="236" class="svg-s">spoofer</text></g>
   <text x="20" y="236" class="svg-s"><tspan fill="var(--accent)">solid</tspan>: path from wheel speed and steering</text>
   <text x="20" y="256" class="svg-s"><tspan fill="var(--accent-2)">dashed</tspan>: position the spoofed GPS reports</text>
-  <g class="blink"><rect x="470" y="40" width="150" height="34" rx="8" class="svg-acc2"/><text x="486" y="63" class="svg-t" style="fill:#fff">mismatch!</text></g>
+  <g class="blink"><rect x="470" y="40" width="150" height="34" rx="8" class="svg-acc2"/><text x="545" y="63" class="svg-t" style="fill:#fff" text-anchor="middle">mismatch!</text></g>
 </svg>'''
 
 SVG_LEAK = '''<svg viewBox="0 0 640 250" role="img" aria-label="Packet header fields; fields that identify the capture session rather than the device, such as IP address, port and timestamp, are struck out; data is split by time so the test set comes from later traffic">
   <text x="20" y="28" class="svg-t">One packet's fields</text>
-  <rect x="20" y="42" width="110" height="40" rx="6" class="svg-box"/><text x="38" y="68" class="svg-s">source IP</text>
-  <rect x="136" y="42" width="90" height="40" rx="6" class="svg-box"/><text x="160" y="68" class="svg-s">port</text>
-  <rect x="232" y="42" width="110" height="40" rx="6" class="svg-box"/><text x="248" y="68" class="svg-s">timestamp</text>
-  <rect x="348" y="42" width="80" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="366" y="68" class="svg-s" style="fill:#fff">TTL</text>
-  <rect x="434" y="42" width="90" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="447" y="68" class="svg-s" style="fill:#fff">window</text>
-  <rect x="530" y="42" width="90" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="543" y="68" class="svg-s" style="fill:#fff">options</text>
+  <rect x="20" y="42" width="110" height="40" rx="6" class="svg-box"/><text x="75" y="68" class="svg-s" text-anchor="middle">source IP</text>
+  <rect x="136" y="42" width="90" height="40" rx="6" class="svg-box"/><text x="181" y="68" class="svg-s" text-anchor="middle">port</text>
+  <rect x="232" y="42" width="110" height="40" rx="6" class="svg-box"/><text x="287" y="68" class="svg-s" text-anchor="middle">timestamp</text>
+  <rect x="348" y="42" width="80" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="388" y="68" class="svg-s" style="fill:#fff" text-anchor="middle">TTL</text>
+  <rect x="434" y="42" width="90" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="479" y="68" class="svg-s" style="fill:#fff" text-anchor="middle">window</text>
+  <rect x="530" y="42" width="90" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="575" y="68" class="svg-s" style="fill:#fff" text-anchor="middle">options</text>
   <g class="pop"><line x1="20" y1="62" x2="342" y2="62" stroke="var(--accent-2)" stroke-width="4"/>
      <text x="40" y="106" class="svg-s" fill="var(--accent-2)">shortcuts: identify the capture, not the device</text></g>
   <text x="20" y="150" class="svg-t">Split by time, not at random</text>
   <rect x="20" y="166" width="420" height="34" rx="6" fill="var(--accent)" opacity=".18" stroke="var(--accent)"/>
-  <text x="34" y="189" class="svg-s">train: weeks 1 to 3</text>
+  <text x="230" y="189" class="svg-s" text-anchor="middle">train: weeks 1 to 3</text>
   <rect x="446" y="166" width="174" height="34" rx="6" fill="var(--accent-2)" opacity=".18" stroke="var(--accent-2)"/>
-  <text x="460" y="189" class="svg-s">test: week 4</text>
+  <text x="533" y="189" class="svg-s" text-anchor="middle">test: week 4</text>
   <line x1="20" y1="222" x2="620" y2="222" class="svg-line"/><circle cx="20" cy="222" r="6" class="svg-acc drive s2"/>
   <text x="20" y="246" class="svg-s">Illustration: which fields count as shortcuts is part of the research.</text>
 </svg>'''
 
 SVG_TWINS = '''<svg viewBox="0 0 640 250" role="img" aria-label="The same traffic features go into two models: one with a small quantum circuit layer and one with a classical layer of the same size; the two are compared on simulator and on real quantum hardware">
-  <rect x="20" y="95" width="110" height="56" rx="8" class="svg-box"/><text x="38" y="120" class="svg-t">traffic</text><text x="38" y="140" class="svg-s">features</text>
+  <rect x="20" y="95" width="110" height="56" rx="8" class="svg-box"/><text x="75" y="120" class="svg-t" text-anchor="middle">traffic</text><text x="75" y="140" class="svg-s" text-anchor="middle">features</text>
   <path d="M130 112 L230 62" class="svg-line dash"/><path d="M130 134 L230 184" class="svg-line dash"/>
   <rect x="230" y="30" width="190" height="66" rx="8" class="svg-box"/>
   <line x1="250" y1="52" x2="400" y2="52" class="svg-line"/><line x1="250" y1="76" x2="400" y2="76" class="svg-line"/>
@@ -1301,7 +1301,7 @@ SVG_TWINS = '''<svg viewBox="0 0 640 250" role="img" aria-label="The same traffi
   <circle cx="270" cy="185" r="9" class="svg-acc"/><circle cx="310" cy="172" r="9" class="svg-acc"/><circle cx="310" cy="198" r="9" class="svg-acc"/><circle cx="350" cy="185" r="9" class="svg-acc"/><circle cx="390" cy="185" r="9" class="svg-acc2"/>
   <text x="236" y="240" class="svg-s">classical twin, same parameter count</text>
   <path d="M420 62 L510 112" class="svg-line dash"/><path d="M420 184 L510 134" class="svg-line dash"/>
-  <g class="blink"><rect x="510" y="96" width="112" height="56" rx="8" class="svg-acc2"/><text x="528" y="122" class="svg-t" style="fill:#fff">compare</text><text x="524" y="142" class="svg-s" style="fill:#fff">sim vs QPU</text></g>
+  <g class="blink"><rect x="510" y="96" width="112" height="56" rx="8" class="svg-acc2"/><text x="566" y="122" class="svg-t" style="fill:#fff" text-anchor="middle">compare</text><text x="566" y="142" class="svg-s" style="fill:#fff" text-anchor="middle">sim vs QPU</text></g>
 </svg>'''
 
 PL = {}
@@ -1434,18 +1434,18 @@ PL['planned-quantum'] = ('Does a quantum layer really help? Honest benchmarks fo
 
 
 SVG_XAI = """<svg viewBox="0 0 640 260" role="img" aria-label="A network flow enters a detector, which raises an alert; an explanation then shows how much each feature pushed the decision as growing bars; the top bar is a capture timestamp, flagged as a possible shortcut rather than real attack behavior">
-  <rect x="20" y="96" width="110" height="60" rx="8" class="svg-box"/><text x="40" y="122" class="svg-t">flow</text><text x="40" y="142" class="svg-s">features</text>
+  <rect x="20" y="96" width="110" height="60" rx="8" class="svg-box"/><text x="75" y="122" class="svg-t" text-anchor="middle">flow</text><text x="75" y="142" class="svg-s" text-anchor="middle">features</text>
   <path d="M130 126 L190 126" class="svg-line dash"/>
   <rect x="190" y="86" width="120" height="80" rx="10" fill="var(--fg)" opacity=".85"/>
-  <text x="212" y="122" class="svg-t" style="fill:var(--bg)">detector</text><text x="240" y="148" class="svg-t" style="fill:var(--bg)">?</text>
+  <text x="250" y="122" class="svg-t" style="fill:var(--bg)" text-anchor="middle">detector</text><text x="250" y="148" class="svg-t" style="fill:var(--bg)" text-anchor="middle">?</text>
   <path d="M310 126 L350 126" class="svg-line dash"/>
-  <g class="blink"><rect x="196" y="186" width="108" height="34" rx="8" class="svg-acc2"/><text x="216" y="209" class="svg-s" style="fill:#fff">ALERT</text></g>
+  <g class="blink"><rect x="196" y="186" width="108" height="34" rx="8" class="svg-acc2"/><text x="250" y="209" class="svg-s" style="fill:#fff" text-anchor="middle">ALERT</text></g>
   <text x="360" y="30" class="svg-t">Why this alert?</text>
   <text x="360" y="64" class="svg-s">capture time</text><rect x="470" y="50" width="150" height="20" rx="4" class="svg-acc2 grow"/>
   <text x="360" y="102" class="svg-s">SYN rate</text><rect x="470" y="88" width="118" height="20" rx="4" class="svg-acc grow g2"/>
   <text x="360" y="140" class="svg-s">dest. port</text><rect x="470" y="126" width="74" height="20" rx="4" class="svg-acc grow g3"/>
   <text x="360" y="178" class="svg-s">packet size</text><rect x="470" y="164" width="40" height="20" rx="4" class="svg-acc grow g4"/>
-  <g class="pop"><text x="360" y="222" class="svg-s" fill="var(--accent-2)">top reason is a shortcut, not attack behavior</text></g>
+  <g class="pop"><text x="360" y="216" class="svg-s" fill="var(--accent-2)">top reason is a shortcut,</text><text x="360" y="238" class="svg-s" fill="var(--accent-2)">not attack behavior</text></g>
 </svg>"""
 
 PL['planned-xai'] = ('Explanations you can check: explainable intrusion and malware detection',
@@ -1510,14 +1510,13 @@ SVG_CAN = '''<svg viewBox="0 0 640 240" role="img" aria-label="Electronic contro
   <line x1="20" y1="120" x2="620" y2="120" stroke="var(--fg)" stroke-width="4"/>
   <line x1="20" y1="132" x2="620" y2="132" stroke="var(--fg)" stroke-width="4" opacity=".5"/>
   <text x="20" y="160" class="svg-s">in-vehicle bus (CAN)</text>
-  <rect x="60" y="40" width="100" height="44" rx="8" class="svg-box"/><text x="82" y="68" class="svg-s">engine</text><line x1="110" y1="84" x2="110" y2="120" class="svg-line"/>
-  <rect x="200" y="40" width="100" height="44" rx="8" class="svg-box"/><text x="226" y="68" class="svg-s">brakes</text><line x1="250" y1="84" x2="250" y2="120" class="svg-line"/>
-  <rect x="340" y="40" width="100" height="44" rx="8" class="svg-box"/><text x="356" y="68" class="svg-s">steering</text><line x1="390" y1="84" x2="390" y2="120" class="svg-line"/>
+  <rect x="60" y="40" width="100" height="44" rx="8" class="svg-box"/><text x="110" y="68" class="svg-s" text-anchor="middle">engine</text><line x1="110" y1="84" x2="110" y2="120" class="svg-line"/>
+  <rect x="200" y="40" width="100" height="44" rx="8" class="svg-box"/><text x="250" y="68" class="svg-s" text-anchor="middle">brakes</text><line x1="250" y1="84" x2="250" y2="120" class="svg-line"/>
+  <rect x="340" y="40" width="100" height="44" rx="8" class="svg-box"/><text x="390" y="68" class="svg-s" text-anchor="middle">steering</text><line x1="390" y1="84" x2="390" y2="120" class="svg-line"/>
   <g class="drive"><circle cx="0" cy="126" r="6" class="svg-acc"/></g>
   <g class="drive s3"><circle cx="0" cy="126" r="6" class="svg-acc"/></g>
-  <g class="blink"><rect x="490" y="176" width="110" height="44" rx="8" class="svg-acc2"/><text x="506" y="203" class="svg-s" style="fill:#fff">OBD dongle</text><line x1="545" y1="176" x2="545" y2="132" stroke="var(--accent-2)" stroke-width="3"/></g>
-  <g class="pop"><rect x="470" y="40" width="150" height="44" rx="8" fill="none" stroke="var(--accent-2)" stroke-width="3"/><text x="484" y="68" class="svg-s" fill="var(--accent-2)">rhythm broken!</text></g>
-  <text x="20" y="226" class="svg-s">Illustration: which timing and content features work best is part of the research.</text>
+  <g class="blink"><rect x="490" y="176" width="110" height="44" rx="8" class="svg-acc2"/><text x="545" y="203" class="svg-s" style="fill:#fff" text-anchor="middle">OBD dongle</text><line x1="545" y1="176" x2="545" y2="132" stroke="var(--accent-2)" stroke-width="3"/></g>
+  <g class="pop"><rect x="470" y="40" width="150" height="44" rx="8" fill="none" stroke="var(--accent-2)" stroke-width="3"/><text x="545" y="68" class="svg-s" fill="var(--accent-2)" text-anchor="middle">rhythm broken!</text></g>
 </svg>'''
 
 SVG_ACOUSTIC = '''<svg viewBox="0 0 640 240" role="img" aria-label="Fingers press keys on a keyboard; sound waves spread from the pressed key to nearby devices: earbuds, a smart speaker and a laptop on a video call; each device picks up the sound">
@@ -1532,17 +1531,17 @@ SVG_ACOUSTIC = '''<svg viewBox="0 0 640 240" role="img" aria-label="Fingers pres
 </svg>'''
 
 SVG_RAG = '''<svg viewBox="0 0 640 240" role="img" aria-label="A student's question goes to a retriever, which pulls passages from the university's pages; one passage has been planted by an attacker and carries a hidden instruction; the language model reads the passages and answers; a guard step checks passages and the answer">
-  <rect x="20" y="96" width="110" height="52" rx="8" class="svg-box"/><text x="36" y="128" class="svg-s">question</text>
+  <rect x="20" y="96" width="110" height="52" rx="8" class="svg-box"/><text x="75" y="128" class="svg-s" text-anchor="middle">question</text>
   <path d="M130 122 L170 122" class="svg-line dash"/>
-  <rect x="170" y="96" width="110" height="52" rx="8" class="svg-box"/><text x="186" y="128" class="svg-s">retriever</text>
+  <rect x="170" y="96" width="110" height="52" rx="8" class="svg-box"/><text x="225" y="128" class="svg-s" text-anchor="middle">retriever</text>
   <rect x="190" y="20" width="60" height="40" rx="4" class="svg-box"/><rect x="256" y="20" width="60" height="40" rx="4" class="svg-box"/>
-  <g class="blink"><rect x="322" y="20" width="60" height="40" rx="4" class="svg-acc2"/><text x="338" y="46" class="svg-s" style="fill:#fff">!</text></g>
+  <g class="blink"><rect x="322" y="20" width="60" height="40" rx="4" class="svg-acc2"/><text x="352" y="46" class="svg-s" style="fill:#fff" text-anchor="middle">!</text></g>
   <text x="190" y="80" class="svg-s">campus pages (one planted)</text>
   <path d="M280 122 L330 122" class="svg-line dash"/>
-  <rect x="330" y="90" width="120" height="64" rx="10" fill="var(--fg)" opacity=".85"/><text x="360" y="128" class="svg-t" style="fill:var(--bg)">LLM</text>
+  <rect x="330" y="90" width="120" height="64" rx="10" fill="var(--fg)" opacity=".85"/><text x="390" y="128" class="svg-t" style="fill:var(--bg)" text-anchor="middle">LLM</text>
   <path d="M450 122 L500 122" class="svg-line dash"/>
-  <rect x="500" y="96" width="120" height="52" rx="8" class="svg-box"/><text x="520" y="128" class="svg-s">answer</text>
-  <g class="pop"><rect x="300" y="176" width="200" height="40" rx="8" fill="none" stroke="var(--accent)" stroke-width="3"/><text x="318" y="202" class="svg-s" fill="var(--accent)">guard: check and cite</text></g>
+  <rect x="500" y="96" width="120" height="52" rx="8" class="svg-box"/><text x="560" y="128" class="svg-s" text-anchor="middle">answer</text>
+  <g class="pop"><rect x="300" y="176" width="200" height="40" rx="8" fill="none" stroke="var(--accent)" stroke-width="3"/><text x="400" y="202" class="svg-s" fill="var(--accent)" text-anchor="middle">guard: check and cite</text></g>
 </svg>'''
 
 SVG_TINY = '''<svg viewBox="0 0 640 240" role="img" aria-label="A large intrusion-detection model is pruned and quantized into a small one that fits on a microcontroller inside an IoT camera; network packets stream into the device and are checked on the spot">
@@ -1550,16 +1549,16 @@ SVG_TINY = '''<svg viewBox="0 0 640 240" role="img" aria-label="A large intrusio
   <circle cx="60" cy="80" r="9" class="svg-acc"/><circle cx="60" cy="110" r="9" class="svg-acc"/><circle cx="60" cy="140" r="9" class="svg-acc"/>
   <circle cx="105" cy="70" r="9" class="svg-acc"/><circle cx="105" cy="95" r="9" class="svg-acc"/><circle cx="105" cy="120" r="9" class="svg-acc"/><circle cx="105" cy="145" r="9" class="svg-acc"/>
   <circle cx="150" cy="95" r="9" class="svg-acc"/><circle cx="150" cy="125" r="9" class="svg-acc"/>
-  <text x="36" y="196" class="svg-s">full model</text></g>
+  <text x="105" y="196" class="svg-s" text-anchor="middle">full model</text></g>
   <path d="M200 105 L270 105" class="svg-line dash"/><text x="204" y="94" class="svg-s">prune</text><text x="204" y="130" class="svg-s">quantize</text>
   <rect x="290" y="60" width="100" height="90" rx="8" fill="var(--fg)" opacity=".85"/>
   <circle cx="320" cy="90" r="7" class="svg-acc2"/><circle cx="360" cy="90" r="7" class="svg-acc2"/><circle cx="340" cy="120" r="7" class="svg-acc2"/>
   <line x1="300" y1="60" x2="300" y2="48" class="svg-line"/><line x1="320" y1="60" x2="320" y2="48" class="svg-line"/><line x1="340" y1="60" x2="340" y2="48" class="svg-line"/><line x1="360" y1="60" x2="360" y2="48" class="svg-line"/><line x1="380" y1="60" x2="380" y2="48" class="svg-line"/>
   <line x1="300" y1="150" x2="300" y2="162" class="svg-line"/><line x1="320" y1="150" x2="320" y2="162" class="svg-line"/><line x1="340" y1="150" x2="340" y2="162" class="svg-line"/><line x1="360" y1="150" x2="360" y2="162" class="svg-line"/><line x1="380" y1="150" x2="380" y2="162" class="svg-line"/>
-  <text x="290" y="190" class="svg-s">microcontroller</text>
+  <text x="340" y="190" class="svg-s" text-anchor="middle">microcontroller</text>
   <line x1="400" y1="105" x2="620" y2="105" class="svg-line"/>
   <g class="drive s3"><rect x="0" y="98" width="16" height="14" rx="3" class="svg-acc"/></g>
-  <text x="440" y="140" class="svg-s">packets checked on the device</text>
+  <text x="625" y="140" class="svg-s" text-anchor="end">packets checked</text><text x="625" y="162" class="svg-s" text-anchor="end">on the device</text>
 </svg>'''
 
 
@@ -1728,29 +1727,29 @@ PL['planned-tinyml'] = ('Intrusion detection that fits on the device',
 ]) + '</section>' + JOIN)
 
 SVG_PQC = '''<svg viewBox="0 0 640 240" role="img" aria-label="An IoT sensor and a server perform a key exchange; today's small elliptic-curve key crosses quickly, while the post-quantum key is several times larger; an eavesdropper records the traffic to decrypt later with a future quantum computer">
-  <rect x="20" y="70" width="110" height="70" rx="10" class="svg-box"/><text x="42" y="102" class="svg-t">sensor</text><text x="40" y="124" class="svg-s">few KB RAM</text>
-  <rect x="510" y="70" width="110" height="70" rx="10" class="svg-box"/><text x="534" y="110" class="svg-t">server</text>
+  <rect x="20" y="70" width="110" height="70" rx="10" class="svg-box"/><text x="75" y="102" class="svg-t" text-anchor="middle">sensor</text><text x="75" y="124" class="svg-s" text-anchor="middle">few KB RAM</text>
+  <rect x="510" y="70" width="110" height="70" rx="10" class="svg-box"/><text x="565" y="110" class="svg-t" text-anchor="middle">server</text>
   <line x1="130" y1="92" x2="510" y2="92" class="svg-line"/><line x1="130" y1="122" x2="510" y2="122" class="svg-line"/>
   <text x="150" y="84" class="svg-s">classic key</text><text x="150" y="146" class="svg-s">post-quantum key</text>
   <g class="drive s3"><rect x="0" y="86" width="16" height="12" rx="3" class="svg-acc"/></g>
   <g class="drive"><rect x="0" y="114" width="60" height="16" rx="3" class="svg-acc2"/></g>
   <line x1="320" y1="122" x2="320" y2="176" class="svg-line dash"/>
-  <rect x="260" y="176" width="120" height="44" rx="8" class="svg-box"/><text x="276" y="203" class="svg-s">recorder</text>
+  <rect x="260" y="176" width="120" height="44" rx="8" class="svg-box"/><text x="320" y="203" class="svg-s" text-anchor="middle">recorder</text>
   <g class="blink"><circle cx="430" cy="198" r="16" fill="none" stroke="var(--accent-2)" stroke-width="3"/><circle cx="430" cy="198" r="5" class="svg-acc2"/><text x="456" y="204" class="svg-s" fill="var(--accent-2)">decrypt later?</text></g>
   <text x="20" y="30" class="svg-t">Harvest now, decrypt later</text>
 </svg>'''
 
 SVG_CHAIN = '''<svg viewBox="0 0 640 240" role="img" aria-label="A chain of blocks records each IoT device's identity: its packet fingerprint and firmware hash; a new block is added; below, three devices talk to a gateway that checks them against the ledger, and a cloned camera whose fingerprint does not match is flagged">
-  <rect x="30" y="24" width="110" height="56" rx="8" class="svg-box"/><text x="46" y="50" class="svg-s">block 41</text><text x="46" y="70" class="svg-s">thermostat</text>
-  <rect x="180" y="24" width="110" height="56" rx="8" class="svg-box"/><text x="196" y="50" class="svg-s">block 42</text><text x="196" y="70" class="svg-s">camera</text>
-  <rect x="330" y="24" width="110" height="56" rx="8" class="svg-box"/><text x="346" y="50" class="svg-s">block 43</text><text x="346" y="70" class="svg-s">door lock</text>
+  <rect x="30" y="24" width="110" height="56" rx="8" class="svg-box"/><text x="85" y="50" class="svg-s" text-anchor="middle">block 41</text><text x="85" y="70" class="svg-s" text-anchor="middle">thermostat</text>
+  <rect x="180" y="24" width="110" height="56" rx="8" class="svg-box"/><text x="235" y="50" class="svg-s" text-anchor="middle">block 42</text><text x="235" y="70" class="svg-s" text-anchor="middle">camera</text>
+  <rect x="330" y="24" width="110" height="56" rx="8" class="svg-box"/><text x="385" y="50" class="svg-s" text-anchor="middle">block 43</text><text x="385" y="70" class="svg-s" text-anchor="middle">door lock</text>
   <line x1="140" y1="52" x2="180" y2="52" stroke="var(--fg)" stroke-width="3"/><line x1="290" y1="52" x2="330" y2="52" stroke="var(--fg)" stroke-width="3"/>
-  <g class="pop"><line x1="440" y1="52" x2="480" y2="52" stroke="var(--fg)" stroke-width="3"/><rect x="480" y="24" width="130" height="56" rx="8" class="svg-acc"/><text x="496" y="50" class="svg-s" style="fill:#fff">block 44</text><text x="496" y="70" class="svg-s" style="fill:#fff">revoke clone</text></g>
-  <rect x="250" y="110" width="140" height="44" rx="8" fill="var(--fg)" opacity=".85"/><text x="282" y="138" class="svg-s" style="fill:var(--bg)">gateway</text>
+  <g class="pop"><line x1="440" y1="52" x2="480" y2="52" stroke="var(--fg)" stroke-width="3"/><rect x="480" y="24" width="130" height="56" rx="8" class="svg-acc"/><text x="545" y="50" class="svg-s" style="fill:#fff" text-anchor="middle">block 44</text><text x="545" y="70" class="svg-s" style="fill:#fff" text-anchor="middle">revoke clone</text></g>
+  <rect x="250" y="110" width="140" height="44" rx="8" fill="var(--fg)" opacity=".85"/><text x="320" y="138" class="svg-s" style="fill:var(--bg)" text-anchor="middle">gateway</text>
   <line x1="320" y1="80" x2="320" y2="110" class="svg-line dash"/>
-  <rect x="60" y="186" width="100" height="36" rx="8" class="svg-box"/><text x="72" y="209" class="svg-s">thermostat</text>
-  <rect x="270" y="186" width="100" height="36" rx="8" class="svg-box"/><text x="290" y="209" class="svg-s">camera</text>
-  <rect x="480" y="186" width="120" height="36" rx="8" class="svg-acc2 blink"/><text x="492" y="209" class="svg-s" style="fill:#fff">camera (clone)</text>
+  <rect x="60" y="186" width="100" height="36" rx="8" class="svg-box"/><text x="110" y="209" class="svg-s" text-anchor="middle">thermostat</text>
+  <rect x="270" y="186" width="100" height="36" rx="8" class="svg-box"/><text x="320" y="209" class="svg-s" text-anchor="middle">camera</text>
+  <rect x="466" y="186" width="148" height="36" rx="8" class="svg-acc2 blink"/><text x="540" y="209" class="svg-s" style="fill:#fff" text-anchor="middle">camera (clone)</text>
   <path d="M110 186 L290 154" class="svg-line dash"/><path d="M320 186 L320 154" class="svg-line dash"/><path d="M540 186 L350 154" stroke="var(--accent-2)" stroke-width="2" fill="none" class="dash"/>
 </svg>'''
 

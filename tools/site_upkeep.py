@@ -133,7 +133,9 @@ def main(check=False):
         print(f'asset version {version}: ' + (f'{len(stale)} page(s) out of date: ' + ', '.join(stale) if stale else 'all pages up to date'))
         return 1 if stale else 0
     import build_projects as bp
+    import build_map
     import split_live
+    build_map.main()
     bp.main()
     split_live.main()
     write_sitemap()

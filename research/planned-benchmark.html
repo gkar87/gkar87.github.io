@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=f3176b35">
+<link rel="stylesheet" href="../style.css?v=ed052083">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -74,19 +74,19 @@
 <p>My group has published device fingerprinting from packet headers (ICISSP 2024) and genetic-algorithm feature selection for incident detection (Electronics 2024). This project turns the same critical eye on that kind of work, our own included, and produces a benchmark that other groups can trust.</p>
 <figure class="fig reveal"><svg viewBox="0 0 640 250" role="img" aria-label="Packet header fields; fields that identify the capture session rather than the device, such as IP address, port and timestamp, are struck out; data is split by time so the test set comes from later traffic">
   <text x="20" y="28" class="svg-t">One packet's fields</text>
-  <rect x="20" y="42" width="110" height="40" rx="6" class="svg-box"/><text x="38" y="68" class="svg-s">source IP</text>
-  <rect x="136" y="42" width="90" height="40" rx="6" class="svg-box"/><text x="160" y="68" class="svg-s">port</text>
-  <rect x="232" y="42" width="110" height="40" rx="6" class="svg-box"/><text x="248" y="68" class="svg-s">timestamp</text>
-  <rect x="348" y="42" width="80" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="366" y="68" class="svg-s" style="fill:#fff">TTL</text>
-  <rect x="434" y="42" width="90" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="447" y="68" class="svg-s" style="fill:#fff">window</text>
-  <rect x="530" y="42" width="90" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="543" y="68" class="svg-s" style="fill:#fff">options</text>
+  <rect x="20" y="42" width="110" height="40" rx="6" class="svg-box"/><text x="75" y="68" class="svg-s" text-anchor="middle">source IP</text>
+  <rect x="136" y="42" width="90" height="40" rx="6" class="svg-box"/><text x="181" y="68" class="svg-s" text-anchor="middle">port</text>
+  <rect x="232" y="42" width="110" height="40" rx="6" class="svg-box"/><text x="287" y="68" class="svg-s" text-anchor="middle">timestamp</text>
+  <rect x="348" y="42" width="80" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="388" y="68" class="svg-s" style="fill:#fff" text-anchor="middle">TTL</text>
+  <rect x="434" y="42" width="90" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="479" y="68" class="svg-s" style="fill:#fff" text-anchor="middle">window</text>
+  <rect x="530" y="42" width="90" height="40" rx="6" class="svg-acc" opacity=".85"/><text x="575" y="68" class="svg-s" style="fill:#fff" text-anchor="middle">options</text>
   <g class="pop"><line x1="20" y1="62" x2="342" y2="62" stroke="var(--accent-2)" stroke-width="4"/>
      <text x="40" y="106" class="svg-s" fill="var(--accent-2)">shortcuts: identify the capture, not the device</text></g>
   <text x="20" y="150" class="svg-t">Split by time, not at random</text>
   <rect x="20" y="166" width="420" height="34" rx="6" fill="var(--accent)" opacity=".18" stroke="var(--accent)"/>
-  <text x="34" y="189" class="svg-s">train: weeks 1 to 3</text>
+  <text x="230" y="189" class="svg-s" text-anchor="middle">train: weeks 1 to 3</text>
   <rect x="446" y="166" width="174" height="34" rx="6" fill="var(--accent-2)" opacity=".18" stroke="var(--accent-2)"/>
-  <text x="460" y="189" class="svg-s">test: week 4</text>
+  <text x="533" y="189" class="svg-s" text-anchor="middle">test: week 4</text>
   <line x1="20" y1="222" x2="620" y2="222" class="svg-line"/><circle cx="20" cy="222" r="6" class="svg-acc drive s2"/>
   <text x="20" y="246" class="svg-s">Illustration: which fields count as shortcuts is part of the research.</text>
 </svg><figcaption>Two ideas behind a leak-free benchmark: drop fields that identify the capture rather than the behavior, and test on traffic recorded after the training traffic.</figcaption></figure>
@@ -148,7 +148,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=f3176b35"></script>
-<script src="../live/leak.js?v=f3176b35"></script>
+<script src="../site.js?v=ed052083"></script>
+<script src="../live/leak.js?v=ed052083"></script>
 </body>
 </html>

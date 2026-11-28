@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=f3176b35">
+<link rel="stylesheet" href="../style.css?v=ed052083">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -72,16 +72,16 @@
 <section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>Our systematic review of hybrid blockchain platforms for IoT (Sensors, 2022) found a fast-growing field in which most systems pair the ledger with cloud or fog computing, but few test how identity checks hold up against real attacks. Separately, my group identifies an IoT device's vendor and type from a single packet header. Putting the two together gives a concrete idea: a ledger that every gateway can read records each device's credential, firmware hash and expected traffic fingerprint, so a device that claims the right name but behaves like something else can be caught and revoked network-wide.</p>
 <figure class="fig reveal"><svg viewBox="0 0 640 240" role="img" aria-label="A chain of blocks records each IoT device's identity: its packet fingerprint and firmware hash; a new block is added; below, three devices talk to a gateway that checks them against the ledger, and a cloned camera whose fingerprint does not match is flagged">
-  <rect x="30" y="24" width="110" height="56" rx="8" class="svg-box"/><text x="46" y="50" class="svg-s">block 41</text><text x="46" y="70" class="svg-s">thermostat</text>
-  <rect x="180" y="24" width="110" height="56" rx="8" class="svg-box"/><text x="196" y="50" class="svg-s">block 42</text><text x="196" y="70" class="svg-s">camera</text>
-  <rect x="330" y="24" width="110" height="56" rx="8" class="svg-box"/><text x="346" y="50" class="svg-s">block 43</text><text x="346" y="70" class="svg-s">door lock</text>
+  <rect x="30" y="24" width="110" height="56" rx="8" class="svg-box"/><text x="85" y="50" class="svg-s" text-anchor="middle">block 41</text><text x="85" y="70" class="svg-s" text-anchor="middle">thermostat</text>
+  <rect x="180" y="24" width="110" height="56" rx="8" class="svg-box"/><text x="235" y="50" class="svg-s" text-anchor="middle">block 42</text><text x="235" y="70" class="svg-s" text-anchor="middle">camera</text>
+  <rect x="330" y="24" width="110" height="56" rx="8" class="svg-box"/><text x="385" y="50" class="svg-s" text-anchor="middle">block 43</text><text x="385" y="70" class="svg-s" text-anchor="middle">door lock</text>
   <line x1="140" y1="52" x2="180" y2="52" stroke="var(--fg)" stroke-width="3"/><line x1="290" y1="52" x2="330" y2="52" stroke="var(--fg)" stroke-width="3"/>
-  <g class="pop"><line x1="440" y1="52" x2="480" y2="52" stroke="var(--fg)" stroke-width="3"/><rect x="480" y="24" width="130" height="56" rx="8" class="svg-acc"/><text x="496" y="50" class="svg-s" style="fill:#fff">block 44</text><text x="496" y="70" class="svg-s" style="fill:#fff">revoke clone</text></g>
-  <rect x="250" y="110" width="140" height="44" rx="8" fill="var(--fg)" opacity=".85"/><text x="282" y="138" class="svg-s" style="fill:var(--bg)">gateway</text>
+  <g class="pop"><line x1="440" y1="52" x2="480" y2="52" stroke="var(--fg)" stroke-width="3"/><rect x="480" y="24" width="130" height="56" rx="8" class="svg-acc"/><text x="545" y="50" class="svg-s" style="fill:#fff" text-anchor="middle">block 44</text><text x="545" y="70" class="svg-s" style="fill:#fff" text-anchor="middle">revoke clone</text></g>
+  <rect x="250" y="110" width="140" height="44" rx="8" fill="var(--fg)" opacity=".85"/><text x="320" y="138" class="svg-s" style="fill:var(--bg)" text-anchor="middle">gateway</text>
   <line x1="320" y1="80" x2="320" y2="110" class="svg-line dash"/>
-  <rect x="60" y="186" width="100" height="36" rx="8" class="svg-box"/><text x="72" y="209" class="svg-s">thermostat</text>
-  <rect x="270" y="186" width="100" height="36" rx="8" class="svg-box"/><text x="290" y="209" class="svg-s">camera</text>
-  <rect x="480" y="186" width="120" height="36" rx="8" class="svg-acc2 blink"/><text x="492" y="209" class="svg-s" style="fill:#fff">camera (clone)</text>
+  <rect x="60" y="186" width="100" height="36" rx="8" class="svg-box"/><text x="110" y="209" class="svg-s" text-anchor="middle">thermostat</text>
+  <rect x="270" y="186" width="100" height="36" rx="8" class="svg-box"/><text x="320" y="209" class="svg-s" text-anchor="middle">camera</text>
+  <rect x="466" y="186" width="148" height="36" rx="8" class="svg-acc2 blink"/><text x="540" y="209" class="svg-s" style="fill:#fff" text-anchor="middle">camera (clone)</text>
   <path d="M110 186 L290 154" class="svg-line dash"/><path d="M320 186 L320 154" class="svg-line dash"/><path d="M540 186 L350 154" stroke="var(--accent-2)" stroke-width="2" fill="none" class="dash"/>
 </svg><figcaption>The ledger records who each device is; the gateway checks behavior against it and flags a clone. Illustration.</figcaption></figure>
 </div></details></section>
@@ -142,7 +142,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=f3176b35"></script>
-<script src="../live/chain.js?v=f3176b35"></script>
+<script src="../site.js?v=ed052083"></script>
+<script src="../live/chain.js?v=ed052083"></script>
 </body>
 </html>

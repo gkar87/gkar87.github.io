@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=f3176b35">
+<link rel="stylesheet" href="../style.css?v=ed052083">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -72,18 +72,18 @@
 <section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>Explainability already runs through my applied AI work: our food fraud study (Expert Systems, 2025) compared LIME, SHAP and Google's What-If Tool on one model and showed what each can and cannot tell a food-safety analyst, and our employee attrition paper (LA-CCI, 2025) used explanations to find the factors behind people leaving. Security raises the stakes. An intrusion or malware alert has to be acted on quickly, different explanation methods can disagree about the same alert, and an explanation that looks convincing can still be wrong about what the model actually used. An honest explanation can also expose a detector that learned a shortcut, which links this project to the leak-free benchmark project.</p>
 <figure class="fig reveal"><svg viewBox="0 0 640 260" role="img" aria-label="A network flow enters a detector, which raises an alert; an explanation then shows how much each feature pushed the decision as growing bars; the top bar is a capture timestamp, flagged as a possible shortcut rather than real attack behavior">
-  <rect x="20" y="96" width="110" height="60" rx="8" class="svg-box"/><text x="40" y="122" class="svg-t">flow</text><text x="40" y="142" class="svg-s">features</text>
+  <rect x="20" y="96" width="110" height="60" rx="8" class="svg-box"/><text x="75" y="122" class="svg-t" text-anchor="middle">flow</text><text x="75" y="142" class="svg-s" text-anchor="middle">features</text>
   <path d="M130 126 L190 126" class="svg-line dash"/>
   <rect x="190" y="86" width="120" height="80" rx="10" fill="var(--fg)" opacity=".85"/>
-  <text x="212" y="122" class="svg-t" style="fill:var(--bg)">detector</text><text x="240" y="148" class="svg-t" style="fill:var(--bg)">?</text>
+  <text x="250" y="122" class="svg-t" style="fill:var(--bg)" text-anchor="middle">detector</text><text x="250" y="148" class="svg-t" style="fill:var(--bg)" text-anchor="middle">?</text>
   <path d="M310 126 L350 126" class="svg-line dash"/>
-  <g class="blink"><rect x="196" y="186" width="108" height="34" rx="8" class="svg-acc2"/><text x="216" y="209" class="svg-s" style="fill:#fff">ALERT</text></g>
+  <g class="blink"><rect x="196" y="186" width="108" height="34" rx="8" class="svg-acc2"/><text x="250" y="209" class="svg-s" style="fill:#fff" text-anchor="middle">ALERT</text></g>
   <text x="360" y="30" class="svg-t">Why this alert?</text>
   <text x="360" y="64" class="svg-s">capture time</text><rect x="470" y="50" width="150" height="20" rx="4" class="svg-acc2 grow"/>
   <text x="360" y="102" class="svg-s">SYN rate</text><rect x="470" y="88" width="118" height="20" rx="4" class="svg-acc grow g2"/>
   <text x="360" y="140" class="svg-s">dest. port</text><rect x="470" y="126" width="74" height="20" rx="4" class="svg-acc grow g3"/>
   <text x="360" y="178" class="svg-s">packet size</text><rect x="470" y="164" width="40" height="20" rx="4" class="svg-acc grow g4"/>
-  <g class="pop"><text x="360" y="222" class="svg-s" fill="var(--accent-2)">top reason is a shortcut, not attack behavior</text></g>
+  <g class="pop"><text x="360" y="216" class="svg-s" fill="var(--accent-2)">top reason is a shortcut,</text><text x="360" y="238" class="svg-s" fill="var(--accent-2)">not attack behavior</text></g>
 </svg><figcaption>The idea: for each alert, show how much each input pushed the decision, then check whether the top reasons are real attack behavior or artifacts of how the data was collected. Illustration, not results.</figcaption></figure>
 </div></details></section>
 <section>
@@ -143,7 +143,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=f3176b35"></script>
-<script src="../live/deletion.js?v=f3176b35"></script>
+<script src="../site.js?v=ed052083"></script>
+<script src="../live/deletion.js?v=ed052083"></script>
 </body>
 </html>

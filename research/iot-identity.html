@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=f3176b35">
+<link rel="stylesheet" href="../style.css?v=ed052083">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -74,15 +74,15 @@
 <p>With Dr. Ahmet Aksoy and UCM students, we identify an IoT device's vendor and type from the header fields of just one TCP/IP packet, so vulnerable devices can be found and isolated quickly. We compared feature selection methods from four families (filter, wrapper, embedded and search optimization) to learn which header fields carry the fingerprint.</p>
 <figure class="fig reveal"><svg viewBox="0 0 640 170" role="img" aria-label="Illustration: header fields of one TCP/IP packet, with a few highlighted as the selected fingerprint features">
   <g class="svg-s">
-  <rect x="10" y="20" width="110" height="44" rx="6" class="svg-box"/><text x="22" y="47">version</text>
-  <rect x="130" y="20" width="110" height="44" rx="6" class="svg-acc2 blink"/><text x="148" y="47" style="fill:#fff">TTL</text>
-  <rect x="250" y="20" width="130" height="44" rx="6" class="svg-box"/><text x="262" y="47">total length</text>
-  <rect x="390" y="20" width="110" height="44" rx="6" class="svg-acc2 blink" style="animation-delay:.6s"/><text x="402" y="47" style="fill:#fff">protocol</text>
-  <rect x="510" y="20" width="120" height="44" rx="6" class="svg-box"/><text x="522" y="47">checksum</text>
-  <rect x="10" y="76" width="150" height="44" rx="6" class="svg-box"/><text x="22" y="103">source port</text>
-  <rect x="170" y="76" width="150" height="44" rx="6" class="svg-acc2 blink" style="animation-delay:1.2s"/><text x="182" y="103" style="fill:#fff">window size</text>
-  <rect x="330" y="76" width="120" height="44" rx="6" class="svg-box"/><text x="342" y="103">seq number</text>
-  <rect x="460" y="76" width="170" height="44" rx="6" class="svg-acc2 blink" style="animation-delay:1.8s"/><text x="472" y="103" style="fill:#fff">TCP flags/options</text>
+  <rect x="10" y="20" width="110" height="44" rx="6" class="svg-box"/><text x="65" y="47" text-anchor="middle">version</text>
+  <rect x="130" y="20" width="110" height="44" rx="6" class="svg-acc2 blink"/><text x="185" y="47" style="fill:#fff" text-anchor="middle">TTL</text>
+  <rect x="250" y="20" width="130" height="44" rx="6" class="svg-box"/><text x="315" y="47" text-anchor="middle">total length</text>
+  <rect x="390" y="20" width="110" height="44" rx="6" class="svg-acc2 blink" style="animation-delay:.6s"/><text x="445" y="47" style="fill:#fff" text-anchor="middle">protocol</text>
+  <rect x="510" y="20" width="120" height="44" rx="6" class="svg-box"/><text x="570" y="47" text-anchor="middle">checksum</text>
+  <rect x="10" y="76" width="150" height="44" rx="6" class="svg-box"/><text x="85" y="103" text-anchor="middle">source port</text>
+  <rect x="170" y="76" width="150" height="44" rx="6" class="svg-acc2 blink" style="animation-delay:1.2s"/><text x="245" y="103" style="fill:#fff" text-anchor="middle">window size</text>
+  <rect x="330" y="76" width="120" height="44" rx="6" class="svg-box"/><text x="390" y="103" text-anchor="middle">seq number</text>
+  <rect x="460" y="76" width="170" height="44" rx="6" class="svg-acc2 blink" style="animation-delay:1.8s"/><text x="545" y="103" style="fill:#fff" text-anchor="middle">TCP flags/options</text>
   </g>
   <text x="10" y="155" class="svg-s">Illustration only: which fields matter is what feature selection decides.</text>
 </svg><figcaption>A single packet header is the fingerprint; feature selection picks the fields that matter.</figcaption></figure><figure class="chart reveal" aria-label="Device identification with decision trees, IoT Sentinel dataset (126,209 packets)"><h3>Device identification with decision trees, IoT Sentinel dataset (126,209 packets)</h3><div class="bar hi"><span class="bl">Weighted accuracy</span><span class="bt"><span class="bf" style="--v:95.3"></span></span><span class="bv">95.3%</span></div><div class="bar"><span class="bl">Macro F1 across vendors</span><span class="bt"><span class="bf" style="--v:88.7"></span></span><span class="bv">88.7%</span></div><figcaption class="src">Data: Aksoy et al., ICISSP 2024, abstract.</figcaption></figure>
@@ -94,10 +94,10 @@
 <figure class="fig reveal"><svg viewBox="0 0 600 300" role="img" aria-label="Genetic algorithm loop: population of feature subsets, fitness, selection, crossover and mutation, repeated">
   <circle cx="300" cy="150" r="105" fill="none" stroke="var(--line)" stroke-width="10"/>
   <g class="spin"><circle cx="300" cy="45" r="9" class="svg-acc2"/></g>
-  <g><rect x="225" y="14" width="150" height="40" rx="8" class="svg-box"/><text x="243" y="40" class="svg-s">population: 50</text></g>
-  <g><rect x="410" y="128" width="170" height="44" rx="8" class="svg-box"/><text x="420" y="148" class="svg-s">fitness = 0.7·accuracy</text><text x="420" y="166" class="svg-s">+ 0.3·fewer features</text></g>
-  <g><rect x="215" y="246" width="170" height="40" rx="8" class="svg-box"/><text x="230" y="272" class="svg-s">roulette + elitism</text></g>
-  <g><rect x="15" y="128" width="175" height="44" rx="8" class="svg-box"/><text x="25" y="148" class="svg-s">uniform crossover 0.5</text><text x="25" y="166" class="svg-s">mutation 0.015</text></g>
+  <g><rect x="225" y="14" width="150" height="40" rx="8" class="svg-box"/><text x="300" y="40" class="svg-s" text-anchor="middle">population: 50</text></g>
+  <g><rect x="398" y="126" width="196" height="48" rx="8" class="svg-box"/><text x="496" y="148" class="svg-s" text-anchor="middle">fitness = 0.7·accuracy</text><text x="496" y="167" class="svg-s" text-anchor="middle">+ 0.3·fewer features</text></g>
+  <g><rect x="215" y="246" width="170" height="40" rx="8" class="svg-box"/><text x="300" y="272" class="svg-s" text-anchor="middle">roulette + elitism</text></g>
+  <g><rect x="6" y="126" width="196" height="48" rx="8" class="svg-box"/><text x="104" y="148" class="svg-s" text-anchor="middle">uniform crossover 0.5</text><text x="104" y="167" class="svg-s" text-anchor="middle">mutation 0.015</text></g>
   <text x="250" y="145" class="svg-t">up to 100</text><text x="245" y="168" class="svg-t">generations</text>
 </svg><figcaption>The genetic algorithm loop, with the settings used in the paper.</figcaption></figure><figure class="chart reveal" aria-label="Detection accuracy by attack type"><h3>Detection accuracy by attack type</h3><div class="bar hi"><span class="bl">DoS HULK</span><span class="bt"><span class="bf" style="--v:100"></span></span><span class="bv">100%</span></div><div class="bar hi"><span class="bl">DoS GoldenEye</span><span class="bt"><span class="bf" style="--v:100"></span></span><span class="bv">100%</span></div><div class="bar"><span class="bl">DNS botnet</span><span class="bt"><span class="bf" style="--v:95"></span></span><span class="bv">≈95%</span></div><div class="bar"><span class="bl">NMAP OS scanning</span><span class="bt"><span class="bf" style="--v:95"></span></span><span class="bv">≈95%</span></div><figcaption class="src">Data: Aksoy, Valle and Kar, Electronics 13(2), 293 (2024), abstract ("mid 95%" for DNS botnet and OS scanning).</figcaption></figure><figure class="chart reveal" aria-label="Malicious packets in each dataset"><h3>Malicious packets in each dataset</h3><div class="bar"><span class="bl">DoS HULK</span><span class="bt"><span class="bf" style="--v:100"></span></span><span class="bv">241,991</span></div><div class="bar"><span class="bl">DNS botnet (9 botnets)</span><span class="bt"><span class="bf" style="--v:75.5"></span></span><span class="bv">182,720</span></div><div class="bar"><span class="bl">DoS GoldenEye</span><span class="bt"><span class="bf" style="--v:74.3"></span></span><span class="bv">179,906</span></div><div class="bar"><span class="bl">NMAP OS scanning</span><span class="bt"><span class="bf" style="--v:27.1"></span></span><span class="bv">65,700</span></div><figcaption class="src">Data: Electronics 13(2), 293 (2024), dataset description. Bars scaled to the largest set.</figcaption></figure>
 </section>
@@ -157,7 +157,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=f3176b35"></script>
-<script src="../live/packet.js?v=f3176b35"></script>
+<script src="../site.js?v=ed052083"></script>
+<script src="../live/packet.js?v=ed052083"></script>
 </body>
 </html>

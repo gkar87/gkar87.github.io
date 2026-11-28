@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=f3176b35">
+<link rel="stylesheet" href="../style.css?v=ed052083">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -72,17 +72,17 @@
 <section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>My students and I recently built a retrieval-augmented chatbot for UCM from the university's own web pages (manuscript submitted). Systems like it read whatever their retriever finds, which opens two doors for an attacker: instructions hidden in a page the bot retrieves (indirect prompt injection), and pages written to be retrieved for a target question so the bot repeats a false answer (knowledge poisoning). Universities are deploying these chatbots for admissions, financial aid and IT help, so getting the security right early matters.</p>
 <figure class="fig reveal"><svg viewBox="0 0 640 240" role="img" aria-label="A student's question goes to a retriever, which pulls passages from the university's pages; one passage has been planted by an attacker and carries a hidden instruction; the language model reads the passages and answers; a guard step checks passages and the answer">
-  <rect x="20" y="96" width="110" height="52" rx="8" class="svg-box"/><text x="36" y="128" class="svg-s">question</text>
+  <rect x="20" y="96" width="110" height="52" rx="8" class="svg-box"/><text x="75" y="128" class="svg-s" text-anchor="middle">question</text>
   <path d="M130 122 L170 122" class="svg-line dash"/>
-  <rect x="170" y="96" width="110" height="52" rx="8" class="svg-box"/><text x="186" y="128" class="svg-s">retriever</text>
+  <rect x="170" y="96" width="110" height="52" rx="8" class="svg-box"/><text x="225" y="128" class="svg-s" text-anchor="middle">retriever</text>
   <rect x="190" y="20" width="60" height="40" rx="4" class="svg-box"/><rect x="256" y="20" width="60" height="40" rx="4" class="svg-box"/>
-  <g class="blink"><rect x="322" y="20" width="60" height="40" rx="4" class="svg-acc2"/><text x="338" y="46" class="svg-s" style="fill:#fff">!</text></g>
+  <g class="blink"><rect x="322" y="20" width="60" height="40" rx="4" class="svg-acc2"/><text x="352" y="46" class="svg-s" style="fill:#fff" text-anchor="middle">!</text></g>
   <text x="190" y="80" class="svg-s">campus pages (one planted)</text>
   <path d="M280 122 L330 122" class="svg-line dash"/>
-  <rect x="330" y="90" width="120" height="64" rx="10" fill="var(--fg)" opacity=".85"/><text x="360" y="128" class="svg-t" style="fill:var(--bg)">LLM</text>
+  <rect x="330" y="90" width="120" height="64" rx="10" fill="var(--fg)" opacity=".85"/><text x="390" y="128" class="svg-t" style="fill:var(--bg)" text-anchor="middle">LLM</text>
   <path d="M450 122 L500 122" class="svg-line dash"/>
-  <rect x="500" y="96" width="120" height="52" rx="8" class="svg-box"/><text x="520" y="128" class="svg-s">answer</text>
-  <g class="pop"><rect x="300" y="176" width="200" height="40" rx="8" fill="none" stroke="var(--accent)" stroke-width="3"/><text x="318" y="202" class="svg-s" fill="var(--accent)">guard: check and cite</text></g>
+  <rect x="500" y="96" width="120" height="52" rx="8" class="svg-box"/><text x="560" y="128" class="svg-s" text-anchor="middle">answer</text>
+  <g class="pop"><rect x="300" y="176" width="200" height="40" rx="8" fill="none" stroke="var(--accent)" stroke-width="3"/><text x="400" y="202" class="svg-s" fill="var(--accent)" text-anchor="middle">guard: check and cite</text></g>
 </svg><figcaption>Where attacks enter a retrieval-augmented chatbot, and where a guard can check. Illustration.</figcaption></figure>
 </div></details></section>
 <section>
@@ -142,7 +142,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=f3176b35"></script>
-<script src="../live/rag.js?v=f3176b35"></script>
+<script src="../site.js?v=ed052083"></script>
+<script src="../live/rag.js?v=ed052083"></script>
 </body>
 </html>
