@@ -32,3 +32,7 @@ Before publishing, run
 It checks links and images inside the site, `#section` links, repeated ids, heading order, structured
 data, and title and description length. GitHub runs the same check on every push
 (`.github/workflows/check-site.yml`) and emails the owner if it fails.
+
+Links that leave the site (papers, datasets, course sites, profiles) are checked once a month by
+`tools/check_links.py` (`.github/workflows/check-links.yml`); run it by hand with
+`python3 tools/check_links.py`. It emails the owner, through GitHub, if a link has gone.

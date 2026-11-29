@@ -37,7 +37,9 @@ def top_pages():
 
 def refresh(text, name, version):
     if HEADER.search(text):
-        text = HEADER.sub(lambda m: chrome.header('', name), text, count=1)
+        # 404.html is served at any missing address, so its links start at the site root
+        root = '/' if name == '404.html' else ''
+        text = HEADER.sub(lambda m: chrome.header(root, name), text, count=1)
     if FOOTER.search(text):
         text = FOOTER.sub(lambda m: chrome.footer(''), text, count=1)
     if HEADX.search(text):

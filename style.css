@@ -672,8 +672,8 @@ ol.pubs li:target{background:color-mix(in srgb,var(--accent) 7%,transparent);bor
 }
 @media (max-width:640px){
   header.site .wrap{row-gap:.15rem}
-  .navbar nav ul{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-inline:1rem;
-    -webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:1.5rem}
+  /* every menu item stays visible on phones: the links wrap onto a second row instead of scrolling off-screen */
+  .navbar nav ul{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;gap:.05rem .1rem;padding-right:0}
   .navbar nav a{padding:.3rem .5rem;font-size:.9rem}
 }
 @media (prefers-reduced-motion: reduce){.toc summary::after{transition:none}}
@@ -900,3 +900,5 @@ ol.stline p{margin:.3rem 0 0;font-size:.88rem;line-height:1.5;color:var(--muted)
 .join-why li::before{content:"";position:absolute;left:.2rem;top:.62em;width:.45rem;height:.45rem;border-radius:50%;background:var(--accent-3)}
 .join-why b{color:var(--fg)}
 .demo-join{margin:1.6rem 0 .4rem;font-weight:600}
+/* Summary links on the publications page land on the paper's card below the sticky header */
+.subm .card[id]{scroll-margin-top:5rem}
