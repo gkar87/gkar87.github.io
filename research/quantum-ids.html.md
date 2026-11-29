@@ -24,6 +24,10 @@ Can a small quantum circuit inside a deep-learning pipeline help catch network a
 
 A quantum layer has very few parameters, which matters for detectors that must run on gateways and phones.
 
+## How we did it
+
+Traffic records and app features become wavelet images, a convolutional network extracts features and a 2-qubit quantum circuit makes the final call, simulated and compared with classical networks.
+
 ## What we found
 
 In simulation, one hybrid framework detected DDoS traffic with 99.86% accuracy and classified 12 Android malware families with 95.33%, against 86.80% and 78.94% for classical CNNs.
@@ -212,3 +216,6 @@ AVS Quantum Science, 2026
 ## More in intrusion detection
 
 [Open project Does a quantum layer really help? Honest benchmarks for quantum intrusion detection](https://gkar87.github.io/research/planned-quantum.html) [Open project Explanations you can check: explainable intrusion and malware detection](https://gkar87.github.io/research/planned-xai.html) [Open project Training intrusion detectors without pooling the data](https://gkar87.github.io/research/planned-federated.html) [Open project Can an attacker slip past the intrusion detector?](https://gkar87.github.io/research/planned-adversarial.html)
+
+- **Shares a question with other areas** [Quantum, tested honestly](https://gkar87.github.io/research.html#t-quantum)
+- **Background to read first** [Study guide: intrusion detection](https://gkar87.github.io/study.html#detection)

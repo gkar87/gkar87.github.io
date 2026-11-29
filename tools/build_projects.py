@@ -188,12 +188,43 @@ SHORT = {
 }
 
 
+# "How we did it" box for published work (Nov 29, 2026), so each summary reads question, why,
+# method, result. Facts come only from the page's own body and its papers.
+HOW = {
+ 'vehicles': "Roadside monitoring points (a software-defined radio, a directional antenna and a camera) worked "
+             "with the GPS signal strength phones already report, and a classifier learned the gaps between the "
+             "steps a driver takes to start the car, read from the car's own data bus.",
+ 'perception': "Nearby cars shared what their sensors saw over a wireless link and placed it in each other's view, "
+               "and we compared what sensors already in the car and in the driver's phone could detect, combining "
+               "many drives over the same road.",
+ 'driver-behavior': "Scotto reads the car's own data during the trip and scores driving errors on several criteria; "
+                    "the gamification study wrapped the score in achievements and leaderboards and compared two "
+                    "real-world trips with simulated ones.",
+ 'iot-identity': "We compared feature selection methods from four families on the header fields of single TCP/IP "
+                 "packets, and let a genetic algorithm evolve the small set of traffic features an attack classifier uses.",
+ 'quantum-ids': "Traffic records and app features become wavelet images, a convolutional network extracts features "
+                "and a 2-qubit quantum circuit makes the final call, simulated and compared with classical networks.",
+ 'quantum-spectra': "Raman spectra became wavelet images that small quantum circuits read the way a convolution "
+                    "filter does; we compared the result with classical networks and ran one hybrid model on a "
+                    "real IonQ processor.",
+ 'side-channels': "We timed when each key's sound reached the phone's two microphones to place the key on the "
+                  "keyboard, then grouped keys at similar distances by how they sound.",
+ 'applied-ai': "Each study built a model on its field's own data, from European food-safety alerts to 1,560 "
+               "Turkish theses and patents, and for food fraud and attrition used explanation tools to show which "
+               "inputs drove each prediction.",
+ 'wireless-ffr': "In simulation, the thesis split a cell's subcarriers between users near the tower and users at "
+                 "the edge, scored each split by throughput times Jain's fairness index, and let the split follow "
+                 "where users were.",
+}
+
+
 def brief(slug):
     if slug not in SHORT:
         return ''
     q, why, res, lab = SHORT[slug]
-    return (f'<section class="brief" aria-label="In short"><div><h2>The question</h2><p>{html.escape(q)}</p></div>'
-            f'<div><h2>Why it matters</h2><p>{html.escape(why)}</p></div>'
+    how = (f'<div><h2>How we did it</h2><p>{html.escape(HOW[slug])}</p></div>') if slug in HOW else ''
+    return (f'<section class="brief{" b4" if how else ""}" aria-label="In short"><div><h2>The question</h2><p>{html.escape(q)}</p></div>'
+            f'<div><h2>Why it matters</h2><p>{html.escape(why)}</p></div>{how}'
             f'<div><h2>{lab}</h2><p>{html.escape(res)}</p></div></section>\n')
 
 
@@ -271,9 +302,16 @@ def _kind(slug):
     return 'Open project' if slug.startswith('planned-') else 'Published work'
 
 
+def _areas():
+    """[(anchor, short name, slugs)] for the four research directions, in research.html order."""
+    import build_map
+    return [(d['id'], build_map.SHORT_DIR[d['cls']], [p['slug'] for p in d['projs']]) for d in build_map.directions()]
+
+
 def pnav(slug, group, crumb, back):
-    """Previous and next project in the same research direction, in the order research.html lists them
-    (Nov 29, 2026: before this, Next followed the order projects were added and jumped between areas)."""
+    """Previous and next project in the order research.html lists them. Within an area it steps through
+    the area's cards (Nov 29, 2026); at an area's edge it continues into the neighbouring area, so a
+    reader can walk all 37 projects in order, and the very last one leads to how the areas connect."""
     d = _area(slug)
     if not d:   # the student guide and anything outside the four directions
         i = [p[0] for p in group].index(slug)
@@ -285,19 +323,32 @@ def pnav(slug, group, crumb, back):
         pn += f'<a href="{nxt[0]}.html">{nxt[1]} →</a>' if nxt else f'<a href="../{BACK[back]}">{endl}</a>'
         return pn + '</nav>'
     anchor, area, slugs = d
+    areas = _areas()
+    k = [a[0] for a in areas].index(anchor)
     i = slugs.index(slug)
-    lo = _lower_first(area)
 
     def card(x, cls, arrow, word):
-        return (f'<a class="pn {cls}" href="{x}.html" rel="{"prev" if cls == "pn-prev" else "next"}">'
+        return (f'<a class="pn {cls}" href="{x}.html" rel="{"prev" if cls.startswith("pn-prev") else "next"}">'
                 f'<span class="kicker">{word} · {_kind(x).lower()}</span>'
                 f'<span class="pt">{arrow}{_title(x)}{"" if arrow else " →"}</span></a>')
-    pn = (f'<nav class="pnav pn-area" aria-label="Previous and next in {html.escape(lo)}">'
+    pn = (f'<nav class="pnav pn-area" aria-label="Previous and next project">'
           f'<p class="pn-pos">Project {i + 1} of {len(slugs)} in <a href="../research.html#{anchor}">{html.escape(area)}</a></p>')
-    pn += card(slugs[i - 1], 'pn-prev', '← ', 'Previous') if i > 0 else '<span></span>'
-    pn += card(slugs[i + 1], 'pn-next', '', 'Next') if i + 1 < len(slugs) else (
-        f'<a class="pn pn-next pn-end" href="../research.html#{anchor}"><span class="kicker">End of {html.escape(lo)}</span>'
-        f'<span class="pt">All {len(slugs)} projects in this area →</span></a>')
+    if i > 0:
+        pn += card(slugs[i - 1], 'pn-prev', '← ', 'Previous')
+    elif k > 0:
+        pa = areas[k - 1]
+        pn += card(pa[2][-1], 'pn-prev pn-cross', '← ', 'Previous area: ' + html.escape(pa[1]))
+    else:
+        pn += ('<a class="pn pn-prev pn-end" href="../research.html#overview"><span class="kicker">Start of the research</span>'
+               '<span class="pt">← The research map</span></a>')
+    if i + 1 < len(slugs):
+        pn += card(slugs[i + 1], 'pn-next', '', 'Next')
+    elif k + 1 < len(areas):
+        na = areas[k + 1]
+        pn += card(na[2][0], 'pn-next pn-cross', '', 'Next area: ' + html.escape(na[1]))
+    else:
+        pn += ('<a class="pn pn-next pn-end" href="../research.html#connect"><span class="kicker">End of the four areas</span>'
+               '<span class="pt">How the four areas connect →</span></a>')
     return pn + '</nav>'
 
 
@@ -692,7 +743,32 @@ def related(slug):
         cards += (f'<a class="rcard{" planned" if x.startswith("planned-") else ""}" href="{x}.html">'
                   f'<span class="kicker">{kind}</span><span class="rt">{_title(x)}</span><span class="ra" aria-hidden="true">→</span></a>')
     return (f'<section class="related" aria-labelledby="related-h"><h2 id="related-h">More in {html.escape(_lower_first(name))}</h2>'
-            f'<div class="rgrid">{cards}</div></section>\n')
+            f'<div class="rgrid">{cards}</div>{fits(slug)}</section>\n')
+
+
+# Study guide section for each research direction (research.html id -> study.html id). Nov 29, 2026.
+STUDY_ANCHOR = {'dir-1': 'vehicles', 'dir-2': 'detection', 'dir-3': 'iot', 'dir-4': 'side-channels'}
+
+
+def fits(slug):
+    """Where a project sits beyond its own area: the cross-area questions it shares (threads.py) and the
+    study guide's background for its area. Shown under "More in <area>"."""
+    import threads
+    d = _area(slug)
+    rows = ''
+    ts = threads.of(slug)
+    if ts:
+        rows += ('<li><b>Shares a question with other areas</b><span>'
+                 + ''.join(f'<a href="../research.html#{t}">{html.escape(n)}</a>' for t, n in ts) + '</span></li>')
+    if d and d[0] in STUDY_ANCHOR:
+        rows += (f'<li><b>Background to read first</b><span><a href="../study.html#{STUDY_ANCHOR[d[0]]}">'
+                 f'Study guide: {html.escape(_lower_first(d[1]))}</a></span></li>')
+    if d and slug not in DEMOS and d[0] in DEMO_ANCHOR:
+        n = sum(1 for x in d[2] if x in DEMOS)
+        rows += (f'<li><b>See it work</b><span><a href="../tryit.html#{DEMO_ANCHOR[d[0]]}">'
+                 f'{n} demos in {html.escape(_lower_first(d[1]))}</a></span></li>')
+    return f'<ul class="wfit" aria-label="Where this project fits">{rows}</ul>' if rows else ''
+
 
 
 
@@ -1099,7 +1175,16 @@ P['applied-ai'] = ('Explainable and applied AI',
   ('AI and machine learning', 95, '0.95'), ('Image processing', 94, '0.94')],
  'Reported results: same paper, Table 7.') + '''
 </section>
-''')
+
+<section>
+<h2>Papers</h2>
+''' + pubs([
+ ('Food fraud detection using explainable artificial intelligence', 'O. Buyuktepe, C. Catal, <b>G. Kar</b>, Y. Bouzembrak, H. Marvin, A. Gavai', 'Expert Systems, 2025', 'https://doi.org/10.1111/exsy.13387'),
+ ('Explainable AI-driven exploration of employee attrition mechanisms', 'F. Aydogan, B. Aydogan, <b>G. Kar</b>, C. Catal, A. Aksoy', 'IEEE LA-CCI, 2025', SC + '0EnyYjriUFMC'),
+ ('Strategic technological innovation investment: Enhancing resilience in the age of digital transformation', 'C. Catal, <b>G. Kar</b>, M. Zarali', 'J. Innovative Digital Transformation, 2025', SC + 'LkGwnXOMwfcC'),
+ ('Machine learning in crime prediction', 'K. Jenga, C. Catal, <b>G. Kar</b>', 'J. Ambient Intelligence and Humanized Computing, 2023', 'https://doi.org/10.1007/s12652-023-04530-y'),
+ ('Multiclass classification of scientific texts written in Turkish by applying deep learning technique', 'M. Özkan, <b>G. Kar</b>', 'J. Engineering Sciences and Design, 2022', 'https://doi.org/10.21923/jesd.973181'),
+]) + '</section>')
 
 
 # ---------------------------------------------------------------- planned projects for new students

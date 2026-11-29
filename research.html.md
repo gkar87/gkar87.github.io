@@ -227,6 +227,8 @@ Object detection · adversarial attacks · defenses See the plan →](https://gk
 
 [Try the 11 demos in this area](https://gkar87.github.io/tryit.html#vehicles)
 
+[Next area: Intrusion detection →](https://gkar87.github.io/research.html#dir-2)
+
 02
 
 ### Lightweight and quantum-enhanced intrusion detection
@@ -317,6 +319,8 @@ Explainability · quantum · Shapley values See the plan →](https://gkar87.git
 
 [Try the 7 demos in this area](https://gkar87.github.io/tryit.html#detection)
 
+[Next area: IoT device identity →](https://gkar87.github.io/research.html#dir-3)
+
 03
 
 ### Device identity and integrity in IoT
@@ -394,6 +398,8 @@ Explain what identifies a smart-home device in its traffic, with and without its
 Explainability · IoT · networks See the plan →](https://gkar87.github.io/research/planned-xai-iot.html)
 
 [Try the 6 demos in this area](https://gkar87.github.io/tryit.html#iot-identity)
+
+[Next area: Side channels and applied AI →](https://gkar87.github.io/research.html#dir-4)
 
 04
 
@@ -482,6 +488,96 @@ Compare ways of explaining a spam filter, then fool both the filter and its expl
 Explainability · text · language models See the plan →](https://gkar87.github.io/research/planned-xai-spam.html)
 
 [Try the 6 demos in this area](https://gkar87.github.io/tryit.html#side-channels)
+
+[Next: how the four areas connect →](https://gkar87.github.io/research.html#connect)
+
+## How the four areas connect
+
+The areas are split by the system each one protects, but the same six questions run through all of them. Each question below lists the projects, from every area, that take it up; the dot shows a project's area.
+
+Connected vehicles Intrusion detection IoT device identity Side channels and applied AI
+
+### What signals give away
+
+Data a system already produces, such as a start-up routine, the sound of a key press, a packet header or the flaws in a radio, can reveal who or what is behind it.
+
+8 projects in 3 areas
+
+- [ GPS jammers and driver identitypublished](https://gkar87.github.io/research/vehicles.html)
+- [ Keystrokes from phone micspublished](https://gkar87.github.io/research/side-channels.html)
+- [ Device identity and incidentspublished](https://gkar87.github.io/research/iot-identity.html)
+- [ Seeing past the truck aheadpublished](https://gkar87.github.io/research/perception.html)
+- [ Radio fingerprints](https://gkar87.github.io/research/planned-rf.html)
+- [ Apps in encrypted traffic](https://gkar87.github.io/research/planned-encrypted.html)
+- [ Earbuds and calls leaking keys](https://gkar87.github.io/research/planned-acoustic.html)
+- [ Signals that identify a driver](https://gkar87.github.io/research/planned-xai-driver.html)
+
+### Catching false data and fake devices
+
+A GPS jammer, a lying satellite signal, a vehicle that is not there, a message that does not belong on the car's bus or a cloned device each has to be caught before the system acts on it.
+
+7 projects in 2 areas
+
+- [ GPS jammers and driver identitypublished](https://gkar87.github.io/research/vehicles.html)
+- [ GNSS spoofing](https://gkar87.github.io/research/planned-gnss.html)
+- [ Ghost vehicles in V2X](https://gkar87.github.io/research/planned-v2x.html)
+- [ Intruders on the car network](https://gkar87.github.io/research/planned-can.html)
+- [ Blockchain device identity](https://gkar87.github.io/research/planned-blockchain.html)
+- [ EV charging security](https://gkar87.github.io/research/planned-ev.html)
+- [ Patches that hide people](https://gkar87.github.io/research/planned-patch.html)
+
+### Small enough for the device
+
+A model that has to run in a car, on a gateway or on a microcontroller must stay fast and small, and these projects measure what that costs.
+
+5 projects in 3 areas
+
+- [ Scoring and coaching driverspublished](https://gkar87.github.io/research/driver-behavior.html)
+- [ Detection on the device](https://gkar87.github.io/research/planned-tinyml.html)
+- [ Traffic from a dash cam](https://gkar87.github.io/research/planned-dashcam.html)
+- [ Post-quantum IoT](https://gkar87.github.io/research/planned-pqc.html)
+- [ Federated intrusion detection](https://gkar87.github.io/research/planned-federated.html)
+
+### Quantum, tested honestly
+
+Small quantum circuits inside learning pipelines, checked against classical models and on real quantum hardware, and what post-quantum cryptography costs small devices.
+
+5 projects in 2 areas
+
+- [ Quantum-classical intrusion detectionpublished](https://gkar87.github.io/research/quantum-ids.html)
+- [ Quantum ML for Raman spectrapublished](https://gkar87.github.io/research/quantum-spectra.html)
+- [ Does a quantum layer help?](https://gkar87.github.io/research/planned-quantum.html)
+- [ Which quantum gates matter](https://gkar87.github.io/research/planned-xai-quantum.html)
+- [ Post-quantum IoT](https://gkar87.github.io/research/planned-pqc.html)
+
+### Explain it, then try to break it
+
+A model earns trust when its reasons hold up, its benchmark has no shortcuts and it survives someone trying to fool it.
+
+9 projects in 4 areas
+
+- [ Explainable applied AIpublished](https://gkar87.github.io/research/applied-ai.html)
+- [ Explanations you can check](https://gkar87.github.io/research/planned-xai.html)
+- [ Leak-free benchmarks](https://gkar87.github.io/research/planned-benchmark.html)
+- [ Evading the detector](https://gkar87.github.io/research/planned-adversarial.html)
+- [ What a sign classifier sees](https://gkar87.github.io/research/planned-xai-signs.html)
+- [ Explaining malware images](https://gkar87.github.io/research/planned-xai-malware.html)
+- [ What gives a device away](https://gkar87.github.io/research/planned-xai-iot.html)
+- [ Explaining phishing detectors](https://gkar87.github.io/research/planned-xai-phishing.html)
+- [ Explaining a spam filter](https://gkar87.github.io/research/planned-xai-spam.html)
+
+### Language models as tools and targets
+
+From a fine-tuned BERT model that sorts scientific papers to a campus chatbot that a planted page can mislead, language models are both something we use and something we test.
+
+4 projects in 2 areas
+
+- [ Explainable applied AIpublished](https://gkar87.github.io/research/applied-ai.html)
+- [ Apps in encrypted traffic](https://gkar87.github.io/research/planned-encrypted.html)
+- [ Attacking a campus chatbot](https://gkar87.github.io/research/planned-rag.html)
+- [ Language models triaging alerts](https://gkar87.github.io/research/planned-llmsoc.html)
+
+[Next: how every project is run →](https://gkar87.github.io/research.html#method)
 
 ## How I work
 

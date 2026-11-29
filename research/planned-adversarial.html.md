@@ -280,3 +280,6 @@ No student has started this project yet. If you are a UCM graduate student, or w
 ## More in intrusion detection
 
 [Published work Hybrid quantum-classical intrusion detection](https://gkar87.github.io/research/quantum-ids.html) [Published work Quantum machine learning for Raman spectroscopy](https://gkar87.github.io/research/quantum-spectra.html) [Open project Does a quantum layer really help? Honest benchmarks for quantum intrusion detection](https://gkar87.github.io/research/planned-quantum.html) [Open project Explanations you can check: explainable intrusion and malware detection](https://gkar87.github.io/research/planned-xai.html)
+
+- **Shares a question with other areas** [Explain it, then try to break it](https://gkar87.github.io/research.html#t-explain)
+- **Background to read first** [Study guide: intrusion detection](https://gkar87.github.io/study.html#detection)

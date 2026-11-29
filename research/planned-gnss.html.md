@@ -302,3 +302,6 @@ No student has started this project yet. If you are a UCM graduate student, or w
 ## More in connected vehicles
 
 [Published work Connected vehicles: sensing, identity and trust](https://gkar87.github.io/research/vehicles.html) [Published work Extending what a car can see and sense](https://gkar87.github.io/research/perception.html) [Published work Scoring and coaching drivers from in-vehicle data](https://gkar87.github.io/research/driver-behavior.html) [Open project Spotting intruders on the car's internal network](https://gkar87.github.io/research/planned-can.html)
+
+- **Shares a question with other areas** [Catching false data and fake devices](https://gkar87.github.io/research.html#t-false)
+- **Background to read first** [Study guide: connected vehicles](https://gkar87.github.io/study.html#vehicles)

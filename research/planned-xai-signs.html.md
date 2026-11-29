@@ -260,3 +260,7 @@ No student has started this project yet. If you are a UCM graduate student, or w
 ## More in connected vehicles
 
 [Published work Connected vehicles: sensing, identity and trust](https://gkar87.github.io/research/vehicles.html) [Published work Extending what a car can see and sense](https://gkar87.github.io/research/perception.html) [Published work Scoring and coaching drivers from in-vehicle data](https://gkar87.github.io/research/driver-behavior.html) [Open project Catching GNSS spoofing with the car's own sensors](https://gkar87.github.io/research/planned-gnss.html)
+
+- **Shares a question with other areas** [Explain it, then try to break it](https://gkar87.github.io/research.html#t-explain)
+- **Background to read first** [Study guide: connected vehicles](https://gkar87.github.io/study.html#vehicles)
+- **See it work** [11 demos in connected vehicles](https://gkar87.github.io/tryit.html#vehicles)

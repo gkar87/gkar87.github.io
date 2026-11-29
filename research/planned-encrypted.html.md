@@ -300,3 +300,6 @@ No student has started this project yet. If you are a UCM graduate student, or w
 ## More in IoT device identity
 
 [Published work IoT device identity and network incidents](https://gkar87.github.io/research/iot-identity.html) [Open project Leak-free benchmarks for IoT traffic classifiers](https://gkar87.github.io/research/planned-benchmark.html) [Open project Telling radios apart by their imperfections](https://gkar87.github.io/research/planned-rf.html) [Open project Is the Internet of Things ready for post-quantum cryptography?](https://gkar87.github.io/research/planned-pqc.html)
+
+- **Shares a question with other areas** [What signals give away](https://gkar87.github.io/research.html#t-signals) [Language models as tools and targets](https://gkar87.github.io/research.html#t-language)
+- **Background to read first** [Study guide: IoT device identity](https://gkar87.github.io/study.html#iot)

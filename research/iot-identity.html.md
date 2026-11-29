@@ -24,6 +24,10 @@ Can a network tell which device sent a packet, and which attack it is facing, fr
 
 Vulnerable IoT devices have to be found and isolated quickly, without installing software on them.
 
+## How we did it
+
+We compared feature selection methods from four families on the header fields of single TCP/IP packets, and let a genetic algorithm evolve the small set of traffic features an attack classifier uses.
+
 ## What we found
 
 One packet's header named the device with 95.3% weighted accuracy, and features chosen by a genetic algorithm caught two denial-of-service floods every time and DNS botnets and OS scans about 95% of the time.
@@ -229,3 +233,6 @@ Sensors, 2022 (open access)
 ## More in IoT device identity
 
 [Open project Leak-free benchmarks for IoT traffic classifiers](https://gkar87.github.io/research/planned-benchmark.html) [Open project Naming the app without reading the traffic](https://gkar87.github.io/research/planned-encrypted.html) [Open project Telling radios apart by their imperfections](https://gkar87.github.io/research/planned-rf.html) [Open project Is the Internet of Things ready for post-quantum cryptography?](https://gkar87.github.io/research/planned-pqc.html)
+
+- **Shares a question with other areas** [What signals give away](https://gkar87.github.io/research.html#t-signals)
+- **Background to read first** [Study guide: IoT device identity](https://gkar87.github.io/study.html#iot)

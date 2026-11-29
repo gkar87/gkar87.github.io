@@ -25,6 +25,10 @@ Can data that cars and phones already produce single out a car jamming GPS, or t
 
 One cheap jammer knocks out GPS for everyone nearby, and knowing who is driving matters for safety, insurance and theft.
 
+## How we did it
+
+Roadside monitoring points (a software-defined radio, a directional antenna and a camera) worked with the GPS signal strength phones already report, and a classifier learned the gaps between the steps a driver takes to start the car, read from the car's own data bus.
+
 ## What we found
 
 Two roadside monitoring points together picked out the jamming car in every highway test pass, and the rhythm of starting the car identified the driver with over 90% accuracy within 20 seconds.
@@ -266,3 +270,6 @@ HotMobile, 2017
 ## More in connected vehicles
 
 [Open project Counting and timing traffic from a moving dash cam](https://gkar87.github.io/research/planned-dashcam.html) [Open project Catching GNSS spoofing with the car's own sensors](https://gkar87.github.io/research/planned-gnss.html) [Open project Spotting intruders on the car's internal network](https://gkar87.github.io/research/planned-can.html) [Open project Catching ghost vehicles in V2X messages](https://gkar87.github.io/research/planned-v2x.html)
+
+- **Shares a question with other areas** [What signals give away](https://gkar87.github.io/research.html#t-signals) [Catching false data and fake devices](https://gkar87.github.io/research.html#t-false)
+- **Background to read first** [Study guide: connected vehicles](https://gkar87.github.io/study.html#vehicles)

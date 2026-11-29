@@ -22,6 +22,10 @@ Can one phone lying near a keyboard tell which keys you press, from sound alone?
 
 Microphones are everywhere, and nobody thinks of them as a way to steal a password.
 
+## How we did it
+
+We timed when each key's sound reached the phone's two microphones to place the key on the keyboard, then grouped keys at similar distances by how they sound.
+
 ## What we found
 
 Yes. Timing each keystroke at the phone's two microphones placed it to within millimeters; the first guess was right for 85.5% of keystrokes at 48 kHz and 94.2% at 192 kHz on one keyboard, with no training data.
@@ -153,3 +157,6 @@ ACM MobiCom, 2015
 ## More in side channels and applied AI
 
 [Open project Do earbuds, smart speakers and video calls leak what you type?](https://gkar87.github.io/research/planned-acoustic.html) [Open project Attacking and defending a campus chatbot](https://gkar87.github.io/research/planned-rag.html) [Open project Can a language model help triage security alerts?](https://gkar87.github.io/research/planned-llmsoc.html) [Open project Why is this link phishing? Explaining phishing detectors](https://gkar87.github.io/research/planned-xai-phishing.html)
+
+- **Shares a question with other areas** [What signals give away](https://gkar87.github.io/research.html#t-signals)
+- **Background to read first** [Study guide: side channels and applied AI](https://gkar87.github.io/study.html#side-channels)

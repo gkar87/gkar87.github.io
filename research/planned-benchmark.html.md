@@ -301,3 +301,6 @@ No student has started this project yet. If you are a UCM graduate student, or w
 ## More in IoT device identity
 
 [Published work IoT device identity and network incidents](https://gkar87.github.io/research/iot-identity.html) [Open project Naming the app without reading the traffic](https://gkar87.github.io/research/planned-encrypted.html) [Open project Telling radios apart by their imperfections](https://gkar87.github.io/research/planned-rf.html) [Open project Is the Internet of Things ready for post-quantum cryptography?](https://gkar87.github.io/research/planned-pqc.html)
+
+- **Shares a question with other areas** [Explain it, then try to break it](https://gkar87.github.io/research.html#t-explain)
+- **Background to read first** [Study guide: IoT device identity](https://gkar87.github.io/study.html#iot)

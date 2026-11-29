@@ -22,6 +22,10 @@ How should a cell split its spectrum between users near the tower and users at t
 
 Giving more to the center raises total speed but starves the edge; a network has to be both fast and fair.
 
+## How we did it
+
+In simulation, the thesis split a cell's subcarriers between users near the tower and users at the edge, scored each split by throughput times Jain's fairness index, and let the split follow where users were.
+
 ## What we found
 
 Adapting the split to where users actually are gave about 5% higher throughput × fairness than the best fixed split.
@@ -145,3 +149,5 @@ M.S. thesis, Bilkent University, 2011
 ## More in side channels and applied AI
 
 [Open project Do earbuds, smart speakers and video calls leak what you type?](https://gkar87.github.io/research/planned-acoustic.html) [Open project Attacking and defending a campus chatbot](https://gkar87.github.io/research/planned-rag.html) [Open project Can a language model help triage security alerts?](https://gkar87.github.io/research/planned-llmsoc.html) [Open project Why is this link phishing? Explaining phishing detectors](https://gkar87.github.io/research/planned-xai-phishing.html)
+
+- **Background to read first** [Study guide: side channels and applied AI](https://gkar87.github.io/study.html#side-channels)

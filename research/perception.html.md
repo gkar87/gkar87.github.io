@@ -24,6 +24,10 @@ Can a car see past the truck in front of it, and can the phone in the cabin read
 
 Sensors stop at line of sight, so a stopped car or a pedestrian hidden behind a truck stays invisible until it is too late.
 
+## How we did it
+
+Nearby cars shared what their sensors saw over a wireless link and placed it in each other's view, and we compared what sensors already in the car and in the driver's phone could detect, combining many drives over the same road.
+
 ## What we found
 
 Nearby cars sharing their sensor views let a car see what was hidden, and phone and car sensors recognized lane changes with over 90% accuracy, more reliably when many drives were combined.
@@ -191,3 +195,6 @@ Manuscript, submitted
 ## More in connected vehicles
 
 [Open project Can a printed patch hide a pedestrian from the detector?](https://gkar87.github.io/research/planned-patch.html) [Open project Teaching a car's detector a new object from a few examples](https://gkar87.github.io/research/planned-fewshot.html) [Open project Counting and timing traffic from a moving dash cam](https://gkar87.github.io/research/planned-dashcam.html) [Open project Catching ghost vehicles in V2X messages](https://gkar87.github.io/research/planned-v2x.html)
+
+- **Shares a question with other areas** [What signals give away](https://gkar87.github.io/research.html#t-signals)
+- **Background to read first** [Study guide: connected vehicles](https://gkar87.github.io/study.html#vehicles)

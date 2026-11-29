@@ -24,6 +24,10 @@ Can a car's own data score how someone drives during the trip, and can that scor
 
 Insurers and fleets often score drivers from coarse data after the trip, when feedback comes too late to matter.
 
+## How we did it
+
+Scotto reads the car's own data during the trip and scores driving errors on several criteria; the gamification study wrapped the score in achievements and leaderboards and compared two real-world trips with simulated ones.
+
 ## What we found
 
 Scotto scores driving in real time from in-vehicle data, and in the gamification study, results on real-world and simulated trips agreed more than 95% of the time.
@@ -158,3 +162,6 @@ Applied Soft Computing, 2020
 ## More in connected vehicles
 
 [Open project Who is driving, and what gives them away?](https://gkar87.github.io/research/planned-xai-driver.html) [Open project Catching GNSS spoofing with the car's own sensors](https://gkar87.github.io/research/planned-gnss.html) [Open project Spotting intruders on the car's internal network](https://gkar87.github.io/research/planned-can.html) [Open project Catching ghost vehicles in V2X messages](https://gkar87.github.io/research/planned-v2x.html)
+
+- **Shares a question with other areas** [Small enough for the device](https://gkar87.github.io/research.html#t-small)
+- **Background to read first** [Study guide: connected vehicles](https://gkar87.github.io/study.html#vehicles)

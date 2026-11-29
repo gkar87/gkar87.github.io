@@ -12,8 +12,8 @@ The methods behind my security work also answer questions in food safety, public
 
 - Expert Systems, 2025
 - IEEE LA-CCI, 2025
+- J. Innovative Digital Transformation, 2025
 - J. Ambient Intelligence and Humanized Computing, 2023
-- J. Engineering Sciences and Design, 2022
 
 [Try the demo](https://gkar87.github.io/research/applied-ai.html#live-shap)
 
@@ -24,6 +24,10 @@ When a model makes a high-stakes call, such as flagging food fraud or predicting
 ## Why it matters
 
 Analysts and managers need reasons they can check, not a black-box score.
+
+## How we did it
+
+Each study built a model on its field's own data, from European food-safety alerts to 1,560 Turkish theses and patents, and for food fraud and attrition used explanation tools to show which inputs drove each prediction.
 
 ## What we found
 
@@ -187,6 +191,51 @@ You are done when one table lists, for each prediction, the top features from bo
 
 Finished the month? Email me your log, your figures and one paragraph on what you would do next. Writing it up? Follow the [LaTeX and Overleaf guide](https://gkar87.github.io/research/latex-overleaf.html) for templates, citations, figures and the checks to run before you submit.
 
+## Papers
+
+1. Food fraud detection using explainable artificial intelligence
+
+O. Buyuktepe, C. Catal, **G. Kar**, Y. Bouzembrak, H. Marvin, A. Gavai
+
+Expert Systems, 2025
+
+[Paper](https://doi.org/10.1111/exsy.13387) [Cite](https://gkar87.github.io/publications.html#buyuktepe2025food)
+
+2. Explainable AI-driven exploration of employee attrition mechanisms
+
+F. Aydogan, B. Aydogan, **G. Kar**, C. Catal, A. Aksoy
+
+IEEE LA-CCI, 2025
+
+[Paper](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dz-6amUAAAAJ&citation_for_view=dz-6amUAAAAJ:0EnyYjriUFMC) [Cite](https://gkar87.github.io/publications.html#aydogan2025attrition)
+
+3. Strategic technological innovation investment: Enhancing resilience in the age of digital transformation
+
+C. Catal, **G. Kar**, M. Zarali
+
+J. Innovative Digital Transformation, 2025
+
+[Paper](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dz-6amUAAAAJ&citation_for_view=dz-6amUAAAAJ:LkGwnXOMwfcC) [Cite](https://gkar87.github.io/publications.html#catal2025strategic)
+
+4. Machine learning in crime prediction
+
+K. Jenga, C. Catal, **G. Kar**
+
+J. Ambient Intelligence and Humanized Computing, 2023
+
+[Paper](https://doi.org/10.1007/s12652-023-04530-y) [Cite](https://gkar87.github.io/publications.html#jenga2023crime)
+
+5. Multiclass classification of scientific texts written in Turkish by applying deep learning technique
+
+M. Özkan, **G. Kar**
+
+J. Engineering Sciences and Design, 2022
+
+[Paper](https://doi.org/10.21923/jesd.973181) [Cite](https://gkar87.github.io/publications.html#ozkan2022multiclass)
+
 ## More in side channels and applied AI
 
 [Open project Do earbuds, smart speakers and video calls leak what you type?](https://gkar87.github.io/research/planned-acoustic.html) [Open project Attacking and defending a campus chatbot](https://gkar87.github.io/research/planned-rag.html) [Open project Can a language model help triage security alerts?](https://gkar87.github.io/research/planned-llmsoc.html) [Open project Why is this link phishing? Explaining phishing detectors](https://gkar87.github.io/research/planned-xai-phishing.html)
+
+- **Shares a question with other areas** [Explain it, then try to break it](https://gkar87.github.io/research.html#t-explain) [Language models as tools and targets](https://gkar87.github.io/research.html#t-language)
+- **Background to read first** [Study guide: side channels and applied AI](https://gkar87.github.io/study.html#side-channels)

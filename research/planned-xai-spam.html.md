@@ -250,3 +250,7 @@ No student has started this project yet. If you are a UCM graduate student, or w
 ## More in side channels and applied AI
 
 [Published work Acoustic side channels on phones](https://gkar87.github.io/research/side-channels.html) [Published work Explainable and applied AI](https://gkar87.github.io/research/applied-ai.html) [Published work Sharing spectrum fairly: fractional frequency reuse](https://gkar87.github.io/research/wireless-ffr.html) [Open project Do earbuds, smart speakers and video calls leak what you type?](https://gkar87.github.io/research/planned-acoustic.html)
+
+- **Shares a question with other areas** [Explain it, then try to break it](https://gkar87.github.io/research.html#t-explain)
+- **Background to read first** [Study guide: side channels and applied AI](https://gkar87.github.io/study.html#side-channels)
+- **See it work** [6 demos in side channels and applied AI](https://gkar87.github.io/tryit.html#side-channels)

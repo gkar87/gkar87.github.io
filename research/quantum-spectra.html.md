@@ -23,6 +23,10 @@ Can hybrid quantum-classical models classify Raman spectra, the light fingerprin
 
 Spectra are one-dimensional, noisy and costly to label, which makes them a natural test bed for small quantum models.
 
+## How we did it
+
+Raman spectra became wavelet images that small quantum circuits read the way a convolution filter does; we compared the result with classical networks and ran one hybrid model on a real IonQ processor.
+
 ## What we found
 
 A quanvolutional network classified COVID-19 from the Raman spectra of serum, and a hybrid network classified weathered microplastics while running on a real IonQ quantum processor.
@@ -167,3 +171,6 @@ AVS Quantum Science, 2026
 ## More in intrusion detection
 
 [Open project Does a quantum layer really help? Honest benchmarks for quantum intrusion detection](https://gkar87.github.io/research/planned-quantum.html) [Open project Explanations you can check: explainable intrusion and malware detection](https://gkar87.github.io/research/planned-xai.html) [Open project Training intrusion detectors without pooling the data](https://gkar87.github.io/research/planned-federated.html) [Open project Can an attacker slip past the intrusion detector?](https://gkar87.github.io/research/planned-adversarial.html)
+
+- **Shares a question with other areas** [Quantum, tested honestly](https://gkar87.github.io/research.html#t-quantum)
+- **Background to read first** [Study guide: intrusion detection](https://gkar87.github.io/study.html#detection)

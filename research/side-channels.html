@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=8cdf9c98">
+<link rel="stylesheet" href="../style.css?v=cc169935">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -62,7 +62,7 @@
 <div class="pgrid">
 <nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-tdoa">Live demo</a></li><li><a href="#snooping-keystrokes-with-millimeter-level-audio-">Snooping keystrokes with millimeter-level audio ranging</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#open-research-questions">Open research questions</a></li><li><a href="#start-here">Start here</a></li><li><a href="#paper">Paper</a></li></ul></details></nav>
 <div class="pcontent">
-<section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can one phone lying near a keyboard tell which keys you press, from sound alone?</p></div><div><h2>Why it matters</h2><p>Microphones are everywhere, and nobody thinks of them as a way to steal a password.</p></div><div><h2>What we found</h2><p>Yes. Timing each keystroke at the phone&#x27;s two microphones placed it to within millimeters; the first guess was right for 85.5% of keystrokes at 48 kHz and 94.2% at 192 kHz on one keyboard, with no training data.</p></div></section>
+<section class="brief b4" aria-label="In short"><div><h2>The question</h2><p>Can one phone lying near a keyboard tell which keys you press, from sound alone?</p></div><div><h2>Why it matters</h2><p>Microphones are everywhere, and nobody thinks of them as a way to steal a password.</p></div><div><h2>How we did it</h2><p>We timed when each key&#x27;s sound reached the phone&#x27;s two microphones to place the key on the keyboard, then grouped keys at similar distances by how they sound.</p></div><div><h2>What we found</h2><p>Yes. Timing each keystroke at the phone&#x27;s two microphones placed it to within millimeters; the first guess was right for 85.5% of keystrokes at 48 kHz and 94.2% at 192 kHz on one keyboard, with no training data.</p></div></section>
 <figure class="live" data-demo="tdoa" aria-labelledby="live-tdoa">
   <div class="lhead"><h2 id="live-tdoa">Try it: Hear which key was pressed</h2><span class="kicker">Live illustration</span></div>
   <p class="how">Click a key, or click the figure and type. The sound reaches the phone&#x27;s two microphones a few microseconds apart. That one time difference places the key on a curve, not a point, so every key on the shaded band sounds the same to the timing step; the paper then tells those keys apart by their sound.</p>
@@ -114,8 +114,8 @@
 <section>
 <h2 id="paper">Paper</h2>
 <ol class="pubs"><li><div class="pt">Snooping keystrokes with mm-level audio ranging on a single phone</div><div class="pa">J. Liu, Y. Wang, <b>G. Kar</b>, Y. Chen, J. Yang, M. Gruteser</div><div class="pv">ACM MobiCom, 2015</div><div class="pl"><a href="https://doi.org/10.1145/2789168.2790122">Paper</a><a href="https://personal.stevens.edu/~ychen6/papers/Snooping%20Keystrokes%20with%20mmlevel%20Audio%20Ranging%20on%20a%20Single%20Phone.pdf">Free PDF</a><a href="../publications.html#liu2015snooping">Cite</a></div></li></ol></section>
-<section class="related" aria-labelledby="related-h"><h2 id="related-h">More in side channels and applied AI</h2><div class="rgrid"><a class="rcard planned" href="planned-acoustic.html"><span class="kicker">Open project</span><span class="rt">Do earbuds, smart speakers and video calls leak what you type?</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-rag.html"><span class="kicker">Open project</span><span class="rt">Attacking and defending a campus chatbot</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-llmsoc.html"><span class="kicker">Open project</span><span class="rt">Can a language model help triage security alerts?</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-xai-phishing.html"><span class="kicker">Open project</span><span class="rt">Why is this link phishing? Explaining phishing detectors</span><span class="ra" aria-hidden="true">→</span></a></div></section>
-<section><nav class="pnav pn-area" aria-label="Previous and next in side channels and applied AI"><p class="pn-pos">Project 1 of 8 in <a href="../research.html#dir-4">Side channels and applied AI</a></p><span></span><a class="pn pn-next" href="applied-ai.html" rel="next"><span class="kicker">Next · published work</span><span class="pt">Explainable and applied AI →</span></a></nav></section>
+<section class="related" aria-labelledby="related-h"><h2 id="related-h">More in side channels and applied AI</h2><div class="rgrid"><a class="rcard planned" href="planned-acoustic.html"><span class="kicker">Open project</span><span class="rt">Do earbuds, smart speakers and video calls leak what you type?</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-rag.html"><span class="kicker">Open project</span><span class="rt">Attacking and defending a campus chatbot</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-llmsoc.html"><span class="kicker">Open project</span><span class="rt">Can a language model help triage security alerts?</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-xai-phishing.html"><span class="kicker">Open project</span><span class="rt">Why is this link phishing? Explaining phishing detectors</span><span class="ra" aria-hidden="true">→</span></a></div><ul class="wfit" aria-label="Where this project fits"><li><b>Shares a question with other areas</b><span><a href="../research.html#t-signals">What signals give away</a></span></li><li><b>Background to read first</b><span><a href="../study.html#side-channels">Study guide: side channels and applied AI</a></span></li></ul></section>
+<section><nav class="pnav pn-area" aria-label="Previous and next project"><p class="pn-pos">Project 1 of 8 in <a href="../research.html#dir-4">Side channels and applied AI</a></p><a class="pn pn-prev pn-cross" href="planned-xai-iot.html" rel="prev"><span class="kicker">Previous area: IoT device identity · open project</span><span class="pt">← What gives an IoT device away? Explaining device fingerprints</span></a><a class="pn pn-next" href="applied-ai.html" rel="next"><span class="kicker">Next · published work</span><span class="pt">Explainable and applied AI →</span></a></nav></section>
 </div>
 </div>
 </main>
@@ -137,7 +137,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=8cdf9c98"></script>
-<script src="../live/tdoa.js?v=8cdf9c98"></script>
+<script src="../site.js?v=cc169935"></script>
+<script src="../live/tdoa.js?v=cc169935"></script>
 </body>
 </html>

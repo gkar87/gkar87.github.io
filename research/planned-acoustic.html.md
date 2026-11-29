@@ -277,3 +277,6 @@ No student has started this project yet. If you are a UCM graduate student, or w
 ## More in side channels and applied AI
 
 [Published work Acoustic side channels on phones](https://gkar87.github.io/research/side-channels.html) [Published work Explainable and applied AI](https://gkar87.github.io/research/applied-ai.html) [Published work Sharing spectrum fairly: fractional frequency reuse](https://gkar87.github.io/research/wireless-ffr.html) [Open project Attacking and defending a campus chatbot](https://gkar87.github.io/research/planned-rag.html)
+
+- **Shares a question with other areas** [What signals give away](https://gkar87.github.io/research.html#t-signals)
+- **Background to read first** [Study guide: side channels and applied AI](https://gkar87.github.io/study.html#side-channels)
