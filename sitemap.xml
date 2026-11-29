@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://gkar87.github.io/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://gkar87.github.io/join.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://gkar87.github.io/join.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://gkar87.github.io/publications.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://gkar87.github.io/research.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://gkar87.github.io/teaching.html</loc><lastmod>2026-11-28</lastmod></url>
@@ -17,11 +17,14 @@
   <url><loc>https://gkar87.github.io/research/planned-benchmark.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-blockchain.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-can.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://gkar87.github.io/research/planned-dashcam.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-encrypted.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-ev.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-federated.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://gkar87.github.io/research/planned-fewshot.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-gnss.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-llmsoc.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://gkar87.github.io/research/planned-patch.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-pqc.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-quantum.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-rag.html</loc><lastmod>2026-11-28</lastmod></url>

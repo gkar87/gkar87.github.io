@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Few-shot detection of rare road objects · Gorkem Kar</title>
+<meta name="description" content="An open student project: teach a detector a rare road object from a few examples, and compare with text-prompted detectors.">
+<meta property="og:title" content="Teaching a car&#x27;s detector a new object from a few examples">
+<meta property="og:description" content="A car&#x27;s detector knows the objects it was trained on: cars, people, signs. The road also brings debris, fallen cargo and vehicles that did not exist when the model was trained. This project measures how few labeled examples a detector needs to learn such an object, and when describing it in words is enough.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gkar87.github.io/research/planned-fewshot.html">
+<link rel="canonical" href="https://gkar87.github.io/research/planned-fewshot.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Join my group", "item": "https://gkar87.github.io/join.html"}, {"@type": "ListItem", "position": 3, "name": "Teaching a car's detector a new object from a few examples", "item": "https://gkar87.github.io/research/planned-fewshot.html"}]}</script>
+<!-- shared head: written by site_upkeep.py -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:image" content="https://gkar87.github.io/images/og/p-planned-fewshot.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share card: Teaching a car&#x27;s detector a new object from a few examples">
+<meta property="og:site_name" content="Gorkem Kar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /shared head -->
+<meta name="theme-color" content="#1d4f91">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=c68bf32a">
+</head>
+<body class="proj" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
+    <div class="navbar">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Demos</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../teaching.html">Teaching</a></li>
+          <li><a href="../work-with-me.html">Work with me</a></li>
+        </ul>
+      </nav>
+      <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
+      <button class="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../join.html#projects">Open projects</a> / Teaching a car's detector a new object from a few examples</p>
+<section class="phead">
+  <span class="kicker">Planned project · core area</span>
+  <h1>Teaching a car's detector a new object from a few examples</h1>
+  <p class="lead">A car's detector knows the objects it was trained on: cars, people, signs. The road also brings debris, fallen cargo and vehicles that did not exist when the model was trained. This project measures how few labeled examples a detector needs to learn such an object, and when describing it in words is enough.</p>
+  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
+</section>
+<div class="pgrid">
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-shots">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<div class="pcontent">
+<section class="brief" aria-label="In short"><div><h2>The question</h2><p>How few labeled pictures does a detector need to learn a new kind of object on the road?</p></div><div><h2>Why it matters</h2><p>Debris, fallen cargo and new kinds of scooters are rare, so there are never enough labeled examples of them.</p></div><div><h2>How we will test it</h2><p>Compare fine-tuning on a few examples with asking an open-vocabulary model in words, on rare road classes and a public benchmark.</p></div></section>
+<figure class="live" data-demo="shots" aria-labelledby="live-shots">
+  <div class="lhead"><h2 id="live-shots">Try it: Learn a new object from a few examples</h2><span class="kicker">Live illustration</span></div>
+  <p class="how">Each dot is something a detector proposed, placed by what it looks like. The red dots are a new kind of object. The detector looks inside the dashed circle, centered on a text prompt, on the labeled examples, or on a mix. Change how many examples are labeled and pick them again.</p>
+  <canvas width="720" height="300" role="img" aria-label="A scatter of proposals with a red cluster for the new object, a star for the text prompt, circled labeled examples, and a bar and dot strip showing average precision for each pick"></canvas>
+  <div class="ctrl"></div>
+  <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The objects, prompt and scores are invented.</p>
+</figure>
+
+<section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<p>Our review of object detection, written with M. S. I. Khan and now under review, follows the field from convolutional detectors to transformers and to few-shot methods that learn new classes from a handful of examples, and names the move to foundation and vision-language models, which take a text prompt instead of examples, as an open challenge. This project tests that last step where it matters for cars: rare objects on the road.</p><p>Few-shot results are known to swing with which examples are picked, and large vision-language models still fail on classes that are rare in their training data, as Roboflow's RF100-VL benchmark shows. A careful comparison on road classes, with the spread reported, is a useful and very doable first paper. Roboflow's tutorials on labeling with Grounding DINO and then training a small detector suggest the third question: whether a big model can do the labeling.</p>
+</div></details></section>
+<section>
+<h2 id="research-questions">Research questions</h2>
+<ol class="rqx"><li class="reveal"><p class="q">For a rare road object, how many labeled examples does a detector need before it beats a text prompt to an open-vocabulary model?</p><dl><dt>Hypothesis</dt><dd>Prompts win at one or two examples; a handful of labeled examples overtakes them for unusual objects.</dd><dt>How we would test it</dt><dd>Fine-tune small detectors on K = 1 to 30 examples and compare with Grounding DINO and OWLv2 prompts on the same test images.</dd></dl></li><li class="reveal"><p class="q">How much does the result depend on which few examples were labeled?</p><dl><dt>Hypothesis</dt><dd>The spread across random picks is as large as the gap between methods at small K.</dd><dt>How we would test it</dt><dd>Repeat every K with several random picks and report the mean and spread, as TFA recommends.</dd></dl></li><li class="reveal"><p class="q">Can an open-vocabulary model label the examples instead of a person, and how much correcting do its labels need?</p><dl><dt>Hypothesis</dt><dd>Auto-labels plus a few corrected boxes come close to hand labels for common shapes and fail for unusual ones.</dd><dt>How we would test it</dt><dd>Label images with Grounding DINO, correct a share of the boxes, train a small detector, and compare with hand labels.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A comparison of few-shot fine-tuning and text prompts on rare road objects, with the spread across example picks.</li><li>A small, documented set of rare road objects with labels.</li><li>Advice on how many examples to label, tied to our review of the field.</li></ul>
+</section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Zero-shot</strong><ul class="do"><li>Grounding DINO and OWLv2 scored on three rare classes with the starter's AP code.</li></ul><p class="done"><span>Done when</span> a table gives AP per class and prompt.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Few shots</strong><ul class="do"><li>Small detectors fine-tuned on K = 1, 5, 10 and 30 examples, with three random picks each.</li></ul><p class="done"><span>Done when</span> one chart shows AP against K with error bars, next to the prompts.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Auto-labels</strong><ul class="do"><li>A detector trained on Grounding DINO's labels, with and without a share of them corrected.</li></ul><p class="done"><span>Done when</span> you can say how much correcting is worth it.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A short paper and the labeled rare-object set.</li></ul><p class="done"><span>Done when</span> every figure regenerates with one command.</p></li></ol>
+</section>
+<section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<ol class="flow" aria-label="Project steps"><li><b>Pick classes</b><span>Rare road objects and RF100-VL datasets.</span></li><li><b>Prompt</b><span>Grounding DINO and OWLv2 with words only.</span></li><li><b>Few shots</b><span>Fine-tune a small detector on K examples, several picks.</span></li><li><b>Auto-label</b><span>Let a large model label, correct some, retrain.</span></li><li><b>Report</b><span>AP with its spread for every method and K.</span></li></ol>
+</div></details></section>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<figure class="pipe" aria-label="Where this work sits in the method: Decide, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:1"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>The detector decides; the test is how little data it needs for something new.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>A practical rule for how many examples to label for a new road object, and when a text prompt is enough.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Rare-class test sets are small, so results have wide error bars.</li><li>Benchmarks may contain images the large models already saw in training.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>AP for each method at each K, with the spread across example picks, on road classes and on RF100-VL.</p></div></div>
+</div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Scores detections with average precision from COCO-format files, and runs a small simulation of few-shot detection: prototype, small classifier and text-prompt scoring of proposals, repeated over random picks of the K examples.</p>
+<p><strong>Real data:</strong> Roboflow100-VL datasets, plus rare classes from BDD100K or your own photos.</p>
+<p><a class="btn" href="code/planned-fewshot.py" download>Download planned-fewshot.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>For your new class, at what K do labeled examples beat a good text prompt?</li><li>How much does AP change between two different random picks of the same K examples?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">Roboflow100-VL: A multi-domain object detection benchmark for vision-language models</div><div class="pa">P. Robicheaux, M. Popov, A. Madan, I. Robinson, J. Nelson, D. Ramanan, N. Peri</div><div class="pv">NeurIPS, 2025</div><div class="why">One hundred datasets of rare classes, and a few-shot protocol to copy.</div><div class="pl"><a href="https://arxiv.org/abs/2505.20612">Read</a></div></li><li><div class="pt">RF-DETR: Neural architecture search for real-time detection transformers</div><div class="pa">I. Robinson, P. Robicheaux, M. Popov, D. Ramanan, N. Peri</div><div class="pv">arXiv preprint, 2025</div><div class="why">A real-time transformer detector built to be fine-tuned; small sizes are open source.</div><div class="pl"><a href="https://arxiv.org/abs/2511.09554">Read</a></div></li></ol>
+</section>
+<section class="start">
+<h2 id="start-here">Start here</h2>
+<p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
+<p class="goal"><strong>Goal for the month:</strong> A first few-shot result on one rare class, scored the same way as the benchmark.</p>
+<details class="setup">
+<summary>Before you start: setup for every project</summary>
+<ol class="setup-list"><li><strong>Set up a workspace.</strong> Create a private Git repository for the project with folders for <code>data/</code>, <code>src/</code>, <code>figures/</code> and <code>notes/</code>. Make a Python virtual environment (<code>python -m venv .venv</code>) and record every package you install in <code>requirements.txt</code>.</li><li><strong>Keep a lab notebook.</strong> Add a dated entry to <code>notes/log.md</code> each time you work: what you ran (the exact command), what came out, and what surprised you. This log is the first thing to share when you ask for help, and most of your paper's method section comes from it.</li><li><strong>Make every number reproducible.</strong> Fix random seeds, write down the dataset version and how you split it, and keep the script that produced each figure next to the figure. If you cannot regenerate a number with one command, it is not finished.</li><li><strong>Stay legal and ethical.</strong> Work only with public datasets, data you recorded yourself with everyone's consent, or systems you own. Never test an attack on a network, car, radio band or service that is not yours, and follow the safety note on this page.</li><li><strong>When you get stuck.</strong> Spend about an hour, then write down what you tried, what you expected and the exact error or plot, and ask. A precise question is much easier to answer than "it does not work".</li></ol>
+</details>
+<ol class="steps steps-detailed"><li><span class="sn">Step 1 · Week 1</span><strong class="st">Run the starter</strong><ul class="do"><li>Run <code>planned-fewshot.py</code> and read the TFA paper below; match the starter's table to their argument about variance.</li><li>Read our review's draft (ask me) for the map of methods.</li></ul><p class="done"><span>You are done when</span> you can say why the starter repeats each K several times.</p></li><li><span class="sn">Step 2 · Weeks 2 and 3</span><strong class="st">Pick a class</strong><ul class="do"><li>Download one RF100-VL dataset and find one rare class in BDD100K or in your own photos.</li><li>Run Grounding DINO with a text prompt and score it with <code>planned-fewshot.py --gt --pred</code>.</li></ul><p class="done"><span>You are done when</span> you have a zero-shot AP for both classes.</p></li><li><span class="sn">Step 3 · Week 4</span><strong class="st">Few shots</strong><ul class="do"><li>Fine-tune RF-DETR (Nano) on 5 and 10 examples, three random picks each.</li><li>Add the results to the same table.</li></ul><p class="done"><span>You are done when</span> one table compares prompts and few-shot fine-tuning with their spread.</p></li></ol>
+<h3>Tools and data</h3>
+<ul class="res"><li><a href="https://rf100-vl.org/">Roboflow100-VL</a><span>One hundred detection datasets of rare classes, for few-shot and zero-shot tests (Apache 2.0).</span></li><li><a href="https://doc.bdd100k.com/download.html">BDD100K</a><span>Dash-cam videos from many cities, with boxes and tracks at five frames a second.</span></li><li><a href="https://rfdetr.roboflow.com">RF-DETR</a><span>Real-time transformer detector; code and the Nano, Small, Medium and Large weights are Apache 2.0.</span></li></ul>
+<p class="note">Finished the month? Email me your log, your figures and one paragraph on what you would do next. Writing it up? Follow the <a href="latex-overleaf.html">LaTeX and Overleaf guide</a> for templates, citations, figures and the checks to run before you submit.</p>
+</section>
+<section>
+<h2 id="skills-you-will-use-and-learn">Skills you will use and learn</h2>
+<ul class="chips" aria-label="Skills"><li>Python, PyTorch</li><li>Fine-tuning detectors</li><li>Vision-language models</li><li>Careful evaluation</li></ul>
+</section>
+<section>
+<h2 id="papers-to-read-first">Papers to read first</h2>
+<ol class="pubs reading"><li><div class="pt">The evolution of object detection: a systematic review of transformer-based and few-shot learning approaches</div><div class="pa">M. S. I. Khan, <b>G. Kar</b></div><div class="pv">Manuscript, submitted</div><div class="why">Our review of the two families this project compares; ask me for the draft.</div><div class="pl"><a href="../publications.html#submitted">Read</a></div></li><li><div class="pt">End-to-end object detection with transformers</div><div class="pa">N. Carion, F. Massa, G. Synnaeve, N. Usunier, A. Kirillov, S. Zagoruyko</div><div class="pv">ECCV, 2020</div><div class="why">DETR: detection as predicting a set of boxes, the start of transformer detectors.</div><div class="pl"><a href="https://arxiv.org/abs/2005.12872">Read</a></div></li><li><div class="pt">Frustratingly simple few-shot object detection</div><div class="pa">X. Wang, T. E. Huang, T. Darrell, J. E. Gonzalez, F. Yu</div><div class="pv">ICML, 2020</div><div class="why">Fine-tuning only the last layer works well, and results swing with which examples you pick.</div><div class="pl"><a href="https://arxiv.org/abs/2003.06957">Read</a></div></li><li><div class="pt">Grounding DINO: Marrying DINO with grounded pre-training for open-set object detection</div><div class="pa">S. Liu et al.</div><div class="pv">ECCV, 2024</div><div class="why">Find objects from a text prompt, with no examples at all.</div><div class="pl"><a href="https://arxiv.org/abs/2303.05499">Read</a></div></li><li><div class="pt">Scaling open-vocabulary object detection</div><div class="pa">M. Minderer, A. Gritsenko, N. Houlsby</div><div class="pv">NeurIPS, 2023</div><div class="why">OWLv2: a second open-vocabulary detector, which also accepts an example image as the prompt.</div><div class="pl"><a href="https://arxiv.org/abs/2306.09683">Read</a></div></li></ol></section><section class="join">
+<h2 id="interested">Interested?</h2>
+<p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
+</section>
+<section class="related" aria-labelledby="related-h"><h2 id="related-h">More in connected vehicles</h2><div class="rgrid"><a class="rcard" href="vehicles.html"><span class="kicker">Published work</span><span class="rt">Connected vehicles: sensing, identity and trust</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="perception.html"><span class="kicker">Published work</span><span class="rt">Extending what a car can see and sense</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="driver-behavior.html"><span class="kicker">Published work</span><span class="rt">Scoring and coaching drivers from in-vehicle data</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-gnss.html"><span class="kicker">Open project</span><span class="rt">Catching GNSS spoofing with the car's own sensors</span><span class="ra" aria-hidden="true">→</span></a></div></section>
+<section><nav class="pnav" aria-label="More projects"><a href="planned-dashcam.html">← Counting and timing traffic from a moving dash cam</a><a href="planned-patch.html">Can a printed patch hide a pedestrian from the detector? →</a></nav></section>
+</div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap fgrid">
+    <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
+      <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
+    <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Live demos</a></li>
+      <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+    <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
+      <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
+      <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
+    <nav aria-label="Contact"><h2 class="fh">Contact</h2><ul>
+      <li><a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a></li><li>MIC D159, University of Central Missouri</li>
+      <li><a href="../research/latex-overleaf.html">LaTeX and Overleaf guide</a></li></ul></nav>
+  </div>
+  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script src="../site.js?v=c68bf32a"></script>
+<script src="../live/shots.js?v=c68bf32a"></script>
+</body>
+</html>

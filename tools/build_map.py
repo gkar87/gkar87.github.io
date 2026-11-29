@@ -35,6 +35,8 @@ SHORT = {
     'planned-xai-phishing': 'Explaining phishing detectors', 'planned-xai-malware': 'Explaining malware images',
     'planned-xai-spam': 'Explaining a spam filter', 'planned-xai-iot': 'What gives a device away',
     'planned-xai-quantum': 'Which quantum gates matter',
+    'planned-dashcam': 'Traffic from a dash cam', 'planned-fewshot': 'New road objects from few examples',
+    'planned-patch': 'Patches that hide people',
 }
 
 

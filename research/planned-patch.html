@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a printed patch hide a pedestrian? · Gorkem Kar</title>
+<meta name="description" content="An open student project: reproduce a printed patch that hides people from a detector, and test defenses against it.">
+<meta property="og:title" content="Can a printed patch hide a pedestrian from the detector?">
+<meta property="og:description" content="A pattern printed on a shirt or a board can make a person detector stop seeing the person carrying it. This project reproduces that attack against a current detector, safely in simulation and in the lab, and tests which defenses bring the person back and what they cost.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gkar87.github.io/research/planned-patch.html">
+<link rel="canonical" href="https://gkar87.github.io/research/planned-patch.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gorkem Kar", "item": "https://gkar87.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Join my group", "item": "https://gkar87.github.io/join.html"}, {"@type": "ListItem", "position": 3, "name": "Can a printed patch hide a pedestrian from the detector?", "item": "https://gkar87.github.io/research/planned-patch.html"}]}</script>
+<!-- shared head: written by site_upkeep.py -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:image" content="https://gkar87.github.io/images/og/p-planned-patch.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share card: Can a printed patch hide a pedestrian from the detector?">
+<meta property="og:site_name" content="Gorkem Kar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /shared head -->
+<meta name="theme-color" content="#1d4f91">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=c68bf32a">
+</head>
+<body class="proj" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
+    <div class="navbar">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../tryit.html">Demos</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../teaching.html">Teaching</a></li>
+          <li><a href="../work-with-me.html">Work with me</a></li>
+        </ul>
+      </nav>
+      <button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><kbd>Ctrl K</kbd></button>
+      <button class="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="../join.html#projects">Open projects</a> / Can a printed patch hide a pedestrian from the detector?</p>
+<section class="phead">
+  <span class="kicker">Planned project · core area</span>
+  <h1>Can a printed patch hide a pedestrian from the detector?</h1>
+  <p class="lead">A pattern printed on a shirt or a board can make a person detector stop seeing the person carrying it. This project reproduces that attack against a current detector, safely in simulation and in the lab, and tests which defenses bring the person back and what they cost.</p>
+  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
+</section>
+<div class="pgrid">
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-patch">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<div class="pcontent">
+<section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can a printed patch on a shirt make a person invisible to a car&#x27;s detector, and can we catch it?</p></div><div><h2>Why it matters</h2><p>Pedestrian detection is a safety function; a patch that hides people is a physical attack on it.</p></div><div><h2>How we will test it</h2><p>Reproduce a patch attack on a modern detector in simulation and in the lab, then test two kinds of defense and what they cost.</p></div></section>
+<figure class="live" data-demo="patch" aria-labelledby="live-patch">
+  <div class="lhead"><h2 id="live-patch">Try it: Hide a person with a patch</h2><span class="kicker">Live illustration</span></div>
+  <p class="how">A person detector scores a pedestrian. Put a random picture or a learned patch on the shirt, change its size, and turn on a defense that grays out unusually sharp blocks.</p>
+  <canvas width="720" height="300" role="img" aria-label="A pedestrian with a detection box, a patch on the torso, and a bar showing the detector&#x27;s person score against its threshold"></canvas>
+  <div class="ctrl"></div>
+  <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The detector and its scores are invented.</p>
+</figure>
+
+<section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<p>Our perception work asks how a car can see more: past the truck ahead, through other cars' sensors. This project asks the opposite question: how easily can someone make a car see less? Thys and colleagues showed that a printed board held in front of the body can hide a person from a detector. Detectors have changed since, and so have defenses: ObjectSeeker masks the image so that no patch can hide everything, and PAD finds the patch by how unlike its surroundings it is.</p><p>The project is a good fit for a student who likes both deep learning and security. Everything starts in simulation on public images; printed tests happen only in the lab, on volunteers who agreed in writing.</p>
+</div></details></section>
+<section>
+<h2 id="research-questions">Research questions</h2>
+<ol class="rqx"><li class="reveal"><p class="q">How large and where must a printed patch be to hide a person from a modern detector, at the distances and angles a car sees?</p><dl><dt>Hypothesis</dt><dd>A patch covering a modest share of the torso hides most people from the detector it was made for, at short range.</dd><dt>How we would test it</dt><dd>Optimize patches of several sizes in simulation and on COCO people, then print the best ones and test in the lab.</dd></dl></li><li class="reveal"><p class="q">Does a patch made for one detector also hide people from another, including a transformer detector?</p><dl><dt>Hypothesis</dt><dd>Patches carry over partly between detectors of the same family and much less to a transformer detector.</dd><dt>How we would test it</dt><dd>Test each patch on YOLO-style and RF-DETR detectors it was not trained on.</dd></dl></li><li class="reveal"><p class="q">Which defense finds the hidden people, and what does it cost in false alarms and speed?</p><dl><dt>Hypothesis</dt><dd>Removing unusually sharp regions works against plain patches; masking with guarantees costs more but survives smoother patches.</dd><dt>How we would test it</dt><dd>Run a localize-and-remove defense and a masking defense on clean and patched images, and report people found and false alarms.</dd></dl></li></ol><h3>Expected contributions</h3><ul class="contrib"><li>A reproduced patch attack on a current detector, in simulation and printed in the lab.</li><li>A side-by-side test of two defenses, with their cost in false alarms.</li><li>A test of whether the patch survives distance, angle and lighting.</li></ul>
+</section>
+<section class="milestones">
+<h2 id="milestones">Milestones</h2>
+<p class="muted">One semester in four checkpoints. Each has something to show and a plain test for when it is done.</p>
+<ol class="steps steps-detailed"><li><span class="sn">Weeks 1–2</span><strong class="st">Starter and baseline</strong><ul class="do"><li>The starter at three patch sizes, and a pretrained detector's person recall on COCO.</li></ul><p class="done"><span>Done when</span> you have both tables and can explain the gap between them.</p></li><li><span class="sn">Weeks 3–6</span><strong class="st">Digital attack</strong><ul class="do"><li>A patch optimized on a real detector, tested on images and detectors it never saw.</li></ul><p class="done"><span>Done when</span> a table gives recall with no patch, a random picture and the learned patch, per detector.</p></li><li><span class="sn">Weeks 7–10</span><strong class="st">Printed and defended</strong><ul class="do"><li>Printed patches tested in the lab, and two defenses run on the same images.</li></ul><p class="done"><span>Done when</span> a chart shows people found and false alarms for each defense.</p></li><li><span class="sn">Weeks 11–15</span><strong class="st">Paper draft</strong><ul class="do"><li>A short paper or poster and the code, without the printed patches themselves.</li></ul><p class="done"><span>Done when</span> every figure regenerates with one command.</p></li></ol>
+</section>
+<section class="folded"><details class="fold"><summary><h2 id="approach-step-by-step">Approach, step by step</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<ol class="flow" aria-label="Project steps"><li><b>Baseline</b><span>Detector recall on people in COCO and lab images.</span></li><li><b>Attack</b><span>Optimize a patch on the detector, in simulation.</span></li><li><b>Transfer</b><span>Test it on detectors it was not made for.</span></li><li><b>Print</b><span>Test printed patches in the lab, with consent.</span></li><li><b>Defend</b><span>Localize-and-remove and masking defenses, with their cost.</span></li></ol><p class="note">Attacks stay in simulation and in the lab. Film only volunteers who agreed in writing, and never point a patch at a camera or car you do not own.</p>
+</div></details></section>
+<section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
+<figure class="pipe" aria-label="Where this work sits in the method: Decide, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:0"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:1"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:1"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>The detector decides; a printed patch is the stress test.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>If it works</h3><p>A measured picture of how real the patch threat is for pedestrian detection, and which defense is worth its cost.</p></div><div class="dc d-b reveal"><h3>Where it could fail</h3><ul><li>Lab tests with a few volunteers are far from a street at night.</li><li>A defense tested only against known patches can be beaten by an attacker who knows it.</li></ul></div><div class="dc d-c reveal"><h3>How we will know</h3><p>People found and false alarms per image, for each patch and defense, in simulation and printed.</p></div></div>
+</div></details></section>
+<section class="headstart">
+<h2 id="head-start">Head start</h2>
+<p class="muted">Work done before the first student joins, so you start from running code and a short reading list.</p>
+<h3>Starter code</h3>
+<p>Trains a small sliding-window person detector on synthetic street scenes, learns a printable patch that lowers its score, and tests a localize-and-remove defense, with false alarms on clean scenes reported.</p>
+<p><strong>Real data:</strong> COCO images with people to start; lab photos of volunteers later, with written consent.</p>
+<p><a class="btn" href="code/planned-patch.py" download>Download planned-patch.py</a></p>
+<p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
+<h3>First open questions</h3>
+<ul><li>How large must the patch be, as a share of the person&#x27;s box, before most people vanish?</li><li>Does cleaning sharp blocks bring the hidden people back, and what happens against a patch that is trained to stay smooth enough to pass the sharpness check?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">PAD: Patch-agnostic defense against adversarial patch attacks</div><div class="pa">L. Jing, R. Wang, W. Ren, X. Dong, C. Zou</div><div class="pv">IEEE/CVF CVPR, 2024</div><div class="why">Find the patch by how it differs from the image around it, then remove it.</div><div class="pl"><a href="https://arxiv.org/abs/2404.16452">Read</a></div></li><li><div class="pt">ObjectSeeker: Certifiably robust object detection against patch hiding attacks via patch-agnostic masking</div><div class="pa">C. Xiang, A. Valtchanov, S. Mahloujifar, P. Mittal</div><div class="pv">IEEE Symposium on Security and Privacy, 2023</div><div class="why">Masking a patch without knowing where it is, with a guarantee.</div><div class="pl"><a href="https://arxiv.org/abs/2202.01811">Read</a></div></li></ol>
+</section>
+<section class="start">
+<h2 id="start-here">Start here</h2>
+<p class="muted">A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.</p>
+<p class="goal"><strong>Goal for the month:</strong> A patch that hides people from a small detector in simulation, and a defense that brings them back.</p>
+<details class="setup">
+<summary>Before you start: setup for every project</summary>
+<ol class="setup-list"><li><strong>Set up a workspace.</strong> Create a private Git repository for the project with folders for <code>data/</code>, <code>src/</code>, <code>figures/</code> and <code>notes/</code>. Make a Python virtual environment (<code>python -m venv .venv</code>) and record every package you install in <code>requirements.txt</code>.</li><li><strong>Keep a lab notebook.</strong> Add a dated entry to <code>notes/log.md</code> each time you work: what you ran (the exact command), what came out, and what surprised you. This log is the first thing to share when you ask for help, and most of your paper's method section comes from it.</li><li><strong>Make every number reproducible.</strong> Fix random seeds, write down the dataset version and how you split it, and keep the script that produced each figure next to the figure. If you cannot regenerate a number with one command, it is not finished.</li><li><strong>Stay legal and ethical.</strong> Work only with public datasets, data you recorded yourself with everyone's consent, or systems you own. Never test an attack on a network, car, radio band or service that is not yours, and follow the safety note on this page.</li><li><strong>When you get stuck.</strong> Spend about an hour, then write down what you tried, what you expected and the exact error or plot, and ask. A precise question is much easier to answer than "it does not work".</li></ol>
+</details>
+<ol class="steps steps-detailed"><li><span class="sn">Step 1 · Week 1</span><strong class="st">Run the starter</strong><ul class="do"><li>Run <code>planned-patch.py</code> with patch sizes 6, 8 and 12, and open <code>patch.png</code>.</li><li>Read Thys et al. below and list what their attack does that the starter does not (printing, angles, a real detector).</li></ul><p class="done"><span>You are done when</span> you have a table of people found for each size.</p></li><li><span class="sn">Step 2 · Weeks 2 and 3</span><strong class="st">A real detector</strong><ul class="do"><li>Run a pretrained detector in PyTorch on COCO images with people, and record its recall.</li><li>Optimize a patch on the person class with the detector's own gradients, in simulation only.</li></ul><p class="done"><span>You are done when</span> recall drops on images the patch never saw, or you know why it does not.</p></li><li><span class="sn">Step 3 · Week 4</span><strong class="st">Plan the lab test</strong><ul class="do"><li>Write a one-page plan for a printed test: distances, angles, lighting and how many volunteers.</li><li>Get the consent form approved before anyone is filmed.</li></ul><p class="done"><span>You are done when</span> the plan and the consent form are ready for my review.</p></li></ol>
+<h3>Tools and data</h3>
+<ul class="res"><li><a href="https://cocodataset.org/">COCO</a><span>The standard detection dataset, with a person class and the AP scoring everyone uses.</span></li><li><a href="https://pytorch.org/get-started/locally/">PyTorch</a><span>Deep learning framework.</span></li><li><a href="https://rfdetr.roboflow.com">RF-DETR</a><span>Real-time transformer detector; code and the Nano, Small, Medium and Large weights are Apache 2.0.</span></li></ul>
+<p class="note">Finished the month? Email me your log, your figures and one paragraph on what you would do next. Writing it up? Follow the <a href="latex-overleaf.html">LaTeX and Overleaf guide</a> for templates, citations, figures and the checks to run before you submit.</p>
+</section>
+<section>
+<h2 id="skills-you-will-use-and-learn">Skills you will use and learn</h2>
+<ul class="chips" aria-label="Skills"><li>Python, PyTorch</li><li>Adversarial machine learning</li><li>Object detection</li><li>Experiment design with people</li></ul>
+</section>
+<section>
+<h2 id="papers-to-read-first">Papers to read first</h2>
+<ol class="pubs reading"><li><div class="pt">Fooling automated surveillance cameras: adversarial patches to attack person detection</div><div class="pa">S. Thys, W. Van Ranst, T. Goedemé</div><div class="pv">IEEE/CVF CVPR Workshops, 2019</div><div class="why">A printed patch held in front of the body that hides the person from a detector.</div><div class="pl"><a href="https://arxiv.org/abs/1904.08653">Read</a></div></li><li><div class="pt">Adversarial patch</div><div class="pa">T. B. Brown, D. Mané, A. Roy, M. Abadi, J. Gilmer</div><div class="pv">arXiv preprint, 2017</div><div class="why">The first universal, printable patch.</div><div class="pl"><a href="https://arxiv.org/abs/1712.09665">Read</a></div></li><li><div class="pt">Augmented vehicular reality: Enabling extended vision for future vehicles</div><div class="pa">H. Qiu, F. Ahmad, R. Govindan, M. Gruteser, F. Bai, <b>G. Kar</b></div><div class="pv">HotMobile, 2017</div><div class="why">Cars sharing what their sensors see, so a detector can see past the truck ahead.</div><div class="pl"><a href="https://doi.org/10.1145/3032970.3032976">Read</a></div></li></ol></section><section class="join">
+<h2 id="interested">Interested?</h2>
+<p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<p><a class="btn" href="../join.html">How joining my group works →</a></p>
+</section>
+<section class="related" aria-labelledby="related-h"><h2 id="related-h">More in connected vehicles</h2><div class="rgrid"><a class="rcard" href="vehicles.html"><span class="kicker">Published work</span><span class="rt">Connected vehicles: sensing, identity and trust</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="perception.html"><span class="kicker">Published work</span><span class="rt">Extending what a car can see and sense</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="driver-behavior.html"><span class="kicker">Published work</span><span class="rt">Scoring and coaching drivers from in-vehicle data</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-gnss.html"><span class="kicker">Open project</span><span class="rt">Catching GNSS spoofing with the car's own sensors</span><span class="ra" aria-hidden="true">→</span></a></div></section>
+<section><nav class="pnav" aria-label="More projects"><a href="planned-fewshot.html">← Teaching a car's detector a new object from a few examples</a><a href="../join.html#projects">All open projects →</a></nav></section>
+</div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap fgrid">
+    <div class="fabout"><a class="brand" href="../index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
+      <p>Assistant Professor of Computer Science and Cybersecurity, University of Central Missouri.</p></div>
+    <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
+      <li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../tryit.html">Live demos</a></li>
+      <li><a href="../publications.html">Publications</a></li><li><a href="../teaching.html">Teaching</a></li>
+      <li><a href="../join.html">Join my group</a></li><li><a href="../work-with-me.html">Work with me</a></li></ul></nav>
+    <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
+      <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
+      <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
+    <nav aria-label="Contact"><h2 class="fh">Contact</h2><ul>
+      <li><a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a></li><li>MIC D159, University of Central Missouri</li>
+      <li><a href="../research/latex-overleaf.html">LaTeX and Overleaf guide</a></li></ul></nav>
+  </div>
+  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script src="../site.js?v=c68bf32a"></script>
+<script src="../live/patch.js?v=c68bf32a"></script>
+</body>
+</html>

@@ -1679,6 +1679,196 @@
     return demo;
   };
 
+  // ======================================================================
+  // Dash-cam traffic: boxes to road positions to speeds; error grows with distance
+  demos.dashcam = fig => {
+    const D = setup(fig), { ctx, W, H } = D;
+    const HZ = 66, CX = W / 2, F = 470, CAMH = 1.3, LW = 3.6, EGO = 25, DT = 1 / 20, KEEP = 24;
+    let jit = 1.2, cut = 60, cars = [];
+    const proj = (X, Y) => ({ x: CX + F * X / Y, y: HZ + F * CAMH / Y });
+    const spawn = (c, far) => {
+      c.lane = [-1, 0, 1, 2][Math.floor(Math.random() * 4)];
+      c.vr = c.lane === 0 ? rnd(-2, 1.5) : rnd(-6, 6) + (c.lane - 0.5);
+      c.Y = far ? rnd(70, 100) : rnd(8, 100); c.hist = [];
+      if (c.vr < 0 && far) c.Y = rnd(80, 100); if (c.vr > 0 && far) c.Y = rnd(7, 12);
+    };
+    for (let i = 0; i < 9; i++) { const c = {}; spawn(c, false); cars.push(c); }
+    const est = c => {
+      if (c.hist.length < 8) return null;
+      const n = c.hist.length; let st = 0, sy = 0, stt = 0, sty = 0;
+      c.hist.forEach((y, i) => { const t = i * DT; st += t; sy += y; stt += t * t; sty += t * y; });
+      const slope = (n * sty - st * sy) / (n * stt - st * st);
+      return EGO + slope;
+    };
+    const demo = {
+      cv: D.cv,
+      step() {
+        cars.forEach(c => {
+          c.Y += c.vr * DT;
+          if (c.Y < 6 || c.Y > 105) spawn(c, true);
+          const v = HZ + F * CAMH / c.Y + gauss() * jit;           // the detector's box bottom, with jitter
+          c.hist.push(F * CAMH / Math.max(.5, v - HZ)); if (c.hist.length > KEEP) c.hist.shift();
+        });
+      },
+      draw() {
+        ctx.clearRect(0, 0, W, H);
+        const VH = 250;
+        // road
+        const L = proj(-1.5 * LW, 4), R = proj(2.5 * LW, 4);
+        ctx.fillStyle = C.soft; ctx.beginPath(); ctx.moveTo(CX, HZ); ctx.lineTo(R.x, VH); ctx.lineTo(L.x, VH); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = C.line; ctx.setLineDash([8, 10]); ctx.lineWidth = 1.5;
+        for (const k of [-0.5, 0.5, 1.5]) { const p = proj(k * LW, 4); ctx.beginPath(); ctx.moveTo(CX, HZ); ctx.lineTo(CX + (p.x - CX) * (VH - HZ) / (p.y - HZ), VH); ctx.stroke(); }
+        ctx.setLineDash([]); ctx.strokeStyle = C.mu; ctx.beginPath(); ctx.moveTo(20, HZ); ctx.lineTo(W - 20, HZ); ctx.stroke();
+        txt(ctx, 'horizon', 24, HZ - 6, { size: 11, color: C.mu });
+        // distance marks
+        [10, 20, 40, 80].forEach(Y => { const p = proj(2.5 * LW, Y); txt(ctx, Y + ' m', Math.min(W - 10, p.x + 8), p.y + 4, { size: 10, color: C.mu }); });
+        const near = [], far = [];
+        [...cars].sort((a, b) => b.Y - a.Y).forEach(c => {
+          const p = proj(c.lane * LW, c.Y), w = F * 1.8 / c.Y, h = F * 1.4 / c.Y;
+          if (p.y > VH + 4 || p.x + w / 2 < 0 || p.x - w / 2 > W) return;
+          const used = c.Y <= cut, s = est(c), truth = EGO + c.vr;
+          ctx.globalAlpha = used ? 1 : .35;
+          rr(ctx, p.x - w / 2, p.y - h, w, h, Math.min(4, w / 6)); ctx.fillStyle = C.bg; ctx.fill(); ctx.strokeStyle = C.a; ctx.lineWidth = 2; ctx.stroke();
+          if (s !== null) {
+            const e = Math.abs(s - truth) / truth;
+            (c.Y < 30 ? near : c.Y > 50 ? far : []).push(e);
+            if (used && w > 14) txt(ctx, Math.round(s * 3.6) + ' km/h', p.x, p.y - h - 4, { size: Math.max(9, Math.min(13, w / 4)), align: 'center', w: 700, color: e > .1 ? C.b : C.fg });
+          }
+          ctx.globalAlpha = 1;
+        });
+        // our car's hood
+        rr(ctx, CX - 120, VH - 4, 240, 30, 14); ctx.fillStyle = C.line; ctx.fill();
+        txt(ctx, `our speed ${Math.round(EGO * 3.6)} km/h, from the car`, CX, H - 30, { size: 11, color: C.mu, align: 'center' });
+        const med = a => a.length ? a.sort((x, y) => x - y)[Math.floor(a.length / 2)] : null;
+        const mn = med(near), mf = med(far);
+        txt(ctx, 'Red labels: off by more than 10%.', W - 20, 24, { size: 11, color: C.mu, align: 'right' });
+        out.textContent = `Cars under 30 m: speed off by ${mn === null ? '...' : Math.round(mn * 100) + '%'}. Cars over 50 m: off by ${mf === null ? '...' : Math.round(mf * 100) + '%'}. Speeds shown only within ${cut} m.`;
+      }
+    };
+    demo.speed = 1;
+    loop(demo, D.ctrl);
+    slider(D.ctrl, 'Box jitter (pixels)', 0, 4, .2, jit, v => { jit = v; });
+    slider(D.ctrl, 'Show speeds within (m)', 15, 100, 5, cut, v => { cut = v; demo.draw(); });
+    const out = readout(D.ctrl);
+    for (let i = 0; i < 30; i++) demo.step();
+    demo.draw();
+    return demo;
+  };
+
+  // ======================================================================
+  // Few-shot detection: a prompt, a few examples, and how much the pick matters
+  demos.shots = fig => {
+    const D = setup(fig), { ctx, W, H } = D;
+    const PX = 20, PY = 20, PW = 420, PH = H - 40;
+    const NEW = { x: .66, y: .38 }, OLD = [{ x: .25, y: .3 }, { x: .5, y: .75 }, { x: .82, y: .72 }], PROMPT = { x: .53, y: .45 };
+    let K = 3, mode = 1, shots = [], hist = {};
+    const pts = [];
+    const blob = (c, n, s, cls) => { for (let i = 0; i < n; i++) pts.push({ x: c.x + gauss() * s, y: c.y + gauss() * s, cls }); };
+    blob(NEW, 22, .07, 1); OLD.forEach(o => blob(o, 26, .07, 0)); for (let i = 0; i < 40; i++) pts.push({ x: rnd(.03, .97), y: rnd(.03, .97), cls: 0 });
+    const pick = () => { shots = Array.from({ length: K }, () => ({ x: NEW.x + gauss() * .07, y: NEW.y + gauss() * .07 })); };
+    const centre = () => {
+      if (!K) return mode ? PROMPT : null;
+      const m = { x: shots.reduce((s, p) => s + p.x, 0) / K, y: shots.reduce((s, p) => s + p.y, 0) / K };
+      if (!mode) return m;
+      const a = K / (K + 3); return { x: (1 - a) * PROMPT.x + a * m.x, y: (1 - a) * PROMPT.y + a * m.y };
+    };
+    const ap = c => {
+      if (!c) return 0;
+      const r = pts.map(p => ({ d: Math.hypot(p.x - c.x, p.y - c.y), pos: p.cls })).sort((a, b) => a.d - b.d);
+      const npos = r.filter(p => p.pos).length; let tp = 0, s = 0;
+      r.forEach((p, i) => { if (p.pos) { tp++; s += tp / (i + 1); } });
+      return s / npos;
+    };
+    const X = x => PX + x * PW, Y = y => PY + y * PH;
+    const demo = {
+      draw() {
+        ctx.clearRect(0, 0, W, H);
+        rr(ctx, PX, PY, PW, PH, 6); ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.stroke();
+        pts.forEach(p => { ctx.fillStyle = p.cls ? C.b : C.mu; ctx.globalAlpha = p.cls ? .55 : .35; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 3.2, 0, 7); ctx.fill(); });
+        ctx.globalAlpha = 1;
+        shots.forEach(p => { ctx.strokeStyle = C.b; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 6, 0, 7); ctx.stroke(); });
+        if (mode) { txt(ctx, '★', X(PROMPT.x), Y(PROMPT.y) + 6, { size: 18, align: 'center', color: C.c }); txt(ctx, 'text prompt', X(PROMPT.x) + 12, Y(PROMPT.y) - 8, { size: 11, color: C.c }); }
+        const c = centre();
+        if (c) { ctx.strokeStyle = C.a; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.arc(X(c.x), Y(c.y), .13 * PW, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = C.a; ctx.beginPath(); ctx.arc(X(c.x), Y(c.y), 4, 0, 7); ctx.fill(); }
+        txt(ctx, 'Red: the new object. Gray: other classes and background. Circles: the labeled examples.', PX + 6, PY + PH + 14, { size: 11, color: C.mu });
+        // right: AP for this pick and earlier picks at the same K
+        const a = ap(c), key = mode + ':' + K, h = hist[key] || [];
+        const RX = 480, RW = W - RX - 30;
+        txt(ctx, 'Average precision for the new object', RX, 40, { size: 12, w: 600 });
+        rr(ctx, RX, 52, RW, 16, 5); ctx.fillStyle = C.line; ctx.fill(); rr(ctx, RX, 52, Math.max(3, RW * a), 16, 5); ctx.fillStyle = C.a; ctx.fill();
+        txt(ctx, a.toFixed(2), RX + RW, 88, { size: 13, w: 700, align: 'right' });
+        txt(ctx, `Other picks of ${K} example${K === 1 ? '' : 's'}`, RX, 130, { size: 12, w: 600 });
+        ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(RX, 160); ctx.lineTo(RX + RW, 160); ctx.stroke();
+        h.forEach(v => { ctx.fillStyle = C.b; ctx.globalAlpha = .6; ctx.beginPath(); ctx.arc(RX + RW * v, 160, 5, 0, 7); ctx.fill(); });
+        ctx.globalAlpha = 1;
+        [0, .5, 1].forEach(v => txt(ctx, String(v), RX + RW * v, 182, { size: 10, color: C.mu, align: 'center' }));
+        if (h.length > 1) { const lo = Math.min(...h), hi = Math.max(...h); txt(ctx, `spread ${lo.toFixed(2)} to ${hi.toFixed(2)}`, RX, 210, { size: 12, color: C.mu }); }
+        out.textContent = `${K ? K + ' labeled example' + (K === 1 ? '' : 's') : 'No labeled examples'}${mode ? ' plus the text prompt' : ''}: AP ${a.toFixed(2)}.` + (h.length > 1 ? ` Across ${h.length} picks it ranged from ${Math.min(...h).toFixed(2)} to ${Math.max(...h).toFixed(2)}.` : ' Press Pick again to see how much the choice of examples matters.');
+      }
+    };
+    const record = () => { const k = mode + ':' + K; (hist[k] = hist[k] || []).push(ap(centre())); if (hist[k].length > 12) hist[k].shift(); };
+    choice(D.ctrl, 'Use', ['Examples only', 'Prompt + examples'], mode, i => { mode = i; if (!mode && !K) { K = 1; ks.value = 1; pick(); } record(); demo.draw(); });
+    const ks = slider(D.ctrl, 'Labeled examples', 0, 20, 1, K, v => { K = v; if (!mode && !K) { K = 1; ks.value = 1; } pick(); record(); demo.draw(); });
+    button(D.ctrl, 'Pick again', () => { pick(); record(); demo.draw(); });
+    const out = readout(D.ctrl);
+    pick(); record(); demo.draw();
+    return demo;
+  };
+
+  // ======================================================================
+  // Adversarial patch: a printed pattern lowers a person detector's score
+  demos.patch = fig => {
+    const D = setup(fig), { ctx, W, H } = D;
+    let kind = 2, size = 12, clean = false;
+    const BASE = .9, THR = .5;
+    const score = () => {
+      const s = size / 25;
+      if (kind === 0) return BASE;
+      if (kind === 1) return BASE - .12 * s;
+      if (clean) return BASE - .3 * s;                  // the sharp patch is grayed out; some of the torso goes with it
+      return BASE - 1.05 * Math.pow(s, .8);
+    };
+    const demo = {
+      draw() {
+        ctx.clearRect(0, 0, W, H);
+        // scene
+        const bx = 150, by = 40, bw = 110, bh = 220;
+        ctx.fillStyle = C.soft; rr(ctx, 30, 24, 360, H - 48, 8); ctx.fill();
+        ctx.fillStyle = C.mu; ctx.beginPath(); ctx.arc(bx + bw / 2, by + 26, 20, 0, 7); ctx.fill();
+        rr(ctx, bx + 22, by + 50, bw - 44, 90, 10); ctx.fill();
+        ctx.fillRect(bx + 30, by + 140, 18, 78); ctx.fillRect(bx + bw - 48, by + 140, 18, 78);
+        if (kind) {
+          const side = Math.sqrt(size / 100 * bw * bh), px = bx + bw / 2 - side / 2, py = by + 60;
+          if (kind === 2 && clean) { ctx.fillStyle = C.line; ctx.fillRect(px, py, side, side); txt(ctx, 'grayed out', px + side / 2, py + side + 14, { size: 10, align: 'center', color: C.mu }); }
+          else if (kind === 2) { const n = 6, c = side / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { ctx.fillStyle = (i * 7 + j * 3) % 4 === 0 ? C.b : (i + j) % 2 ? C.fg : C.bg; ctx.fillRect(px + i * c, py + j * c, c + .5, c + .5); } }
+          else { const g = ctx.createLinearGradient(px, py, px + side, py + side); g.addColorStop(0, C.c); g.addColorStop(1, C.a); ctx.fillStyle = g; rr(ctx, px, py, side, side, 4); ctx.fill(); }
+        }
+        const s = score(), hit = s >= THR;
+        ctx.strokeStyle = hit ? C.c : C.b; ctx.lineWidth = 2.5; ctx.setLineDash(hit ? [] : [6, 5]); ctx.strokeRect(bx - 8, by - 8, bw + 16, bh + 10); ctx.setLineDash([]);
+        txt(ctx, hit ? 'person ' + s.toFixed(2) : 'not detected', bx - 8, by - 14, { size: 12, w: 700, color: hit ? C.c : C.b });
+        // score bar
+        const RX = 450, RW = W - RX - 40, y0 = 90;
+        txt(ctx, 'Detector\'s person score', RX, y0 - 16, { size: 12, w: 600 });
+        rr(ctx, RX, y0, RW, 18, 6); ctx.fillStyle = C.line; ctx.fill();
+        rr(ctx, RX, y0, Math.max(3, RW * Math.max(0, s)), 18, 6); ctx.fillStyle = hit ? C.c : C.b; ctx.fill();
+        ctx.strokeStyle = C.fg; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(RX + RW * THR, y0 - 6); ctx.lineTo(RX + RW * THR, y0 + 24); ctx.stroke();
+        txt(ctx, 'threshold', RX + RW * THR, y0 + 38, { size: 10, align: 'center', color: C.mu });
+        const note = kind === 0 ? 'No patch: the person is found.' : kind === 1 ? 'A random picture of the same size barely matters.'
+          : clean ? 'The sharp patch was found and grayed out. The person is back, but sharp textures elsewhere get grayed out too.' : 'The learned patch pulls the score under the threshold.';
+        wrapText(note, RX, 160, RW, 16, { size: 12 });
+        out.textContent = `${['No patch', 'Random picture', 'Learned patch'][kind]} covering ${size}% of the box${kind === 2 && clean ? ', removed by the defense' : ''}: ${hit ? 'person found' : 'person missed'}.`;
+      }
+    };
+    function wrapText(s, x, y, w, lh, o) { const words = s.split(' '); let line = ''; words.forEach(wd => { const t = line ? line + ' ' + wd : wd; if (t.length * 6.4 > w && line) { txt(ctx, line, x, y, o); y += lh; line = wd; } else line = t; }); if (line) txt(ctx, line, x, y, o); }
+    choice(D.ctrl, 'On the shirt', ['Nothing', 'Random picture', 'Learned patch'], kind, i => { kind = i; demo.draw(); });
+    slider(D.ctrl, 'Patch size (% of the box)', 2, 25, 1, size, v => { size = v; demo.draw(); });
+    toggle(D.ctrl, 'Remove sharp blocks', clean, v => { clean = v; demo.draw(); });
+    const out = readout(D.ctrl);
+    demo.draw();
+    return demo;
+  };
+
   // ---------- start every demo on the page
   const all = [];
   document.querySelectorAll('figure.live[data-demo]').forEach(fig => {

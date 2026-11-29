@@ -584,6 +584,12 @@ def _title(slug):
     return (P.get(slug) or PL.get(slug))[0]
 
 
+RELATED_FIRST = {   # pages whose closest open projects are not first in COLS order
+ 'vehicles': ['planned-dashcam', 'planned-gnss', 'planned-can', 'planned-v2x'],
+ 'perception': ['planned-patch', 'planned-fewshot', 'planned-dashcam', 'planned-v2x'],
+ 'driver-behavior': ['planned-xai-driver'],
+}
+
 def related(slug):
     for name, slugs in COLS:
         if slug in slugs:
@@ -593,6 +599,8 @@ def related(slug):
     others = [x for x in slugs if x != slug]
     mine = slug.startswith('planned-')
     others.sort(key=lambda x: x.startswith('planned-') == mine)   # the other kind first
+    pref = RELATED_FIRST.get(slug, [])
+    others = [x for x in pref if x in others] + [x for x in others if x not in pref]
     cards = ''
     for x in others[:4]:
         kind = 'Open project' if x.startswith('planned-') else 'Published work'
@@ -862,6 +870,7 @@ P['vehicles'] = ('Connected vehicles: sensing, identity and trust',
 <p>Dash-cam video from ordinary cars can estimate traffic in real time: we detect and count the vehicles in view and estimate their speed and lane on the vehicle itself, so the estimate arrives while it is still useful.</p>
 ''' + stats([('&lt;10%', 'speed estimation error across roads and traffic conditions'), ('&gt;91%', 'lane estimation accuracy, left-most lane'), ('&gt;90%', 'vehicle counting accuracy even at peak hours, left-most lane')],
  'Data: Kar et al., ACM/IEEE SEC 2017 (Real-time traffic estimation at vehicular edge nodes), abstract.') + '''
+<p>Detectors and trackers have changed a great deal since 2017. The open project <a href="planned-dashcam.html">Counting and timing traffic from a moving dash cam</a> rebuilds this pipeline with a current detector and tracker, and measures where counts and speeds break down.</p>
 </section>
 
 <section>
@@ -1873,10 +1882,17 @@ P['perception'] = ('Extending what a car can see and sense',
 </section>
 
 <section>
+<h2>Where object detection is going</h2>
+<p>Seeing past the truck and reading the road both depend on finding objects in what the sensors capture. In a review now under submission, led by UCM student Md Shakiful Islam Khan, we trace how object detection moved from convolutional detectors to transformers that treat finding objects as a set-prediction problem, and to few-shot methods that learn a new kind of object from a handful of labeled examples. The review compares the main families and the benchmarks they are judged on, and sets out open challenges, including the move toward foundation and vision-language models.</p>
+<p>Three open projects take this into the car: <a href="planned-dashcam.html">counting and timing traffic from a moving dash cam</a>, <a href="planned-fewshot.html">teaching a car's detector a new object from a few examples</a>, and <a href="planned-patch.html">testing whether a printed patch can hide a pedestrian</a>.</p>
+</section>
+
+<section>
 <h2>Papers</h2>
 ''' + pubs([
  ('Augmented vehicular reality: Enabling extended vision for future vehicles', 'H. Qiu, F. Ahmad, R. Govindan, M. Gruteser, F. Bai, <b>G. Kar</b>', 'HotMobile, 2017', 'https://doi.org/10.1145/3032970.3032976'),
  ('Towards robust vehicular context sensing', 'H. Qiu, J. Chen, S. Jain, Y. Jiang, M. McCartney, <b>G. Kar</b>, F. Bai, D. Grimm, M. Gruteser, R. Govindan', 'IEEE Transactions on Vehicular Technology, 2018', 'https://doi.org/10.1109/TVT.2017.2771623'),
+ ('The evolution of object detection: a systematic review of transformer-based and few-shot learning approaches', 'M. S. I. Khan, <b>G. Kar</b>', 'Manuscript, submitted', '../publications.html#khan2025detection'),
 ]) + '</section>')
 
 P['driver-behavior'] = ('Scoring and coaching drivers from in-vehicle data',
@@ -2174,6 +2190,14 @@ OPENQ['vehicles'].append(
   ('How can cars share location data for traffic services without revealing where their drivers live and work?',
    'My dissertation addressed data availability and privacy for connected cars. Location traces remain one of the most identifying kinds of data a car produces.',
    [('planned-vprivacy', 'vehicle location privacy'), ('planned-ev', 'EV charging security')]))
+OPENQ['perception'].append(
+  ('Can a car\'s detector learn a new kind of road object from a few examples, and keep working when someone tampers with what its camera sees?',
+   'Our review of object detection traces the move to transformers and few-shot learning. How these detectors cope with rare road objects and with physical attacks is still largely untested.',
+   [('planned-fewshot', 'few-shot detection'), ('planned-patch', 'adversarial patches')]))
+OPENQ['vehicles'].append(
+  ('Do dash-cam traffic estimates hold up with today\'s detectors and trackers, in the dense traffic where they matter most?',
+   'Our 2017 system counted over 90% of vehicles in the left-most lane even at peak hours. Counting every lane, and timing cars from a moving camera, are still hard.',
+   [('planned-dashcam', 'dash-cam traffic')]))
 OPENQ['applied-ai'].append(
   ('Can a language model help analysts triage security alerts without inventing facts?',
    'Our chatbot work showed how a model grounded in retrieved pages answers questions. Security triage raises the cost of a confident wrong answer.',
@@ -2434,7 +2458,11 @@ PL['planned-llmsoc'] = ('Can a language model help triage security alerts?',
 import newxai
 PLANNED_XAI = newxai.add(globals())
 
-PLANNED = PLANNED + PLANNED_CORE_MORE + PLANNED_NEW + PLANNED_XAI
+# ---------------------------------------------------------------- three object detection projects (Nov 28, 2026)
+import newdet
+PLANNED_DET = newdet.add(globals())
+
+PLANNED = PLANNED + PLANNED_CORE_MORE + PLANNED_NEW + PLANNED_XAI + PLANNED_DET
 
 
 def main():
@@ -2450,8 +2478,8 @@ def main():
     with open(os.path.join(OUT, 'latex-overleaf.html'), 'w') as f:
         f.write(page('latex-overleaf', GT, GL, GUIDE_BODY, group=[('latex-overleaf', GT)], crumb='Students', back='students'))
     idx = [{'t': 'Research', 'd': 'Four research directions with every published and open project.', 'u': 'research.html', 'k': 'Page'},
-           {'t': 'Demos', 'd': 'All 27 live demos on one page.', 'u': 'tryit.html', 'k': 'Page'},
-           {'t': 'Join my group', 'd': 'For students: how the first semester works, twenty-five open projects with milestones and starter code, and what to send.', 'u': 'join.html', 'k': 'Page'},
+           {'t': 'Demos', 'd': 'All 30 live demos on one page.', 'u': 'tryit.html', 'k': 'Page'},
+           {'t': 'Join my group', 'd': 'For students: how the first semester works, twenty-eight open projects with milestones and starter code, and what to send.', 'u': 'join.html', 'k': 'Page'},
            {'t': 'Open projects for new students', 'd': 'Planned projects with research questions, milestones, starter code and papers to read.', 'u': 'join.html#projects', 'k': 'Section'},
            {'t': 'Publications', 'd': 'Journal articles, conference papers, theses and patent, with filters.', 'u': 'publications.html', 'k': 'Page'},
            {'t': 'Teaching', 'd': 'Courses at the University of Central Missouri.', 'u': 'teaching.html', 'k': 'Page'},
