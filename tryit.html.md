@@ -429,3 +429,5 @@ Rank alerts with a model that reads their context, and catch it when it invents 
   None yet: open to new graduate students
 
 [Play](https://gkar87.github.io/research/planned-llmsoc.html#live-soc)
+
+These are simplified teaching models of each idea. None of them reproduces data or results from a paper; the project pages say what the real work found or plans to test.

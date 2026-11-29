@@ -136,9 +136,12 @@ def tryit(page):
     extra = set(old) - set(order)
     if extra:
         raise SystemExit('build_demos: demos on tryit.html in no research direction: ' + ', '.join(sorted(extra)))
+    # keep the closing notes under the cards (the call to join an open project and the disclaimer)
+    old_block = re.search(r'<(section|div) id="demos">.*?</\1>\s*</div>\s*<dialog', page, re.S).group(0)
+    foot = re.search(r'<p class="demo-join">.*?</p>\s*<p class="muted small">.*?</p>', old_block, re.S)
     body = ('<div id="demos">\n'
             f'<nav class="cjump" aria-label="Demos by research area">' + ''.join(jump) + '</nav>\n'
-            + '\n'.join(secs) + '\n</div>')
+            + '\n'.join(secs) + ('\n<div class="dfoot">\n  ' + foot.group(0) + '\n</div>' if foot else '') + '\n</div>')
     page = re.sub(r'<(section|div) id="demos">.*?</\1>\s*</div>\s*<dialog',
                   lambda m: body + '\n</div>\n<dialog', page, count=1, flags=re.S)
     page = re.sub(r'(<script type="application/json" id="demo-data">).*?(</script>)',
