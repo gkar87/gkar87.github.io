@@ -12,7 +12,7 @@ A car's start-up routine can identify its driver. A phone's two microphones can 
 
 One question Can the signals a system ignores, read by small models, tell us which devices, drivers and networks to trust?
 
-[01 **Connected vehicles** 0 papers · 10 open](https://gkar87.github.io/research.html#dir-1)
+[01 **Connected vehicles** 8 papers · 10 open](https://gkar87.github.io/research.html#dir-1)
 
 - [GPS jammers and driver identity*](https://gkar87.github.io/research/vehicles.html)
 - [Seeing past the truck ahead*](https://gkar87.github.io/research/perception.html)
@@ -28,7 +28,7 @@ One question Can the signals a system ignores, read by small models, tell us whi
 - [New road objects from few examples*](https://gkar87.github.io/research/planned-fewshot.html)
 - [Patches that hide people*](https://gkar87.github.io/research/planned-patch.html)
 
-[02 **Intrusion detection** 0 papers · 7 open](https://gkar87.github.io/research.html#dir-2)
+[02 **Intrusion detection** 3 papers · 7 open](https://gkar87.github.io/research.html#dir-2)
 
 - [Quantum-classical intrusion detection*](https://gkar87.github.io/research/quantum-ids.html)
 - [Quantum ML for Raman spectra*](https://gkar87.github.io/research/quantum-spectra.html)
@@ -40,7 +40,7 @@ One question Can the signals a system ignores, read by small models, tell us whi
 - [Explaining malware images*](https://gkar87.github.io/research/planned-xai-malware.html)
 - [Which quantum gates matter*](https://gkar87.github.io/research/planned-xai-quantum.html)
 
-[03 **IoT device identity** 0 papers · 6 open](https://gkar87.github.io/research.html#dir-3)
+[03 **IoT device identity** 3 papers · 6 open](https://gkar87.github.io/research.html#dir-3)
 
 - [Device identity and incidents*](https://gkar87.github.io/research/iot-identity.html)
 - [Leak-free benchmarks*](https://gkar87.github.io/research/planned-benchmark.html)
@@ -50,7 +50,7 @@ One question Can the signals a system ignores, read by small models, tell us whi
 - [Blockchain device identity*](https://gkar87.github.io/research/planned-blockchain.html)
 - [What gives a device away*](https://gkar87.github.io/research/planned-xai-iot.html)
 
-[04 **Side channels and applied AI** 0 papers · 5 open](https://gkar87.github.io/research.html#dir-4)
+[04 **Side channels and applied AI** 6 papers · 5 open](https://gkar87.github.io/research.html#dir-4)
 
 - [Keystrokes from phone mics*](https://gkar87.github.io/research/side-channels.html)
 - [Explainable applied AI*](https://gkar87.github.io/research/applied-ai.html)
@@ -61,7 +61,7 @@ One question Can the signals a system ignores, read by small models, tell us whi
 - [Explaining phishing detectors*](https://gkar87.github.io/research/planned-xai-phishing.html)
 - [Explaining a spam filter*](https://gkar87.github.io/research/planned-xai-spam.html)
 
-published (9 projects, 0 papers) open for new students (28) · every project links to its page
+published (9 projects, 20 papers) open for new students (28) · every project links to its page
 
 - Connected and autonomous vehicles
 - Mobile and IoT security
@@ -148,6 +148,18 @@ Sharing sensor views between cars to see past the truck ahead, and sensing the r
 Real-time driver scoring from in-vehicle data, and gamified feedback that makes the score matter.
 
 **>95%** agreement between real and simulated trips Read more →](https://gkar87.github.io/research/driver-behavior.html)
+
+Published papers · 8
+
+1. [Distracted driver detection by combining in-vehicle and image data using deep learning](https://gkar87.github.io/publications.html#omerustaoglu2020distracted) Applied Soft Computing, 2020 · journal paper
+2. [Scotto: Real-time driver behavior scoring using in-vehicle data](https://gkar87.github.io/publications.html#kar2019scotto) IEEE 89th Vehicular Technology Conference (VTC2019-Spring), 2019 · conference paper
+3. [Towards robust vehicular context sensing](https://gkar87.github.io/publications.html#qiu2018towards) IEEE Transactions on Vehicular Technology, 2018 · journal paper
+4. [Improving driver behavior using gamification](https://gkar87.github.io/publications.html#helvaci2018improving) Mobile Web and Intelligent Information Systems (MobiWIS), 2018 · conference paper
+5. [Augmented vehicular reality: Enabling extended vision for future vehicles](https://gkar87.github.io/publications.html#qiu2017augmented) 18th International Workshop on Mobile Computing Systems and Applications (HotMobile), 2017 · conference paper
+6. [PredriveID: Pre-trip driver identification from in-vehicle data](https://gkar87.github.io/publications.html#kar2017predriveid) 2nd ACM/IEEE Symposium on Edge Computing (SEC), 2017 · conference paper
+7. [Real-time traffic estimation at vehicular edge nodes](https://gkar87.github.io/publications.html#kar2017traffic) 2nd ACM/IEEE Symposium on Edge Computing (SEC), 2017 · conference paper
+8. [Detection of on-road vehicles emanating GPS interference](https://gkar87.github.io/publications.html#kar2014detection) ACM SIGSAC Conference on Computer and Communications Security (CCS), 2014 · conference paper
+9. Also: [U.S. patent (2019)](https://gkar87.github.io/publications.html#bai2019patent), [Ph.D. dissertation (2017)](https://gkar87.github.io/publications.html#kar2017dissertation)
 
 Open projects for new students · 10
 
@@ -249,6 +261,12 @@ Quanvolutional and hybrid networks that classify Raman spectra of serum and of w
 
 Run on an **IonQ** quantum processor Read more →](https://gkar87.github.io/research/quantum-spectra.html)
 
+Published papers · 3
+
+1. [A classical quantum neural network with dual-channel feature extraction on IonQ QPU for classifying weathered microplastics from Raman spectra](https://gkar87.github.io/publications.html#kulkarni2026microplastics) AVS Quantum Science, 8(1), 2026 · journal paper
+2. [Novel quanvolutional neural network-based COVID-19 diagnosis from Raman spectroscopic signals of human serum](https://gkar87.github.io/publications.html#dutta2025quanvolutional) IEEE Access, 2025 · journal paper
+3. [Unified hybrid quantum classical neural network framework for detecting distributed denial of service and Android mobile malware attacks](https://gkar87.github.io/publications.html#sridevi2025unified) EPJ Quantum Technology, 12, 77, 2025 · journal paper
+
 Open projects for new students · 7
 
 [
@@ -324,6 +342,12 @@ Published projects · 1
 Telling which device sent a packet, and which attack is under way, from packet headers alone.
 
 **95.3%** of devices identified from a single packet Read more →](https://gkar87.github.io/research/iot-identity.html)
+
+Published papers · 3
+
+1. [Automated network incident identification through genetic algorithm-driven feature selection](https://gkar87.github.io/publications.html#aksoy2024automated) Electronics, 13(2), 293, 2024 · journal paper
+2. [Comparative analysis of feature selection algorithms for automated IoT device fingerprinting](https://gkar87.github.io/publications.html#aksoy2024comparative) 10th International Conference on Information Systems Security and Privacy (ICISSP), 2024 · conference paper
+3. [Hybrid blockchain platforms for the Internet of Things (IoT): A systematic literature review](https://gkar87.github.io/publications.html#alkhateeb2022hybrid) Sensors, 22(4), 1304, 2022 · journal paper
 
 Open projects for new students · 6
 
@@ -406,6 +430,16 @@ Explainable models for food fraud and employee attrition, crime prediction, and 
 Splitting a cell's subcarriers between its center and its edge, so the network is both fast and fair.
 
 **≈5%** better throughput × fairness with adaptive splits Read more →](https://gkar87.github.io/research/wireless-ffr.html)
+
+Published papers · 6
+
+1. [Food fraud detection using explainable artificial intelligence](https://gkar87.github.io/publications.html#buyuktepe2025food) Expert Systems, 2025 · journal paper
+2. [Strategic technological innovation investment: Enhancing resilience in the age of digital transformation](https://gkar87.github.io/publications.html#catal2025strategic) Journal of Innovative Digital Transformation, 2(1), 50–72, 2025 · journal paper
+3. [Explainable AI-driven exploration of employee attrition mechanisms](https://gkar87.github.io/publications.html#aydogan2025attrition) IEEE Latin American Conference on Computational Intelligence (LA-CCI), 2025 · conference paper
+4. [Machine learning in crime prediction](https://gkar87.github.io/publications.html#jenga2023crime) Journal of Ambient Intelligence and Humanized Computing, 2023 · journal paper
+5. [Multiclass classification of scientific texts written in Turkish by applying deep learning technique](https://gkar87.github.io/publications.html#ozkan2022multiclass) Journal of Engineering Sciences and Design, 10(2), 504–519, 2022 · journal paper
+6. [Snooping keystrokes with mm-level audio ranging on a single phone](https://gkar87.github.io/publications.html#liu2015snooping) 21st Annual International Conference on Mobile Computing and Networking (MobiCom), 2015 · conference paper
+7. Also: [M.S. thesis (2011)](https://gkar87.github.io/publications.html#kar2011performance)
 
 Open projects for new students · 5
 

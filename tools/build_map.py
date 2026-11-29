@@ -95,7 +95,7 @@ def pub_items():
     s = open(os.path.join(SITE, 'publications.html'), encoding='utf-8').read()
     out = []
     for g in re.finditer(r'<div class="pubgroup" data-kind="(\w+)">(.*?)</ol>', s, re.S):
-        for li in re.finditer(r'<li id="([^"]+)" data-dir="(\d)" data-year="(\d+)">\s*<div class="pt">(.*?)<.*?<div class="pv">(.*?)</div>', g.group(2), re.S):
+        for li in re.finditer(r'<li id="([^"]+)" data-dir="(\d)" data-year="(\d+)">\s*(?:<span class="pthumb[^>]*>.*?</span>\s*)?<div class="pt">(.*?)<.*?<div class="pv">(.*?)</div>', g.group(2), re.S):
             out.append(dict(kind=g.group(1), id=li.group(1), dir=li.group(2), year=int(li.group(3)),
                             title=html.unescape(li.group(4)).strip(),
                             venue=html.unescape(re.sub(r'<[^>]+>', '', li.group(5))).strip()))
