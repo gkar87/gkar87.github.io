@@ -32,7 +32,9 @@ import chrome
 SITE = chrome.SITE
 HEADER = re.compile(r'<header class="site">.*?</header>', re.S)
 FOOTER = re.compile(r'<footer class="site-foot">.*?</footer>\s*<a class="totop".*?</a>', re.S)
-VER = re.compile(r'\?v=[0-9A-Za-z]+')
+# only our own .css and .js files carry a version, so outside links such as
+# youtube.com/watch?v=... are never touched
+VER = re.compile(r'(\.(?:css|js))\?v=[0-9A-Za-z]+')
 HEADX = re.compile(re.escape(chrome.HEAD_START) + r'.*?' + re.escape(chrome.HEAD_END), re.S)
 OG_ALT = {'index': 'Share card: Gorkem Kar, Ph.D., Assistant Professor of Computer Science and Cybersecurity'}
 
@@ -54,11 +56,11 @@ def refresh(text, name, version):
         title = re.search(r'<title>(.*?)</title>', text).group(1).split(' · ')[0]
         alt = OG_ALT.get(base, 'Share card: ' + title)
         text = HEADX.sub(lambda m: chrome.head_extras('/' if name == '404.html' else '', og, alt), text, count=1)
-    return VER.sub('?v=' + version, text)
+    return VER.sub(lambda m: m.group(1) + '?v=' + version, text)
 
 
 SITEMAP_DATES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sitemap_dates.json')
-VOLATILE = re.compile(r'\?v=[0-9A-Za-z]+|Last updated [A-Za-z]+ \d{4}|© \d{4}')
+VOLATILE = re.compile(r'(?<=\.css)\?v=[0-9A-Za-z]+|(?<=\.js)\?v=[0-9A-Za-z]+|Last updated [A-Za-z]+ \d{4}|© \d{4}')
 
 
 def sitemap_pages():

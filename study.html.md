@@ -174,7 +174,7 @@ YouTube channel
 
 Sampling, Fourier transforms, modulation and receivers, each explained in a few minutes with a whiteboard. Pairs well with PySDR.
 
-- [Fourier Analysis](https://www.youtube.com/watch?v=62adb592) Intermediate start with the overview
+- [Fourier Analysis](https://www.youtube.com/watch?v=jNC0jxb0OxE) Intermediate start with the overview
 
 Steve Brunton, University of Washington · lecture series
 
@@ -190,7 +190,7 @@ Capture, filter and replay real radio signals with GNU Radio. Some block names h
 
 Most useful for connected vehicles.
 
-- [CAN Bus Explained: A Simple Intro](https://www.youtube.com/watch?v=62adb592) Beginner 13 minutes
+- [CAN Bus Explained: A Simple Intro](https://www.youtube.com/watch?v=oYps7vT708E) Beginner 13 minutes
 
 CSS Electronics · video, about 13 minutes
 
@@ -242,7 +242,7 @@ Jason Eisner, Johns Hopkins University · short guide
 
 Read in several passes, write a short summary of each paper, and follow its references. Keep those summaries; they become your related work.
 
-- [Career Advice / Reading Research Papers (CS230, Lecture 8)](https://www.youtube.com/watch?v=62adb592-jI) Beginner 65 minutes
+- [Career Advice / Reading Research Papers (CS230, Lecture 8)](https://www.youtube.com/watch?v=733m6qBH-jI) Beginner 65 minutes
 
 Andrew Ng, Stanford Online · lecture video
 
