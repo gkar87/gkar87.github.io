@@ -149,7 +149,7 @@
           ctx.fillStyle = col; ctx.fillRect(p.x - 2, 44, 4, 44);
           rr(ctx, p.x - 13, 34, 26, 14, 3); ctx.fill(); ctx.fillStyle = C.bg; ctx.beginPath(); ctx.arc(p.x, 41, 4, 0, 7); ctx.fill();
           txt(ctx, p.name, p.x, 24, { align: 'center', w: 600, size: 13 });
-          txt(ctx, 'radio + camera', p.x, 62, { align: 'center', size: 10, color: C.mu });
+          txt(ctx, 'radio + camera', p.x + 9, 66, { align: 'left', size: 10, color: C.mu });
         });
         for (const c of cars) {
           if (c.hold) continue;
@@ -170,7 +170,7 @@
           ctx.strokeStyle = C.b; ctx.lineWidth = 1.4; ctx.beginPath();
           hist[i].forEach((v, k) => { const x = x0 + w - (hist[i].length - 1 - k) * w / 239, y = y0 + h - Math.min(40, v) * sc; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
           if (p.peak >= 0) { const x = x0 + w - (hist[i].length - 1 - p.peak) * w / 239; ctx.fillStyle = C.b; ctx.beginPath(); ctx.arc(x, y0 + h - Math.min(40, hist[i][p.peak] || 0) * sc, 4, 0, 7); ctx.fill(); }
-          txt(ctx, `interference at ${p.name[6]}, dB`, x0 + w - 4, y0 + 11, { size: 10, color: C.mu, align: 'right' });
+          txt(ctx, `interference at ${p.name[6]}, dB`, x0 + 4, y0 + 11, { size: 10, color: C.mu });
           txt(ctx, p.photo ? `photo at the peak: car${p.photo.length > 1 ? 's' : ''} ` + p.photo.join(', ') : 'waiting for a peak', x0, y0 + h + 15, { size: 12, mono: 1, color: p.photo ? C.b : C.mu });
         });
         const A = PTS[0].photo, B = PTS[1].photo; let msg;

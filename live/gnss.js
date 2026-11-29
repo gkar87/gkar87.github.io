@@ -72,7 +72,7 @@
     const L = 1500, V = 20, DT = .2, SCALE = .015, SIG = 2.5;             // road length m, speed m/s, step s, wheel-size error, GPS noise m
     const P = s => { s = ((s % L) + L) % L; return { x: s, y: 55 * Math.sin(s / 110) + 25 * Math.sin(s / 41) }; };
     const mx = x => 24 + x / L * (W - 48), my = y => 92 - y * .55;
-    let s, t, off, spoof = false, drag = 1, thr = 12, win = 10, gps, odo, res, over, alarm, falseA, caughtAt, startAt;
+    let s, t, off, spoof = false, drag = 2, thr = 12, win = 10, gps, odo, res, over, alarm, falseA, caughtAt, startAt;
     const reset = () => { s = 0; t = 0; off = 0; gps = []; odo = [{ x: 0, y: 0 }]; res = []; over = 0; alarm = false; falseA = 0; caughtAt = null; startAt = spoof ? 0 : null; };
     const demo = {
       cv: D.cv,
@@ -108,7 +108,7 @@
         ctx.globalAlpha = 1;
         const tr = P(s), last = gps[gps.length - 1];
         if (last && off > 8) { ctx.strokeStyle = C.b; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(mx(tr.x), my(tr.y)); ctx.lineTo(mx(tr.x), my(tr.y + off)); ctx.stroke(); ctx.setLineDash([]);
-          txt(ctx, `GPS says ${Math.round(off)} m off`, mx(tr.x) + 8, my(tr.y + off / 2) + 4, { size: 11, color: C.b, w: 600 }); }
+          const lx = mx(tr.x), lr = lx > W - 150; txt(ctx, `GPS says ${Math.round(off)} m off`, lx + (lr ? -8 : 8), my(tr.y + off / 2) + 4, { size: 11, color: C.b, w: 600, align: lr ? 'right' : 'left' }); }
         rr(ctx, mx(tr.x) - 7, my(tr.y) - 5, 14, 10, 3); ctx.fillStyle = C.a; ctx.fill();
         txt(ctx, '■ the car', 24, 20, { size: 12, color: C.a, w: 600 }); txt(ctx, '● GPS fixes, one a second', 104, 20, { size: 12, color: C.b, w: 600 });
         txt(ctx, alarm ? 'SPOOFING ALARM' : 'GPS agrees with the wheels', W - 24, 20, { align: 'right', w: 700, color: alarm ? C.b : C.c });
