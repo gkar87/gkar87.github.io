@@ -162,8 +162,8 @@
     document.querySelectorAll('.cite-btn').forEach(b => b.addEventListener('click', () => toggle(b)));
     const fromHash = () => {
       const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
-      const li = document.getElementById(id);
-      const b = li && li.querySelector('.cite-btn');
+      const li = document.getElementById(id);  // only a paper's own list item opens its Cite panel
+      const b = li && li.tagName === 'LI' && li.querySelector('.cite-btn');
       if (b) { li.hidden = false; if (li.closest('.pubgroup')) li.closest('.pubgroup').hidden = false; toggle(b, true); }
     };
     fromHash(); window.addEventListener('hashchange', fromHash);
