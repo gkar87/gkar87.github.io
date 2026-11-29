@@ -406,6 +406,98 @@
   });
 })();
 
+// ---- hover previews on links to project pages (Nov 29, 2026). A short summary appears after a
+// moment on mouse hover or keyboard focus; touch taps just open the link. Esc closes it, and the
+// pointer can move onto the preview without it closing. Text comes from previews.json.
+(() => {
+  const me = document.currentScript || document.querySelector('script[src*="site.js"]');
+  if (!me || !window.fetch) return;
+  const base = new URL('.', me.src);
+  const here = location.pathname.replace(/index\.html$/, '');
+  let data = null, asked = false, box = null, cur = null, tin = 0, tout = 0, n = 0;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slugOf = a => {
+    if (!a.href || a.target === '_blank') return null;
+    if (a.closest('.pcard, .btn, .qs, .lpv, header.site, .toc')) return null;   // cards and buttons already say what they open
+    let u; try { u = new URL(a.href); } catch (e) { return null; }
+    if (u.origin !== location.origin || u.pathname === here || u.hash && u.pathname === location.pathname) return null;
+    const m = u.pathname.match(/\/research\/([a-z0-9-]+)\.html$/);
+    return m && u.pathname.startsWith(base.pathname) ? m[1] : null;
+  };
+  const load = () => {
+    if (asked) return; asked = true;
+    fetch(new URL('previews.json', base)).then(r => r.ok ? r.json() : null).then(j => { data = j; if (cur && cur.ready) show(cur.a, cur.ev); })
+      .catch(() => {});
+  };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const make = () => {
+    box = document.createElement('div'); box.className = 'lpv'; box.id = 'lpv'; box.setAttribute('role', 'tooltip');
+    box.addEventListener('pointerenter', () => clearTimeout(tout));
+    box.addEventListener('pointerleave', () => hideSoon());
+    document.body.appendChild(box);
+  };
+  function place(a, ev) {
+    const rs = [...a.getClientRects()];
+    let r = rs[0] || a.getBoundingClientRect();
+    if (ev && rs.length > 1) r = rs.reduce((b, x) => Math.abs((x.top + x.bottom) / 2 - ev.clientY) < Math.abs((b.top + b.bottom) / 2 - ev.clientY) ? x : b);
+    const w = box.offsetWidth, h = box.offsetHeight, gap = 8, vw = document.documentElement.clientWidth, vh = innerHeight;
+    let x = ev && ev.clientX ? Math.min(ev.clientX - 24, r.right - 24) : r.left;
+    x = Math.max(8, Math.min(Math.max(x, r.left), vw - w - 8));
+    const up = r.bottom + gap + h > vh - 8 && r.top - gap - h > 8;
+    box.classList.toggle('up', up);
+    box.style.left = x + 'px';
+    box.style.top = (up ? r.top - gap - h : r.bottom + gap) + 'px';
+  }
+  function show(a, ev) {
+    const s = slugOf(a), d = data && data[s];
+    if (!d) return;
+    if (!box) make();
+    box.className = 'lpv' + (d.k === 'Open project' ? ' open-p' : '');
+    box.innerHTML = `<span class="kicker">${esc(d.k)}${d.a ? ' · ' + esc(d.a) : ''}</span><b>${esc(d.t)}</b><p>${esc(d.s)}</p>` +
+      (d.demo ? '<span class="demo">Live demo inside</span>' : '');
+    place(a, ev);
+    a.setAttribute('aria-describedby', 'lpv');
+    if (reduce) box.classList.add('on'); else requestAnimationFrame(() => box.classList.add('on'));
+  }
+  function hide() {
+    clearTimeout(tin); clearTimeout(tout);
+    if (cur) cur.a.removeAttribute('aria-describedby');
+    cur = null;
+    if (box) box.classList.remove('on');
+  }
+  const hideSoon = () => { clearTimeout(tin); clearTimeout(tout); tout = setTimeout(hide, 180); };
+  const start = (a, ev, delay) => {
+    if (cur && cur.a === a) { clearTimeout(tout); return; }
+    hide(); load();
+    if (a.title) { a.dataset.title = a.title; a.removeAttribute('title'); }   // no second, native tooltip
+    cur = { a, ev, id: ++n };
+    const id = n;
+    tin = setTimeout(() => { if (cur && cur.id === id) { cur.ready = true; show(a, ev); } }, delay);
+  };
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (a && slugOf(a)) start(a, e, 380);
+    else if (cur && !(box && box.contains(e.target))) hideSoon();
+  });
+  document.addEventListener('pointerout', e => {
+    if (e.pointerType !== 'mouse' || !cur) return;
+    const to = e.relatedTarget;
+    if (to && (cur.a.contains(to) || (box && box.contains(to)))) return;
+    if (e.target.closest && e.target.closest('a[href]') === cur.a) hideSoon();
+  });
+  document.addEventListener('focusin', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    let kb = false; try { kb = a && a.matches(':focus-visible'); } catch (x) {}
+    if (a && kb && slugOf(a)) start(a, null, 250);
+  });
+  document.addEventListener('focusout', e => { if (cur && e.target === cur.a) hide(); });
+  document.addEventListener('pointerdown', e => { if (!(box && box.contains(e.target))) hide(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur) hide(); });
+  addEventListener('scroll', () => { if (cur) hide(); }, { passive: true });
+  addEventListener('resize', () => { if (cur) hide(); });
+})();
+
 // Land on a #section link after late layout (images, demos) settles.
 window.addEventListener('load', function () {
   var id = decodeURIComponent(location.hash.slice(1));

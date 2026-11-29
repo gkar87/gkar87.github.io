@@ -236,11 +236,55 @@ _DIRS = None
 
 def _direction(slug):
     """Short name of the research direction a project sits in, read from the cards on research.html."""
+    d = _area(slug)
+    return d[1] if d else ''
+
+
+def _area(slug):
+    """(anchor on research.html, short name, slugs in card order) for the direction a project sits in."""
     global _DIRS
     if _DIRS is None:
         import build_map
-        _DIRS = {p['slug']: build_map.SHORT_DIR[d['cls']] for d in build_map.directions() for p in d['projs']}
-    return _DIRS.get(slug, '')
+        _DIRS = {}
+        for d in build_map.directions():
+            slugs = [p['slug'] for p in d['projs']]
+            for x in slugs:
+                _DIRS[x] = (d['id'], build_map.SHORT_DIR[d['cls']], slugs)
+    return _DIRS.get(slug)
+
+
+def _kind(slug):
+    return 'Open project' if slug.startswith('planned-') else 'Published work'
+
+
+def pnav(slug, group, crumb, back):
+    """Previous and next project in the same research direction, in the order research.html lists them
+    (Nov 29, 2026: before this, Next followed the order projects were added and jumped between areas)."""
+    d = _area(slug)
+    if not d:   # the student guide and anything outside the four directions
+        i = [p[0] for p in group].index(slug)
+        prev = group[i - 1] if i > 0 else None
+        nxt = group[i + 1] if i + 1 < len(group) else None
+        pn = '<nav class="pnav" aria-label="More projects">'
+        pn += f'<a href="{prev[0]}.html">← {prev[1]}</a>' if prev else '<span></span>'
+        endl = 'Back to Join my group →' if slug in HERO_OVERRIDE else f'All {crumb.lower()} →'
+        pn += f'<a href="{nxt[0]}.html">{nxt[1]} →</a>' if nxt else f'<a href="../{BACK[back]}">{endl}</a>'
+        return pn + '</nav>'
+    anchor, area, slugs = d
+    i = slugs.index(slug)
+    lo = area[0].lower() + area[1:]
+
+    def card(x, cls, arrow, word):
+        return (f'<a class="pn {cls}" href="{x}.html" rel="{"prev" if cls == "pn-prev" else "next"}">'
+                f'<span class="kicker">{word} · {_kind(x).lower()}</span>'
+                f'<span class="pt">{arrow}{_title(x)}{"" if arrow else " →"}</span></a>')
+    pn = (f'<nav class="pnav pn-area" aria-label="More in {html.escape(lo)}">'
+          f'<p class="pn-pos">Project {i + 1} of {len(slugs)} in <a href="../research.html#{anchor}">{html.escape(area)}</a></p>')
+    pn += card(slugs[i - 1], 'pn-prev', '← ', 'Previous') if i > 0 else '<span></span>'
+    pn += card(slugs[i + 1], 'pn-next', '', 'Next') if i + 1 < len(slugs) else (
+        f'<a class="pn pn-next pn-end" href="../research.html#{anchor}"><span class="kicker">End of {html.escape(lo)}</span>'
+        f'<span class="pt">All {len(slugs)} projects in this area →</span></a>')
+    return pn + '</nav>'
 
 
 def _hero(slug, title, lead, body, planned):
@@ -695,14 +739,7 @@ def page(slug, title, lead, body, group=None, crumb='Published work', back='rese
     # On phones the list folds behind one tap; site.js opens it on wide screens, where it is a sidebar.
     tocnav = ('<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul>'
               + ''.join(f'<li><a href="#{a}">{t}</a></li>' for a, t in toc) + '</ul></details></nav>')
-    i = [p[0] for p in group].index(slug)
-    prev = group[i - 1] if i > 0 else None
-    nxt = group[i + 1] if i + 1 < len(group) else None
-    pn = '<nav class="pnav" aria-label="More projects">'
-    pn += f'<a href="{prev[0]}.html">← {prev[1]}</a>' if prev else '<span></span>'
-    endl = 'Back to Join my group →' if slug in HERO_OVERRIDE else f'All {crumb.lower()} →'
-    pn += f'<a href="{nxt[0]}.html">{nxt[1]} →</a>' if nxt else f'<a href="../{BACK[back]}">{endl}</a>'
-    pn += '</nav>'
+    pn = pnav(slug, group, crumb, back)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2488,6 +2525,33 @@ PLANNED_DET = newdet.add(globals())
 PLANNED = PLANNED + PLANNED_CORE_MORE + PLANNED_NEW + PLANNED_XAI + PLANNED_DET
 
 
+def _plain(t):
+    return html.unescape(re.sub('<.*?>', '', t)).strip()
+
+
+def _summary(lead, cap=230):
+    """The page's opening lead, cut at a sentence end so a hover preview stays short."""
+    t = _plain(lead)
+    if len(t) <= cap:
+        return t
+    out = ''
+    for sent in re.split(r'(?<=[.?!])\s+', t):
+        if out and len(out) + len(sent) + 1 > cap:
+            break
+        out = (out + ' ' + sent).strip()
+    return out if len(out) <= cap + 40 else t[:cap].rsplit(' ', 1)[0] + '…'
+
+
+def previews():
+    """Hover previews for project links (site.js shows them; Nov 29, 2026). Keyed by page name."""
+    out = {}
+    for slug, (title, lead, body) in list(P.items()) + list(PL.items()):
+        d = _area(slug)
+        out[slug] = {'t': _plain(title), 'k': _kind(slug), 'a': d[1] if d else '',
+                     's': _summary(lead), 'demo': 1 if slug in DEMOS else 0}
+    return out
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for slug, (title, lead, body) in P.items():
@@ -2516,6 +2580,8 @@ def main():
     for slug, (title, lead, body) in PL.items():
         idx.append({'t': re.sub('<.*?>', '', html.unescape(title)), 'd': html.unescape(re.sub('<.*?>', '', lead)), 'u': 'research/' + slug + '.html', 'k': 'Open project'})
     import json
+    with open(os.path.join(OUT, '..', 'previews.json'), 'w') as f:
+        json.dump(previews(), f, ensure_ascii=False, separators=(',', ':'))
     with open(os.path.join(OUT, '..', 'pages.json'), 'w') as f:
         json.dump(idx, f, ensure_ascii=False, separators=(',', ':'))
     print('wrote', len(P) + len(PL), 'pages to', os.path.normpath(OUT), 'and', len(idx), 'search entries')
