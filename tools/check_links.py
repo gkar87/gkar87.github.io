@@ -9,12 +9,18 @@ answers. It exits with code 1 if any are gone, so GitHub emails the owner.
 
 Some sites refuse automated visitors (LinkedIn, ResearchGate, Google Scholar and some
 publishers answer 403, 429 or 999). Those are listed as "could not check" and do not fail the run.
+A doi.org link is checked with the DOI registry itself (doi.org/api/handles/...), because most
+publishers refuse automated visitors after the redirect; a DOI that the registry does not know is
+listed as gone. An address that does not answer is tried once more before it counts as gone.
 Uses only the Python standard library.
 """
 import concurrent.futures
 import glob
+import json
 import os
 import sys
+import time
+import urllib.parse
 import urllib.error
 import urllib.request
 from html.parser import HTMLParser
@@ -71,10 +77,34 @@ def status(url):
     return None
 
 
+def doi_status(url):
+    """200 if the DOI registry knows the DOI in a doi.org link, 404 if it does not, None if it does not answer."""
+    doi = urllib.parse.unquote(urllib.parse.urlsplit(url).path.lstrip('/'))
+    api = 'https://doi.org/api/handles/' + urllib.parse.quote(doi, safe='/')
+    req = urllib.request.Request(api, headers={'User-Agent': UA, 'Accept': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return 200 if json.load(r).get('responseCode') == 1 else 404
+    except urllib.error.HTTPError as e:
+        return 404 if e.code == 404 else e.code
+    except Exception:
+        return None
+
+
+def check(url):
+    is_doi = urllib.parse.urlsplit(url).netloc.lower() in ('doi.org', 'dx.doi.org')
+    for attempt in range(2):
+        code = doi_status(url) if is_doi else status(url)
+        if code is not None:
+            return code
+        time.sleep(5)
+    return None
+
+
 def main():
     where = outside_links()
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-        codes = dict(zip(where, pool.map(status, where)))
+        codes = dict(zip(where, pool.map(check, where)))
     gone = {u: c for u, c in codes.items() if c is None or c in (404, 410) or (c >= 500 and c not in REFUSES_BOTS)}
     unsure = {u: c for u, c in codes.items() if c in REFUSES_BOTS}
     for title, group in (('Gone', gone), ('Could not check (the site refuses automated visitors)', unsure)):

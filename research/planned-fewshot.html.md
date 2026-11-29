@@ -209,7 +209,7 @@ You are done when one table compares prompts and few-shot fine-tuning with their
 ### Tools and data
 
 - [Roboflow100-VL](https://rf100-vl.org/) One hundred detection datasets of rare classes, for few-shot and zero-shot tests (Apache 2.0).
-- [BDD100K](https://doc.bdd100k.com/download.html) Dash-cam videos from many cities, with boxes and tracks at five frames a second.
+- [BDD100K](https://github.com/bdd100k/bdd100k) Dash-cam videos from many cities, with boxes and tracks at five frames a second.
 - [RF-DETR](https://rfdetr.roboflow.com) Real-time transformer detector; code and the Nano, Small, Medium and Large weights are Apache 2.0.
 
 Finished the month? Email me your log, your figures and one paragraph on what you would do next. Writing it up? Follow the [LaTeX and Overleaf guide](https://gkar87.github.io/research/latex-overleaf.html) for templates, citations, figures and the checks to run before you submit.

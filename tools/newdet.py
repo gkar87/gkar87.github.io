@@ -44,7 +44,7 @@ REF_NEW = {
 }
 
 RES_NEW = {
- 'bdd100k': ('BDD100K', 'https://doc.bdd100k.com/download.html', 'Dash-cam videos from many cities, with boxes and tracks at five frames a second.'),
+ 'bdd100k': ('BDD100K', 'https://github.com/bdd100k/bdd100k', 'Dash-cam videos from many cities, with boxes and tracks at five frames a second.'),
  'supervision': ('supervision', 'https://supervision.roboflow.com/', 'Roboflow\'s open-source (MIT) tools for detections, tracking, zones and counting.'),
  'rfdetrlib': ('RF-DETR', 'https://rfdetr.roboflow.com', 'Real-time transformer detector; code and the Nano, Small, Medium and Large weights are Apache 2.0.'),
  'rf100vl': ('Roboflow100-VL', 'https://rf100-vl.org/', 'One hundred detection datasets of rare classes, for few-shot and zero-shot tests (Apache 2.0).'),
