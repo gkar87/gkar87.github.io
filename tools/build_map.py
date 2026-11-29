@@ -53,27 +53,27 @@ def directions():
     return out
 
 
-def render(dirs, mini=False):
+def render(dirs, mini=False, npapers=None):
     pre = 'research.html' if mini else ''
     e = html.escape
     total = sum(len(d['projs']) for d in dirs)
     npub = sum(p['pub'] for d in dirs for p in d['projs'])
+    npapers = npapers or {}
     cols = []
     for i, d in enumerate(dirs, 1):
-        pubs = sum(p['pub'] for p in d['projs'])
         items = ''.join(
             f'<li><a class="rm-p{" pub" if p["pub"] else ""}" href="research/{p["slug"]}.html" title="{e(p["title"])}">'
             f'<span>{e(p["short"])}</span><em class="vh"> ({"published" if p["pub"] else "open for students"})</em></a></li>'
             for p in d['projs'])
         cols.append(
             f'<div class="rm-dir {d["cls"]}"><a class="rm-h" href="{pre}#{d["id"]}"><span class="num">0{i}</span>'
-            f'<b>{e(SHORT_DIR[d["cls"]])}</b><small>{pubs} published · {len(d["projs"]) - pubs} open</small></a>'
+            f'<b>{e(SHORT_DIR[d["cls"]])}</b><small>{counts(npapers, d)}</small></a>'
             f'<ul aria-label="{e(d["name"])}">{items}</ul></div>')
     core = (f'<a class="rm-core" href="{pre}#dirs">{e(CORE_SHORT)}</a>' if mini else
             f'<div class="rm-core"><span class="kicker">One question</span>{e(CORE)}</div>')
     return (f'<figure class="rmap{" mini" if mini else ""}" aria-label="Research map: one question, four directions, {total} projects">'
             f'{core}<div class="rm-trunk" aria-hidden="true"></div><div class="rm-dirs">{"".join(cols)}</div>'
-            f'<figcaption><span class="rm-key pub"></span>published ({npub}) <span class="rm-key"></span>open for new students ({total - npub})'
+            f'<figcaption><span class="rm-key pub"></span>published ({npub} projects, {sum(npapers.values())} papers) <span class="rm-key"></span>open for new students ({total - npub})'
             f'{" · each dot opens its project" if mini else " · every project links to its page"}</figcaption></figure>')
 
 
@@ -95,9 +95,10 @@ def pub_items():
     s = open(os.path.join(SITE, 'publications.html'), encoding='utf-8').read()
     out = []
     for g in re.finditer(r'<div class="pubgroup" data-kind="(\w+)">(.*?)</ol>', s, re.S):
-        for li in re.finditer(r'<li id="([^"]+)" data-dir="(\d)" data-year="(\d+)">\s*<div class="pt">(.*?)<', g.group(2), re.S):
+        for li in re.finditer(r'<li id="([^"]+)" data-dir="(\d)" data-year="(\d+)">\s*<div class="pt">(.*?)<.*?<div class="pv">(.*?)</div>', g.group(2), re.S):
             out.append(dict(kind=g.group(1), id=li.group(1), dir=li.group(2), year=int(li.group(3)),
-                            title=html.unescape(li.group(4)).strip()))
+                            title=html.unescape(li.group(4)).strip(),
+                            venue=html.unescape(re.sub(r'<[^>]+>', '', li.group(5))).strip()))
     return out
 
 
@@ -119,21 +120,74 @@ def render_pubs(items):
             f'<p class="src">{len(items)} items by year, from the full list below. Years with no papers are left out. Each dot opens its entry.</p></figure>')
 
 
+def published(items):
+    """Journal and conference papers only: theses and the patent are listed apart, submitted ones not at all."""
+    return [p for p in items if p['kind'] in ('journal', 'conference')]
+
+
+def counts(npapers, d):
+    n = npapers.get(d['id'][-1], 0)
+    return f'{n} paper{"s" if n != 1 else ""} · {sum(not p["pub"] for p in d["projs"])} open'
+
+
+def render_dir_papers(items, k):
+    """Every published paper of direction k, newest first, under its project cards on research.html."""
+    e = html.escape
+    order = {'journal': 0, 'conference': 1}
+    ps = sorted((p for p in published(items) if p['dir'] == k), key=lambda p: (-p['year'], order[p['kind']], p['title']))
+    other = sorted((p for p in items if p['dir'] == k and p['kind'] == 'other'), key=lambda p: -p['year'])
+    if not ps and not other:
+        return ''
+    lis = ''.join(f'<li data-k="pub"><a href="publications.html#{p["id"]}">{e(p["title"])}</a>'
+                  f'<span>{e(p["venue"])} · {KIND[p["kind"]]}</span></li>' for p in ps)
+    if other:
+        lis += ('<li class="also" data-k="pub"><span>Also: '
+                + ', '.join(f'<a href="publications.html#{p["id"]}">{e(other_label(p))} ({p["year"]})</a>' for p in other)
+                + '</span></li>')
+    return (f'<p class="grp" data-k="pub"><span class="dot pub"></span>Published papers · {len(ps)}</p>'
+            f'<ol class="dpapers">{lis}</ol>')
+
+
+def other_label(p):
+    v = p['venue']
+    if 'Patent' in v:
+        return 'U.S. patent'
+    if 'Ph.D.' in v:
+        return 'Ph.D. dissertation'
+    if 'M.S.' in v:
+        return 'M.S. thesis'
+    return KIND['other']
+
+
 def main():
-    inject('publications.html', render_pubs(pub_items()), 'pubtl')
+    items = pub_items()
+    inject('publications.html', render_pubs(items), 'pubtl')
     dirs = directions()
-    inject('research.html', render(dirs))
-    inject('index.html', render(dirs, mini=True))
-    tile_counts(dirs)
+    npapers = {k: sum(p['dir'] == k for p in published(items)) for k in PUB_DIRS}
+    for k in PUB_DIRS:
+        inject('research.html', render_dir_papers(items, k), f'papers-{k}')
+    inject('research.html', render(dirs, npapers=npapers))
+    inject('index.html', render(dirs, mini=True, npapers=npapers))
+    filter_counts(len(published(items)))
+    tile_counts(dirs, npapers)
 
 
-def tile_counts(dirs):
-    """Keep the "N published · M open" line on the home page's direction tiles in step with the cards."""
+def filter_counts(n):
+    """The "Published" filter on research.html counts papers, as the paper lists under each direction do."""
+    path = os.path.join(SITE, 'research.html')
+    s = open(path, encoding='utf-8').read()
+    new = re.sub(r'(<button type="button" data-v="pub"[^>]*>)[^<]*(</button>)',
+                 lambda m: m.group(1) + f'Published · {n} papers' + m.group(2), s, count=1)
+    if new != s:
+        open(path, 'w', encoding='utf-8').write(new)
+
+
+def tile_counts(dirs, npapers):
+    """Keep the "N papers · M open" line on the home page's direction tiles in step with the cards."""
     path = os.path.join(SITE, 'index.html')
     s = open(path, encoding='utf-8').read()
     for d in dirs:
-        npub = sum(p['pub'] for p in d['projs'])
-        line = f'{npub} published · {len(d["projs"]) - npub} open'
+        line = counts(npapers, d)
         s = re.sub(r'(<a class="dtile ' + d['cls'] + r'"[^>]*>.*?<small>)[^<]*(</small>)',
                    lambda m: m.group(1) + line + m.group(2), s, count=1, flags=re.S)
     open(path, 'w', encoding='utf-8').write(s)
