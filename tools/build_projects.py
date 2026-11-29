@@ -272,7 +272,8 @@ def pnav(slug, group, crumb, back):
         return pn + '</nav>'
     anchor, area, slugs = d
     i = slugs.index(slug)
-    lo = area[0].lower() + area[1:]
+    first = area.split()[0]
+    lo = area if any(c.isupper() for c in first[1:]) else area[0].lower() + area[1:]  # keep acronyms like IoT
 
     def card(x, cls, arrow, word):
         return (f'<a class="pn {cls}" href="{x}.html" rel="{"prev" if cls == "pn-prev" else "next"}">'
