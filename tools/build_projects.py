@@ -231,14 +231,28 @@ def _openq(slug):
     return out + '</ol>\n</section>\n'
 
 
+_DIRS = None
+
+
+def _direction(slug):
+    """Short name of the research direction a project sits in, read from the cards on research.html."""
+    global _DIRS
+    if _DIRS is None:
+        import build_map
+        _DIRS = {p['slug']: build_map.SHORT_DIR[d['cls']] for d in build_map.directions() for p in d['projs']}
+    return _DIRS.get(slug, '')
+
+
 def _hero(slug, title, lead, body, planned):
     if slug in HERO_OVERRIDE:
         kicker, facts = HERO_OVERRIDE[slug][0], list(HERO_OVERRIDE[slug][1])
     elif planned:
-        area = 'New direction' if slug in NEWDIR else 'Core area'
-        kicker = 'Planned project · ' + area.lower()
+        area = _direction(slug)
+        kicker = 'Open project · ' + area if area else 'Open project'
         n = body.count('<p class="q">')
-        facts = [area, f'{n} research questions', 'Open to new graduate students']
+        facts = ['Open to new graduate students', f'{n} research questions']
+        if os.path.exists(os.path.join(OUT, 'code', slug + '.py')):
+            facts.append('Starter code')
     else:
         kicker, facts = 'Published work', []
         for v in re.findall(r'<div class="pv">(.*?)</div>', body):
@@ -669,6 +683,10 @@ def page(slug, title, lead, body, group=None, crumb='Published work', back='rese
         body = body.replace(ka, ms + ka, 1) if ka in body else body + ms
         k = '<section>\n<h2>Skills you will use'
         body = body.replace(k, dsc + hs + st + k, 1) if k in body else body + dsc + hs + st
+    if planned:   # the Email me button names the project in the subject line
+        import urllib.parse
+        subj = urllib.parse.quote('Open project: ' + html.unescape(re.sub('<.*?>', '', title)))
+        body = body.replace('subject=Interested%20in%20an%20open%20project', 'subject=' + subj)
     body = fold(body, FOLD_PLANNED if planned else FOLD_PUBLISHED)
     toc = [('live-' + DEMOS[slug][0], 'Live demo')] if slug in DEMOS else []
     def _id(m):
@@ -705,7 +723,7 @@ def page(slug, title, lead, body, group=None, crumb='Published work', back='rese
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
-{header('../', 'join.html' if back == 'students' else 'research.html')}
+{header('../', 'join.html' if back in ('students', 'open-projects') else 'research.html')}
 <main id="main" class="wrap">
 <p class="crumbs"><a href="../{BACK[back]}">{crumb}</a> / {title}</p>
 {_hero(slug, title, lead, body, planned)}
@@ -1265,8 +1283,13 @@ def skills(items):
 
 JOIN = '''<section class="join">
 <h2>Interested?</h2>
-<p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
-<p><a class="btn" href="../join.html">How joining my group works →</a></p>
+<p>No student has started this project yet. If you are a UCM graduate student, or will be soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<ul class="join-why">
+<li><b>You start with a plan.</b> The first-month steps, milestones and starter code on this page are ready before you arrive.</li>
+<li><b>Students lead the papers.</b> Four of the six M.Sc. theses I have supervised became journal articles with the student as lead author.</li>
+<li><b>No research experience needed.</b> Python and curiosity are enough to start, and the department's graduate assistantships are open to you after your first semester.</li>
+</ul>
+<p class="cta-row"><a class="btn primary" href="mailto:kar@ucmo.edu?subject=Interested%20in%20an%20open%20project">Email me</a><a class="btn" href="../join.html">How joining my group works</a><a class="btn" href="../join.html#projects">All open projects</a></p>
 </section>'''
 
 SVG_SPOOF = '''<svg viewBox="0 0 640 260" role="img" aria-label="A car drives along a road; satellites send real signals while a spoofer sends fake ones; the GPS position (dashed) drifts away from where the wheel-speed and steering data say the car really is, and an alarm lights up">

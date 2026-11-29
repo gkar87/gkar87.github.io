@@ -282,6 +282,9 @@
       bs.forEach(b => b.addEventListener('click', () => {
         state[a] = b.dataset.v; bs.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); run();
       }));
+      // a link such as join.html?topic=xai#projects opens with that filter chosen
+      const want = new URLSearchParams(location.search).get('topic'), pre = want && bs.find(b => b.dataset.v === want);
+      if (pre) pre.click();
     });
   });
 

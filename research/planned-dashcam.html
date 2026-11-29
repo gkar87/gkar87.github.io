@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=c68bf32a">
+<link rel="stylesheet" href="../style.css?v=eae8c558">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +36,8 @@
     <div class="navbar">
       <nav aria-label="Main">
         <ul>
-          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../join.html" class="active" aria-current="page">Join my group</a></li>
           <li><a href="../tryit.html">Demos</a></li>
           <li><a href="../publications.html">Publications</a></li>
           <li><a href="../teaching.html">Teaching</a></li>
@@ -52,10 +53,10 @@
 <main id="main" class="wrap">
 <p class="crumbs"><a href="../join.html#projects">Open projects</a> / Counting and timing traffic from a moving dash cam</p>
 <section class="phead">
-  <span class="kicker">Planned project · core area</span>
+  <span class="kicker">Open project · Connected vehicles</span>
   <h1>Counting and timing traffic from a moving dash cam</h1>
   <p class="lead">In our SEC 2017 work, a car's dash cam counted the vehicles around it and estimated their lanes and speeds, so every car could act as a traffic sensor. Detectors and trackers have improved enormously since. This project rebuilds that pipeline with today's open-source tools and measures how far a moving camera can be trusted.</p>
-  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
+  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>3 research questions</li><li>Starter code</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
 <nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-dashcam">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
@@ -121,8 +122,13 @@
 <h2 id="papers-to-read-first">Papers to read first</h2>
 <ol class="pubs reading"><li><div class="pt">Real-time traffic estimation at vehicular edge nodes</div><div class="pa"><b>G. Kar</b>, S. Jain, M. Gruteser, F. Bai, R. Govindan</div><div class="pv">ACM/IEEE Symposium on Edge Computing (SEC), 2017</div><div class="why">Our dash-cam work: count vehicles and estimate their lane and speed on the car itself.</div><div class="pl"><a href="https://doi.org/10.1145/3132211.3134461">Read</a></div></li><li><div class="pt">How to estimate speed with computer vision</div><div class="pa">P. Skalski</div><div class="pv">Roboflow blog, Jan 19, 2024</div><div class="why">Detector, tracker and perspective transform for a fixed camera; this project moves the camera.</div><div class="pl"><a href="https://roboflow.com/blog/estimate-speed-computer-vision">Read</a></div></li><li><div class="pt">ByteTrack: Multi-object tracking by associating every detection box</div><div class="pa">Y. Zhang et al.</div><div class="pv">ECCV, 2022</div><div class="why">Keeps low-confidence boxes for a second round of matching, the idea the starter copies.</div><div class="pl"><a href="https://arxiv.org/abs/2110.06864">Read</a></div></li><li><div class="pt">BDD100K: A diverse driving dataset for heterogeneous multitask learning</div><div class="pa">F. Yu et al.</div><div class="pv">IEEE/CVF CVPR, 2020</div><div class="why">Dash-cam video with boxes and tracks, the data this project starts from.</div><div class="pl"><a href="https://arxiv.org/abs/1805.04687">Read</a></div></li><li><div class="pt">Comprehensive data set for automatic single camera visual speed measurement</div><div class="pa">J. Sochor et al.</div><div class="pv">IEEE Transactions on Intelligent Transportation Systems, 2018</div><div class="why">Video with speeds measured by laser gates: how to check a speed estimate honestly.</div><div class="pl"><a href="https://arxiv.org/abs/1702.06441">Read</a></div></li></ol></section><section class="join">
 <h2 id="interested">Interested?</h2>
-<p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
-<p><a class="btn" href="../join.html">How joining my group works →</a></p>
+<p>No student has started this project yet. If you are a UCM graduate student, or will be soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<ul class="join-why">
+<li><b>You start with a plan.</b> The first-month steps, milestones and starter code on this page are ready before you arrive.</li>
+<li><b>Students lead the papers.</b> Four of the six M.Sc. theses I have supervised became journal articles with the student as lead author.</li>
+<li><b>No research experience needed.</b> Python and curiosity are enough to start, and the department's graduate assistantships are open to you after your first semester.</li>
+</ul>
+<p class="cta-row"><a class="btn primary" href="mailto:kar@ucmo.edu?subject=Open%20project%3A%20Counting%20and%20timing%20traffic%20from%20a%20moving%20dash%20cam">Email me</a><a class="btn" href="../join.html">How joining my group works</a><a class="btn" href="../join.html#projects">All open projects</a></p>
 </section>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">More in connected vehicles</h2><div class="rgrid"><a class="rcard" href="vehicles.html"><span class="kicker">Published work</span><span class="rt">Connected vehicles: sensing, identity and trust</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="perception.html"><span class="kicker">Published work</span><span class="rt">Extending what a car can see and sense</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="driver-behavior.html"><span class="kicker">Published work</span><span class="rt">Scoring and coaching drivers from in-vehicle data</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-gnss.html"><span class="kicker">Open project</span><span class="rt">Catching GNSS spoofing with the car's own sensors</span><span class="ra" aria-hidden="true">→</span></a></div></section>
 <section><nav class="pnav" aria-label="More projects"><a href="planned-xai-quantum.html">← Which gates matter? Explaining quantum classifiers</a><a href="planned-fewshot.html">Teaching a car's detector a new object from a few examples →</a></nav></section>
@@ -147,7 +153,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=c68bf32a"></script>
-<script src="../live/dashcam.js?v=c68bf32a"></script>
+<script src="../site.js?v=eae8c558"></script>
+<script src="../live/dashcam.js?v=eae8c558"></script>
 </body>
 </html>

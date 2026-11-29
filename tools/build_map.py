@@ -124,6 +124,19 @@ def main():
     dirs = directions()
     inject('research.html', render(dirs))
     inject('index.html', render(dirs, mini=True))
+    tile_counts(dirs)
+
+
+def tile_counts(dirs):
+    """Keep the "N published · M open" line on the home page's direction tiles in step with the cards."""
+    path = os.path.join(SITE, 'index.html')
+    s = open(path, encoding='utf-8').read()
+    for d in dirs:
+        npub = sum(p['pub'] for p in d['projs'])
+        line = f'{npub} published · {len(d["projs"]) - npub} open'
+        s = re.sub(r'(<a class="dtile ' + d['cls'] + r'"[^>]*>.*?<small>)[^<]*(</small>)',
+                   lambda m: m.group(1) + line + m.group(2), s, count=1, flags=re.S)
+    open(path, 'w', encoding='utf-8').write(s)
 
 
 if __name__ == '__main__':

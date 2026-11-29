@@ -10,10 +10,10 @@ import os
 # The site is the folder this tools/ folder sits in.
 SITE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
-NAV = [('research.html', 'Research'), ('tryit.html', 'Demos'), ('publications.html', 'Publications'),
-       ('teaching.html', 'Teaching'), ('work-with-me.html', 'Work with me')]
+NAV = [('research.html', 'Research'), ('join.html', 'Join my group'), ('tryit.html', 'Demos'),
+       ('publications.html', 'Publications'), ('teaching.html', 'Teaching'), ('work-with-me.html', 'Work with me')]
 # Pages that light up another page's menu item (the brand link is the way home).
-ACTIVE = {'join.html': 'work-with-me.html'}
+ACTIVE = {}
 
 ASSETS = ['style.css', 'site.js', 'live.js']
 

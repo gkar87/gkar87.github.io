@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=c68bf32a">
+<link rel="stylesheet" href="../style.css?v=eae8c558">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +36,8 @@
     <div class="navbar">
       <nav aria-label="Main">
         <ul>
-          <li><a href="../research.html" class="active" aria-current="page">Research</a></li>
+          <li><a href="../research.html">Research</a></li>
+          <li><a href="../join.html" class="active" aria-current="page">Join my group</a></li>
           <li><a href="../tryit.html">Demos</a></li>
           <li><a href="../publications.html">Publications</a></li>
           <li><a href="../teaching.html">Teaching</a></li>
@@ -52,10 +53,10 @@
 <main id="main" class="wrap">
 <p class="crumbs"><a href="../join.html#projects">Open projects</a> / Telling radios apart by their imperfections</p>
 <section class="phead">
-  <span class="kicker">Planned project · core area</span>
+  <span class="kicker">Open project · IoT device identity</span>
   <h1>Telling radios apart by their imperfections</h1>
   <p class="lead">No two radios are built exactly alike. Tiny flaws in each transmitter leave a signature in every signal it sends. This project asks whether those signatures can identify IoT devices reliably, even as the radio moves and conditions change.</p>
-  <ul class="facts" aria-label="At a glance"><li>Core area</li><li>3 research questions</li><li>Open to new graduate students</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
+  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>3 research questions</li><li>Starter code</li><li>Live demo</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
 <nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rfp">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
@@ -123,8 +124,13 @@
 <h2 id="papers-to-read-first">Papers to read first</h2>
 <ol class="pubs reading"><li><div class="pt">Wireless device identification with radiometric signatures</div><div class="pa">V. Brik, S. Banerjee, M. Gruteser, S. Oh</div><div class="pv">ACM MobiCom, 2008</div><div class="why">The founding paper on radiometric fingerprints.</div><div class="pl"><a href="https://www.winlab.rutgers.edu/~gruteser/papers/brik-paradis08.pdf">Read</a></div></li><li><div class="pt">ORACLE: Optimized radio classification through convolutional neural networks</div><div class="pa">K. Sankhe, M. Belgiovine, F. Zhou, S. Riyaz, S. Ioannidis, K. Chowdhury</div><div class="pv">IEEE INFOCOM, 2019</div><div class="why">Deep learning on raw IQ samples from identical radios.</div><div class="pl"><a href="https://arxiv.org/abs/1812.01124">Read</a></div></li><li><div class="pt">Exposing the fingerprint: Dissecting the impact of the wireless channel on radio fingerprinting</div><div class="pa">A. Al-Shawabka, F. Restuccia et al.</div><div class="pv">IEEE INFOCOM, 2020</div><div class="why">How the channel fools fingerprint classifiers, the central problem here.</div><div class="pl"><a href="https://doi.org/10.1109/INFOCOM41043.2020.9155259">Read</a></div></li><li><div class="pt">Comparative analysis of feature selection algorithms for automated IoT device fingerprinting</div><div class="pa">A. Aksoy, S. Varma, G. Moorthy, E. Pan, <b>G. Kar</b></div><div class="pv">ICISSP, 2024</div><div class="why">Our packet-level fingerprints, the other half of the joint check.</div><div class="pl"><a href="https://doi.org/10.5220/0012379100003648">Read</a></div></li><li><div class="pt">Performance of static and adaptive subchannel allocation schemes for fractional frequency reuse in WiMAX networks</div><div class="pa"><b>G. Kar</b> (advisor: E. Karaşan)</div><div class="pv">M.S. thesis, Bilkent University, 2011</div><div class="why">My wireless background, for the physical-layer side.</div><div class="pl"><a href="https://hdl.handle.net/11693/15261">Read</a></div></li></ol></section><section class="join">
 <h2 id="interested">Interested?</h2>
-<p>This project is planned and not yet staffed. If you are a UCM graduate student, or joining UCM soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
-<p><a class="btn" href="../join.html">How joining my group works →</a></p>
+<p>No student has started this project yet. If you are a UCM graduate student, or will be soon, and it fits your interests, email me at <a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a> with your CV, the project's name and a few lines on which research question you would start with. Reading two of the papers on this page first will make that conversation much better.</p>
+<ul class="join-why">
+<li><b>You start with a plan.</b> The first-month steps, milestones and starter code on this page are ready before you arrive.</li>
+<li><b>Students lead the papers.</b> Four of the six M.Sc. theses I have supervised became journal articles with the student as lead author.</li>
+<li><b>No research experience needed.</b> Python and curiosity are enough to start, and the department's graduate assistantships are open to you after your first semester.</li>
+</ul>
+<p class="cta-row"><a class="btn primary" href="mailto:kar@ucmo.edu?subject=Open%20project%3A%20Telling%20radios%20apart%20by%20their%20imperfections">Email me</a><a class="btn" href="../join.html">How joining my group works</a><a class="btn" href="../join.html#projects">All open projects</a></p>
 </section>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">More in device identity and integrity</h2><div class="rgrid"><a class="rcard" href="iot-identity.html"><span class="kicker">Published work</span><span class="rt">IoT device identity and network incidents</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-benchmark.html"><span class="kicker">Open project</span><span class="rt">Leak-free benchmarks for IoT traffic classifiers</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-encrypted.html"><span class="kicker">Open project</span><span class="rt">Naming the app without reading the traffic</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-blockchain.html"><span class="kicker">Open project</span><span class="rt">Tamper-evident identity for IoT devices on a blockchain</span><span class="ra" aria-hidden="true">→</span></a></div></section>
 <section><nav class="pnav" aria-label="More projects"><a href="planned-adversarial.html">← Can an attacker slip past the intrusion detector?</a><a href="planned-vprivacy.html">Sharing car data without giving away where you have been →</a></nav></section>
@@ -149,7 +155,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=c68bf32a"></script>
-<script src="../live/rfp.js?v=c68bf32a"></script>
+<script src="../site.js?v=eae8c558"></script>
+<script src="../live/rfp.js?v=eae8c558"></script>
 </body>
 </html>
