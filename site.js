@@ -169,6 +169,12 @@
     fromHash(); window.addEventListener('hashchange', fromHash);
   }
 
+  // ---- publications: "In brief" opens a short plain-language summary under the paper
+  document.querySelectorAll('.brief-btn').forEach(b => b.addEventListener('click', () => {
+    const p = document.getElementById(b.getAttribute('aria-controls')); if (!p) return;
+    p.hidden = !p.hidden; b.setAttribute('aria-expanded', p.hidden ? 'false' : 'true');
+  }));
+
   // ---- hero: a quiet network of sensing nodes; pulses travel between neighbours,
   //      and the few red nodes stand for devices that do not behave as they claim.
   const cv = document.getElementById('hero-net');
@@ -231,6 +237,39 @@
       cancelAnimationFrame(raf);
       if (!document.hidden) raf = requestAnimationFrame(frame);
     });
+  }
+  // ---- instant pages: browsers that support it start loading a page of this site when the pointer rests on its link
+  //      (or a finger presses it), so the click opens it at once. Others ignore this.
+  try {
+    if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules') && !document.querySelector('script[type=speculationrules]')) {
+      const sr = document.createElement('script');
+      sr.type = 'speculationrules';
+      sr.textContent = JSON.stringify({ prerender: [{ source: 'document', eagerness: 'moderate', where: { and: [
+        { href_matches: '/*' }, { not: { href_matches: '/tools/*' } }, ...['zip', 'pdf', 'md', 'txt', 'json', 'xml'].map(x => ({ not: { href_matches: '/*.' + x } })),
+        { not: { selector_matches: '[download], [target=_blank]' } }] } }] });
+      document.head.appendChild(sr);
+    }
+  } catch (e) {}
+  // ---- phones and small tablets: the Menu button opens and closes the list of pages
+  const head = document.querySelector('header.site'), menuBtn = head && head.querySelector('.menu');
+  if (menuBtn) {
+    const setOpen = open => {
+      head.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    menuBtn.addEventListener('click', () => {
+      const open = !head.classList.contains('open');
+      setOpen(open);
+      if (open) { const first = head.querySelector('#site-nav a'); if (first) first.focus(); }
+    });
+    head.querySelectorAll('#site-nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && head.classList.contains('open')) { setOpen(false); menuBtn.focus(); }
+    });
+    document.addEventListener('pointerdown', e => { if (head.classList.contains('open') && !head.contains(e.target)) setOpen(false); });
+    head.addEventListener('focusout', e => { if (head.classList.contains('open') && e.relatedTarget && !head.contains(e.relatedTarget)) setOpen(false); });
+    const wide = window.matchMedia && matchMedia('(min-width: 861px)');
+    if (wide) (wide.addEventListener ? wide.addEventListener('change', () => setOpen(false)) : wide.addListener(() => setOpen(false)));
   }
   // ---- phones: the menu is one sideways-scrolling row; bring the current page's link into view
   const navUl = document.querySelector('.navbar nav ul'), navCur = navUl && navUl.querySelector('a.active');

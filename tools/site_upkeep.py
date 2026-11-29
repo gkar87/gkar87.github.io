@@ -13,6 +13,9 @@ What it does:
 5. Writes live/<demo>.js from live.js (split_live.py), so each project page loads only its own demo.
 6. Writes sitemap.xml with a last-modified date per page. The dates live in tools/sitemap_dates.json:
    a page's date moves to today only when its content (ignoring the footer date and asset version) changes.
+7. Writes llms.txt and a Markdown copy of every page for AI assistants (llms.py).
+Before all that, pubviz.py adds each paper's topic picture, takeaway and "In brief" text
+to publications.html and the Selected papers cards (edit them in pubviz.py's PAPERS).
 
 Edit the header or footer only in chrome.py. Edit project pages only in build_projects.py.
 """
@@ -105,8 +108,11 @@ def write_sitemap():
 
 
 def main(check=False):
+    import pubviz
     version = chrome.asset_version()
     stale = []
+    if pubviz.main(check=check):
+        stale.append('publication pictures and briefs (pubviz.py)')
     for path in top_pages() + [os.path.join(SITE, '404.html')]:
         with open(path, encoding='utf-8') as f:
             old = f.read()
@@ -132,6 +138,9 @@ def main(check=False):
             cur = ''
         if cur != xml:
             stale.append('sitemap.xml')
+        import llms
+        if llms.main(check=True):
+            stale.append('llms.txt or Markdown copies')
         print(f'asset version {version}: ' + (f'{len(stale)} page(s) out of date: ' + ', '.join(stale) if stale else 'all pages up to date'))
         return 1 if stale else 0
     import build_projects as bp
@@ -141,6 +150,8 @@ def main(check=False):
     bp.main()
     split_live.main()
     write_sitemap()
+    import llms
+    llms.main()
     print(f'asset version {version}; updated {len(stale)} top-level page(s)' + (': ' + ', '.join(stale) if stale else ''))
     return 0
 

@@ -40,6 +40,11 @@ THEME_BTN = ('<button class="theme" type="button" aria-label="Switch theme"><svg
              '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>')
 
 
+MENU_BTN = ('<button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" '
+            'stroke-linecap="round" fill="none"/></svg><span>Menu</span></button>')
+
+
 def header(root='', active=None):
     """root is '' for top-level pages and '../' for research/ pages; active is the nav href to mark."""
     items = []
@@ -52,13 +57,14 @@ def header(root='', active=None):
   <div class="wrap">
     <a class="brand" href="{root}index.html">Gorkem Kar<span class="muted">, Ph.D.</span></a>
     <div class="navbar">
-      <nav aria-label="Main">
+      <nav id="site-nav" aria-label="Main">
         <ul>
 {nav}
         </ul>
       </nav>
       {FIND_BTN}
       {THEME_BTN}
+      {MENU_BTN}
     </div>
   </div>
   <div class="progress" aria-hidden="true"></div>

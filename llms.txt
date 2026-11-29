@@ -1,0 +1,64 @@
+# Gorkem Kar, Ph.D.
+
+> Assistant Professor of Computer Science and Cybersecurity at the University of Central Missouri. Research on trustworthy edge AI for connected vehicles, lightweight and quantum-enhanced intrusion detection, IoT device identity, and side channels and applied AI. Contact: kar@ucmo.edu.
+
+Every page below has a plain Markdown copy at the same address with .md added.
+
+## Main pages
+
+- [Gorkem Kar, Ph.D. · Computer Science and Cybersecurity](https://gkar87.github.io/index.html.md): Gorkem Kar, Ph.D., Assistant Professor at the University of Central Missouri: vehicle, mobile and IoT security, and machine learning for network defense.
+- [Research](https://gkar87.github.io/research.html.md): Research by Gorkem Kar in four directions: connected vehicles, intrusion detection, IoT device identity, side channels and applied AI, with 37 projects.
+- [Projects](https://gkar87.github.io/projects.html.md): The projects now live on the Research page, and the open projects for new students on the Join my group page.
+- [Publications](https://gkar87.github.io/publications.html.md): Publications of Gorkem Kar: journal articles, conference papers (ACM MobiCom, ACM CCS, ACM/IEEE SEC), theses and a U.S. patent with General Motors.
+- [Join my group](https://gkar87.github.io/join.html.md): Join Gorkem Kar's research group at UCM: how the first semester works, twenty-eight open projects to pick from, and what to send.
+- [Work with me](https://gkar87.github.io/work-with-me.html.md): How students, employers and collaborators can work with Gorkem Kar, with first steps for new graduate students and areas of expertise backed by published work.
+- [Teaching](https://gkar87.github.io/teaching.html.md): Courses taught by Gorkem Kar at the University of Central Missouri, with interactive course sites for databases, AI, machine learning and algorithms.
+- [Demos: 30 live demos](https://gkar87.github.io/tryit.html.md): Play 30 small interactive demos of Gorkem Kar's research: keystroke sounds, GPS jammers, quantum circuits, chatbot poisoning and more.
+
+## Published work
+
+- [Explainable and applied AI](https://gkar87.github.io/research/applied-ai.html.md): The methods behind my security work applied to food safety, public safety, language and the workplace, with an emphasis on explaining why a model decides.
+- [Scoring drivers from in-vehicle data](https://gkar87.github.io/research/driver-behavior.html.md): The same in-vehicle data that identifies a driver can also score how they drive, as they drive, and turn that score into feedback people act on.
+- [IoT device identity and network incidents](https://gkar87.github.io/research/iot-identity.html.md): A network that cannot tell which device sent a packet, or whether it was tampered with, cannot defend itself. We identify devices and attacks from headers.
+- [Extending what a car can see and sense](https://gkar87.github.io/research/perception.html.md): A car's sensors stop at the truck in front of it. This work shares views between vehicles and turns phone and car sensors into a picture of the road.
+- [Hybrid quantum-classical intrusion detection](https://gkar87.github.io/research/quantum-ids.html.md): Can a small quantum circuit, paired with classical deep learning, help catch network attacks and mobile malware? We built one framework that does both.
+- [Quantum machine learning for Raman spectra](https://gkar87.github.io/research/quantum-spectra.html.md): Hybrid quantum-classical models tested on Raman spectra, the light fingerprints of molecules: one-dimensional, noisy and costly to label.
+- [Acoustic side channels on phones](https://gkar87.github.io/research/side-channels.html.md): A phone behind your keyboard can hear which keys you press. We showed how, with no training data or language model, so it works on random passwords too.
+- [Connected vehicles: sensing, identity, trust](https://gkar87.github.io/research/vehicles.html.md): Cars are rolling sensor platforms. This work asks what their data reveals, who is driving, and how to catch signals that put everyone on the road at risk.
+- [Sharing spectrum fairly in cellular networks](https://gkar87.github.io/research/wireless-ffr.html.md): My M.S. thesis at Bilkent: how to split a cell's subcarriers between users near the base station and users at the edge, so the network is fast and fair.
+
+## Open projects for students
+
+- [Do earbuds and video calls leak your typing?](https://gkar87.github.io/research/planned-acoustic.html.md): One phone can tell which keys you press from their sound. Microphones are now in earbuds, speakers and video calls. How much do they leak?
+- [Can attackers slip past intrusion detectors?](https://gkar87.github.io/research/planned-adversarial.html.md): How robust are network intrusion detectors against attackers who must keep packets valid and the attack working? An open project measuring it.
+- [Leak-free benchmarks for IoT classifiers](https://gkar87.github.io/research/planned-benchmark.html.md): Many IoT intrusion-detection and fingerprinting papers report near-perfect accuracy. How much survives once shortcuts in the data are removed?
+- [Tamper-evident IoT identity on a blockchain](https://gkar87.github.io/research/planned-blockchain.html.md): Recording IoT device identities on a permissioned blockchain and checking live traffic against them, to notice when a device is cloned or tampered with.
+- [Spotting intruders on a car's internal network](https://gkar87.github.io/research/planned-can.html.md): Dozens of computers in every car talk over one shared bus with no sender authentication. An open project detecting messages that do not belong.
+- [Counting and timing traffic from a dash cam](https://gkar87.github.io/research/planned-dashcam.html.md): An open student project: count vehicles and estimate their lane and speed from a moving dash cam with a modern detector and tracker.
+- [Naming the app without reading the traffic](https://gkar87.github.io/research/planned-encrypted.html.md): Encryption hides what is inside a packet, but not its size, timing or direction. How much does that metadata reveal, and how can networks use or hide it?
+- [Securing the EV charging network](https://gkar87.github.io/research/planned-ev.html.md): EV chargers are networked computers on the power grid. An open project on attacks that switch many at once to stress the grid, and on catching them early.
+- [Training intrusion detectors without pooling](https://gkar87.github.io/research/planned-federated.html.md): Training a shared intrusion detector across many sites while the data stays where it was collected, and asking what happens when one site is malicious.
+- [Few-shot detection of rare road objects](https://gkar87.github.io/research/planned-fewshot.html.md): An open student project: teach a detector a rare road object from a few examples, and compare with text-prompted detectors.
+- [Catching GNSS spoofing with car sensors](https://gkar87.github.io/research/planned-gnss.html.md): Can a car notice that its GPS is lying, using only data it already has? An open project building a lightweight spoofing detector from vehicle motion data.
+- [Can a language model triage security alerts?](https://gkar87.github.io/research/planned-llmsoc.html.md): Can a language model that reads the context around each security alert put real incidents first, and how do we catch it when it gets the facts wrong?
+- [Can a printed patch hide a pedestrian?](https://gkar87.github.io/research/planned-patch.html.md): An open student project: reproduce a printed patch that hides people from a detector, and test defenses against it.
+- [Post-quantum cryptography on IoT devices](https://gkar87.github.io/research/planned-pqc.html.md): What does moving to NIST post-quantum cryptography cost on small IoT devices, and does it quietly break the security tools that watch their traffic?
+- [Does a quantum layer help intrusion detection?](https://gkar87.github.io/research/planned-quantum.html.md): Quantum-classical intrusion detectors look strong in simulation. How much comes from the quantum layer, and what survives on real quantum hardware?
+- [Attacking and defending a campus chatbot](https://gkar87.github.io/research/planned-rag.html.md): Can a planted page or a crafted question make a campus chatbot give wrong or harmful answers, and which defenses hold up? An open red-teaming project.
+- [Telling radios apart by their imperfections](https://gkar87.github.io/research/planned-rf.html.md): Tiny flaws in every radio transmitter leave a signature in its signals. Can they identify IoT devices reliably as radios move and conditions change?
+- [Intrusion detection that fits on the device](https://gkar87.github.io/research/planned-tinyml.html.md): Most IoT devices cannot run a full intrusion detector. An open project shrinking detectors to fit a microcontroller and measuring the accuracy cost.
+- [Catching ghost vehicles in V2X messages](https://gkar87.github.io/research/planned-v2x.html.md): Connected cars broadcast position and speed many times a second; other cars act on them. An open project catching messages about cars that are not there.
+- [Location privacy for connected cars](https://gkar87.github.io/research/planned-vprivacy.html.md): A handful of shared location points can reveal where a driver lives and works. An open project measuring that risk and testing protections.
+- [Explaining driver identification from car data](https://gkar87.github.io/research/planned-xai-driver.html.md): An open student project: which in-car signals identify the driver, explained, and how much a dongle or app could learn.
+- [Explaining IoT device fingerprints](https://gkar87.github.io/research/planned-xai-iot.html.md): An open student project: explain what identifies IoT devices in network traffic, with and without addresses.
+- [Explaining image-based malware classifiers](https://gkar87.github.io/research/planned-xai-malware.html.md): An open student project: explain an image-based malware classifier and map what it uses back to parts of the file.
+- [Explaining phishing URL detectors](https://gkar87.github.io/research/planned-xai-phishing.html.md): An open student project: explain a phishing URL detector and check whether its accuracy comes from real warning signs.
+- [Which gates matter in quantum classifiers?](https://gkar87.github.io/research/planned-xai-quantum.html.md): An open student project: measure how much each gate in a quantum classifier contributes, with Shapley values.
+- [What does a sign classifier look at?](https://gkar87.github.io/research/planned-xai-signs.html.md): An open student project: heat maps for a traffic-sign classifier, sanity checks, and whether the maps catch a sticker attack.
+- [Explaining a spam filter word by word](https://gkar87.github.io/research/planned-xai-spam.html.md): An open student project: compare ways of explaining a spam filter and test whether padding fools the explanations.
+- [Explanations you can check for detectors](https://gkar87.github.io/research/planned-xai.html.md): Do explanation methods tell security analysts the truth about why a detector fired? An open project testing them and building checkable ones.
+
+## Optional
+
+- [LaTeX and Overleaf for your first paper](https://gkar87.github.io/research/latex-overleaf.html.md): A guide for my students: start from the IEEE or ACM template, cite with BibTeX, make clean figures, write on Overleaf and check before you submit.
+- [Google Scholar profile](https://scholar.google.com/citations?user=dz-6amUAAAAJ&hl=en): full list with citation counts
