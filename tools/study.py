@@ -260,9 +260,9 @@ def direction(d):
     papers, pages, open_, topic = mine
     out = [f'<article class="dir2 spath {css}" id="{did}">',
            f'<div class="dtop"><span class="num">{num}</span><h3>{esc(title)}</h3><p class="what">{esc(what)}</p></div>',
-           '<ol class="steps">']
+           '<ol class="sp-steps">']
     for i, (name, lst) in enumerate(steps, 1):
-        out.append(f'<li><h4><span class="sn">{i}</span>{esc(name)}</h4>{items(lst)}</li>')
+        out.append(f'<li><h4><span class="sp-n">{i}</span>{esc(name)}</h4>{items(lst)}</li>')
     n = len(steps) + 1
     lead = ['<div class="leads">',
             '<div><b>My papers</b><ul>' + ''.join(f'<li>{link(h, t)}</li>' for t, h in papers) + '</ul></div>',
@@ -270,7 +270,7 @@ def direction(d):
             '<div><b>Open projects you could join</b><ul class="chips">' + ''.join(f'<li>{link(h, t)}</li>' for t, h in open_) + '</ul>'
             f'<p class="small"><a href="join.html?topic={topic}#projects">See every open project in this area →</a></p></div>',
             '</div>']
-    out.append(f'<li><h4><span class="sn">{n}</span>Where this leads</h4>' + ''.join(lead) + '</li>')
+    out.append(f'<li><h4><span class="sp-n">{n}</span>Where this leads</h4>' + ''.join(lead) + '</li>')
     out.append('</ol></article>')
     return '\n'.join(out)
 
