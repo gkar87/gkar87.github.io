@@ -1,6 +1,6 @@
 # Study guide
 
-> Free readings, courses, datasets and tools for students who want to work on vehicle, network and IoT security, side channels and applied AI with Gorkem Kar.
+> Free readings, videos, datasets and tools for students who want to work on vehicle, network and IoT security, side channels and applied AI with Gorkem Kar.
 
 Source: https://gkar87.github.io/study.html (this is a plain-text copy of that page for AI assistants and readers).
 
@@ -10,7 +10,7 @@ What to read, watch and try if you want to work on the problems my group studies
 
 ## How to use this guide
 
-Pick the area closest to the project you want, and work down its path: **start here**, then **go deeper**, then the **data and tools** you will use, then my papers and open projects in the same area. You do not need to finish everything; a few items from each step is a good first month. If Python or machine learning is new to you, begin with the foundations.
+Pick the area closest to the project you want, and work down its path: **start here**, then **go deeper**, then the **data and tools** you will use, then my papers and open projects in the same area. You do not need to finish everything; a few items from each step is a good first month. If Python or machine learning is new to you, begin with the foundations and the videos. When you start a project of your own, turn to the research and publishing section.
 
 Beginner no background needed Intermediate assumes a first course in the topic Advanced for when you are working on a project. Times are rough.
 
@@ -76,9 +76,159 @@ Ross Anderson, University of Cambridge · every chapter free
 
 The best single book on how real systems fail. Start with the chapters on threat models and on the area you pick, such as phones, cars or network attacks.
 
-## Research skills
+## Videos and channels
 
-How to read a paper, how to avoid the mistakes that sink security results, and how to write it up.
+Free lecture series and channels for the skills under every project. Watch to get the idea, then read and try it yourself.
+
+### Machine learning and AI
+
+Most useful for every area.
+
+- [StatQuest with Josh Starmer](https://www.youtube.com/channel/UCtYLUTtgS3k1Fg4y5tAhLbw) Beginner short videos
+
+Josh Starmer · YouTube channel
+
+Statistics and machine learning one idea at a time, from p-values to random forests and neural networks. Watch the video on a method before you use it.
+
+- [Neural networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) Beginner 10 videos
+
+3Blue1Brown · YouTube playlist
+
+Animated explanations of how a network learns, backpropagation and transformers. The best picture of what is going on inside.
+
+- [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) Intermediate about 8 long lectures
+
+Andrej Karpathy · video course
+
+Build a neural network, then a small GPT, from scratch in Python. You will never treat a model as a black box again.
+
+- [Stanford CS229: Machine Learning (Autumn 2018)](https://youtube.com/playlist?cbrd=1&list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU) Intermediate 21 lectures
+
+Andrew Ng, Stanford Online · YouTube playlist
+
+The full graduate course with the mathematics behind each method. Watch the lecture on a method when a paper uses it.
+
+- [Stanford CS224N: NLP with Deep Learning (Spring 2024)](https://www.youtube.com/playlist?list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D) Intermediate 23 lectures
+
+Christopher Manning, Stanford Online · YouTube playlist
+
+Word vectors to transformers and large language models. The background for the spam, phishing, chatbot and alert-triage projects.
+
+### Security
+
+Most useful for every area.
+
+- [MIT 6.858 Computer Systems Security (Fall 2014)](https://www.youtube.com/playlist?list=PLUl4u3cNGP62K2DjQLRxDNRi0z2IRWnNh) Intermediate 22 lectures
+
+MIT OpenCourseWare · YouTube playlist
+
+Threat models, memory attacks, web and network security, and a lecture on side channels. Older, but the ideas have not changed.
+
+- [Computerphile](https://www.youtube.com/@Computerphile/videos) Beginner short videos
+
+YouTube channel
+
+Ten-minute explanations of security and computing ideas by the people who work on them. A good way to meet a topic before reading about it.
+
+- [Binary Exploitation / Memory Corruption](https://www.youtube.com/playlist?list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN) Intermediate 59 videos
+
+LiveOverflow · YouTube playlist
+
+How attackers actually break programs, shown step by step from the first reversing exercise to real exploits. It teaches you to think like the attacker in your threat model.
+
+- [CompTIA Security+ (SY0-701) Training Course](https://www.youtube.com/playlist?list=PLG49S3nxzAnl4QDVqK-hOnoqcSKEIDDuv) Beginner 121 short videos
+
+Professor Messer · YouTube playlist
+
+A complete, free tour of security vocabulary: attacks, controls, cryptography and operations. Use it to fill gaps, one short video at a time.
+
+### Networking and packets
+
+Most useful for intrusion detection and IoT device identity.
+
+- [Practical Networking Fundamentals](https://m.youtube.com/playlist?list=PLwwAN0Pru-1-Kj6thocL8lBDf_f2hN6Eb) Beginner 23 videos
+
+Practical Networking · YouTube playlist
+
+How a packet really moves: switches, routers, ARP and IP, explained clearly. Do this before you train a model on network traffic.
+
+- [CompTIA Network+ (N10-009) Training Course](https://www.youtube.com/playlist?list=PLG49S3nxzAnl_tQe3kvnmeMid0mjF8Le8) Beginner 87 short videos
+
+Professor Messer · YouTube playlist
+
+Every protocol and port you will meet in an intrusion dataset, in short videos you can look up when a feature name puzzles you.
+
+- [Chris Greer](https://www.youtube.com/@ChrisGreer) Beginner short videos
+
+Chris Greer · YouTube channel
+
+Wireshark and TCP, taught by a packet-analysis instructor. Watch along with your own capture open.
+
+### Signals and radio
+
+Most useful for IoT device identity, side channels and GNSS.
+
+- [Iain Explains Signals, Systems, and Digital Comms](https://www.youtube.com/@iain_explains) Beginner short videos
+
+YouTube channel
+
+Sampling, Fourier transforms, modulation and receivers, each explained in a few minutes with a whiteboard. Pairs well with PySDR.
+
+- [Fourier Analysis](https://www.youtube.com/watch?v=62adb592) Intermediate start with the overview
+
+Steve Brunton, University of Washington · lecture series
+
+Fourier series, the FFT and spectrograms with code. The tools behind audio side channels and radio fingerprints.
+
+- [Software Defined Radio with HackRF](https://greatscottgadgets.com/sdr/) Intermediate 11 lessons
+
+Michael Ossmann, Great Scott Gadgets · free video course
+
+Capture, filter and replay real radio signals with GNU Radio. Some block names have changed since it was recorded; the lesson pages note where.
+
+### Vehicles and robots
+
+Most useful for connected vehicles.
+
+- [CAN Bus Explained: A Simple Intro](https://www.youtube.com/watch?v=62adb592) Beginner 13 minutes
+
+CSS Electronics · video, about 13 minutes
+
+Frames, IDs and how cars use the CAN bus, with clear diagrams. The company sells data loggers, but the explanation stands on its own.
+
+- [Mobile Robotics online training](https://www.ipb.uni-bonn.de/online-training-robotics/) Intermediate about 40 lectures
+
+Cyrill Stachniss, University of Bonn · lecture videos
+
+Kalman and particle filters, SLAM and scan matching: how a vehicle knows where it is. The background for the GNSS spoofing project.
+
+- [Car Hacking Village](https://www.youtube.com/channel/UCxjGg2eMS1xJJPl-sBL7GJw) Intermediate conference talks
+
+DEF CON Car Hacking Village · YouTube channel
+
+Talks by people who attack real cars and chargers. Good for project ideas and for seeing what attacks are practical.
+
+- [VehicleSec 2023: Automotive and Autonomous Driving Defense](https://www.youtube.com/playlist?list=PLfUWWM-POgQuRhr1Aq_u_cZbeqXZyu6n6) Advanced 6 talks
+
+NDSS Symposium · YouTube playlist
+
+Short research talks from the main academic vehicle-security workshop. Watch how authors present a defense in fifteen minutes.
+
+### More full courses
+
+Most useful for every area.
+
+- [MIT OpenCourseWare](https://www.youtube.com/@mitocw) Beginner whole courses
+
+MIT · YouTube channel
+
+Complete MIT courses, including linear algebra, probability and algorithms. Search it whenever the math in a paper loses you.
+
+## Getting better at research and publishing
+
+How to read and find papers, design an experiment that holds up, write and draw it clearly, pick a venue and present it.
+
+### Reading papers
 
 - [How to Read a Paper](https://www.cs.princeton.edu/courses/archive/fall10/cos597B/papers/howtoread-keshav.pdf) Beginner 20 minutes
 
@@ -86,11 +236,91 @@ S. Keshav, ACM SIGCOMM CCR 2007 · 2 pages
 
 The three-pass method: skim, read for content, then read to rebuild the argument. Use it on every paper in this guide.
 
+- [How to Read a Technical Paper](https://www.cs.jhu.edu/~jason/advice/how-to-read-a-paper.html) Beginner 15 minutes
+
+Jason Eisner, Johns Hopkins University · short guide
+
+Read in several passes, write a short summary of each paper, and follow its references. Keep those summaries; they become your related work.
+
+- [Career Advice / Reading Research Papers (CS230, Lecture 8)](https://www.youtube.com/watch?v=62adb592-jI) Beginner 65 minutes
+
+Andrew Ng, Stanford Online · lecture video
+
+How to get through a pile of papers on a new topic and which parts to read first. The first half is about reading.
+
+### Finding papers and keeping track of them
+
+- [Google Scholar search help](https://scholar.google.com/intl/en/scholar/help.html) Beginner 20 minutes
+
+Google · help page
+
+Search operators, finding a free full-text version, and email alerts. Set an alert for your topic and for the key paper in it.
+
+- [Semantic Scholar](https://www.semanticscholar.org/) Beginner
+
+Allen Institute for AI · free search engine
+
+Search with short summaries of each paper and lists of the papers that cite it. Good for finding what came after a classic paper.
+
+- [arXiv: Cryptography and Security, recent](https://arxiv.org/list/cs.CR/recent) Intermediate
+
+arXiv · preprint list
+
+New security papers every weekday, before review. Skim the titles once a week; remember that preprints are not yet peer reviewed.
+
+- [Zotero](https://www.zotero.org/download/) Beginner 30 minutes to set up
+
+Digital Scholar, a nonprofit · free reference manager
+
+Save a paper from your browser in one click, keep your notes with it and export BibTeX for Overleaf. Start using it with your first paper.
+
+### Research methods and experiment design
+
+- [How to Do Great Research](https://noise-lab.net/research-course/) Intermediate a few weeks
+
+Nick Feamster and Alex Gray · free course, slides and exercises
+
+Picking problems, getting ideas, managing time, reviewing, writing and talks, as a course for new researchers.
+
+- [How to Do Research](https://visionbook.mit.edu/how_to_do_research.html) Beginner 30 minutes
+
+Torralba, Isola and Freeman, Foundations of Computer Vision (MIT) · free chapter
+
+Advice from three advisors to a new graduate student: start with a toy version, check every step and go slowly to go fast.
+
 - [Dos and Don’ts of Machine Learning in Computer Security](https://www.usenix.org/conference/usenixsecurity22/presentation/arp) Intermediate 2 hours
 
 Arp et al., USENIX Security 2022 · paper
 
 Ten mistakes that quietly inflate results in security ML, from biased data to the wrong baseline. Read it before your first experiment and again before you write.
+
+- [Leakage and the Reproducibility Crisis in ML-based Science](https://reproducible.cs.princeton.edu/) Intermediate 1–2 hours
+
+Kapoor and Narayanan, Princeton University · project page and paper
+
+Eight kinds of data leakage found across hundreds of published results. Check your own pipeline against the list.
+
+- [REFORMS checklist](https://reforms.cs.princeton.edu/) Intermediate 1 hour
+
+Kapoor, Narayanan et al., Science Advances 2024 · checklist
+
+A 32-item checklist of what a machine learning paper must report. Fill it in before you send me a draft.
+
+### Reproducible code and data
+
+- [Good Enough Practices in Scientific Computing](https://pmc.ncbi.nlm.nih.gov/articles/PMC5480810/) Beginner 1 hour
+
+Wilson et al., PLOS Computational Biology 2017 · paper
+
+Simple habits for data, code, project folders and tracking changes. Set up your project this way on day one.
+
+- [The Turing Way: Guide for Reproducible Research](https://book.the-turing-way.org/reproducible-research/reproducible-research/) Intermediate read by chapter
+
+The Turing Way community · free online book
+
+Version control, environments, testing and sharing code and data, so that someone else can rerun your results. Read the chapters on Git and environments first.
+
+### Writing
 
 - [How to Write a Great Research Paper](https://www.microsoft.com/en-us/research/?p=186470) Beginner 1 hour
 
@@ -98,11 +328,98 @@ Simon Peyton Jones, Microsoft Research · talk
 
 Write the paper early, lead with your idea, and state your contributions up front. Short, practical and widely used.
 
+- [Ten Simple Rules for Structuring Papers](https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1005619) Beginner 30 minutes
+
+Mensh and Kording, PLOS Computational Biology 2017 · paper
+
+One central contribution, and context, content, conclusion in every paragraph and section. Use it to plan your outline.
+
 - [My LaTeX and Overleaf guide](https://gkar87.github.io/research/latex-overleaf.html) Beginner 1–2 hours
 
 This site
 
 How my group sets up a paper in Overleaf: templates, figures, references and the checks I run before a draft reaches me.
+
+- [Learn LaTeX in 30 minutes](https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes) Beginner 30 minutes
+
+Overleaf · tutorial
+
+Sections, math, figures, tables and references, if LaTeX is new to you. Read it before my guide.
+
+### Figures
+
+- [Ten Simple Rules for Better Figures](https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1003833) Beginner 30 minutes
+
+Rougier, Droettboom and Bourne, PLOS Computational Biology 2014 · paper
+
+Know the message, do not trust the defaults, and use color with care. Check every figure against these rules.
+
+- [Fundamentals of Data Visualization](https://clauswilke.com/dataviz/) Intermediate read by chapter
+
+Claus O. Wilke · free online book
+
+Which chart fits which data, and how to make it honest and readable. The chapters on color and on visualizing uncertainty help most.
+
+- [Matplotlib tutorials](https://matplotlib.org/stable/tutorials/) Beginner 2–3 hours
+
+Matplotlib documentation
+
+The plotting library most of our code uses. Learn the object-oriented style so that you can control every part of a figure.
+
+### Peer review and choosing a venue
+
+- [Ten Simple Rules for Reviewers](https://pmc.ncbi.nlm.nih.gov/articles/PMC1584310/) Beginner 20 minutes
+
+Bourne and Korngreen, PLOS Computational Biology 2006 · paper
+
+What a fair, useful review looks like. Knowing how reviewers read makes you a better writer.
+
+- [NeurIPS 2025 Reviewer Guidelines](https://neurips.cc/Conferences/2025/ReviewerGuidelines) Intermediate 30 minutes
+
+NeurIPS · guidelines
+
+The questions a large machine learning conference asks its reviewers. Answer them about your own paper before you submit.
+
+- [Security and Privacy Conference Deadlines](https://sec-deadlines.github.io) Beginner
+
+Community-maintained list · open source
+
+Upcoming deadlines for security conferences and workshops, with a filter by rank. Use it to plan a submission months ahead.
+
+- [ICORE Conference Portal](https://portal.core.edu.au/conf-ranks/) Beginner
+
+CORE · conference rankings
+
+Look up how a computing conference is ranked (A*, A, B or C) before you decide where to send a paper.
+
+- [Security Conference Ranking and Statistic](https://people.engr.tamu.edu/guofei/sec_conf_stat.htm) Intermediate
+
+Guofei Gu, Texas A&M University · personal page
+
+A widely shared, unofficial ranking of security venues with acceptance rates. The author says it is his own opinion, and the statistics stop in 2022.
+
+### Presenting your work
+
+- [How to Speak](https://ocw.mit.edu/courses/res-tll-005-how-to-speak-january-iap-2018/pages/how-to-speak/) Beginner about 1 hour
+
+Patrick Winston, MIT OpenCourseWare · lecture video
+
+How to start a talk, use slides and boards, and end it. The most useful hour you can spend before your first presentation.
+
+- [How to Give a Great Research Talk](https://www.microsoft.com/en-us/research/video/phd-how-to-give-a-great-research-talk/) Beginner 1 hour
+
+Simon Peyton Jones, Microsoft Research · talk
+
+The companion to his writing talk: one idea per talk, examples before theory, and no outline slide.
+
+### Before you write to me
+
+1. Pick one of the [open projects](https://gkar87.github.io/join.html#projects) and work through the start of its learning path below.
+2. Read two papers from the project’s “Papers to read first” list, using the three-pass method above.
+3. Write the research question from the project page that you would begin with, in a few lines of your own words.
+4. Email me your CV, the project you picked and that question, as [What to send me](https://gkar87.github.io/join.html#apply) explains.
+
+How the first semester works is on [Join my group](https://gkar87.github.io/join.html#how-it-works); other ways to work together are on [Work with me](https://gkar87.github.io/work-with-me.html#students).
 
 ## Learning paths by research area
 

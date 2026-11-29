@@ -11,7 +11,7 @@ Every page below has a plain Markdown copy at the same address with .md added.
 - [Projects](https://gkar87.github.io/projects.html.md): The projects now live on the Research page, and the open projects for new students on the Join my group page.
 - [Publications](https://gkar87.github.io/publications.html.md): Publications of Gorkem Kar: journal articles, conference papers (ACM MobiCom, ACM CCS, ACM/IEEE SEC), theses and a U.S. patent with General Motors.
 - [Join my group](https://gkar87.github.io/join.html.md): Join Gorkem Kar's research group at UCM: how the first semester works, twenty-eight open projects to pick from, and what to send.
-- [Study guide](https://gkar87.github.io/study.html.md): Free readings, courses, datasets and tools for students who want to work on vehicle, network and IoT security, side channels and applied AI with Gorkem Kar.
+- [Study guide](https://gkar87.github.io/study.html.md): Free readings, videos, datasets and tools for students who want to work on vehicle, network and IoT security, side channels and applied AI with Gorkem Kar.
 - [Work with me](https://gkar87.github.io/work-with-me.html.md): How students, employers and collaborators can work with Gorkem Kar, with first steps for new graduate students and areas of expertise backed by published work.
 - [Teaching](https://gkar87.github.io/teaching.html.md): Courses taught by Gorkem Kar at the University of Central Missouri, with interactive course sites for databases, AI, machine learning and algorithms.
 - [Demos: 30 live demos](https://gkar87.github.io/tryit.html.md): Play 30 small interactive demos of Gorkem Kar's research: keystroke sounds, GPS jammers, quantum circuits, chatbot poisoning and more.

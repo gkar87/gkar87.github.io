@@ -40,15 +40,136 @@ FOUNDATIONS = [
     ]),
 ]
 
+# Videos and channels: (group, most useful for, [items]). Time is the size of the series.
+VIDEOS = [
+    ('Machine learning and AI', 'every area', [
+        ('StatQuest with Josh Starmer', 'https://www.youtube.com/channel/UCtYLUTtgS3k1Fg4y5tAhLbw', 'Josh Starmer · YouTube channel', 'b', 'short videos',
+         'Statistics and machine learning one idea at a time, from p-values to random forests and neural networks. Watch the video on a method before you use it.'),
+        ('Neural networks', 'https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi', '3Blue1Brown · YouTube playlist', 'b', '10 videos',
+         'Animated explanations of how a network learns, backpropagation and transformers. The best picture of what is going on inside.'),
+        ('Neural Networks: Zero to Hero', 'https://karpathy.ai/zero-to-hero.html', 'Andrej Karpathy · video course', 'i', 'about 8 long lectures',
+         'Build a neural network, then a small GPT, from scratch in Python. You will never treat a model as a black box again.'),
+        ('Stanford CS229: Machine Learning (Autumn 2018)', 'https://youtube.com/playlist?cbrd=1&list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU', 'Andrew Ng, Stanford Online · YouTube playlist', 'i', '21 lectures',
+         'The full graduate course with the mathematics behind each method. Watch the lecture on a method when a paper uses it.'),
+        ('Stanford CS224N: NLP with Deep Learning (Spring 2024)', 'https://www.youtube.com/playlist?list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D', 'Christopher Manning, Stanford Online · YouTube playlist', 'i', '23 lectures',
+         'Word vectors to transformers and large language models. The background for the spam, phishing, chatbot and alert-triage projects.'),
+    ]),
+    ('Security', 'every area', [
+        ('MIT 6.858 Computer Systems Security (Fall 2014)', 'https://www.youtube.com/playlist?list=PLUl4u3cNGP62K2DjQLRxDNRi0z2IRWnNh', 'MIT OpenCourseWare · YouTube playlist', 'i', '22 lectures',
+         'Threat models, memory attacks, web and network security, and a lecture on side channels. Older, but the ideas have not changed.'),
+        ('Computerphile', 'https://www.youtube.com/@Computerphile/videos', 'YouTube channel', 'b', 'short videos',
+         'Ten-minute explanations of security and computing ideas by the people who work on them. A good way to meet a topic before reading about it.'),
+        ('Binary Exploitation / Memory Corruption', 'https://www.youtube.com/playlist?list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN', 'LiveOverflow · YouTube playlist', 'i', '59 videos',
+         'How attackers actually break programs, shown step by step from the first reversing exercise to real exploits. It teaches you to think like the attacker in your threat model.'),
+        ('CompTIA Security+ (SY0-701) Training Course', 'https://www.youtube.com/playlist?list=PLG49S3nxzAnl4QDVqK-hOnoqcSKEIDDuv', 'Professor Messer · YouTube playlist', 'b', '121 short videos',
+         'A complete, free tour of security vocabulary: attacks, controls, cryptography and operations. Use it to fill gaps, one short video at a time.'),
+    ]),
+    ('Networking and packets', 'intrusion detection and IoT device identity', [
+        ('Practical Networking Fundamentals', 'https://m.youtube.com/playlist?list=PLwwAN0Pru-1-Kj6thocL8lBDf_f2hN6Eb', 'Practical Networking · YouTube playlist', 'b', '23 videos',
+         'How a packet really moves: switches, routers, ARP and IP, explained clearly. Do this before you train a model on network traffic.'),
+        ('CompTIA Network+ (N10-009) Training Course', 'https://www.youtube.com/playlist?list=PLG49S3nxzAnl_tQe3kvnmeMid0mjF8Le8', 'Professor Messer · YouTube playlist', 'b', '87 short videos',
+         'Every protocol and port you will meet in an intrusion dataset, in short videos you can look up when a feature name puzzles you.'),
+        ('Chris Greer', 'https://www.youtube.com/@ChrisGreer', 'Chris Greer · YouTube channel', 'b', 'short videos',
+         'Wireshark and TCP, taught by a packet-analysis instructor. Watch along with your own capture open.'),
+    ]),
+    ('Signals and radio', 'IoT device identity, side channels and GNSS', [
+        ('Iain Explains Signals, Systems, and Digital Comms', 'https://www.youtube.com/@iain_explains', 'YouTube channel', 'b', 'short videos',
+         'Sampling, Fourier transforms, modulation and receivers, each explained in a few minutes with a whiteboard. Pairs well with PySDR.'),
+        ('Fourier Analysis', 'https://www.youtube.com/watch?v=jNC0jxb0OxE', 'Steve Brunton, University of Washington · lecture series', 'i', 'start with the overview',
+         'Fourier series, the FFT and spectrograms with code. The tools behind audio side channels and radio fingerprints.'),
+        ('Software Defined Radio with HackRF', 'https://greatscottgadgets.com/sdr/', 'Michael Ossmann, Great Scott Gadgets · free video course', 'i', '11 lessons',
+         'Capture, filter and replay real radio signals with GNU Radio. Some block names have changed since it was recorded; the lesson pages note where.'),
+    ]),
+    ('Vehicles and robots', 'connected vehicles', [
+        ('CAN Bus Explained: A Simple Intro', 'https://www.youtube.com/watch?v=oYps7vT708E', 'CSS Electronics · video, about 13 minutes', 'b', '13 minutes',
+         'Frames, IDs and how cars use the CAN bus, with clear diagrams. The company sells data loggers, but the explanation stands on its own.'),
+        ('Mobile Robotics online training', 'https://www.ipb.uni-bonn.de/online-training-robotics/', 'Cyrill Stachniss, University of Bonn · lecture videos', 'i', 'about 40 lectures',
+         'Kalman and particle filters, SLAM and scan matching: how a vehicle knows where it is. The background for the GNSS spoofing project.'),
+        ('Car Hacking Village', 'https://www.youtube.com/channel/UCxjGg2eMS1xJJPl-sBL7GJw', 'DEF CON Car Hacking Village · YouTube channel', 'i', 'conference talks',
+         'Talks by people who attack real cars and chargers. Good for project ideas and for seeing what attacks are practical.'),
+        ('VehicleSec 2023: Automotive and Autonomous Driving Defense', 'https://www.youtube.com/playlist?list=PLfUWWM-POgQuRhr1Aq_u_cZbeqXZyu6n6', 'NDSS Symposium · YouTube playlist', 'a', '6 talks',
+         'Short research talks from the main academic vehicle-security workshop. Watch how authors present a defense in fifteen minutes.'),
+    ]),
+    ('More full courses', 'every area', [
+        ('MIT OpenCourseWare', 'https://www.youtube.com/@mitocw', 'MIT · YouTube channel', 'b', 'whole courses',
+         'Complete MIT courses, including linear algebra, probability and algorithms. Search it whenever the math in a paper loses you.'),
+    ]),
+]
+
+# Getting better at research and publishing: (group, [items])
 SKILLS = [
-    ('How to Read a Paper', 'https://www.cs.princeton.edu/courses/archive/fall10/cos597B/papers/howtoread-keshav.pdf', 'S. Keshav, ACM SIGCOMM CCR 2007 · 2 pages', 'b', '20 minutes',
-     'The three-pass method: skim, read for content, then read to rebuild the argument. Use it on every paper in this guide.'),
-    ('Dos and Don’ts of Machine Learning in Computer Security', 'https://www.usenix.org/conference/usenixsecurity22/presentation/arp', 'Arp et al., USENIX Security 2022 · paper', 'i', '2 hours',
-     'Ten mistakes that quietly inflate results in security ML, from biased data to the wrong baseline. Read it before your first experiment and again before you write.'),
-    ('How to Write a Great Research Paper', 'https://www.microsoft.com/en-us/research/?p=186470', 'Simon Peyton Jones, Microsoft Research · talk', 'b', '1 hour',
-     'Write the paper early, lead with your idea, and state your contributions up front. Short, practical and widely used.'),
-    ('My LaTeX and Overleaf guide', 'research/latex-overleaf.html', 'This site', 'b', '1–2 hours',
-     'How my group sets up a paper in Overleaf: templates, figures, references and the checks I run before a draft reaches me.'),
+    ('Reading papers', [
+        ('How to Read a Paper', 'https://www.cs.princeton.edu/courses/archive/fall10/cos597B/papers/howtoread-keshav.pdf', 'S. Keshav, ACM SIGCOMM CCR 2007 · 2 pages', 'b', '20 minutes',
+         'The three-pass method: skim, read for content, then read to rebuild the argument. Use it on every paper in this guide.'),
+        ('How to Read a Technical Paper', 'https://www.cs.jhu.edu/~jason/advice/how-to-read-a-paper.html', 'Jason Eisner, Johns Hopkins University · short guide', 'b', '15 minutes',
+         'Read in several passes, write a short summary of each paper, and follow its references. Keep those summaries; they become your related work.'),
+        ('Career Advice / Reading Research Papers (CS230, Lecture 8)', 'https://www.youtube.com/watch?v=733m6qBH-jI', 'Andrew Ng, Stanford Online · lecture video', 'b', '65 minutes',
+         'How to get through a pile of papers on a new topic and which parts to read first. The first half is about reading.'),
+    ]),
+    ('Finding papers and keeping track of them', [
+        ('Google Scholar search help', 'https://scholar.google.com/intl/en/scholar/help.html', 'Google · help page', 'b', '20 minutes',
+         'Search operators, finding a free full-text version, and email alerts. Set an alert for your topic and for the key paper in it.'),
+        ('Semantic Scholar', 'https://www.semanticscholar.org/', 'Allen Institute for AI · free search engine', 'b', '',
+         'Search with short summaries of each paper and lists of the papers that cite it. Good for finding what came after a classic paper.'),
+        ('arXiv: Cryptography and Security, recent', 'https://arxiv.org/list/cs.CR/recent', 'arXiv · preprint list', 'i', '',
+         'New security papers every weekday, before review. Skim the titles once a week; remember that preprints are not yet peer reviewed.'),
+        ('Zotero', 'https://www.zotero.org/download/', 'Digital Scholar, a nonprofit · free reference manager', 'b', '30 minutes to set up',
+         'Save a paper from your browser in one click, keep your notes with it and export BibTeX for Overleaf. Start using it with your first paper.'),
+    ]),
+    ('Research methods and experiment design', [
+        ('How to Do Great Research', 'https://noise-lab.net/research-course/', 'Nick Feamster and Alex Gray · free course, slides and exercises', 'i', 'a few weeks',
+         'Picking problems, getting ideas, managing time, reviewing, writing and talks, as a course for new researchers.'),
+        ('How to Do Research', 'https://visionbook.mit.edu/how_to_do_research.html', 'Torralba, Isola and Freeman, Foundations of Computer Vision (MIT) · free chapter', 'b', '30 minutes',
+         'Advice from three advisors to a new graduate student: start with a toy version, check every step and go slowly to go fast.'),
+        ('Dos and Don’ts of Machine Learning in Computer Security', 'https://www.usenix.org/conference/usenixsecurity22/presentation/arp', 'Arp et al., USENIX Security 2022 · paper', 'i', '2 hours',
+         'Ten mistakes that quietly inflate results in security ML, from biased data to the wrong baseline. Read it before your first experiment and again before you write.'),
+        ('Leakage and the Reproducibility Crisis in ML-based Science', 'https://reproducible.cs.princeton.edu/', 'Kapoor and Narayanan, Princeton University · project page and paper', 'i', '1–2 hours',
+         'Eight kinds of data leakage found across hundreds of published results. Check your own pipeline against the list.'),
+        ('REFORMS checklist', 'https://reforms.cs.princeton.edu/', 'Kapoor, Narayanan et al., Science Advances 2024 · checklist', 'i', '1 hour',
+         'A 32-item checklist of what a machine learning paper must report. Fill it in before you send me a draft.'),
+    ]),
+    ('Reproducible code and data', [
+        ('Good Enough Practices in Scientific Computing', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5480810/', 'Wilson et al., PLOS Computational Biology 2017 · paper', 'b', '1 hour',
+         'Simple habits for data, code, project folders and tracking changes. Set up your project this way on day one.'),
+        ('The Turing Way: Guide for Reproducible Research', 'https://book.the-turing-way.org/reproducible-research/reproducible-research/', 'The Turing Way community · free online book', 'i', 'read by chapter',
+         'Version control, environments, testing and sharing code and data, so that someone else can rerun your results. Read the chapters on Git and environments first.'),
+    ]),
+    ('Writing', [
+        ('How to Write a Great Research Paper', 'https://www.microsoft.com/en-us/research/?p=186470', 'Simon Peyton Jones, Microsoft Research · talk', 'b', '1 hour',
+         'Write the paper early, lead with your idea, and state your contributions up front. Short, practical and widely used.'),
+        ('Ten Simple Rules for Structuring Papers', 'https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1005619', 'Mensh and Kording, PLOS Computational Biology 2017 · paper', 'b', '30 minutes',
+         'One central contribution, and context, content, conclusion in every paragraph and section. Use it to plan your outline.'),
+        ('My LaTeX and Overleaf guide', 'research/latex-overleaf.html', 'This site', 'b', '1–2 hours',
+         'How my group sets up a paper in Overleaf: templates, figures, references and the checks I run before a draft reaches me.'),
+        ('Learn LaTeX in 30 minutes', 'https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes', 'Overleaf · tutorial', 'b', '30 minutes',
+         'Sections, math, figures, tables and references, if LaTeX is new to you. Read it before my guide.'),
+    ]),
+    ('Figures', [
+        ('Ten Simple Rules for Better Figures', 'https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1003833', 'Rougier, Droettboom and Bourne, PLOS Computational Biology 2014 · paper', 'b', '30 minutes',
+         'Know the message, do not trust the defaults, and use color with care. Check every figure against these rules.'),
+        ('Fundamentals of Data Visualization', 'https://clauswilke.com/dataviz/', 'Claus O. Wilke · free online book', 'i', 'read by chapter',
+         'Which chart fits which data, and how to make it honest and readable. The chapters on color and on visualizing uncertainty help most.'),
+        ('Matplotlib tutorials', 'https://matplotlib.org/stable/tutorials/', 'Matplotlib documentation', 'b', '2–3 hours',
+         'The plotting library most of our code uses. Learn the object-oriented style so that you can control every part of a figure.'),
+    ]),
+    ('Peer review and choosing a venue', [
+        ('Ten Simple Rules for Reviewers', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1584310/', 'Bourne and Korngreen, PLOS Computational Biology 2006 · paper', 'b', '20 minutes',
+         'What a fair, useful review looks like. Knowing how reviewers read makes you a better writer.'),
+        ('NeurIPS 2025 Reviewer Guidelines', 'https://neurips.cc/Conferences/2025/ReviewerGuidelines', 'NeurIPS · guidelines', 'i', '30 minutes',
+         'The questions a large machine learning conference asks its reviewers. Answer them about your own paper before you submit.'),
+        ('Security and Privacy Conference Deadlines', 'https://sec-deadlines.github.io', 'Community-maintained list · open source', 'b', '',
+         'Upcoming deadlines for security conferences and workshops, with a filter by rank. Use it to plan a submission months ahead.'),
+        ('ICORE Conference Portal', 'https://portal.core.edu.au/conf-ranks/', 'CORE · conference rankings', 'b', '',
+         'Look up how a computing conference is ranked (A*, A, B or C) before you decide where to send a paper.'),
+        ('Security Conference Ranking and Statistic', 'https://people.engr.tamu.edu/guofei/sec_conf_stat.htm', 'Guofei Gu, Texas A&M University · personal page', 'i', '',
+         'A widely shared, unofficial ranking of security venues with acceptance rates. The author says it is his own opinion, and the statistics stop in 2022.'),
+    ]),
+    ('Presenting your work', [
+        ('How to Speak', 'https://ocw.mit.edu/courses/res-tll-005-how-to-speak-january-iap-2018/pages/how-to-speak/', 'Patrick Winston, MIT OpenCourseWare · lecture video', 'b', 'about 1 hour',
+         'How to start a talk, use slides and boards, and end it. The most useful hour you can spend before your first presentation.'),
+        ('How to Give a Great Research Talk', 'https://www.microsoft.com/en-us/research/video/phd-how-to-give-a-great-research-talk/', 'Simon Peyton Jones, Microsoft Research · talk', 'b', '1 hour',
+         'The companion to his writing talk: one idea per talk, examples before theory, and no outline slide.'),
+    ]),
 ]
 
 # One learning path per research direction: (id, num, css, title, what, steps, mine)
@@ -283,9 +404,11 @@ def page():
     header = src[src.index('<header class="site">'):src.index('</header>') + len('</header>')]
     footer = src[src.index('<footer class="site-foot">'):src.index('</html>')]
     title = 'Study guide · Gorkem Kar'
-    desc = ('Free readings, courses, datasets and tools for students who want to work on vehicle, '
+    desc = ('Free readings, videos, datasets and tools for students who want to work on vehicle, '
             'network and IoT security, side channels and applied AI with Gorkem Kar.')
     found = ''.join(f'<h3>{esc(g)}</h3>{items(lst)}' for g, lst in FOUNDATIONS)
+    videos = ''.join(f'<h3>{esc(g)}</h3><p class="sfor small">Most useful for {esc(a)}.</p>{items(lst)}' for g, a, lst in VIDEOS)
+    skills = ''.join(f'<h3>{esc(g)}</h3>{items(lst)}' for g, lst in SKILLS)
     jump = ''.join(f'<a href="#{d[0]}">{esc(d[3])}</a>' for d in DIRECTIONS)
     body = f'''<!DOCTYPE html>
 <html lang="en">
@@ -313,14 +436,14 @@ def page():
   <span class="kicker">For students</span>
   <h1>Study guide</h1>
   <p class="lede">What to read, watch and try if you want to work on the problems my group studies. Everything here is free to read or use, and I opened every link in {CHECKED}.</p>
-  <nav class="jump" aria-label="On this page"><a href="#foundations">Foundations</a><a href="#skills">Research skills</a>{jump}</nav>
+  <nav class="jump" aria-label="On this page"><a href="#foundations">Foundations</a><a href="#videos">Videos</a><a href="#skills">Research and publishing</a>{jump}</nav>
 </div>
 </div></div>
 
 <div class="wrap">
 <section id="use" class="suse">
   <h2>How to use this guide</h2>
-  <p>Pick the area closest to the project you want, and work down its path: <b>start here</b>, then <b>go deeper</b>, then the <b>data and tools</b> you will use, then my papers and open projects in the same area. You do not need to finish everything; a few items from each step is a good first month. If Python or machine learning is new to you, begin with the foundations.</p>
+  <p>Pick the area closest to the project you want, and work down its path: <b>start here</b>, then <b>go deeper</b>, then the <b>data and tools</b> you will use, then my papers and open projects in the same area. You do not need to finish everything; a few items from each step is a good first month. If Python or machine learning is new to you, begin with the foundations and the videos. When you start a project of your own, turn to the research and publishing section.</p>
   <p class="legend small"><span class="lv lv-b">Beginner</span> no background needed <span class="lv lv-i">Intermediate</span> assumes a first course in the topic <span class="lv lv-a">Advanced</span> for when you are working on a project. Times are rough.</p>
 </section>
 
@@ -329,10 +452,26 @@ def page():
   {found}
 </section>
 
+<section id="videos">
+  <h2>Videos and channels</h2>
+  <p class="dirs-intro">Free lecture series and channels for the skills under every project. Watch to get the idea, then read and try it yourself.</p>
+  {videos}
+</section>
+
 <section id="skills">
-  <h2>Research skills</h2>
-  <p class="dirs-intro">How to read a paper, how to avoid the mistakes that sink security results, and how to write it up.</p>
-  {items(SKILLS)}
+  <h2>Getting better at research and publishing</h2>
+  <p class="dirs-intro">How to read and find papers, design an experiment that holds up, write and draw it clearly, pick a venue and present it.</p>
+  {skills}
+  <div class="sready">
+    <h3>Before you write to me</h3>
+    <ol>
+      <li>Pick one of the <a href="join.html#projects">open projects</a> and work through the start of its learning path below.</li>
+      <li>Read two papers from the project’s “Papers to read first” list, using the three-pass method above.</li>
+      <li>Write the research question from the project page that you would begin with, in a few lines of your own words.</li>
+      <li>Email me your CV, the project you picked and that question, as <a href="join.html#apply">What to send me</a> explains.</li>
+    </ol>
+    <p class="small">How the first semester works is on <a href="join.html#how-it-works">Join my group</a>; other ways to work together are on <a href="work-with-me.html#students">Work with me</a>.</p>
+  </div>
 </section>
 
 <section id="paths">

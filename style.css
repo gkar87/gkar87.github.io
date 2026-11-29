@@ -1047,6 +1047,12 @@ ol.pubs li>.pthumb{grid-column:1;grid-row:1 / span 6;align-self:start;width:64px
 .spath .leads ul:not(.chips){margin:.3rem 0 0;padding-left:1.1rem}
 .spath .leads .chips{margin-top:.4rem}
 .spath .leads p{margin:.5rem 0 0}
+#videos h3,#skills h3{margin:1.6rem 0 0}
+.sfor{margin:.2rem 0 0;color:var(--muted)}
+.sready{margin:2rem 0 0;max-width:52rem;padding:1rem 1.2rem;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:12px;background:var(--surface)}
+.sready h3{margin:0 0 .5rem!important}
+.sready ol{margin:0 0 .6rem;padding-left:1.3rem;display:grid;gap:.35rem}
+.sready p{margin:0}
 @media (max-width:720px){
   .spath .sp-steps>li{padding-left:1.6rem;margin-left:.9rem}
   .sitem{padding:.7rem .8rem}
