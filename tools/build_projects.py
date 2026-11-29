@@ -272,14 +272,13 @@ def pnav(slug, group, crumb, back):
         return pn + '</nav>'
     anchor, area, slugs = d
     i = slugs.index(slug)
-    first = area.split()[0]
-    lo = area if any(c.isupper() for c in first[1:]) else area[0].lower() + area[1:]  # keep acronyms like IoT
+    lo = _lower_first(area)
 
     def card(x, cls, arrow, word):
         return (f'<a class="pn {cls}" href="{x}.html" rel="{"prev" if cls == "pn-prev" else "next"}">'
                 f'<span class="kicker">{word} · {_kind(x).lower()}</span>'
                 f'<span class="pt">{arrow}{_title(x)}{"" if arrow else " →"}</span></a>')
-    pn = (f'<nav class="pnav pn-area" aria-label="More in {html.escape(lo)}">'
+    pn = (f'<nav class="pnav pn-area" aria-label="Previous and next in {html.escape(lo)}">'
           f'<p class="pn-pos">Project {i + 1} of {len(slugs)} in <a href="../research.html#{anchor}">{html.escape(area)}</a></p>')
     pn += card(slugs[i - 1], 'pn-prev', '← ', 'Previous') if i > 0 else '<span></span>'
     pn += card(slugs[i + 1], 'pn-next', '', 'Next') if i + 1 < len(slugs) else (
@@ -649,12 +648,24 @@ RELATED_FIRST = {   # pages whose closest open projects are not first in COLS or
  'driver-behavior': ['planned-xai-driver'],
 }
 
+def _lower_first(name):
+    """Lowercase the first letter for use mid-sentence, but keep acronyms like IoT."""
+    first = name.split()[0]
+    return name if any(c.isupper() for c in first[1:]) else name[0].lower() + name[1:]
+
+
 def related(slug):
-    for name, slugs in COLS:
-        if slug in slugs:
-            break
+    # Nov 29, 2026: use the same four research areas as research.html and the Previous/Next nav;
+    # COLS (the older grouping) is only a fallback for pages outside those areas.
+    d = _area(slug)
+    if d:
+        name, slugs = d[1], d[2]
     else:
-        return ''
+        for name, slugs in COLS:
+            if slug in slugs:
+                break
+        else:
+            return ''
     others = [x for x in slugs if x != slug]
     mine = slug.startswith('planned-')
     others.sort(key=lambda x: x.startswith('planned-') == mine)   # the other kind first
@@ -665,7 +676,7 @@ def related(slug):
         kind = 'Open project' if x.startswith('planned-') else 'Published work'
         cards += (f'<a class="rcard{" planned" if x.startswith("planned-") else ""}" href="{x}.html">'
                   f'<span class="kicker">{kind}</span><span class="rt">{_title(x)}</span><span class="ra" aria-hidden="true">→</span></a>')
-    return (f'<section class="related" aria-labelledby="related-h"><h2 id="related-h">More in {name[0].lower() + name[1:]}</h2>'
+    return (f'<section class="related" aria-labelledby="related-h"><h2 id="related-h">More in {html.escape(_lower_first(name))}</h2>'
             f'<div class="rgrid">{cards}</div></section>\n')
 
 
