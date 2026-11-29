@@ -4,20 +4,26 @@
 
 check_site.py checks every link inside the site on each push. This script opens every outside
 link once (GitHub runs it on the 1st of each month, .github/workflows/check-links.yml) and lists
-the ones that are gone: "not found" (404 or 410), a server error, or an address that no longer
-answers. It exits with code 1 if any are gone, so GitHub emails the owner.
+the ones that are gone: "not found" (404 or 410), a page that now sends visitors to the site's
+home page, a server that keeps answering with an error, or a host name that no longer exists.
+It exits with code 1 if any are gone, so GitHub emails the owner.
 
 Some sites refuse automated visitors (LinkedIn, ResearchGate, Google Scholar and some
 publishers answer 403, 429 or 999). Those are listed as "could not check" and do not fail the run.
 A doi.org link is checked with the DOI registry itself (doi.org/api/handles/...), because most
 publishers refuse automated visitors after the redirect; a DOI that the registry does not know is
-listed as gone. An address that does not answer is tried once more before it counts as gone.
+listed as gone. An address that times out, or answers with an error, is tried again after a pause.
+A site that still times out is listed as "could not reach" and does not fail the run, because some
+university and conference servers do not answer GitHub's machines at all (Nov 29, 2026: NeurIPS
+proceedings and ICSI timed out from GitHub but load in a browser). Open those by hand if they
+stay on the list for months.
 Uses only the Python standard library.
 """
 import concurrent.futures
 import glob
 import json
 import os
+import socket
 import sys
 import time
 import urllib.parse
@@ -59,17 +65,33 @@ def outside_links():
     return where
 
 
+NO_HOST = 'no such host'        # the host name no longer exists: counts as gone
+TO_HOME = 'sent to home page'   # a deep link that now lands on the site's front page: counts as gone
+
+
+def _home(url, final):
+    """True when a link to a page inside a site was redirected to that site's front page."""
+    a, b = urllib.parse.urlsplit(url), urllib.parse.urlsplit(final)
+    return a.path.strip('/') != '' and b.path.strip('/') in ('', 'index.html', 'index.php') and not b.query
+
+
 def status(url):
-    """The final HTTP status after redirects, or None if the address does not answer."""
+    """The final HTTP status after redirects, TO_HOME, NO_HOST, or None if the address does not answer."""
     for method in ('HEAD', 'GET'):
         req = urllib.request.Request(url, method=method, headers={'User-Agent': UA, 'Accept': '*/*'})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
-                return r.status
+                return TO_HOME if _home(url, r.geturl()) else r.status
         except urllib.error.HTTPError as e:
             if method == 'HEAD' and e.code in (403, 404, 405, 501):
                 continue          # some servers answer HEAD badly; ask again with GET
             return e.code
+        except urllib.error.URLError as e:
+            if isinstance(e.reason, socket.gaierror):
+                return NO_HOST
+            if method == 'HEAD':
+                continue
+            return None
         except Exception:
             if method == 'HEAD':
                 continue
@@ -91,28 +113,42 @@ def doi_status(url):
         return None
 
 
+def _retry(code):
+    return code is None or code == 429 or (isinstance(code, int) and code >= 500)
+
+
 def check(url):
     is_doi = urllib.parse.urlsplit(url).netloc.lower() in ('doi.org', 'dx.doi.org')
-    for attempt in range(2):
+    for attempt in range(3):
         code = doi_status(url) if is_doi else status(url)
-        if code is not None:
+        if not _retry(code):
             return code
-        time.sleep(5)
-    return None
+        time.sleep(10 * (attempt + 1))
+    return code
 
 
 def main():
     where = outside_links()
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
         codes = dict(zip(where, pool.map(check, where)))
-    gone = {u: c for u, c in codes.items() if c is None or c in (404, 410) or (c >= 500 and c not in REFUSES_BOTS)}
+    gone = {u: c for u, c in codes.items()
+            if c in (NO_HOST, TO_HOME, 404, 410) or (isinstance(c, int) and c >= 500 and c not in REFUSES_BOTS)}
     unsure = {u: c for u, c in codes.items() if c in REFUSES_BOTS}
-    for title, group in (('Gone', gone), ('Could not check (the site refuses automated visitors)', unsure)):
+    silent = {u: c for u, c in codes.items() if c is None}
+    lines = []
+    for title, group in (('Gone', gone), ('Could not check (the site refuses automated visitors)', unsure),
+                         ('Could not reach (timed out three times; open by hand)', silent)):
         if group:
-            print(f'{title}: {len(group)}')
+            lines.append(f'{title}: {len(group)}')
             for u in sorted(group):
-                print(f'  {group[u] or "no answer"}  {u}\n        on ' + ', '.join(where[u][:4]) + (' ...' if len(where[u]) > 4 else ''))
-    print(f'{len(where)} outside links checked: {len(gone)} gone, {len(unsure)} could not be checked')
+                lines.append(f'  {group[u] or "no answer"}  {u}\n        on ' + ', '.join(where[u][:4]) + (' ...' if len(where[u]) > 4 else ''))
+    lines.append(f'{len(where)} outside links checked: {len(gone)} gone, {len(unsure)} could not be checked, '
+                 f'{len(silent)} could not be reached')
+    print('\n'.join(lines))
+    summary = os.environ.get('GITHUB_STEP_SUMMARY')
+    if summary:   # the same list on the run's page on GitHub
+        with open(summary, 'a', encoding='utf-8') as f:
+            f.write('```\n' + '\n'.join(lines) + '\n```\n')
     return 1 if gone else 0
 
 
