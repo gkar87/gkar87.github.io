@@ -1,6 +1,6 @@
 # Gorkem Kar, Ph.D.
 
-> Assistant Professor of Computer Science and Cybersecurity at the University of Central Missouri. Research on trustworthy edge AI for connected vehicles, lightweight and quantum-enhanced intrusion detection, IoT device identity, and side channels and applied AI. Contact: kar@ucmo.edu.
+> Assistant Professor of Computer Science and Cybersecurity at the University of Central Missouri. Research on trustworthy edge AI for connected vehicles, lightweight and quantum-enhanced intrusion detection, IoT device identity, and side channels and applied AI. Contact: kar@ucmo.edu. Office: MIC D159, Missouri Innovation Campus, University of Central Missouri, 1101 NW Innovation Parkway, Lee’s Summit, MO 64086.
 
 Every page below has a plain Markdown copy at the same address with .md added.
 

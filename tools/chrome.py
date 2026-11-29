@@ -84,7 +84,7 @@ def footer(root='', when=None):
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>
     <nav aria-label="Contact"><h2 class="fh">Contact</h2><ul>
-      <li><a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a></li><li>MIC D159, University of Central Missouri</li>
+      <li><a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a></li><li>MIC D159, Missouri Innovation Campus</li><li>1101 NW Innovation Parkway, Lee’s Summit, MO 64086</li>
       <li><a href="{root}research/latex-overleaf.html">LaTeX and Overleaf guide</a></li></ul></nav>
   </div>
   <div class="wrap fbase"><span>© {(when or datetime.date.today()).year} Gorkem Kar · Last updated {updated(when)}</span><a href="#top">Back to top ↑</a></div>

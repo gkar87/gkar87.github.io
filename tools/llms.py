@@ -28,7 +28,7 @@ SKIP_TAGS = {'script', 'style', 'svg', 'canvas', 'button', 'noscript', 'form', '
              'dialog', 'template', 'nav', 'kbd'}
 SKIP_CLASSES = {'live', 'pubtl', 'pubtools', 'pubcount', 'cite', 'vh', 'totop', 'demo-join', 'ctrl', 'pthumb'}
 BLOCK = {'p', 'div', 'section', 'article', 'header', 'footer', 'figure', 'figcaption', 'ul', 'ol', 'li', 'dl', 'dt',
-         'dd', 'blockquote', 'table', 'tr', 'details', 'summary', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'aside', 'main'}
+         'dd', 'blockquote', 'table', 'tr', 'details', 'summary', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'aside', 'main', 'address'}
 VOID = {'br', 'img', 'hr', 'meta', 'link', 'input', 'source', 'wbr', 'area', 'col', 'embed', 'param', 'track'}
 
 
@@ -38,6 +38,7 @@ class MD(HTMLParser):
         self.url = url
         self.out = []          # finished lines and blank-line markers
         self.buf = ''          # current inline text
+        self.in_addr = 0       # inside <address>: a line break becomes a comma
         self.stack = []        # open tags: (tag, skip, extra)
         self.skip = 0          # depth inside a skipped element
         self.lists = []        # 'ul' / 'ol' counters
@@ -66,9 +67,11 @@ class MD(HTMLParser):
             self.desc = a.get('content', '')
         if tag == 'main':
             self.in_main += 1
+        if tag == 'address':
+            self.in_addr += 1
         if tag in VOID:
             if self.in_main and not self.skip and tag == 'br':
-                self.buf += '\n'
+                self.buf += ', ' if self.in_addr else '\n'
             return
         cls = set((a.get('class') or '').split())
         skip = (tag in SKIP_TAGS or bool(cls & SKIP_CLASSES) or a.get('aria-hidden') == 'true'
@@ -121,6 +124,8 @@ class MD(HTMLParser):
     def handle_endtag(self, tag):
         if tag == 'title':
             self._t = False
+        if tag == 'address' and self.in_addr:
+            self.in_addr -= 1
         if tag in VOID:
             return
         # pop to the matching tag
@@ -215,7 +220,8 @@ def llms_txt(info):
     lines = ['# Gorkem Kar, Ph.D.', '',
              '> Assistant Professor of Computer Science and Cybersecurity at the University of Central Missouri. '
              'Research on trustworthy edge AI for connected vehicles, lightweight and quantum-enhanced intrusion '
-             'detection, IoT device identity, and side channels and applied AI. Contact: kar@ucmo.edu.', '',
+             'detection, IoT device identity, and side channels and applied AI. Contact: kar@ucmo.edu. Office: MIC D159, Missouri Innovation Campus, University of Central Missouri, '
+             '1101 NW Innovation Parkway, Lee’s Summit, MO 64086.', '',
              'Every page below has a plain Markdown copy at the same address with .md added.', '',
              '## Main pages', '']
     seen = set()

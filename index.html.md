@@ -164,7 +164,11 @@ Prospective students, collaborators and anyone working on vehicle, IoT or networ
 
 **Email:** [kar@ucmo.edu](mailto:kar@ucmo.edu)
 
-**Office:** MIC D159, University of Central Missouri
+**Office**
+
+MIC D159, Missouri Innovation Campus (MIC), University of Central Missouri, 1101 NW Innovation Parkway, Lee’s Summit, MO 64086
+
+[Map and directions](https://www.google.com/maps/search/?api=1&query=1101+NW+Innovation+Parkway%2C+Lee%27s+Summit%2C+MO+64086)
 
 [UCM faculty profile](https://www.ucmo.edu/college-of-health-science-and-technology/department-of-computer-science-and-cybersecurity/computer-science-and-software-engineering/faculty/gorkem-kar/index.php)
 

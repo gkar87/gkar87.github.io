@@ -96,6 +96,6 @@ Evidence: [courses at UCM](https://gkar87.github.io/teaching.html), 1,190+ stude
 
 ## Contact
 
-Email is the fastest way to reach me: [kar@ucmo.edu](mailto:kar@ucmo.edu). Office MIC D159, University of Central Missouri.
+Email is the fastest way to reach me: [kar@ucmo.edu](mailto:kar@ucmo.edu). Office MIC D159, Missouri Innovation Campus, University of Central Missouri, 1101 NW Innovation Parkway, Lee’s Summit, MO 64086.
 
 [Email me](mailto:kar@ucmo.edu) [Google Scholar](https://scholar.google.com/citations?user=dz-6amUAAAAJ&hl=en) [LinkedIn](https://www.linkedin.com/in/gorkem-kar/)
