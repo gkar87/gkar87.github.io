@@ -14,7 +14,7 @@ I welcome UCM graduate students interested in security, networked systems and ap
 
 Six M.Sc. theses so far; four became journal articles with the student as lead author.
 
-[Join my group →](https://gkar87.github.io/join.html)
+[Join my group →](https://gkar87.github.io/join.html) [Study guide](https://gkar87.github.io/study.html)
 
 ### Collaborators and industry
 

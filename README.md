@@ -16,7 +16,8 @@ Personal academic website of Gorkem Kar. Plain HTML and CSS. GitHub Pages serves
 ## Updating the site
 
 Every page shares the same header and footer. Edit them in `tools/chrome.py`; edit project pages in
-`tools/build_projects.py` (search titles and descriptions for them are in `tools/seo.py`). Then run
+`tools/build_projects.py` (search titles and descriptions for them are in `tools/seo.py`). The study guide
+(`study.html`) is written by `tools/study.py`; edit its lists there and run it first. Then run
 
     python3 tools/site_upkeep.py
 

@@ -100,7 +100,7 @@ The department funds graduate assistantships, open to students after their first
 - **Quantum computing** [Does a quantum layer help?](https://gkar87.github.io/research/planned-quantum.html) [Which quantum gates matter](https://gkar87.github.io/research/planned-xai-quantum.html) [Post-quantum IoT](https://gkar87.github.io/research/planned-pqc.html) [All 3 →](https://gkar87.github.io/join.html?topic=quantum#projects)
 - **Privacy and side channels** [Earbuds and calls leaking keys](https://gkar87.github.io/research/planned-acoustic.html) [Location privacy for car data](https://gkar87.github.io/research/planned-vprivacy.html) [Signals that identify a driver](https://gkar87.github.io/research/planned-xai-driver.html) [All 5 →](https://gkar87.github.io/join.html?topic=privacy#projects)
 
-[Browse all 28 open projects](https://gkar87.github.io/join.html#projects) [How joining works](https://gkar87.github.io/join.html#how-it-works) [Questions students ask](https://gkar87.github.io/join.html#faq)
+[Browse all 28 open projects](https://gkar87.github.io/join.html#projects) [How joining works](https://gkar87.github.io/join.html#how-it-works) [Study guide](https://gkar87.github.io/study.html) [Questions students ask](https://gkar87.github.io/join.html#faq)
 
 ## Four directions
 

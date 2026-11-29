@@ -13,7 +13,7 @@ SITE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 NAV = [('research.html', 'Research'), ('join.html', 'Join my group'), ('tryit.html', 'Demos'),
        ('publications.html', 'Publications'), ('teaching.html', 'Teaching'), ('work-with-me.html', 'Work with me')]
 # Pages that light up another page's menu item (the brand link is the way home).
-ACTIVE = {}
+ACTIVE = {'study.html': 'join.html'}
 
 ASSETS = ['style.css', 'site.js', 'live.js']
 
@@ -79,7 +79,7 @@ def footer(root='', when=None):
     <nav aria-label="Site"><h2 class="fh">Site</h2><ul>
       <li><a href="{root}index.html">Home</a></li><li><a href="{root}research.html">Research</a></li><li><a href="{root}tryit.html">Live demos</a></li>
       <li><a href="{root}publications.html">Publications</a></li><li><a href="{root}teaching.html">Teaching</a></li>
-      <li><a href="{root}join.html">Join my group</a></li><li><a href="{root}work-with-me.html">Work with me</a></li></ul></nav>
+      <li><a href="{root}join.html">Join my group</a></li><li><a href="{root}study.html">Study guide</a></li><li><a href="{root}work-with-me.html">Work with me</a></li></ul></nav>
     <nav aria-label="Profiles"><h2 class="fh">Profiles</h2><ul>
       <li><a href="https://scholar.google.com/citations?user=dz-6amUAAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/gkar87">GitHub</a></li>
       <li><a href="https://orcid.org/0000-0003-0367-4409">ORCID</a></li><li><a href="https://www.linkedin.com/in/gorkem-kar/">LinkedIn</a></li><li><a href="https://www.researchgate.net/profile/Gorkem-Kar-2">ResearchGate</a></li></ul></nav>

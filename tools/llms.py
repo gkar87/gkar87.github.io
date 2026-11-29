@@ -215,7 +215,7 @@ def convert(path):
 
 def llms_txt(info):
     top = {os.path.basename(p): (t, d) for p, t, d in info if os.sep + 'research' + os.sep not in p}
-    order = ['index.html', 'research.html', 'projects.html', 'publications.html', 'join.html', 'work-with-me.html',
+    order = ['index.html', 'research.html', 'projects.html', 'publications.html', 'join.html', 'study.html', 'work-with-me.html',
              'teaching.html', 'tryit.html']
     lines = ['# Gorkem Kar, Ph.D.', '',
              '> Assistant Professor of Computer Science and Cybersecurity at the University of Central Missouri. '

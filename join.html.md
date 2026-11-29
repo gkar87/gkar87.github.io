@@ -36,6 +36,8 @@ Three more student-led papers are [under submission](https://gkar87.github.io/pu
 
 Every open project page has milestones for the semester, starter code that runs, a "Start here" plan for your first month, and the papers to read first.
 
+Need background first? The [study guide](https://gkar87.github.io/study.html) lists free courses, papers, datasets and tools for each research area.
+
 ## Find a project
 
 Twenty-eight projects I will start with incoming students, eight of them in explainable AI, an easy place to start, and three in object detection. Pick what interests you; each page gives the research questions, milestones, starter code and a step-by-step plan.
@@ -230,7 +232,7 @@ The projects are set up for graduate students, but UCM undergraduates interested
 
 ### Do I need research experience?
 
-No. Python and curiosity are enough to start; your first month follows the project's "Start here" plan.
+No. Python and curiosity are enough to start; your first month follows the project's "Start here" plan. If you want to build background first, the [study guide](https://gkar87.github.io/study.html) has a free learning path for each research area.
 
 ## What to send me
 

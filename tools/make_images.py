@@ -168,6 +168,7 @@ TOP = {
     'research': ('Research', None, None),
     'tryit': ('Live demos', None, None),
     'join': ('For graduate students', None, None),
+    'study': ('For students', None, None),
     'publications': ('Publications', None, None),
     'teaching': ('Teaching', None, None),
     'work-with-me': ('Work with me', None, None),
