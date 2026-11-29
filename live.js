@@ -65,60 +65,131 @@
   // 1. Find the jammer: two checkpoints, intersect the cars each one saw
   demos.jam = fig => {
     const D = setup(fig), { ctx, W, H } = D;
-    const A = 200, B = 540, ZONE = 70, lanes = [110, 150, 190];
-    let cars = [], jam = 0, seenA = null, seenB = null, n = 10, rings = 0;
+    // two roadside monitoring points; each one hears the GPS-band interference rise and fall as the
+    // jamming car passes, and photographs the cars in its camera view at the peak
+    const PTS = [{ x: 150, name: 'Point A' }, { x: 570, name: 'Point B' }], CAM = 38, LANES = [108, 146, 184], CL = 34, GAP = 14, BX = 360;
+    let cars = [], jam = 0, n = 6, spread = .6, passes = 0, solvedA = 0, solvedBoth = 0, flash = [0, 0], t = 0;
+    const hist = [[], []];
     const reset = () => {
-      cars = Array.from({ length: n }, (_, i) => ({ id: i + 1, x: rnd(-200, W - 60), lane: i % 3, v: rnd(.45, 1.05) }));
-      jam = Math.floor(Math.random() * n); cars[jam].x = rnd(-120, 40); seenA = seenB = null;
+      cars = []; const slots = [];
+      for (let i = 0; i < n; i++) {
+        let lane, x, k = 0;
+        do { lane = i % 3; x = rnd(-160, W - 80); k++; } while (k < 50 && slots.some(s => s.lane === lane && Math.abs(s.x - x) < CL + GAP + 6));
+        slots.push({ lane, x }); cars.push({ id: i + 1, x, lane, y: LANES[lane], v0: 0, v: 0, hold: 0 });
+      }
+      cars.forEach(c => { c.v0 = .75 * (1 + spread * .45 * clamp(gauss(), -1.8, 1.8)); c.v = c.v0; });
+      jam = Math.floor(Math.random() * n); cars[jam].x = Math.min(cars[jam].x, 40);
+      newPass(); hist[0] = []; hist[1] = [];
     };
-    const inView = cp => cars.filter(c => Math.abs(c.x - cp) < ZONE).map(c => c.id);
+    const newPass = () => { PTS.forEach(p => { p.photo = null; p.peak = -1; p.rising = false; }); };
+    const ahead = (c, lane, d = CL + GAP) => cars.find(o => o !== c && !o.hold && o.lane === lane && o.x > c.x - 2 && o.x - c.x < d);
+    const free = (c, lane) => !cars.some(o => o !== c && !o.hold && o.lane === lane && Math.abs(o.x - c.x) < CL + GAP);
+    // interference above the noise floor at a point, in dB: power falls with distance squared (20 log10 d);
+    // the points are miles apart, so a point hears nothing while the jammer is near the other one
+    const power = p => { const J = cars[jam]; if (J.hold) return Math.abs(gauss()) * 1.5; const dx = Math.abs(J.x - p.x), d = Math.hypot(dx, 22 + (J.y - LANES[0]) * .3);
+      return Math.max(0, 32 - 20 * Math.log10(d / 22) - Math.max(0, dx - 150) * .2) + Math.abs(gauss()) * 1.5; };
     const demo = {
       cv: D.cv,
       step() {
-        rings = (rings + 1) % 100;
-        for (const c of cars) { c.x += c.v; if (c.x > W + 40) { c.x = -60; if (c === cars[jam]) { seenA = seenB = null; } } }
-        const j = cars[jam];
-        if (!seenA && Math.abs(j.x - A) < 8) seenA = inView(A);
-        if (!seenB && Math.abs(j.x - B) < 8) seenB = inView(B);
+        t++;
+        for (const c of cars) {
+          if (c.hold) {                                               // still somewhere in the miles between the points
+            if (--c.hold <= 0) { const l = [0, 1, 2].sort(() => Math.random() - .5).find(l => free(c, l)); if (l === undefined) c.hold = 1; else { c.lane = l; c.y = LANES[l]; c.v = c.v0; } }
+            continue;
+          }
+          const lead = ahead(c, c.lane);
+          if (lead && lead.v < c.v0 - .05) {                       // stuck behind a slower car: pass if the next lane is clear
+            const opts = [c.lane - 1, c.lane + 1].filter(l => l >= 0 && l < 3 && free(c, l) && !ahead(c, l, CL * 3));
+            if (opts.length && Math.random() < .08) c.lane = opts[Math.floor(Math.random() * opts.length)];
+          }
+          const l2 = ahead(c, c.lane);
+          c.v = l2 ? Math.min(c.v0, l2.v, (l2.x - c.x - CL) * .05) : c.v + (c.v0 - c.v) * .05;
+          const px = c.x; c.x += Math.max(0, c.v); c.y += (LANES[c.lane] - c.y) * .12;
+          if (px < BX && c.x >= BX) {                                // the miles between the points, squeezed into the break:
+            let x = c.x + (c.v0 / .75 - 1) * 300 + spread * rnd(-600, 600);  // faster cars come out ahead, slower ones fall back
+            if (x < BX + 6) { c.hold = Math.ceil((BX + 6 - x) / c.v0); c.x = BX + 6; continue; }  // fell far back: reappears later
+            const lanes = [0, 1, 2].sort(() => Math.random() - .5);
+            for (let k = 0; k < 40; k++) { const xx = x + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 12, l = lanes.find(l => !cars.some(o => o !== c && !o.hold && o.lane === l && Math.abs(o.x - xx) < CL + GAP));
+              if (l !== undefined && xx > BX) { c.x = xx; c.lane = l; c.y = LANES[l]; break; } }
+          }
+          if (c.x > W + 40) {
+            if (c === cars[jam]) {                                  // the jammer has passed both points: score this pass
+              const A = PTS[0].photo, B = PTS[1].photo;
+              if (A && B) { passes++; if (A.length === 1) solvedA++; if (A.filter(x => B.includes(x)).length === 1) solvedBoth++; }
+              newPass();
+            }
+            const l = [0, 1, 2].filter(l => !cars.some(o => !o.hold && o.lane === l && o.x < -40 + CL + GAP));
+            if (l.length) { c.lane = l[Math.floor(Math.random() * l.length)]; c.y = LANES[c.lane]; c.x = -40 - rnd(0, 30); c.v0 = .75 * (1 + spread * .45 * clamp(gauss(), -1.8, 1.8)); c.v = c.v0; } else c.x = W + 41;
+          }
+        }
+        PTS.forEach((p, i) => {
+          const P = power(p); hist[i].push(P); if (hist[i].length > 240) hist[i].shift();
+          const J = cars[jam];
+          if (!p.photo && J.x > p.x - 3 && J.x < p.x + 3) {          // closest approach = interference peak: take the photo
+            p.photo = cars.filter(c => !c.hold && Math.abs(c.x - p.x) < CAM).map(c => c.id).sort((a, b) => a - b); p.peak = hist[i].length - 1; flash[i] = 12;
+          }
+          if (flash[i]) flash[i]--;
+          if (p.peak >= 0 && hist[i].length >= 240) p.peak--;
+        });
       },
       draw() {
         ctx.clearRect(0, 0, W, H);
-        ctx.fillStyle = C.line; ctx.fillRect(0, 88, W, 124);
+        // road
+        ctx.fillStyle = C.line; ctx.fillRect(0, 88, W, 116);
         ctx.strokeStyle = C.bg; ctx.setLineDash([14, 12]); ctx.lineWidth = 2;
-        for (const y of [130, 170]) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+        for (const y of [127, 165]) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
         ctx.setLineDash([]);
-        for (const [cp, name, seen] of [[A, 'Checkpoint A', seenA], [B, 'Checkpoint B', seenB]]) {
-          ctx.fillStyle = seen ? C.b : C.a; ctx.globalAlpha = .1; ctx.fillRect(cp - ZONE, 88, 2 * ZONE, 124); ctx.globalAlpha = 1;
-          ctx.fillStyle = seen ? C.b : C.a; ctx.fillRect(cp - 3, 40, 6, 48);
-          ctx.beginPath(); ctx.arc(cp, 36, 9, 0, 7); ctx.fill();
-          txt(ctx, name, cp, 22, { align: 'center', w: 600 });
-          txt(ctx, seen ? 'saw: ' + seen.join(', ') : 'listening…', cp, 238, { align: 'center', mono: 1, color: seen ? C.b : C.mu });
-        }
+        // the two points are miles apart: a break in the drawing
+        const bx = BX; ctx.fillStyle = C.bg; ctx.beginPath(); ctx.moveTo(bx - 10, 84); ctx.lineTo(bx + 2, 84); ctx.lineTo(bx - 6, 208); ctx.lineTo(bx - 18, 208); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(bx + 10, 84); ctx.lineTo(bx + 22, 84); ctx.lineTo(bx + 14, 208); ctx.lineTo(bx + 2, 208); ctx.fill();
+        txt(ctx, 'a few miles: cars reshuffle', bx + 2, 78, { align: 'center', size: 11, color: C.mu });
+        PTS.forEach((p, i) => {
+          const col = p.photo ? C.b : C.a;
+          ctx.fillStyle = col; ctx.globalAlpha = .1 + (flash[i] ? .35 * flash[i] / 12 : 0); ctx.fillRect(p.x - CAM, 88, 2 * CAM, 116); ctx.globalAlpha = 1;
+          ctx.fillStyle = col; ctx.fillRect(p.x - 2, 44, 4, 44);
+          rr(ctx, p.x - 13, 34, 26, 14, 3); ctx.fill(); ctx.fillStyle = C.bg; ctx.beginPath(); ctx.arc(p.x, 41, 4, 0, 7); ctx.fill();
+          txt(ctx, p.name, p.x, 24, { align: 'center', w: 600, size: 13 });
+          txt(ctx, 'radio + camera', p.x, 62, { align: 'center', size: 10, color: C.mu });
+        });
         for (const c of cars) {
-          const y = lanes[c.lane], isJ = c === cars[jam];
+          if (c.hold) continue;
+          const isJ = c === cars[jam];
           if (isJ) {
-            ctx.strokeStyle = C.b;
-            for (const k of [0, 33, 66]) { const r = ((rings + k) % 100) / 100; ctx.globalAlpha = 1 - r; ctx.beginPath(); ctx.arc(c.x, y, 10 + r * 60, 0, 7); ctx.stroke(); }
+            ctx.strokeStyle = C.b; ctx.lineWidth = 1.5;
+            for (const k of [0, 33, 66]) { const r = ((t + k) % 100) / 100; ctx.globalAlpha = (1 - r) * .7; ctx.beginPath(); ctx.arc(c.x, c.y, 10 + r * 54, 0, 7); ctx.stroke(); }
             ctx.globalAlpha = 1;
           }
-          rr(ctx, c.x - 20, y - 11, 40, 22, 6); ctx.fillStyle = C.bg; ctx.fill(); ctx.strokeStyle = C.mu; ctx.lineWidth = 1.5; ctx.stroke();
-          txt(ctx, String(c.id), c.x, y + 4, { align: 'center', w: 700, size: 12 });
+          rr(ctx, c.x - CL / 2, c.y - 10, CL, 20, 6); ctx.fillStyle = C.bg; ctx.fill(); ctx.strokeStyle = C.mu; ctx.lineWidth = 1.5; ctx.stroke();
+          txt(ctx, String(c.id), c.x, c.y + 4, { align: 'center', w: 700, size: 12 });
         }
-        let msg;
-        if (seenA && seenB) {
-          const both = seenA.filter(x => seenB.includes(x));
-          msg = both.length === 1 ? `Seen by both: car ${both[0]}. That is the jammer.`
-              : `Seen by both: cars ${both.join(', ')}. They drove together; a third checkpoint would separate them.`;
-        } else msg = seenA ? 'Checkpoint A heard interference. Waiting for B…' : 'Waiting for interference at checkpoint A…';
-        txt(ctx, msg, W / 2, H - 22, { align: 'center', w: 600, color: seenA && seenB ? C.b : C.fg });
-        out.textContent = msg;
+        // interference trace at each point
+        PTS.forEach((p, i) => {
+          const x0 = i ? 430 : 20, w = 270, y0 = 216, h = 40, sc = h / 40;
+          ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(x0, y0, w, h);
+          const th = y0 + h - 10 * sc; ctx.strokeStyle = C.mu; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(x0, th); ctx.lineTo(x0 + w, th); ctx.stroke(); ctx.setLineDash([]);
+          ctx.strokeStyle = C.b; ctx.lineWidth = 1.4; ctx.beginPath();
+          hist[i].forEach((v, k) => { const x = x0 + w - (hist[i].length - 1 - k) * w / 239, y = y0 + h - Math.min(40, v) * sc; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+          if (p.peak >= 0) { const x = x0 + w - (hist[i].length - 1 - p.peak) * w / 239; ctx.fillStyle = C.b; ctx.beginPath(); ctx.arc(x, y0 + h - Math.min(40, hist[i][p.peak] || 0) * sc, 4, 0, 7); ctx.fill(); }
+          txt(ctx, `interference at ${p.name[6]}, dB`, x0 + w - 4, y0 + 11, { size: 10, color: C.mu, align: 'right' });
+          txt(ctx, p.photo ? `photo at the peak: car${p.photo.length > 1 ? 's' : ''} ` + p.photo.join(', ') : 'waiting for a peak', x0, y0 + h + 15, { size: 12, mono: 1, color: p.photo ? C.b : C.mu });
+        });
+        const A = PTS[0].photo, B = PTS[1].photo; let msg;
+        if (A && B) {
+          const both = A.filter(x => B.includes(x));
+          msg = both.length === 1 ? `Car ${both[0]} is in both photos: that is the jammer.` : `Cars ${both.join(', ')} are in both photos: they kept driving together.`;
+        } else if (A) msg = A.length === 1 ? `Only car ${A[0]} was near the peak at A.` : `${A.length} suspects at A. Waiting for B.`;
+        else msg = 'A car is jamming GPS. Watch the trace at A.';
+        txt(ctx, msg, W / 2, H - 4, { align: 'center', w: 600, size: 13, color: A && B ? C.b : C.fg });
+        out.textContent = msg + (passes ? ` Over ${passes} pass${passes > 1 ? 'es' : ''}: point A alone named the jammer ${solvedA} time${solvedA === 1 ? '' : 's'}, both points together ${solvedBoth}.` : '');
       }
     };
+    demo.speed = .8;
     const L = loop(demo, D.ctrl);
-    button(D.ctrl, 'New traffic', () => { reset(); demo.draw(); L.kick(); });
-    slider(D.ctrl, 'Cars', 4, 18, 1, n, v => { n = v; reset(); demo.draw(); });
+    button(D.ctrl, 'New traffic', () => { reset(); passes = solvedA = solvedBoth = 0; demo.draw(); L.kick(); });
+    slider(D.ctrl, 'Cars', 4, 16, 1, n, v => { n = v; reset(); passes = solvedA = solvedBoth = 0; demo.draw(); });
+    slider(D.ctrl, 'How differently cars drive', 0, 1, .05, spread, v => { spread = v; reset(); passes = solvedA = solvedBoth = 0; demo.draw(); });
     const out = readout(D.ctrl);
-    reset(); demo.draw();
+    reset(); for (let i = 0; i < 40; i++) demo.step(); demo.draw();
     return demo;
   };
 
@@ -225,7 +296,9 @@
   // 3. One packet, which device? Nearest-centroid on four header fields
   demos.packet = fig => {
     const D = setup(fig), { ctx, W, H } = D;
-    // illustrative header profiles, not measurements from any dataset
+    // illustrative header profiles, not measurements from any dataset. TTL starts at the value the
+    // device's operating system picks (64, 128 or 255) and drops by one at every router on the way;
+    // window size and packet length vary from packet to packet; the don't-fragment flag is fixed by the stack.
     const devs = [
       { n: 'Camera', f: [64, 29200, 1400, 1] },
       { n: 'Thermostat', f: [255, 4096, 120, 0] },
@@ -233,11 +306,14 @@
       { n: 'Speaker', f: [64, 65535, 600, 1] }
     ];
     const F = ['TTL', 'TCP window', 'Length', 'DF flag'], scale = [255, 65535, 1500, 1];
-    let noise = .08, pkt = null, guess = null, truth = null, ok = 0, tot = 0, dist = [];
+    let noise = .08, pkt = null, guess = null, truth = null, ok = 0, tot = 0, dist = [], hops = 0;
     const send = i => {
       truth = i ?? Math.floor(Math.random() * devs.length);
-      pkt = devs[truth].f.map((v, k) => k === 3 ? (Math.random() < noise * 2 ? 1 - v : v)
-        : Math.max(0, Math.min(scale[k], Math.round(v + gauss() * noise * scale[k]))));
+      const f = devs[truth].f; hops = Math.floor(Math.random() * 4);
+      pkt = [f[0] - hops,
+        clamp(Math.round(f[1] * (1 + gauss() * noise * 1.5)), 512, 65535),
+        clamp(Math.round(f[2] * Math.exp(gauss() * noise * 4)), 60, 1500),
+        f[3]];
       dist = devs.map(d => Math.sqrt(d.f.reduce((s, v, k) => s + ((v - pkt[k]) / scale[k]) ** 2, 0)));
       guess = dist.indexOf(Math.min(...dist)); tot++; if (guess === truth) ok++;
       demo.draw();
@@ -252,25 +328,28 @@
           txt(ctx, f, x + 54, 64, { align: 'center', size: 12, color: C.mu });
           txt(ctx, pkt ? String(pkt[k]) : '–', x + 54, 90, { align: 'center', mono: 1, w: 700, size: 15, color: C.a });
         });
-        txt(ctx, 'Distance to each device profile (shorter is a better match)', 24, 136, { w: 700 });
+        if (pkt) txt(ctx, `TTL: started at ${devs[truth].f[0]}, ${hops} router${hops === 1 ? '' : 's'} on the way`, 24, 118, { size: 11, color: C.mu });
+        txt(ctx, 'Distance to each device profile (shorter is a better match)', 24, 146, { w: 700 });
         const max = Math.max(.001, ...dist, .5);
         devs.forEach((d, i) => {
-          const y = 152 + i * 34;
+          const y = 158 + i * 32;
           txt(ctx, d.n, 24, y + 16, { size: 13 });
           ctx.fillStyle = C.line; rr(ctx, 120, y + 4, 330, 16, 8); ctx.fill();
           if (pkt) { ctx.fillStyle = i === guess ? (guess === truth ? C.c : C.b) : C.a; ctx.globalAlpha = i === guess ? 1 : .45; rr(ctx, 120, y + 4, Math.max(8, 330 * dist[i] / max), 16, 8); ctx.fill(); ctx.globalAlpha = 1; }
           if (pkt && i === truth) txt(ctx, 'sent it', 462, y + 16, { size: 12, color: C.mu });
         });
-        const msg = pkt ? `${devs[truth].n} sent the packet; the classifier says ${devs[guess].n}${guess === truth ? ' (right)' : ' (wrong)'}. Running score: ${ok} of ${tot} correct.`
+        const msg = pkt ? `${devs[truth].n} sent the packet; the classifier says ${devs[guess].n}${guess === truth ? ' (right)' : ' (wrong)'}.${tot ? ` Running score: ${ok} of ${tot} correct.` : ' Send your own packets with the buttons below.'}`
                         : 'Pick a device to send one packet.';
         txt(ctx, pkt ? (guess === truth ? 'Identified' : 'Confused') : '', W - 24, 30, { align: 'right', w: 700, color: guess === truth ? C.c : C.b });
+        if (pkt && tot) txt(ctx, `${ok} of ${tot} right`, W - 24, 50, { align: 'right', size: 12, color: C.mu });
         out.textContent = msg;
       }
     };
     devs.forEach((d, i) => button(D.ctrl, d.n, () => send(i)));
     button(D.ctrl, 'Random device', () => send());
-    slider(D.ctrl, 'Network noise', 0, .3, .01, noise, v => { noise = v; ok = tot = 0; });
+    slider(D.ctrl, 'Packet-to-packet variation', 0, .3, .01, noise, v => { noise = v; ok = tot = 0; });
     const out = readout(D.ctrl);
+    send(Math.floor(Math.random() * devs.length)); ok = tot = 0;
     demo.draw();
     return demo;
   };
@@ -385,51 +464,78 @@
   // 6. GNSS spoofing: compare GPS with dead reckoning from wheel speed and steering
   demos.gnss = fig => {
     const D = setup(fig), { ctx, W, H } = D;
-    let t = 0, track = [], drift = 0, spoof = false, rate = .25, thr = 12, over = 0, alarm = false, falseAlarm = 0;
-    const road = s => ({ x: 30 + s * 4.4, y: 110 + 50 * Math.sin(s / 22) });
-    const reset = () => { t = 0; track = []; drift = 0; over = 0; alarm = false; falseAlarm = 0; };
+    // Once a second, compare how far GPS says the car moved over the last few seconds with how far
+    // the wheels and steering say it moved. A spoofer drags the GPS fix off slowly. The wheels have
+    // their own small error (tire wear and pressure change their size), which sets how small a drag
+    // can ever be caught.
+    const L = 1500, V = 20, DT = .2, SCALE = .015, SIG = 2.5;             // road length m, speed m/s, step s, wheel-size error, GPS noise m
+    const P = s => { s = ((s % L) + L) % L; return { x: s, y: 55 * Math.sin(s / 110) + 25 * Math.sin(s / 41) }; };
+    const mx = x => 24 + x / L * (W - 48), my = y => 92 - y * .55;
+    let s, t, off, spoof = false, drag = 1, thr = 12, win = 10, gps, odo, res, over, alarm, falseA, caughtAt, startAt;
+    const reset = () => { s = 0; t = 0; off = 0; gps = []; odo = [{ x: 0, y: 0 }]; res = []; over = 0; alarm = false; falseA = 0; caughtAt = null; startAt = spoof ? 0 : null; };
     const demo = {
       cv: D.cv,
       step() {
-        t += .5; if (t > 150) reset();
-        const truth = road(t);
-        const dr = { x: truth.x + gauss() * 1.2 + t * .02, y: truth.y + gauss() * 1.2 };  // dead reckoning: small noise and slow drift
-        if (spoof) drift += rate;
-        const gps = { x: truth.x + gauss() * 2.2, y: truth.y + gauss() * 2.2 + drift };
-        const res = Math.hypot(gps.x - dr.x, gps.y - dr.y);
-        over = res > thr ? over + 1 : 0;
-        const nowAlarm = over >= 6;
-        if (nowAlarm && !alarm && !spoof) falseAlarm++;
-        alarm = nowAlarm;
-        track.push({ truth, dr, gps, res, alarm });
+        const p0 = P(s); s += V * DT; t = Math.round((t + DT) * 10) / 10;
+        const p1 = P(s), o = odo[odo.length - 1], dx = ((p1.x - p0.x) + L * 1.5) % L - L / 2, k = 1 + SCALE;   // the wheels over-read by 1.5%
+        odoPush({ x: o.x + dx * k, y: o.y + (p1.y - p0.y) * k });
+        if (spoof) off += drag * DT;
+        if (Math.round(t / DT) % 5 === 0) {                              // a GPS fix every second
+          const p = P(s); gps.push({ x: p.x + gauss() * SIG, y: p.y + gauss() * SIG + off, tr: p, tt: t, o: odo[odo.length - 1] });
+          if (gps.length > 120) gps.shift();
+          const k = gps.length - 1 - win;
+          if (k >= 0) {
+            const a = gps[k], b = gps[gps.length - 1];
+            // unwrap the loop of the road so distances are straight-line
+            const gx = (b.x - a.x + L * 1.5) % L - L / 2, ox = b.o.x - a.o.x;
+            const r = Math.hypot(gx - ox, (b.y - a.y) - (b.o.y - a.o.y));
+            res.push({ r, sp: spoof }); if (res.length > 90) res.shift();
+            over = r > thr ? over + 1 : 0;
+            const now = over >= 3;
+            if (now && !alarm) { if (spoof) { if (caughtAt === null) caughtAt = t; } else falseA++; }
+            alarm = now;
+          }
+        }
       },
       draw() {
         ctx.clearRect(0, 0, W, H);
-        ctx.strokeStyle = C.line; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath();
-        for (let s = 0; s <= 150; s += 2) { const p = road(s); s ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); } ctx.stroke(); ctx.lineCap = 'butt';
-        const path = (k, col, dash) => { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.setLineDash(dash || []); ctx.beginPath(); track.forEach((q, i) => i ? ctx.lineTo(q[k].x, q[k].y) : ctx.moveTo(q[k].x, q[k].y)); ctx.stroke(); ctx.setLineDash([]); };
-        path('dr', C.a); path('gps', C.b, [5, 4]);
-        const last = track[track.length - 1];
-        if (last) { ctx.fillStyle = C.a; ctx.beginPath(); ctx.arc(last.dr.x, last.dr.y, 6, 0, 7); ctx.fill(); ctx.fillStyle = C.b; ctx.beginPath(); ctx.arc(last.gps.x, last.gps.y, 5, 0, 7); ctx.fill(); }
-        txt(ctx, '— wheel speed + steering', 24, 24, { color: C.a, size: 12, w: 600 }); txt(ctx, '- - GPS', 200, 24, { color: C.b, size: 12, w: 600 });
-        // residual plot
-        const y0 = 210, h = 70; ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(24, y0, W - 48, h);
-        const ymax = 60, Y = r => y0 + h - Math.min(r, ymax) / ymax * h;
-        ctx.strokeStyle = C.mu; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(24, Y(thr)); ctx.lineTo(W - 24, Y(thr)); ctx.stroke(); ctx.setLineDash([]);
-        ctx.strokeStyle = C.c; ctx.lineWidth = 1.6; ctx.beginPath(); track.forEach((q, i) => { const x = 24 + i / 300 * (W - 48); i ? ctx.lineTo(x, Y(q.res)) : ctx.moveTo(x, Y(q.res)); }); ctx.stroke();
-        txt(ctx, 'gap between the two (m)', 30, y0 + 14, { size: 11, color: C.mu }); txt(ctx, 'alarm threshold', W - 30, Y(thr) - 4, { size: 11, color: C.mu, align: 'right' });
-        txt(ctx, alarm ? 'SPOOFING ALARM' : 'consistent', W - 24, 24, { align: 'right', w: 700, color: alarm ? C.b : C.c });
-        out.textContent = (spoof ? 'Spoofer active: the GPS fix is being pulled away. ' : 'No spoofer. ') +
-          (alarm ? 'Alarm raised.' : 'No alarm.') + (falseAlarm ? ` False alarms so far: ${falseAlarm}.` : '');
+        // map: the road, where the car really is, and the GPS fixes
+        ctx.strokeStyle = C.line; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath();
+        for (let x = 0; x < L; x += 10) { const p = P(x); x ? ctx.lineTo(mx(p.x), my(p.y)) : ctx.moveTo(mx(p.x), my(p.y)); } ctx.stroke(); ctx.lineCap = 'butt';
+        const recent = gps.slice(-25);
+        recent.forEach((g, i) => { if (g.x < 0 || g.x > L) return; ctx.fillStyle = C.b; ctx.globalAlpha = .25 + .75 * i / recent.length; ctx.beginPath(); ctx.arc(mx(g.x % L), my(g.y), 2.6, 0, 7); ctx.fill(); });
+        ctx.globalAlpha = 1;
+        const tr = P(s), last = gps[gps.length - 1];
+        if (last && off > 8) { ctx.strokeStyle = C.b; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(mx(tr.x), my(tr.y)); ctx.lineTo(mx(tr.x), my(tr.y + off)); ctx.stroke(); ctx.setLineDash([]);
+          txt(ctx, `GPS says ${Math.round(off)} m off`, mx(tr.x) + 8, my(tr.y + off / 2) + 4, { size: 11, color: C.b, w: 600 }); }
+        rr(ctx, mx(tr.x) - 7, my(tr.y) - 5, 14, 10, 3); ctx.fillStyle = C.a; ctx.fill();
+        txt(ctx, '■ the car', 24, 20, { size: 12, color: C.a, w: 600 }); txt(ctx, '● GPS fixes, one a second', 104, 20, { size: 12, color: C.b, w: 600 });
+        txt(ctx, alarm ? 'SPOOFING ALARM' : 'GPS agrees with the wheels', W - 24, 20, { align: 'right', w: 700, color: alarm ? C.b : C.c });
+        // the check: GPS distance vs wheel distance over the window
+        const y0 = 168, h = 92, x0 = 24, w = W - 48, ymax = Math.max(40, thr * 2), Y = r => y0 + h - Math.min(r, ymax) / ymax * h;
+        ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(x0, y0, w, h);
+        res.forEach((q, i) => { if (q.sp) { ctx.fillStyle = C.b; ctx.globalAlpha = .07; ctx.fillRect(x0 + i / 89 * w - 4, y0, 8, h); ctx.globalAlpha = 1; } });
+        ctx.strokeStyle = C.mu; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x0, Y(thr)); ctx.lineTo(x0 + w, Y(thr)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = C.c; ctx.lineWidth = 1.8; ctx.beginPath(); res.forEach((q, i) => { const x = x0 + i / 89 * w; i ? ctx.lineTo(x, Y(q.r)) : ctx.moveTo(x, Y(q.r)); }); ctx.stroke();
+        txt(ctx, `mismatch over the last ${win} s (m), checked once a second`, x0 + 6, y0 + 14, { size: 11, color: C.mu });
+        txt(ctx, `alarm at ${thr} m`, x0 + w - 6, Y(thr) - 4, { size: 11, color: C.mu, align: 'right' });
+        const floor = V * SCALE * win;
+        txt(ctx, `wheel error alone: about ${floor.toFixed(0)} m per ${win} s window`, x0 + w - 6, y0 + 14, { size: 11, color: C.mu, align: 'right' });
+        const minDrag = Math.max(0, (thr - floor * .7) / win);
+        out.textContent = (spoof ? `Spoofer dragging the fix ${drag} m/s; it is ${Math.round(off)} m off. ` : 'No spoofer. ') +
+          (spoof ? (caughtAt !== null ? `Caught after ${Math.round(caughtAt - startAt)} s. ` : alarm ? '' : 'Not caught yet. ') : '') +
+          (falseA ? `False alarms: ${falseA}. ` : '') + `With these settings, a drag slower than about ${minDrag.toFixed(1)} m/s hides under the alarm.`;
       }
     };
-    demo.speed = 0.6;   // calm, readable pace
+    const odoPush = p => { odo.push(p); if (odo.length > 2000) odo.splice(0, 1000); };
+    demo.speed = .25;   // 5 steps of 0.2 s per real second: real time
     loop(demo, D.ctrl);
-    const sb = button(D.ctrl, 'Start spoofing', () => { spoof = !spoof; if (!spoof) drift = 0; sb.textContent = spoof ? 'Stop spoofing' : 'Start spoofing'; sb.classList.toggle('on', spoof); demo.draw(); });
-    slider(D.ctrl, 'Spoofer pull', .05, .8, .05, rate, v => { rate = v; });
-    slider(D.ctrl, 'Alarm threshold (m)', 4, 40, 1, thr, v => { thr = v; demo.draw(); });
+    const sb = button(D.ctrl, 'Start spoofing', () => { spoof = !spoof; if (spoof) { startAt = t; caughtAt = null; } else off = 0; sb.textContent = spoof ? 'Stop spoofing' : 'Start spoofing'; setOn(sb, spoof); demo.draw(); });
+    slider(D.ctrl, 'Spoofer drag (m/s)', .2, 5, .1, drag, v => { drag = v; });
+    slider(D.ctrl, 'Alarm at (m)', 4, 40, 1, thr, v => { thr = v; demo.draw(); });
+    slider(D.ctrl, 'Check window (s)', 2, 30, 1, win, v => { win = v; res = []; over = 0; demo.draw(); });
     const out = readout(D.ctrl);
-    for (let i = 0; i < 40; i++) demo.step();
+    reset(); for (let i = 0; i < 100; i++) demo.step();
     demo.draw();
     return demo;
   };
@@ -506,57 +612,91 @@
   // 8. Seeing past the truck: share another car's sensor view
   demos.avr = fig => {
     const D = setup(fig), { ctx, W, H } = D;
-    const top = 120, bot = 250, lane = [152, 218], ex = 100, ey = lane[1];
-    let gap = 70, share = false, ob = { x: 560, y: lane[1] };
-    const RANGE = 560, HALF = .42, TR = 260, THALF = .5;
-    const truck = () => ({ x: ex + 34 + gap, y: lane[1] - 19, w: 110, h: 38 });
-    const shadowed = (p, T) => {
-      if (p.x <= T.x) return false;
-      const a1 = Math.atan2(T.y - ey, T.x - ex), a2 = Math.atan2(T.y + T.h - ey, T.x - ex), a = Math.atan2(p.y - ey, p.x - ex);
-      return a > a1 && a < a2;
-    };
-    const inCone = (p, ox, oy, r, half) => { const dx = p.x - ox, dy = p.y - oy; return dx > 0 && Math.hypot(dx, dy) < r && Math.abs(Math.atan2(dy, dx)) < half; };
-    const state = () => {
-      const T = truck(), own = inCone(ob, ex, ey, RANGE, HALF) && !shadowed(ob, T) && !(ob.x > T.x && ob.x < T.x + T.w && Math.abs(ob.y - ey) < 20);
-      const viaT = inCone(ob, T.x + T.w, ey, TR, THALF);
-      return { T, own, viaT, seen: own || (share && viaT) };
+    // A "cut-out": you follow a truck; the truck swerves around a stopped car at the last moment.
+    // Your own sensors see the car only once the truck is out of the way. With sharing, the truck's
+    // sensors report it earlier, after a network delay. Distances in meters, 4 px per meter.
+    const PX = 4, EX = 40, LY = [98, 144], TL = 16, CLEN = 4.6, CUT = 20, TRANGE = 60, REACT = .5, DEC = 7, X0 = 230;
+    let kmh = 90, gap = 20, share = false, delay = .2, sim = null, k = 0, hold = 0;
+    const smooth = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
+    const run = () => {                                   // simulate the whole scene once, then play it back
+      const v0 = kmh / 3.6, dt = 1 / 60, S = []; let xe = 0, ve = v0, xt = gap, tCut = null, tOwn = null, tSh = null, tBrake = null, hit = null;
+      for (let t = 0; t < 30; t += dt) {
+        const tf = xt + TL;                                // truck front
+        if (tCut === null && X0 - tf <= CUT) tCut = t;
+        const lat = tCut === null ? 0 : smooth((t - tCut) / 1.8);
+        if (tOwn === null && lat > .75 && X0 - xe < 150) tOwn = t;
+        if (tSh === null && X0 - tf <= TRANGE) tSh = t;
+        const known = Math.min(tOwn ?? 1e9, share ? (tSh ?? 1e9) + delay : 1e9);
+        if (tBrake === null && known < 1e9 && t >= known + REACT) tBrake = t;
+        if (tBrake !== null) ve = Math.max(0, ve - DEC * dt);
+        xe += ve * dt; xt += v0 * dt;
+        if (xe + CLEN >= X0 && hit === null) { hit = ve; xe = X0 - CLEN; ve = 0; }
+        S.push({ t, xe, ve, xt, lat, own: tOwn !== null && t >= tOwn, sh: share && tSh !== null && t >= tSh, shIn: share && tSh !== null && t >= tSh + delay });
+        if (ve === 0 && t > (tBrake ?? 0) + 1.5) break;
+      }
+      const know = Math.min(tOwn ?? 1e9, share ? (tSh ?? 1e9) + delay : 1e9), at = S[Math.min(S.length - 1, Math.round(know * 60))];
+      const need = v0 * REACT + v0 * v0 / (2 * DEC);
+      sim = { S, v0, need, knewAt: X0 - (at.xe + CLEN), byShare: share && (tSh ?? 1e9) + delay < (tOwn ?? 1e9), hit, stopGap: X0 - (S[S.length - 1].xe + CLEN) };
+      k = reduce ? S.length - 1 : 0; hold = 0;
     };
     const demo = {
       cv: D.cv,
+      step() { if (!sim) return; if (k < sim.S.length - 1) k++; else if (++hold > 150) { k = 0; hold = 0; } },
       draw() {
-        const s = state(), T = s.T;
+        const s = sim.S[k], cam = s.xe - EX / PX, X = m => (m - cam) * PX, done = k === sim.S.length - 1;
         ctx.clearRect(0, 0, W, H);
-        ctx.fillStyle = C.line; ctx.fillRect(0, top, W, bot - top);
-        ctx.strokeStyle = C.bg; ctx.lineWidth = 2; ctx.setLineDash([16, 12]); ctx.beginPath(); ctx.moveTo(0, 185); ctx.lineTo(W, 185); ctx.stroke(); ctx.setLineDash([]);
-        // own sensor cone
-        ctx.fillStyle = C.a; ctx.globalAlpha = .1; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.arc(ex, ey, RANGE, -HALF, HALF); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
-        // shadow behind the truck
-        const far = W + 40, k1 = (T.y - ey) / (T.x - ex), k2 = (T.y + T.h - ey) / (T.x - ex);
-        ctx.fillStyle = C.fg; ctx.globalAlpha = .16; ctx.beginPath(); ctx.moveTo(T.x, T.y); ctx.lineTo(far, ey + k1 * (far - ex)); ctx.lineTo(far, ey + k2 * (far - ex)); ctx.lineTo(T.x, T.y + T.h); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
-        if (share) { ctx.fillStyle = C.c; ctx.globalAlpha = .16; ctx.beginPath(); ctx.moveTo(T.x + T.w, ey); ctx.arc(T.x + T.w, ey, TR, -THALF, THALF); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }
-        // vehicles
-        rr(ctx, ex - 26, ey - 13, 52, 26, 7); ctx.fillStyle = C.a; ctx.fill(); txt(ctx, 'you', ex, ey + 4, { align: 'center', w: 700, size: 12, color: C.bg });
-        rr(ctx, T.x, T.y, T.w, T.h, 6); ctx.fillStyle = C.bg; ctx.fill(); ctx.strokeStyle = C.mu; ctx.lineWidth = 2; ctx.stroke();
-        txt(ctx, 'truck', T.x + T.w / 2, ey + 5, { align: 'center', w: 700 });
-        if (share) { ctx.strokeStyle = C.c; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.moveTo(T.x + 20, T.y); ctx.quadraticCurveTo((ex + T.x) / 2, top - 30, ex, ey - 14); ctx.stroke(); ctx.setLineDash([]); txt(ctx, 'shared view', (ex + T.x) / 2 + 10, top - 14, { align: 'center', size: 12, color: C.c, w: 600 }); }
-        rr(ctx, ob.x - 22, ob.y - 12, 44, 24, 6); ctx.fillStyle = s.seen ? C.b : C.bg; ctx.fill(); ctx.strokeStyle = C.b; ctx.lineWidth = 2; ctx.setLineDash(s.seen ? [] : [4, 4]); ctx.stroke(); ctx.setLineDash([]);
-        txt(ctx, 'stopped', ob.x, ob.y + 4, { align: 'center', size: 11, w: 700, color: s.seen ? C.bg : C.b });
-        let msg;
-        if (s.own) msg = 'Your own sensors see the stopped car.';
-        else if (s.seen) msg = 'Hidden from you, but seen through the truck\'s shared sensors.';
-        else if (s.viaT) msg = 'Hidden behind the truck. Its sensors can see it: turn on sharing.';
-        else msg = 'Nobody\'s sensors cover the stopped car from here.';
-        txt(ctx, msg, W / 2, 40, { align: 'center', w: 600, color: s.seen ? C.fg : C.b });
-        txt(ctx, 'Click the road to move the stopped car.', W / 2, 66, { align: 'center', size: 12, color: C.mu });
-        txt(ctx, 'shaded: blocked from your view', 14, H - 14, { size: 12, color: C.mu });
-        out.textContent = msg;
+        ctx.fillStyle = C.line; ctx.fillRect(0, 74, W, 94);
+        ctx.save(); ctx.beginPath(); ctx.rect(0, 74, W, 94); ctx.clip();
+        ctx.strokeStyle = C.bg; ctx.lineWidth = 2; ctx.setLineDash([16, 12]); ctx.lineDashOffset = (cam * PX) % 28;
+        ctx.beginPath(); ctx.moveTo(0, 121); ctx.lineTo(W, 121); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0;
+        const ex = X(s.xe), tx = X(s.xt), ty = LY[1] + (LY[0] - LY[1]) * s.lat, ox = X(X0);
+        // what the truck hides from you
+        if (s.lat < .75) {
+          const k1 = (ty - 11 - LY[1]) / (tx - ex), k2 = (ty + 11 - LY[1]) / (tx - ex), far = W + 40;
+          ctx.fillStyle = C.fg; ctx.globalAlpha = .13; ctx.beginPath(); ctx.moveTo(tx, ty - 11); ctx.lineTo(far, LY[1] + k1 * (far - ex)); ctx.lineTo(far, LY[1] + k2 * (far - ex)); ctx.lineTo(tx, ty + 11); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+        }
+        if (share) { ctx.fillStyle = C.c; ctx.globalAlpha = .13; ctx.beginPath(); ctx.moveTo(tx + TL * PX, ty); ctx.arc(tx + TL * PX, ty, TRANGE * PX, -.32, .32); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }
+        ctx.restore();
+        // distance marks every 20 m, so the scale is readable
+        for (let m = Math.ceil(cam / 20) * 20; X(m) < W; m += 20) { ctx.fillStyle = C.mu; ctx.fillRect(X(m), 168, 1, 6); }
+        // the stopped car
+        const seen = s.own || s.shIn;
+        rr(ctx, ox, LY[1] - 8, CLEN * PX, 16, 4); ctx.fillStyle = seen ? C.b : C.bg; ctx.fill(); ctx.strokeStyle = C.b; ctx.lineWidth = 2; ctx.setLineDash(seen ? [] : [3, 3]); ctx.stroke(); ctx.setLineDash([]);
+        if (ox < W - 10) txt(ctx, seen ? 'stopped car' : 'stopped car (hidden)', Math.min(ox + 9, W - 70), 188, { size: 11, w: 600, color: C.b, align: 'center' });
+        // truck and you
+        rr(ctx, tx, ty - 11, TL * PX, 22, 4); ctx.fillStyle = C.bg; ctx.fill(); ctx.strokeStyle = C.mu; ctx.lineWidth = 2; ctx.stroke();
+        txt(ctx, 'truck', tx + TL * PX / 2, ty + 4, { align: 'center', size: 11, w: 700 });
+        if (s.sh && s.lat < 1) { ctx.strokeStyle = C.c; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(tx + 10, ty - 12); ctx.quadraticCurveTo((ex + tx) / 2, 60, ex + 8, LY[1] - 10); ctx.stroke(); ctx.setLineDash([]);
+          txt(ctx, s.shIn ? 'shared: car stopped ahead' : 'sending…', Math.max(110, (ex + tx) / 2 + 8), 68, { align: 'center', size: 11, w: 600, color: C.c }); }
+        rr(ctx, ex, LY[1] - 8, CLEN * PX, 16, 4); ctx.fillStyle = C.a; ctx.fill();
+        if (s.ve < sim.v0 - .1 && s.ve > 0) { ctx.fillStyle = C.b; ctx.fillRect(ex - 3, LY[1] - 7, 3, 4); ctx.fillRect(ex - 3, LY[1] + 3, 3, 4); }
+        txt(ctx, 'you', ex + 9, 188, { align: 'center', size: 11, w: 700, color: C.a });
+        // headline
+        const sp = Math.round(s.ve * 3.6);
+        let head = s.ve === 0 ? (sim.hit === null ? `Stopped ${sim.stopGap.toFixed(0)} m short of the car.` : '') : s.ve < sim.v0 - .1 ? `Braking: ${sp} km/h` : `Driving at ${sp} km/h, ${gap} m behind the truck`;
+        if (sim.hit !== null && done) head = `Too late: you reach the stopped car at ${Math.round(sim.hit * 3.6)} km/h.`;
+        txt(ctx, head, 20, 22, { w: 700, size: 15, color: done ? (sim.hit === null ? C.c : C.b) : C.fg });
+        txt(ctx, `You see what your own sensors see. ${share ? `Sharing is on: the truck's sensors reach ${TRANGE} m, delay ${Math.round(delay * 1000)} ms.` : 'Sharing is off.'}`, 20, 42, { size: 12, color: C.mu });
+        // the budget: how far away the car was when you knew, against what stopping needs
+        const bx = 20, bw = W - 40, by = 246, sc = bw / 160;
+        txt(ctx, `When you knew: ${sim.knewAt.toFixed(0)} m to go${sim.byShare ? ' (thanks to the truck)' : ''}`, bx, by - 8, { size: 12, w: 600, color: sim.knewAt >= sim.need ? C.c : C.b });
+        txt(ctx, `stopping from ${kmh} km/h needs ${sim.need.toFixed(0)} m`, bx + bw, by - 8, { size: 12, color: C.mu, align: 'right' });
+        rr(ctx, bx, by, bw, 10, 5); ctx.fillStyle = C.line; ctx.fill();
+        rr(ctx, bx, by, Math.min(bw, sim.knewAt * sc), 10, 5); ctx.fillStyle = sim.knewAt >= sim.need ? C.c : C.b; ctx.fill();
+        ctx.fillStyle = C.fg; ctx.fillRect(bx + Math.min(bw, sim.need * sc) - 1, by - 4, 2, 18);
+        out.textContent = (sim.hit === null ? `You stop ${sim.stopGap.toFixed(0)} m short.` : `You reach the stopped car at ${Math.round(sim.hit * 3.6)} km/h.`) +
+          ` You knew about it ${sim.knewAt.toFixed(0)} m before it${sim.byShare ? ', from the truck' : ', once the truck moved'}; stopping from ${kmh} km/h needs ${sim.need.toFixed(0)} m.`;
       }
     };
-    slider(D.ctrl, 'Gap to the truck', 20, 220, 1, gap, v => { gap = v; demo.draw(); });
-    toggle(D.ctrl, 'Share the truck\'s view', share, v => { share = v; demo.draw(); });
-    D.cv.addEventListener('click', e => { const p = D.pos(e); ob = { x: clamp(p.x, 160, W - 26), y: p.y < 185 ? lane[0] : lane[1] }; demo.draw(); });
+    const L = loop(demo, D.ctrl);
+    const again = () => { run(); demo.draw(); L.kick(); };
+    button(D.ctrl, 'Replay', () => { k = 0; hold = 0; demo.draw(); L.kick(); });
+    toggle(D.ctrl, 'Share the truck\'s view', share, v => { share = v; again(); });
+    slider(D.ctrl, 'Speed (km/h)', 50, 130, 5, kmh, v => { kmh = v; again(); });
+    slider(D.ctrl, 'Gap to the truck (m)', 10, 60, 2, gap, v => { gap = v; again(); });
+    slider(D.ctrl, 'Sharing delay (ms)', 0, 1500, 50, delay * 1000, v => { delay = v / 1000; again(); });
     const out = readout(D.ctrl);
-    demo.draw();
+    run(); demo.draw();
     return demo;
   };
 
@@ -564,64 +704,90 @@
   // 9. Score a trip: harsh events from in-vehicle acceleration
   demos.score = fig => {
     const D = setup(fig), { ctx, W, H } = D;
-    const N = 240, DT = .5, PX = 20, PW = 500;
-    let style = .35, thr = 3, sp = [], ac = [], cur = 0, hold = 0;
+    // A two-minute city trip from the car's own speed signal: pull away, cruise, stop at lights.
+    // Acceleration is the slope of the speed trace; past the line, a brake or start counts as harsh.
+    const DT = .25, N = 480, PX = 44, PW = 476;
+    let style = .35, thr = 3, sp = [], ac = [], cutAt = [], cur = 0, hold = 0;
     const trip = () => {
-      sp = []; ac = []; let v = 0, a = 1.5;
+      sp = []; ac = []; cutAt = [];
+      const s = style, aUp = 1.3 + 2.6 * s, aDn = 1.4 + 3.4 * s, gain = .35 + 1.1 * s;
+      const legs = []; let tt = 0;
+      while (tt < N * DT) {
+        const lim = (Math.random() < .5 ? 50 : 60) / 3.6 * (1 + .12 * s + .04 * gauss());
+        const cruise = rnd(16, 30), wait = rnd(3, 9);
+        legs.push({ t0: tt, t1: tt + cruise, v: lim, cut: Math.random() < .2 ? tt + rnd(9, cruise - 3) : null });
+        legs.push({ t0: tt + cruise, t1: tt + cruise + 9 + wait, v: 0 }); tt += cruise + 9 + wait;
+      }
+      let v = 0, a = 0, nz = 0;
       for (let i = 0; i < N; i++) {
-        a += -a * .15 + gauss() * (.25 + style * .9);
-        if (Math.random() < .015 + style * .05) a = (Math.random() < .55 ? -1 : 1) * (2 + style * 3 + Math.random());
-        if (v < 4 && a < 0) a = Math.abs(a) * .5;
-        if (v > 33 && a > 0) a = -.3;
-        v = clamp(v + a * DT, 0, 36); ac.push(a); sp.push(v);
+        const t = i * DT, L = legs.find(l => t >= l.t0 && t < l.t1) || legs[legs.length - 1];
+        let want = clamp((L.v - v) * gain, -aDn, aUp);
+        if (L.v === 0 && v < 2) want = Math.min(want, -v / .8);                 // creep to a stop
+        if (L.cut !== null && L.cut !== undefined && t >= L.cut && t < L.cut + 1.75) {  // a car cuts in: anyone brakes hard here
+          want = -4.2; if (!cutAt.length || cutAt[cutAt.length - 1] < i - 12) cutAt.push(i);
+        }
+        a += clamp(want - a, -2.5 * DT * 4, 2.5 * DT * 4);                      // pedals do not jump: limited jerk
+        nz = .7 * nz + gauss() * (.12 + .3 * s);                                  // road bumps and pedal wobble
+        v = Math.max(0, v + a * DT);
+        const meas = i ? (v - sp[i - 1]) / DT + nz * .6 : 0;                      // acceleration from the speed signal
+        sp.push(v); ac.push(v === 0 && a < 0 ? nz * .2 : meas);
       }
       cur = 0; hold = 0;
     };
-    const events = upto => { const ev = []; for (let i = 1; i < upto; i++) if (Math.abs(ac[i]) > thr && Math.abs(ac[i - 1]) <= thr) ev.push(i); return ev; };
+    // one event per episode: it starts past the line and ends only once the car has clearly eased off
+    const events = upto => { const ev = []; let on = false; for (let i = 1; i < upto; i++) { const m = Math.abs(ac[i]); if (!on && m > thr) { on = true; ev.push(i); } else if (on && m < thr * .5) on = false; } return ev; };
     const demo = {
       cv: D.cv,
-      step() { if (cur < N) cur++; else if (++hold > 120) trip(); },
+      step() { if (cur < N) cur++; else if (++hold > 240) trip(); },
       draw() {
         ctx.clearRect(0, 0, W, H);
         const ev = events(cur), score = Math.max(0, 100 - 8 * ev.length), xs = i => PX + i * PW / (N - 1);
-        // speed panel
-        txt(ctx, 'speed', PX, 22, { size: 12, color: C.mu });
-        axes(ctx, PX, 28, PW, 90);
+        const fromCut = ev.filter(i => cutAt.some(c => i >= c - 2 && i <= c + 10));
+        // speed panel, km/h
+        txt(ctx, 'speed from the car (km/h)', PX, 16, { size: 12, color: C.mu });
+        const sy = v => 118 - v * 3.6 / 80 * 92;
+        ctx.strokeStyle = C.line; ctx.lineWidth = 1;
+        for (const k of [0, 40, 80]) { ctx.beginPath(); ctx.moveTo(PX, sy(k / 3.6)); ctx.lineTo(PX + PW, sy(k / 3.6)); ctx.stroke(); txt(ctx, String(k), PX - 6, sy(k / 3.6) + 4, { size: 10, color: C.mu, align: 'right' }); }
+        for (const i of ev) { ctx.fillStyle = C.b; ctx.globalAlpha = .18; ctx.fillRect(xs(i) - 1, 24, 3, 238); ctx.globalAlpha = 1; }
+        for (const c of cutAt) if (c < cur) txt(ctx, 'car cuts in', xs(c), 34, { size: 10, color: C.mu, align: 'center' });
         ctx.strokeStyle = C.a; ctx.lineWidth = 2; ctx.beginPath();
-        for (let i = 0; i < cur; i++) { const y = 118 - sp[i] / 36 * 86; i ? ctx.lineTo(xs(i), y) : ctx.moveTo(xs(i), y); } ctx.stroke();
+        for (let i = 0; i < cur; i++) { const y = sy(sp[i]); i ? ctx.lineTo(xs(i), y) : ctx.moveTo(xs(i), y); } ctx.stroke();
         // acceleration panel
-        const ay = 205, sc = 14;
-        txt(ctx, 'acceleration (m/s²)', PX, 140, { size: 12, color: C.mu });
-        ctx.fillStyle = C.b; ctx.globalAlpha = .1; ctx.fillRect(PX, 148, PW, ay - thr * sc - 148); ctx.fillRect(PX, ay + thr * sc, PW, 262 - ay - thr * sc); ctx.globalAlpha = 1;
-        ctx.strokeStyle = C.mu; ctx.setLineDash([5, 5]); for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(PX, ay - s * thr * sc); ctx.lineTo(PX + PW, ay - s * thr * sc); ctx.stroke(); } ctx.setLineDash([]);
+        const ay = 205, sc = 11;
+        txt(ctx, 'acceleration = slope of speed (m/s²)', PX, 140, { size: 12, color: C.mu });
+        ctx.fillStyle = C.b; ctx.globalAlpha = .1; ctx.fillRect(PX, 148, PW, Math.max(0, ay - thr * sc - 148)); ctx.fillRect(PX, ay + thr * sc, PW, Math.max(0, 262 - ay - thr * sc)); ctx.globalAlpha = 1;
+        ctx.strokeStyle = C.mu; ctx.lineWidth = 1; ctx.setLineDash([5, 5]); for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(PX, ay - s * thr * sc); ctx.lineTo(PX + PW, ay - s * thr * sc); ctx.stroke(); } ctx.setLineDash([]);
         ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(PX, ay); ctx.lineTo(PX + PW, ay); ctx.stroke();
-        ctx.strokeStyle = C.fg; ctx.lineWidth = 1.5; ctx.beginPath();
+        txt(ctx, '0', PX - 6, ay + 4, { size: 10, color: C.mu, align: 'right' });
+        ctx.strokeStyle = C.fg; ctx.lineWidth = 1.2; ctx.beginPath();
         for (let i = 0; i < cur; i++) { const y = clamp(ay - ac[i] * sc, 150, 260); i ? ctx.lineTo(xs(i), y) : ctx.moveTo(xs(i), y); } ctx.stroke();
-        for (const i of ev) { ctx.fillStyle = C.b; ctx.beginPath(); ctx.arc(xs(i), clamp(ay - ac[i] * sc, 150, 260), 6, 0, 7); ctx.fill(); }
+        for (const i of ev) { ctx.fillStyle = C.b; ctx.beginPath(); ctx.arc(xs(i), clamp(ay - ac[i] * sc, 150, 260), 5, 0, 7); ctx.fill(); }
         txt(ctx, `harsh-event line: ±${thr.toFixed(1)} m/s²`, PX + PW, 140, { size: 12, color: C.mu, align: 'right' });
-        txt(ctx, 'time →', PX + PW, H - 12, { size: 12, color: C.mu, align: 'right' });
+        txt(ctx, `time (${Math.round(cur * DT)} of ${N * DT} s) →`, PX + PW, H - 10, { size: 12, color: C.mu, align: 'right' });
         // score ring
-        const cx = 620, cy = 112, r = 58;
+        const cx = 628, cy = 92, r = 54;
         ctx.lineWidth = 12; ctx.strokeStyle = C.line; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
         ctx.strokeStyle = score > 70 ? C.c : score > 40 ? C.a : C.b; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + score / 100 * 2 * Math.PI); ctx.stroke();
-        txt(ctx, String(score), cx, cy + 10, { align: 'center', size: 32, w: 700 });
-        txt(ctx, 'trip score', cx, cy + 30, { align: 'center', size: 12, color: C.mu });
+        txt(ctx, String(score), cx, cy + 10, { align: 'center', size: 30, w: 700 });
+        txt(ctx, 'trip score', cx, cy + 28, { align: 'center', size: 12, color: C.mu });
         const brakes = ev.filter(i => ac[i] < 0).length;
-        txt(ctx, `${brakes} harsh brake${brakes === 1 ? '' : 's'}`, cx, 210, { align: 'center', size: 13 });
-        txt(ctx, `${ev.length - brakes} harsh start${ev.length - brakes === 1 ? '' : 's'}`, cx, 230, { align: 'center', size: 13 });
+        txt(ctx, `${brakes} harsh brake${brakes === 1 ? '' : 's'}`, cx, 180, { align: 'center', size: 13 });
+        txt(ctx, `${ev.length - brakes} harsh start${ev.length - brakes === 1 ? '' : 's'}`, cx, 199, { align: 'center', size: 13 });
+        if (fromCut.length) txt(ctx, `${fromCut.length} caused by a cut-in`, cx, 218, { align: 'center', size: 12, color: C.b });
         if (cur >= N) {
           const badge = ev.length === 0 ? 'Badge: smooth trip' : ev.length <= 2 ? 'Badge: nearly smooth' : 'Tip: ease off the pedals';
-          rr(ctx, cx - 78, 246, 156, 28, 14); ctx.fillStyle = ev.length <= 2 ? C.c : C.soft; ctx.fill();
-          txt(ctx, badge, cx, 265, { align: 'center', size: 12, w: 700, color: ev.length <= 2 ? C.bg : C.fg });
+          rr(ctx, cx - 78, 236, 156, 28, 14); ctx.fillStyle = ev.length <= 2 ? C.c : C.soft; ctx.fill();
+          txt(ctx, badge, cx, 255, { align: 'center', size: 12, w: 700, color: ev.length <= 2 ? C.bg : C.fg });
         }
-        out.textContent = `${cur >= N ? 'Trip over' : 'Driving'}: ${ev.length} harsh event${ev.length === 1 ? '' : 's'}, score ${score}`;
+        out.textContent = `${cur >= N ? 'Trip over' : 'Driving'}: ${ev.length} harsh event${ev.length === 1 ? '' : 's'}, score ${score}` +
+          (fromCut.length ? `. ${fromCut.length} came from braking for a car that cut in, which the driver could not avoid: the speed signal alone cannot tell.` : '.');
       }
     };
-    demo.speed = 0.5;   // calm, readable pace
+    demo.speed = .25;   // 15 samples a second: the 2-minute trip plays in about 30 seconds
     const L = loop(demo, D.ctrl);
     button(D.ctrl, 'New trip', () => { trip(); demo.draw(); L.kick(); });
     slider(D.ctrl, 'Driving style: calm to aggressive', 0, 1, .05, style, v => { style = v; trip(); demo.draw(); L.kick(); });
-    slider(D.ctrl, 'Harsh-event line', 1.5, 5, .1, thr, v => { thr = v; demo.draw(); });
+    slider(D.ctrl, 'Harsh-event line (m/s²)', 1.5, 5, .1, thr, v => { thr = v; demo.draw(); });
     const out = readout(D.ctrl);
     trip(); cur = reduce ? N : 0; demo.draw();
     return demo;
@@ -1683,74 +1849,118 @@
   // Dash-cam traffic: boxes to road positions to speeds; error grows with distance
   demos.dashcam = fig => {
     const D = setup(fig), { ctx, W, H } = D;
-    const HZ = 66, CX = W / 2, F = 470, CAMH = 1.3, LW = 3.6, EGO = 25, DT = 1 / 20, KEEP = 24;
-    let jit = 1.2, cut = 60, cars = [];
-    const proj = (X, Y) => ({ x: CX + F * X / Y, y: HZ + F * CAMH / Y });
+    // A dash cam sees each car's box; the bottom edge's height above the hood gives the distance:
+    // distance = focal length x camera height / (pixels below the horizon). Far cars sit only a few
+    // pixels below the horizon, so a pixel of box jitter is a large distance error, and speed (the
+    // change in distance over time) inherits it. Our own speed comes from the car.
+    const FW = 440, HZ0 = 112, CX = FW / 2, F = 380, CAMH = 1.3, LW = 3.6, EGO = 25, DT = 1 / 20, KEEP = 24;
+    let jit = 1, cut = 60, bumps = false, pitch = 0, cars = [], pts = [], tick = 0, nid = 1;
     const spawn = (c, far) => {
-      c.lane = [-1, 0, 1, 2][Math.floor(Math.random() * 4)];
-      c.vr = c.lane === 0 ? rnd(-2, 1.5) : rnd(-6, 6) + (c.lane - 0.5);
-      c.Y = far ? rnd(70, 100) : rnd(8, 100); c.hist = [];
-      if (c.vr < 0 && far) c.Y = rnd(80, 100); if (c.vr > 0 && far) c.Y = rnd(7, 12);
+      c.id = nid++; const lanes = [-1, 0, 1, 2].filter(l => !cars.some(o => o !== c && o.lane === l && Math.abs(o.Y - (far ? 100 : 50)) < 25)); c.lane = (lanes.length ? lanes : [2])[Math.floor(Math.random() * (lanes.length || 1))];
+      c.vr = c.lane === 0 ? rnd(-.5, 2) : c.lane < 0 ? rnd(-2, 4) : rnd(-7, 5);                  // relative speed, m/s (negative: we close in)
+      c.Y = far ? (c.vr < 0 || c.lane === 0 ? rnd(85, 110) : rnd(7, 10)) : rnd(9, 100); c.hist = []; c.hid = false;
+      if (!far) { let k = 0; while (k++ < 30 && cars.some(o => o !== c && o.lane === c.lane && Math.abs(o.Y - c.Y) < 12)) c.Y = rnd(9, 100); }
+      c.light = Math.random() < .5;
     };
-    for (let i = 0; i < 9; i++) { const c = {}; spawn(c, false); cars.push(c); }
+    for (let i = 0; i < 10; i++) { const c = {}; spawn(c, false); cars.push(c); }
+    const box = c => { const hz = HZ0 + pitch, x = CX + F * (c.lane * LW - .3) / c.Y, w = F * 1.8 / c.Y, h = F * 1.5 / c.Y, y = hz + F * CAMH / c.Y; return { x, w, h, y }; };
     const est = c => {
       if (c.hist.length < 8) return null;
       const n = c.hist.length; let st = 0, sy = 0, stt = 0, sty = 0;
       c.hist.forEach((y, i) => { const t = i * DT; st += t; sy += y; stt += t * t; sty += t * y; });
-      const slope = (n * sty - st * sy) / (n * stt - st * st);
-      return EGO + slope;
+      return EGO + (n * sty - st * sy) / (n * stt - st * st);
     };
     const demo = {
       cv: D.cv,
       step() {
+        tick++;
+        pitch = bumps ? clamp(pitch * .85 + gauss() * .7, -2.5, 2.5) : 0;
+        // cars keep their distance from the car ahead in their lane
+        for (const c of cars) { const lead = cars.filter(o => o !== c && o.lane === c.lane && o.Y > c.Y).sort((a, b) => a.Y - b.Y)[0];
+          if (lead && lead.Y - c.Y < 10 && c.vr > lead.vr) c.vr = lead.vr; }
+        cars.forEach(c => { c.Y += c.vr * DT; if (c.Y < 6 || c.Y > 112) spawn(c, true); });
+        // a car whose box is mostly covered by a nearer car's box gets no detection: its track is lost
+        cars.forEach(c => { const b = box(c); c.hid = cars.some(o => { if (o === c || o.Y >= c.Y) return false; const q = box(o);
+          const ox = Math.max(0, Math.min(b.x + b.w / 2, q.x + q.w / 2) - Math.max(b.x - b.w / 2, q.x - q.w / 2)), oy = Math.max(0, Math.min(b.y, q.y) - Math.max(b.y - b.h, q.y - q.h));
+          return ox * oy > .6 * b.w * b.h; }); });
         cars.forEach(c => {
-          c.Y += c.vr * DT;
-          if (c.Y < 6 || c.Y > 105) spawn(c, true);
-          const v = HZ + F * CAMH / c.Y + gauss() * jit;           // the detector's box bottom, with jitter
-          c.hist.push(F * CAMH / Math.max(.5, v - HZ)); if (c.hist.length > KEEP) c.hist.shift();
+          if (c.hid) { c.hist = []; return; }
+          const b = box(c), seenY = b.y + gauss() * jit;                 // the detector's box bottom, with jitter
+          c.hist.push(F * CAMH / Math.max(.4, seenY - HZ0)); if (c.hist.length > KEEP) c.hist.shift();   // the tracker assumes a level camera
+          const s = est(c);
+          if (s !== null && tick % 6 === 0) { pts.push({ Y: c.Y, e: Math.abs(s - (EGO + c.vr)) / (EGO + c.vr) }); if (pts.length > 260) pts.shift(); }
         });
       },
       draw() {
         ctx.clearRect(0, 0, W, H);
-        const VH = 250;
-        // road
-        const L = proj(-1.5 * LW, 4), R = proj(2.5 * LW, 4);
-        ctx.fillStyle = C.soft; ctx.beginPath(); ctx.moveTo(CX, HZ); ctx.lineTo(R.x, VH); ctx.lineTo(L.x, VH); ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = C.line; ctx.setLineDash([8, 10]); ctx.lineWidth = 1.5;
-        for (const k of [-0.5, 0.5, 1.5]) { const p = proj(k * LW, 4); ctx.beginPath(); ctx.moveTo(CX, HZ); ctx.lineTo(CX + (p.x - CX) * (VH - HZ) / (p.y - HZ), VH); ctx.stroke(); }
-        ctx.setLineDash([]); ctx.strokeStyle = C.mu; ctx.beginPath(); ctx.moveTo(20, HZ); ctx.lineTo(W - 20, HZ); ctx.stroke();
-        txt(ctx, 'horizon', 24, HZ - 6, { size: 11, color: C.mu });
-        // distance marks
-        [10, 20, 40, 80].forEach(Y => { const p = proj(2.5 * LW, Y); txt(ctx, Y + ' m', Math.min(W - 10, p.x + 8), p.y + 4, { size: 10, color: C.mu }); });
-        const near = [], far = [];
+        const hz = HZ0 + pitch;
+        // the camera frame
+        ctx.save(); rr(ctx, 0, 0, FW, 300, 8); ctx.clip();
+        ctx.fillStyle = C.soft; ctx.fillRect(0, 0, FW, hz);
+        ctx.fillStyle = C.line;
+        const edge = (X, Y) => ({ x: CX + F * X / Y, y: hz + F * CAMH / Y });
+        const l0 = edge(-1.5 * LW, 2), r0 = edge(2.5 * LW, 2);
+        ctx.beginPath(); ctx.moveTo(CX, hz); ctx.lineTo(r0.x, r0.y); ctx.lineTo(l0.x, l0.y); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = C.bg; ctx.lineWidth = 1.5; ctx.setLineDash([10, 12]);
+        for (const k of [-.5, .5, 1.5]) { const p = edge(k * LW, 2); ctx.beginPath(); ctx.moveTo(CX, hz); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+        ctx.setLineDash([]);
+        ctx.strokeStyle = C.mu; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, hz); ctx.lineTo(FW, hz); ctx.stroke();
+        txt(ctx, 'horizon', 8, hz - 5, { size: 10, color: C.mu });
+        [10, 20, 40].forEach(Y => { const y = hz + F * CAMH / Y; ctx.fillStyle = C.mu; ctx.fillRect(0, y, 8, 1); txt(ctx, Y + ' m', 11, y + 4, { size: 10, color: C.mu }); });
+        const near = [], far = [], labels = [];
         [...cars].sort((a, b) => b.Y - a.Y).forEach(c => {
-          const p = proj(c.lane * LW, c.Y), w = F * 1.8 / c.Y, h = F * 1.4 / c.Y;
-          if (p.y > VH + 4 || p.x + w / 2 < 0 || p.x - w / 2 > W) return;
-          const used = c.Y <= cut, s = est(c), truth = EGO + c.vr;
-          ctx.globalAlpha = used ? 1 : .35;
-          rr(ctx, p.x - w / 2, p.y - h, w, h, Math.min(4, w / 6)); ctx.fillStyle = C.bg; ctx.fill(); ctx.strokeStyle = C.a; ctx.lineWidth = 2; ctx.stroke();
-          if (s !== null) {
-            const e = Math.abs(s - truth) / truth;
-            (c.Y < 30 ? near : c.Y > 50 ? far : []).push(e);
-            if (used && w > 14) txt(ctx, Math.round(s * 3.6) + ' km/h', p.x, p.y - h - 4, { size: Math.max(9, Math.min(13, w / 4)), align: 'center', w: 700, color: e > .1 ? C.b : C.fg });
-          }
-          ctx.globalAlpha = 1;
+          const b = box(c); if (b.x + b.w / 2 < 0 || b.x - b.w / 2 > FW) return;
+          // the car, seen from behind
+          rr(ctx, b.x - b.w / 2, b.y - b.h, b.w, b.h, Math.min(5, b.w / 6)); ctx.fillStyle = c.light ? C.mu : C.fg; ctx.globalAlpha = .85; ctx.fill(); ctx.globalAlpha = 1;
+          ctx.fillStyle = C.soft; ctx.fillRect(b.x - b.w * .36, b.y - b.h * .86, b.w * .72, b.h * .32);
+          ctx.fillStyle = C.b; ctx.fillRect(b.x - b.w * .46, b.y - b.h * .42, b.w * .16, b.h * .1); ctx.fillRect(b.x + b.w * .3, b.y - b.h * .42, b.w * .16, b.h * .1);
+          if (c.hid) return;
+          // the detector's box (jittered) and the tracker's speed
+          const s = est(c), truth = EGO + c.vr, e = s === null ? 0 : Math.abs(s - truth) / truth, used = c.Y <= cut;
+          if (s !== null) (c.Y < 30 ? near : c.Y > 50 ? far : []).push(e);
+          ctx.strokeStyle = s !== null && used && e > .1 ? C.b : C.c; ctx.lineWidth = 1.5;
+          ctx.strokeRect(b.x - b.w / 2 - 2, b.y - b.h - 2 + gauss() * jit * .5, b.w + 4, b.h + 3 + gauss() * jit);
+          if (s !== null && used && b.w > 12) labels.push({ Y: c.Y, x: b.x, y: b.y - b.h - 6, s: Math.round(s * 3.6) + ' km/h', size: clamp(b.w / 5, 9, 12), col: e > .1 ? C.b : C.c });
         });
-        // our car's hood
-        rr(ctx, CX - 120, VH - 4, 240, 30, 14); ctx.fillStyle = C.line; ctx.fill();
-        txt(ctx, `our speed ${Math.round(EGO * 3.6)} km/h, from the car`, CX, H - 30, { size: 11, color: C.mu, align: 'center' });
+        // speed labels, nearest first; a label that would overlap one already drawn is left out
+        const placed = [];
+        labels.sort((p, q) => p.Y - q.Y).forEach(l => { const w = l.s.length * l.size * .6, r = { x0: l.x - w / 2, x1: l.x + w / 2, y0: l.y - l.size, y1: l.y + 2 };
+          if (placed.some(q => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0)) return;
+          placed.push(r); txt(ctx, l.s, l.x, l.y, { size: l.size, align: 'center', w: 700, color: l.col }); });
+        // our hood
+        ctx.fillStyle = C.mu; ctx.globalAlpha = .5; ctx.beginPath(); ctx.ellipse(CX, 318, 230, 40, 0, Math.PI, 0); ctx.fill(); ctx.globalAlpha = 1;
+        txt(ctx, `our speed: ${Math.round(EGO * 3.6)} km/h, from the car`, CX, 292, { size: 11, color: C.bg, align: 'center', w: 600 });
+        ctx.restore();
+        ctx.strokeStyle = C.line; ctx.lineWidth = 1; rr(ctx, 0, 0, FW, 300, 8); ctx.stroke();
+        // error against distance, from every estimate so far
+        const PX0 = 490, PW = 214, PY0 = 30, PH = 200, ex = Y => PX0 + Y / 110 * PW, ey = e => PY0 + PH - Math.min(e, .5) / .5 * PH;
+        txt(ctx, 'speed error vs distance', PX0 - 30, 16, { size: 12, w: 600 });
+        axes(ctx, PX0, PY0, PW, PH);
+        ctx.fillStyle = C.c; ctx.globalAlpha = .08; ctx.fillRect(PX0, ey(.1), PW, PY0 + PH - ey(.1)); ctx.globalAlpha = 1;
+        ctx.strokeStyle = C.mu; ctx.setLineDash([3, 4]);
+        ctx.beginPath(); ctx.moveTo(PX0, ey(.1)); ctx.lineTo(PX0 + PW, ey(.1)); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ex(cut), PY0); ctx.lineTo(ex(cut), PY0 + PH); ctx.stroke(); ctx.setLineDash([]);
+        for (const [v, l] of [[0, '0'], [.1, '10%'], [.5, '50%+']]) txt(ctx, l, PX0 - 5, ey(v) + 4, { size: 10, color: C.mu, align: 'right' });
+        for (const v of [0, 50, 100]) txt(ctx, v + ' m', ex(v), PY0 + PH + 14, { size: 10, color: C.mu, align: 'center' });
+        txt(ctx, 'shown up to here', ex(cut) + 4, PY0 + 10, { size: 10, color: C.mu });
+        pts.forEach(p => { ctx.fillStyle = p.e > .1 ? C.b : C.c; ctx.globalAlpha = .6; ctx.beginPath(); ctx.arc(ex(p.Y), ey(p.e), 2.3, 0, 7); ctx.fill(); }); ctx.globalAlpha = 1;
+        const dpx = Y => (Y * Y / (F * CAMH)).toFixed(Y < 30 ? 1 : 0);
+        txt(ctx, `1 px of jitter = ${dpx(20)} m at 20 m,`, PX0 - 30, 268, { size: 11, color: C.mu });
+        txt(ctx, `but ${dpx(80)} m at 80 m.`, PX0 - 30, 284, { size: 11, color: C.mu });
         const med = a => a.length ? a.sort((x, y) => x - y)[Math.floor(a.length / 2)] : null;
-        const mn = med(near), mf = med(far);
-        txt(ctx, 'Red labels: off by more than 10%.', W - 20, 24, { size: 11, color: C.mu, align: 'right' });
-        out.textContent = `Cars under 30 m: speed off by ${mn === null ? '...' : Math.round(mn * 100) + '%'}. Cars over 50 m: off by ${mf === null ? '...' : Math.round(mf * 100) + '%'}. Speeds shown only within ${cut} m.`;
+        const pc = v => v === null ? '…' : v > 1 ? 'over 100%' : Math.round(v * 100) + '%';
+        const mn = med(near), mf = med(far), lost = cars.filter(c => c.hid).length;
+        out.textContent = `Cars under 30 m: speed off by ${pc(mn)}. Over 50 m: off by ${pc(mf)}. ` +
+          `${lost} car${lost === 1 ? '' : 's'} hidden behind another, so not tracked.` + (bumps ? ' Bumps tilt the camera, and every distance shifts with it.' : '');
       }
     };
-    demo.speed = 1;
+    demo.speed = .5;      // 20 frames a second of video, played 1.5 times faster than real time
     loop(demo, D.ctrl);
-    slider(D.ctrl, 'Box jitter (pixels)', 0, 4, .2, jit, v => { jit = v; });
+    slider(D.ctrl, 'Box jitter (pixels)', 0, 4, .2, jit, v => { jit = v; pts = []; });
     slider(D.ctrl, 'Show speeds within (m)', 15, 100, 5, cut, v => { cut = v; demo.draw(); });
+    toggle(D.ctrl, 'Bumpy road', bumps, v => { bumps = v; pts = []; });
     const out = readout(D.ctrl);
-    for (let i = 0; i < 30; i++) demo.step();
+    for (let i = 0; i < 60; i++) demo.step();
     demo.draw();
     return demo;
   };

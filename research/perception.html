@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=cc169935">
+<link rel="stylesheet" href="../style.css?v=06d081fb">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -65,10 +65,10 @@
 <section class="brief b4" aria-label="In short"><div><h2>The question</h2><p>Can a car see past the truck in front of it, and can the phone in the cabin read the road?</p></div><div><h2>Why it matters</h2><p>Sensors stop at line of sight, so a stopped car or a pedestrian hidden behind a truck stays invisible until it is too late.</p></div><div><h2>How we did it</h2><p>Nearby cars shared what their sensors saw over a wireless link and placed it in each other&#x27;s view, and we compared what sensors already in the car and in the driver&#x27;s phone could detect, combining many drives over the same road.</p></div><div><h2>What we found</h2><p>Nearby cars sharing their sensor views let a car see what was hidden, and phone and car sensors recognized lane changes with over 90% accuracy, more reliably when many drives were combined.</p></div></section>
 <figure class="live" data-demo="avr" aria-labelledby="live-avr">
   <div class="lhead"><h2 id="live-avr">Try it: See past the truck</h2><span class="kicker">Live illustration</span></div>
-  <p class="how">A truck blocks your car&#x27;s view of a stopped car ahead. Move the gap, click the road to move the stopped car, and turn on sharing to add what the truck&#x27;s own sensors see.</p>
-  <canvas width="720" height="280" role="img" aria-label="Top view of a road: your car, a truck that casts a blind zone, a stopped car, and the truck&#x27;s shared sensor view"></canvas>
+  <p class="how">You follow a truck at highway speed. The truck swerves around a stopped car at the last moment, and only then can your own sensors see it. Turn on sharing and the truck&#x27;s sensors report the car much earlier, after a network delay. Change the speed, the gap and the delay, and compare when you knew with the distance you need to stop.</p>
+  <canvas width="720" height="280" role="img" aria-label="Top view of a road: your car follows a truck that hides a stopped car; the truck swerves away, your car brakes, and a bar compares how far away the stopped car was when you learned of it with the distance needed to stop"></canvas>
   <div class="ctrl"></div>
-  <p class="disc">A simplified model of the idea, for illustration. It does not reproduce the paper&#x27;s data or results.</p>
+  <p class="disc">A simplified model of the idea, for illustration. It does not reproduce the paper&#x27;s data or results. The sensor range, delay and braking figures are typical values chosen for illustration.</p>
   <p class="live-more"><a href="../tryit.html#vehicles">All 11 demos in connected vehicles →</a></p>
 </figure>
 
@@ -138,7 +138,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=cc169935"></script>
-<script src="../live/avr.js?v=cc169935"></script>
+<script src="../site.js?v=06d081fb"></script>
+<script src="../live/avr.js?v=06d081fb"></script>
 </body>
 </html>

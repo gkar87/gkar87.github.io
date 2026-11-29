@@ -65,51 +65,78 @@
   // 6. GNSS spoofing: compare GPS with dead reckoning from wheel speed and steering
   demos.gnss = fig => {
     const D = setup(fig), { ctx, W, H } = D;
-    let t = 0, track = [], drift = 0, spoof = false, rate = .25, thr = 12, over = 0, alarm = false, falseAlarm = 0;
-    const road = s => ({ x: 30 + s * 4.4, y: 110 + 50 * Math.sin(s / 22) });
-    const reset = () => { t = 0; track = []; drift = 0; over = 0; alarm = false; falseAlarm = 0; };
+    // Once a second, compare how far GPS says the car moved over the last few seconds with how far
+    // the wheels and steering say it moved. A spoofer drags the GPS fix off slowly. The wheels have
+    // their own small error (tire wear and pressure change their size), which sets how small a drag
+    // can ever be caught.
+    const L = 1500, V = 20, DT = .2, SCALE = .015, SIG = 2.5;             // road length m, speed m/s, step s, wheel-size error, GPS noise m
+    const P = s => { s = ((s % L) + L) % L; return { x: s, y: 55 * Math.sin(s / 110) + 25 * Math.sin(s / 41) }; };
+    const mx = x => 24 + x / L * (W - 48), my = y => 92 - y * .55;
+    let s, t, off, spoof = false, drag = 1, thr = 12, win = 10, gps, odo, res, over, alarm, falseA, caughtAt, startAt;
+    const reset = () => { s = 0; t = 0; off = 0; gps = []; odo = [{ x: 0, y: 0 }]; res = []; over = 0; alarm = false; falseA = 0; caughtAt = null; startAt = spoof ? 0 : null; };
     const demo = {
       cv: D.cv,
       step() {
-        t += .5; if (t > 150) reset();
-        const truth = road(t);
-        const dr = { x: truth.x + gauss() * 1.2 + t * .02, y: truth.y + gauss() * 1.2 };  // dead reckoning: small noise and slow drift
-        if (spoof) drift += rate;
-        const gps = { x: truth.x + gauss() * 2.2, y: truth.y + gauss() * 2.2 + drift };
-        const res = Math.hypot(gps.x - dr.x, gps.y - dr.y);
-        over = res > thr ? over + 1 : 0;
-        const nowAlarm = over >= 6;
-        if (nowAlarm && !alarm && !spoof) falseAlarm++;
-        alarm = nowAlarm;
-        track.push({ truth, dr, gps, res, alarm });
+        const p0 = P(s); s += V * DT; t = Math.round((t + DT) * 10) / 10;
+        const p1 = P(s), o = odo[odo.length - 1], dx = ((p1.x - p0.x) + L * 1.5) % L - L / 2, k = 1 + SCALE;   // the wheels over-read by 1.5%
+        odoPush({ x: o.x + dx * k, y: o.y + (p1.y - p0.y) * k });
+        if (spoof) off += drag * DT;
+        if (Math.round(t / DT) % 5 === 0) {                              // a GPS fix every second
+          const p = P(s); gps.push({ x: p.x + gauss() * SIG, y: p.y + gauss() * SIG + off, tr: p, tt: t, o: odo[odo.length - 1] });
+          if (gps.length > 120) gps.shift();
+          const k = gps.length - 1 - win;
+          if (k >= 0) {
+            const a = gps[k], b = gps[gps.length - 1];
+            // unwrap the loop of the road so distances are straight-line
+            const gx = (b.x - a.x + L * 1.5) % L - L / 2, ox = b.o.x - a.o.x;
+            const r = Math.hypot(gx - ox, (b.y - a.y) - (b.o.y - a.o.y));
+            res.push({ r, sp: spoof }); if (res.length > 90) res.shift();
+            over = r > thr ? over + 1 : 0;
+            const now = over >= 3;
+            if (now && !alarm) { if (spoof) { if (caughtAt === null) caughtAt = t; } else falseA++; }
+            alarm = now;
+          }
+        }
       },
       draw() {
         ctx.clearRect(0, 0, W, H);
-        ctx.strokeStyle = C.line; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath();
-        for (let s = 0; s <= 150; s += 2) { const p = road(s); s ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); } ctx.stroke(); ctx.lineCap = 'butt';
-        const path = (k, col, dash) => { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.setLineDash(dash || []); ctx.beginPath(); track.forEach((q, i) => i ? ctx.lineTo(q[k].x, q[k].y) : ctx.moveTo(q[k].x, q[k].y)); ctx.stroke(); ctx.setLineDash([]); };
-        path('dr', C.a); path('gps', C.b, [5, 4]);
-        const last = track[track.length - 1];
-        if (last) { ctx.fillStyle = C.a; ctx.beginPath(); ctx.arc(last.dr.x, last.dr.y, 6, 0, 7); ctx.fill(); ctx.fillStyle = C.b; ctx.beginPath(); ctx.arc(last.gps.x, last.gps.y, 5, 0, 7); ctx.fill(); }
-        txt(ctx, '— wheel speed + steering', 24, 24, { color: C.a, size: 12, w: 600 }); txt(ctx, '- - GPS', 200, 24, { color: C.b, size: 12, w: 600 });
-        // residual plot
-        const y0 = 210, h = 70; ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(24, y0, W - 48, h);
-        const ymax = 60, Y = r => y0 + h - Math.min(r, ymax) / ymax * h;
-        ctx.strokeStyle = C.mu; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(24, Y(thr)); ctx.lineTo(W - 24, Y(thr)); ctx.stroke(); ctx.setLineDash([]);
-        ctx.strokeStyle = C.c; ctx.lineWidth = 1.6; ctx.beginPath(); track.forEach((q, i) => { const x = 24 + i / 300 * (W - 48); i ? ctx.lineTo(x, Y(q.res)) : ctx.moveTo(x, Y(q.res)); }); ctx.stroke();
-        txt(ctx, 'gap between the two (m)', 30, y0 + 14, { size: 11, color: C.mu }); txt(ctx, 'alarm threshold', W - 30, Y(thr) - 4, { size: 11, color: C.mu, align: 'right' });
-        txt(ctx, alarm ? 'SPOOFING ALARM' : 'consistent', W - 24, 24, { align: 'right', w: 700, color: alarm ? C.b : C.c });
-        out.textContent = (spoof ? 'Spoofer active: the GPS fix is being pulled away. ' : 'No spoofer. ') +
-          (alarm ? 'Alarm raised.' : 'No alarm.') + (falseAlarm ? ` False alarms so far: ${falseAlarm}.` : '');
+        // map: the road, where the car really is, and the GPS fixes
+        ctx.strokeStyle = C.line; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath();
+        for (let x = 0; x < L; x += 10) { const p = P(x); x ? ctx.lineTo(mx(p.x), my(p.y)) : ctx.moveTo(mx(p.x), my(p.y)); } ctx.stroke(); ctx.lineCap = 'butt';
+        const recent = gps.slice(-25);
+        recent.forEach((g, i) => { if (g.x < 0 || g.x > L) return; ctx.fillStyle = C.b; ctx.globalAlpha = .25 + .75 * i / recent.length; ctx.beginPath(); ctx.arc(mx(g.x % L), my(g.y), 2.6, 0, 7); ctx.fill(); });
+        ctx.globalAlpha = 1;
+        const tr = P(s), last = gps[gps.length - 1];
+        if (last && off > 8) { ctx.strokeStyle = C.b; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(mx(tr.x), my(tr.y)); ctx.lineTo(mx(tr.x), my(tr.y + off)); ctx.stroke(); ctx.setLineDash([]);
+          txt(ctx, `GPS says ${Math.round(off)} m off`, mx(tr.x) + 8, my(tr.y + off / 2) + 4, { size: 11, color: C.b, w: 600 }); }
+        rr(ctx, mx(tr.x) - 7, my(tr.y) - 5, 14, 10, 3); ctx.fillStyle = C.a; ctx.fill();
+        txt(ctx, '■ the car', 24, 20, { size: 12, color: C.a, w: 600 }); txt(ctx, '● GPS fixes, one a second', 104, 20, { size: 12, color: C.b, w: 600 });
+        txt(ctx, alarm ? 'SPOOFING ALARM' : 'GPS agrees with the wheels', W - 24, 20, { align: 'right', w: 700, color: alarm ? C.b : C.c });
+        // the check: GPS distance vs wheel distance over the window
+        const y0 = 168, h = 92, x0 = 24, w = W - 48, ymax = Math.max(40, thr * 2), Y = r => y0 + h - Math.min(r, ymax) / ymax * h;
+        ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(x0, y0, w, h);
+        res.forEach((q, i) => { if (q.sp) { ctx.fillStyle = C.b; ctx.globalAlpha = .07; ctx.fillRect(x0 + i / 89 * w - 4, y0, 8, h); ctx.globalAlpha = 1; } });
+        ctx.strokeStyle = C.mu; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x0, Y(thr)); ctx.lineTo(x0 + w, Y(thr)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = C.c; ctx.lineWidth = 1.8; ctx.beginPath(); res.forEach((q, i) => { const x = x0 + i / 89 * w; i ? ctx.lineTo(x, Y(q.r)) : ctx.moveTo(x, Y(q.r)); }); ctx.stroke();
+        txt(ctx, `mismatch over the last ${win} s (m), checked once a second`, x0 + 6, y0 + 14, { size: 11, color: C.mu });
+        txt(ctx, `alarm at ${thr} m`, x0 + w - 6, Y(thr) - 4, { size: 11, color: C.mu, align: 'right' });
+        const floor = V * SCALE * win;
+        txt(ctx, `wheel error alone: about ${floor.toFixed(0)} m per ${win} s window`, x0 + w - 6, y0 + 14, { size: 11, color: C.mu, align: 'right' });
+        const minDrag = Math.max(0, (thr - floor * .7) / win);
+        out.textContent = (spoof ? `Spoofer dragging the fix ${drag} m/s; it is ${Math.round(off)} m off. ` : 'No spoofer. ') +
+          (spoof ? (caughtAt !== null ? `Caught after ${Math.round(caughtAt - startAt)} s. ` : alarm ? '' : 'Not caught yet. ') : '') +
+          (falseA ? `False alarms: ${falseA}. ` : '') + `With these settings, a drag slower than about ${minDrag.toFixed(1)} m/s hides under the alarm.`;
       }
     };
-    demo.speed = 0.6;   // calm, readable pace
+    const odoPush = p => { odo.push(p); if (odo.length > 2000) odo.splice(0, 1000); };
+    demo.speed = .25;   // 5 steps of 0.2 s per real second: real time
     loop(demo, D.ctrl);
-    const sb = button(D.ctrl, 'Start spoofing', () => { spoof = !spoof; if (!spoof) drift = 0; sb.textContent = spoof ? 'Stop spoofing' : 'Start spoofing'; sb.classList.toggle('on', spoof); demo.draw(); });
-    slider(D.ctrl, 'Spoofer pull', .05, .8, .05, rate, v => { rate = v; });
-    slider(D.ctrl, 'Alarm threshold (m)', 4, 40, 1, thr, v => { thr = v; demo.draw(); });
+    const sb = button(D.ctrl, 'Start spoofing', () => { spoof = !spoof; if (spoof) { startAt = t; caughtAt = null; } else off = 0; sb.textContent = spoof ? 'Stop spoofing' : 'Start spoofing'; setOn(sb, spoof); demo.draw(); });
+    slider(D.ctrl, 'Spoofer drag (m/s)', .2, 5, .1, drag, v => { drag = v; });
+    slider(D.ctrl, 'Alarm at (m)', 4, 40, 1, thr, v => { thr = v; demo.draw(); });
+    slider(D.ctrl, 'Check window (s)', 2, 30, 1, win, v => { win = v; res = []; over = 0; demo.draw(); });
     const out = readout(D.ctrl);
-    for (let i = 0; i < 40; i++) demo.step();
+    reset(); for (let i = 0; i < 100; i++) demo.step();
     demo.draw();
     return demo;
   };

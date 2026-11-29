@@ -65,7 +65,9 @@
   // 3. One packet, which device? Nearest-centroid on four header fields
   demos.packet = fig => {
     const D = setup(fig), { ctx, W, H } = D;
-    // illustrative header profiles, not measurements from any dataset
+    // illustrative header profiles, not measurements from any dataset. TTL starts at the value the
+    // device's operating system picks (64, 128 or 255) and drops by one at every router on the way;
+    // window size and packet length vary from packet to packet; the don't-fragment flag is fixed by the stack.
     const devs = [
       { n: 'Camera', f: [64, 29200, 1400, 1] },
       { n: 'Thermostat', f: [255, 4096, 120, 0] },
@@ -73,11 +75,14 @@
       { n: 'Speaker', f: [64, 65535, 600, 1] }
     ];
     const F = ['TTL', 'TCP window', 'Length', 'DF flag'], scale = [255, 65535, 1500, 1];
-    let noise = .08, pkt = null, guess = null, truth = null, ok = 0, tot = 0, dist = [];
+    let noise = .08, pkt = null, guess = null, truth = null, ok = 0, tot = 0, dist = [], hops = 0;
     const send = i => {
       truth = i ?? Math.floor(Math.random() * devs.length);
-      pkt = devs[truth].f.map((v, k) => k === 3 ? (Math.random() < noise * 2 ? 1 - v : v)
-        : Math.max(0, Math.min(scale[k], Math.round(v + gauss() * noise * scale[k]))));
+      const f = devs[truth].f; hops = Math.floor(Math.random() * 4);
+      pkt = [f[0] - hops,
+        clamp(Math.round(f[1] * (1 + gauss() * noise * 1.5)), 512, 65535),
+        clamp(Math.round(f[2] * Math.exp(gauss() * noise * 4)), 60, 1500),
+        f[3]];
       dist = devs.map(d => Math.sqrt(d.f.reduce((s, v, k) => s + ((v - pkt[k]) / scale[k]) ** 2, 0)));
       guess = dist.indexOf(Math.min(...dist)); tot++; if (guess === truth) ok++;
       demo.draw();
@@ -92,25 +97,28 @@
           txt(ctx, f, x + 54, 64, { align: 'center', size: 12, color: C.mu });
           txt(ctx, pkt ? String(pkt[k]) : '–', x + 54, 90, { align: 'center', mono: 1, w: 700, size: 15, color: C.a });
         });
-        txt(ctx, 'Distance to each device profile (shorter is a better match)', 24, 136, { w: 700 });
+        if (pkt) txt(ctx, `TTL: started at ${devs[truth].f[0]}, ${hops} router${hops === 1 ? '' : 's'} on the way`, 24, 118, { size: 11, color: C.mu });
+        txt(ctx, 'Distance to each device profile (shorter is a better match)', 24, 146, { w: 700 });
         const max = Math.max(.001, ...dist, .5);
         devs.forEach((d, i) => {
-          const y = 152 + i * 34;
+          const y = 158 + i * 32;
           txt(ctx, d.n, 24, y + 16, { size: 13 });
           ctx.fillStyle = C.line; rr(ctx, 120, y + 4, 330, 16, 8); ctx.fill();
           if (pkt) { ctx.fillStyle = i === guess ? (guess === truth ? C.c : C.b) : C.a; ctx.globalAlpha = i === guess ? 1 : .45; rr(ctx, 120, y + 4, Math.max(8, 330 * dist[i] / max), 16, 8); ctx.fill(); ctx.globalAlpha = 1; }
           if (pkt && i === truth) txt(ctx, 'sent it', 462, y + 16, { size: 12, color: C.mu });
         });
-        const msg = pkt ? `${devs[truth].n} sent the packet; the classifier says ${devs[guess].n}${guess === truth ? ' (right)' : ' (wrong)'}. Running score: ${ok} of ${tot} correct.`
+        const msg = pkt ? `${devs[truth].n} sent the packet; the classifier says ${devs[guess].n}${guess === truth ? ' (right)' : ' (wrong)'}.${tot ? ` Running score: ${ok} of ${tot} correct.` : ' Send your own packets with the buttons below.'}`
                         : 'Pick a device to send one packet.';
         txt(ctx, pkt ? (guess === truth ? 'Identified' : 'Confused') : '', W - 24, 30, { align: 'right', w: 700, color: guess === truth ? C.c : C.b });
+        if (pkt && tot) txt(ctx, `${ok} of ${tot} right`, W - 24, 50, { align: 'right', size: 12, color: C.mu });
         out.textContent = msg;
       }
     };
     devs.forEach((d, i) => button(D.ctrl, d.n, () => send(i)));
     button(D.ctrl, 'Random device', () => send());
-    slider(D.ctrl, 'Network noise', 0, .3, .01, noise, v => { noise = v; ok = tot = 0; });
+    slider(D.ctrl, 'Packet-to-packet variation', 0, .3, .01, noise, v => { noise = v; ok = tot = 0; });
     const out = readout(D.ctrl);
+    send(Math.floor(Math.random() * devs.length)); ok = tot = 0;
     demo.draw();
     return demo;
   };

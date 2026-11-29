@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=cc169935">
+<link rel="stylesheet" href="../style.css?v=06d081fb">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -65,7 +65,7 @@
 <section class="brief b4" aria-label="In short"><div><h2>The question</h2><p>Can a network tell which device sent a packet, and which attack it is facing, from packet headers alone?</p></div><div><h2>Why it matters</h2><p>Vulnerable IoT devices have to be found and isolated quickly, without installing software on them.</p></div><div><h2>How we did it</h2><p>We compared feature selection methods from four families on the header fields of single TCP/IP packets, and let a genetic algorithm evolve the small set of traffic features an attack classifier uses.</p></div><div><h2>What we found</h2><p>One packet&#x27;s header named the device with 95.3% weighted accuracy, and features chosen by a genetic algorithm caught two denial-of-service floods every time and DNS botnets and OS scans about 95% of the time.</p></div></section>
 <figure class="live" data-demo="packet" aria-labelledby="live-packet">
   <div class="lhead"><h2 id="live-packet">Try it: Which device sent this packet?</h2><span class="kicker">Live illustration</span></div>
-  <p class="how">Send one packet from a device. A simple nearest-profile classifier reads four header fields and names the device. Turn up the network noise and watch it start to confuse devices.</p>
+  <p class="how">One packet from a device arrives. A simple nearest-profile classifier reads four header fields and names the device. TTL starts at the value the device&#x27;s software picks and drops by one at each router; window size and length vary from packet to packet. Turn up the variation and watch it start to confuse devices.</p>
   <canvas width="720" height="300" role="img" aria-label="Header fields of one packet and a bar for each device showing how close the packet is to that device profile"></canvas>
   <div class="ctrl"></div>
   <p class="disc">A simplified model of the idea, for illustration. It does not reproduce the paper&#x27;s data or results. The header profiles are invented.</p>
@@ -160,7 +160,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=cc169935"></script>
-<script src="../live/packet.js?v=cc169935"></script>
+<script src="../site.js?v=06d081fb"></script>
+<script src="../live/packet.js?v=06d081fb"></script>
 </body>
 </html>

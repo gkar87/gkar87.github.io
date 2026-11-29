@@ -84,64 +84,90 @@
   // 9. Score a trip: harsh events from in-vehicle acceleration
   demos.score = fig => {
     const D = setup(fig), { ctx, W, H } = D;
-    const N = 240, DT = .5, PX = 20, PW = 500;
-    let style = .35, thr = 3, sp = [], ac = [], cur = 0, hold = 0;
+    // A two-minute city trip from the car's own speed signal: pull away, cruise, stop at lights.
+    // Acceleration is the slope of the speed trace; past the line, a brake or start counts as harsh.
+    const DT = .25, N = 480, PX = 44, PW = 476;
+    let style = .35, thr = 3, sp = [], ac = [], cutAt = [], cur = 0, hold = 0;
     const trip = () => {
-      sp = []; ac = []; let v = 0, a = 1.5;
+      sp = []; ac = []; cutAt = [];
+      const s = style, aUp = 1.3 + 2.6 * s, aDn = 1.4 + 3.4 * s, gain = .35 + 1.1 * s;
+      const legs = []; let tt = 0;
+      while (tt < N * DT) {
+        const lim = (Math.random() < .5 ? 50 : 60) / 3.6 * (1 + .12 * s + .04 * gauss());
+        const cruise = rnd(16, 30), wait = rnd(3, 9);
+        legs.push({ t0: tt, t1: tt + cruise, v: lim, cut: Math.random() < .2 ? tt + rnd(9, cruise - 3) : null });
+        legs.push({ t0: tt + cruise, t1: tt + cruise + 9 + wait, v: 0 }); tt += cruise + 9 + wait;
+      }
+      let v = 0, a = 0, nz = 0;
       for (let i = 0; i < N; i++) {
-        a += -a * .15 + gauss() * (.25 + style * .9);
-        if (Math.random() < .015 + style * .05) a = (Math.random() < .55 ? -1 : 1) * (2 + style * 3 + Math.random());
-        if (v < 4 && a < 0) a = Math.abs(a) * .5;
-        if (v > 33 && a > 0) a = -.3;
-        v = clamp(v + a * DT, 0, 36); ac.push(a); sp.push(v);
+        const t = i * DT, L = legs.find(l => t >= l.t0 && t < l.t1) || legs[legs.length - 1];
+        let want = clamp((L.v - v) * gain, -aDn, aUp);
+        if (L.v === 0 && v < 2) want = Math.min(want, -v / .8);                 // creep to a stop
+        if (L.cut !== null && L.cut !== undefined && t >= L.cut && t < L.cut + 1.75) {  // a car cuts in: anyone brakes hard here
+          want = -4.2; if (!cutAt.length || cutAt[cutAt.length - 1] < i - 12) cutAt.push(i);
+        }
+        a += clamp(want - a, -2.5 * DT * 4, 2.5 * DT * 4);                      // pedals do not jump: limited jerk
+        nz = .7 * nz + gauss() * (.12 + .3 * s);                                  // road bumps and pedal wobble
+        v = Math.max(0, v + a * DT);
+        const meas = i ? (v - sp[i - 1]) / DT + nz * .6 : 0;                      // acceleration from the speed signal
+        sp.push(v); ac.push(v === 0 && a < 0 ? nz * .2 : meas);
       }
       cur = 0; hold = 0;
     };
-    const events = upto => { const ev = []; for (let i = 1; i < upto; i++) if (Math.abs(ac[i]) > thr && Math.abs(ac[i - 1]) <= thr) ev.push(i); return ev; };
+    // one event per episode: it starts past the line and ends only once the car has clearly eased off
+    const events = upto => { const ev = []; let on = false; for (let i = 1; i < upto; i++) { const m = Math.abs(ac[i]); if (!on && m > thr) { on = true; ev.push(i); } else if (on && m < thr * .5) on = false; } return ev; };
     const demo = {
       cv: D.cv,
-      step() { if (cur < N) cur++; else if (++hold > 120) trip(); },
+      step() { if (cur < N) cur++; else if (++hold > 240) trip(); },
       draw() {
         ctx.clearRect(0, 0, W, H);
         const ev = events(cur), score = Math.max(0, 100 - 8 * ev.length), xs = i => PX + i * PW / (N - 1);
-        // speed panel
-        txt(ctx, 'speed', PX, 22, { size: 12, color: C.mu });
-        axes(ctx, PX, 28, PW, 90);
+        const fromCut = ev.filter(i => cutAt.some(c => i >= c - 2 && i <= c + 10));
+        // speed panel, km/h
+        txt(ctx, 'speed from the car (km/h)', PX, 16, { size: 12, color: C.mu });
+        const sy = v => 118 - v * 3.6 / 80 * 92;
+        ctx.strokeStyle = C.line; ctx.lineWidth = 1;
+        for (const k of [0, 40, 80]) { ctx.beginPath(); ctx.moveTo(PX, sy(k / 3.6)); ctx.lineTo(PX + PW, sy(k / 3.6)); ctx.stroke(); txt(ctx, String(k), PX - 6, sy(k / 3.6) + 4, { size: 10, color: C.mu, align: 'right' }); }
+        for (const i of ev) { ctx.fillStyle = C.b; ctx.globalAlpha = .18; ctx.fillRect(xs(i) - 1, 24, 3, 238); ctx.globalAlpha = 1; }
+        for (const c of cutAt) if (c < cur) txt(ctx, 'car cuts in', xs(c), 34, { size: 10, color: C.mu, align: 'center' });
         ctx.strokeStyle = C.a; ctx.lineWidth = 2; ctx.beginPath();
-        for (let i = 0; i < cur; i++) { const y = 118 - sp[i] / 36 * 86; i ? ctx.lineTo(xs(i), y) : ctx.moveTo(xs(i), y); } ctx.stroke();
+        for (let i = 0; i < cur; i++) { const y = sy(sp[i]); i ? ctx.lineTo(xs(i), y) : ctx.moveTo(xs(i), y); } ctx.stroke();
         // acceleration panel
-        const ay = 205, sc = 14;
-        txt(ctx, 'acceleration (m/s²)', PX, 140, { size: 12, color: C.mu });
-        ctx.fillStyle = C.b; ctx.globalAlpha = .1; ctx.fillRect(PX, 148, PW, ay - thr * sc - 148); ctx.fillRect(PX, ay + thr * sc, PW, 262 - ay - thr * sc); ctx.globalAlpha = 1;
-        ctx.strokeStyle = C.mu; ctx.setLineDash([5, 5]); for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(PX, ay - s * thr * sc); ctx.lineTo(PX + PW, ay - s * thr * sc); ctx.stroke(); } ctx.setLineDash([]);
+        const ay = 205, sc = 11;
+        txt(ctx, 'acceleration = slope of speed (m/s²)', PX, 140, { size: 12, color: C.mu });
+        ctx.fillStyle = C.b; ctx.globalAlpha = .1; ctx.fillRect(PX, 148, PW, Math.max(0, ay - thr * sc - 148)); ctx.fillRect(PX, ay + thr * sc, PW, Math.max(0, 262 - ay - thr * sc)); ctx.globalAlpha = 1;
+        ctx.strokeStyle = C.mu; ctx.lineWidth = 1; ctx.setLineDash([5, 5]); for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(PX, ay - s * thr * sc); ctx.lineTo(PX + PW, ay - s * thr * sc); ctx.stroke(); } ctx.setLineDash([]);
         ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(PX, ay); ctx.lineTo(PX + PW, ay); ctx.stroke();
-        ctx.strokeStyle = C.fg; ctx.lineWidth = 1.5; ctx.beginPath();
+        txt(ctx, '0', PX - 6, ay + 4, { size: 10, color: C.mu, align: 'right' });
+        ctx.strokeStyle = C.fg; ctx.lineWidth = 1.2; ctx.beginPath();
         for (let i = 0; i < cur; i++) { const y = clamp(ay - ac[i] * sc, 150, 260); i ? ctx.lineTo(xs(i), y) : ctx.moveTo(xs(i), y); } ctx.stroke();
-        for (const i of ev) { ctx.fillStyle = C.b; ctx.beginPath(); ctx.arc(xs(i), clamp(ay - ac[i] * sc, 150, 260), 6, 0, 7); ctx.fill(); }
+        for (const i of ev) { ctx.fillStyle = C.b; ctx.beginPath(); ctx.arc(xs(i), clamp(ay - ac[i] * sc, 150, 260), 5, 0, 7); ctx.fill(); }
         txt(ctx, `harsh-event line: ±${thr.toFixed(1)} m/s²`, PX + PW, 140, { size: 12, color: C.mu, align: 'right' });
-        txt(ctx, 'time →', PX + PW, H - 12, { size: 12, color: C.mu, align: 'right' });
+        txt(ctx, `time (${Math.round(cur * DT)} of ${N * DT} s) →`, PX + PW, H - 10, { size: 12, color: C.mu, align: 'right' });
         // score ring
-        const cx = 620, cy = 112, r = 58;
+        const cx = 628, cy = 92, r = 54;
         ctx.lineWidth = 12; ctx.strokeStyle = C.line; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
         ctx.strokeStyle = score > 70 ? C.c : score > 40 ? C.a : C.b; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + score / 100 * 2 * Math.PI); ctx.stroke();
-        txt(ctx, String(score), cx, cy + 10, { align: 'center', size: 32, w: 700 });
-        txt(ctx, 'trip score', cx, cy + 30, { align: 'center', size: 12, color: C.mu });
+        txt(ctx, String(score), cx, cy + 10, { align: 'center', size: 30, w: 700 });
+        txt(ctx, 'trip score', cx, cy + 28, { align: 'center', size: 12, color: C.mu });
         const brakes = ev.filter(i => ac[i] < 0).length;
-        txt(ctx, `${brakes} harsh brake${brakes === 1 ? '' : 's'}`, cx, 210, { align: 'center', size: 13 });
-        txt(ctx, `${ev.length - brakes} harsh start${ev.length - brakes === 1 ? '' : 's'}`, cx, 230, { align: 'center', size: 13 });
+        txt(ctx, `${brakes} harsh brake${brakes === 1 ? '' : 's'}`, cx, 180, { align: 'center', size: 13 });
+        txt(ctx, `${ev.length - brakes} harsh start${ev.length - brakes === 1 ? '' : 's'}`, cx, 199, { align: 'center', size: 13 });
+        if (fromCut.length) txt(ctx, `${fromCut.length} caused by a cut-in`, cx, 218, { align: 'center', size: 12, color: C.b });
         if (cur >= N) {
           const badge = ev.length === 0 ? 'Badge: smooth trip' : ev.length <= 2 ? 'Badge: nearly smooth' : 'Tip: ease off the pedals';
-          rr(ctx, cx - 78, 246, 156, 28, 14); ctx.fillStyle = ev.length <= 2 ? C.c : C.soft; ctx.fill();
-          txt(ctx, badge, cx, 265, { align: 'center', size: 12, w: 700, color: ev.length <= 2 ? C.bg : C.fg });
+          rr(ctx, cx - 78, 236, 156, 28, 14); ctx.fillStyle = ev.length <= 2 ? C.c : C.soft; ctx.fill();
+          txt(ctx, badge, cx, 255, { align: 'center', size: 12, w: 700, color: ev.length <= 2 ? C.bg : C.fg });
         }
-        out.textContent = `${cur >= N ? 'Trip over' : 'Driving'}: ${ev.length} harsh event${ev.length === 1 ? '' : 's'}, score ${score}`;
+        out.textContent = `${cur >= N ? 'Trip over' : 'Driving'}: ${ev.length} harsh event${ev.length === 1 ? '' : 's'}, score ${score}` +
+          (fromCut.length ? `. ${fromCut.length} came from braking for a car that cut in, which the driver could not avoid: the speed signal alone cannot tell.` : '.');
       }
     };
-    demo.speed = 0.5;   // calm, readable pace
+    demo.speed = .25;   // 15 samples a second: the 2-minute trip plays in about 30 seconds
     const L = loop(demo, D.ctrl);
     button(D.ctrl, 'New trip', () => { trip(); demo.draw(); L.kick(); });
     slider(D.ctrl, 'Driving style: calm to aggressive', 0, 1, .05, style, v => { style = v; trip(); demo.draw(); L.kick(); });
-    slider(D.ctrl, 'Harsh-event line', 1.5, 5, .1, thr, v => { thr = v; demo.draw(); });
+    slider(D.ctrl, 'Harsh-event line (m/s²)', 1.5, 5, .1, thr, v => { thr = v; demo.draw(); });
     const out = readout(D.ctrl);
     trip(); cur = reduce ? N : 0; demo.draw();
     return demo;

@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=cc169935">
+<link rel="stylesheet" href="../style.css?v=06d081fb">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -65,8 +65,8 @@
 <section class="brief b4" aria-label="In short"><div><h2>The question</h2><p>Can data that cars and phones already produce single out a car jamming GPS, or tell who is behind the wheel?</p></div><div><h2>Why it matters</h2><p>One cheap jammer knocks out GPS for everyone nearby, and knowing who is driving matters for safety, insurance and theft.</p></div><div><h2>How we did it</h2><p>Roadside monitoring points (a software-defined radio, a directional antenna and a camera) worked with the GPS signal strength phones already report, and a classifier learned the gaps between the steps a driver takes to start the car, read from the car&#x27;s own data bus.</p></div><div><h2>What we found</h2><p>Two roadside monitoring points together picked out the jamming car in every highway test pass, and the rhythm of starting the car identified the driver with over 90% accuracy within 20 seconds.</p></div></section>
 <figure class="live" data-demo="jam" aria-labelledby="live-jam">
   <div class="lhead"><h2 id="live-jam">Try it: Find the jammer</h2><span class="kicker">Live illustration</span></div>
-  <p class="how">Cars drive past two roadside checkpoints. When a checkpoint senses GPS interference, it notes every car in view. The jammer is the car on both lists.</p>
-  <canvas width="720" height="300" role="img" aria-label="Animated highway with numbered cars and two checkpoints; each checkpoint lists the cars it saw when it sensed interference, and the car on both lists is named as the jammer"></canvas>
+  <p class="how">Cars drive past two roadside monitoring points, a few miles apart. Each point&#x27;s radio hears GPS interference rise and fall as the jamming car passes, and its camera photographs the cars in view at the peak. Cars drive at different speeds, so the group around the jammer changes between the points, and the car in both photos is the jammer. Make the cars drive alike and the second point stops helping, because the same cars stay around the jammer. In the paper&#x27;s highway tests, one point alone named the jammer in 65% of passes and both points together in all of them.</p>
+  <canvas width="720" height="300" role="img" aria-label="Animated highway with numbered cars passing two roadside monitoring points; under each point a trace of interference power peaks as the jamming car passes, the cars photographed at the peak are listed, and the car in both photos is named as the jammer"></canvas>
   <div class="ctrl"></div>
   <p class="disc">A simplified model of the idea, for illustration. It does not reproduce the paper&#x27;s data or results.</p>
   <p class="live-more"><a href="../tryit.html#vehicles">All 11 demos in connected vehicles →</a></p>
@@ -179,7 +179,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=cc169935"></script>
-<script src="../live/jam.js?v=cc169935"></script>
+<script src="../site.js?v=06d081fb"></script>
+<script src="../live/jam.js?v=06d081fb"></script>
 </body>
 </html>

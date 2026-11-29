@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=cc169935">
+<link rel="stylesheet" href="../style.css?v=06d081fb">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -65,8 +65,8 @@
 <section class="brief b4" aria-label="In short"><div><h2>The question</h2><p>Can a car&#x27;s own data score how someone drives during the trip, and can that score change how they drive?</p></div><div><h2>Why it matters</h2><p>Insurers and fleets often score drivers from coarse data after the trip, when feedback comes too late to matter.</p></div><div><h2>How we did it</h2><p>Scotto reads the car&#x27;s own data during the trip and scores driving errors on several criteria; the gamification study wrapped the score in achievements and leaderboards and compared two real-world trips with simulated ones.</p></div><div><h2>What we found</h2><p>Scotto scores driving in real time from in-vehicle data, and in the gamification study, results on real-world and simulated trips agreed more than 95% of the time.</p></div></section>
 <figure class="live" data-demo="score" aria-labelledby="live-score">
   <div class="lhead"><h2 id="live-score">Try it: Score a trip</h2><span class="kicker">Live illustration</span></div>
-  <p class="how">A simulated drive: speed on top, acceleration below. Braking or speeding up past the dashed line counts as a harsh event and costs points. Make the driver calmer or more aggressive, or move the line.</p>
-  <canvas width="720" height="290" role="img" aria-label="Speed and acceleration traces of a simulated trip with harsh events marked, and a trip score ring"></canvas>
+  <p class="how">Two minutes of simulated city driving from the car&#x27;s own speed signal: pull away, cruise, stop at lights. Acceleration, below, is the slope of the speed trace; past the dashed line a brake or start counts as harsh and costs points. Make the driver calmer or more aggressive, or move the line. Now and then a car cuts in and even a calm driver brakes hard: the speed signal alone cannot tell whose fault that was.</p>
+  <canvas width="720" height="290" role="img" aria-label="Speed in km/h and acceleration traces of a simulated city trip with stops, harsh events marked on both, cut-ins labeled, and a trip score ring"></canvas>
   <div class="ctrl"></div>
   <p class="disc">A simplified model of the idea, for illustration. It does not reproduce the paper&#x27;s data or results. The trip, thresholds and scoring rule are invented.</p>
   <p class="live-more"><a href="../tryit.html#vehicles">All 11 demos in connected vehicles →</a></p>
@@ -131,7 +131,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=cc169935"></script>
-<script src="../live/score.js?v=cc169935"></script>
+<script src="../site.js?v=06d081fb"></script>
+<script src="../live/score.js?v=06d081fb"></script>
 </body>
 </html>

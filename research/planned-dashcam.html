@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=cc169935">
+<link rel="stylesheet" href="../style.css?v=06d081fb">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -65,8 +65,8 @@
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can an ordinary dash cam count the cars around it and time how fast they go?</p></div><div><h2>Why it matters</h2><p>Traffic maps rely on phones and fixed cameras; every car with a dash cam could add counts and speeds where there are neither.</p></div><div><h2>How we will test it</h2><p>Run a modern detector and tracker on dash-cam video, turn boxes into road positions, and measure count, lane and speed error against ground truth.</p></div></section>
 <figure class="live" data-demo="dashcam" aria-labelledby="live-dashcam">
   <div class="lhead"><h2 id="live-dashcam">Try it: Time the cars from a moving dash cam</h2><span class="kicker">Live illustration</span></div>
-  <p class="how">Cars ahead of us in four lanes, as a dash cam sees them. Each box&#x27;s bottom edge gives the car&#x27;s distance; tracking it over a second, plus our own speed, gives the car&#x27;s speed. Add pixel jitter to the boxes and watch the far cars&#x27; speeds fall apart.</p>
-  <canvas width="720" height="320" role="img" aria-label="A road in perspective with boxes around cars in four lanes and an estimated speed above each box; far boxes are small and their speeds are less accurate"></canvas>
+  <p class="how">Cars ahead of us, as a dash cam sees them. The bottom edge of each car&#x27;s box gives its distance; tracking it, plus our own speed, gives the car&#x27;s speed. Far cars sit only a few pixels below the horizon, so a pixel of box jitter becomes meters of error, and the plot on the right collects every estimate. Add jitter or a bumpy road, and see cars hidden behind others lose their tracks.</p>
+  <canvas width="720" height="320" role="img" aria-label="A dash cam view with cars in four lanes, detection boxes and estimated speeds, and a scatter of speed error against distance that rises steeply for far cars"></canvas>
   <div class="ctrl"></div>
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The cars, camera and detector are invented.</p>
   <p class="live-more"><a href="../tryit.html#vehicles">All 11 demos in connected vehicles →</a></p>
@@ -155,7 +155,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=cc169935"></script>
-<script src="../live/dashcam.js?v=cc169935"></script>
+<script src="../site.js?v=06d081fb"></script>
+<script src="../live/dashcam.js?v=06d081fb"></script>
 </body>
 </html>

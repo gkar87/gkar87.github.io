@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=cc169935">
+<link rel="stylesheet" href="../style.css?v=06d081fb">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -65,8 +65,8 @@
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can a car notice that its GPS is lying, using only the motion data it already has?</p></div><div><h2>Why it matters</h2><p>A spoofer feeds the receiver fake signals and quietly moves the car to the wrong place.</p></div><div><h2>How we will test it</h2><p>Replay recorded drives with injected attacks of graded speed, plot detection delay against false alarms per hour, and run the detector in real time on a phone and an embedded board.</p></div></section>
 <figure class="live" data-demo="gnss" aria-labelledby="live-gnss">
   <div class="lhead"><h2 id="live-gnss">Try it: Catch a spoofed GPS fix</h2><span class="kicker">Live illustration</span></div>
-  <p class="how">The blue line is where wheel speed and steering say the car is; the dashed red line is the GPS fix. Start the spoofer and the two drift apart. Set the alarm threshold too low and normal noise raises false alarms; too high and the spoofer gets further before it is caught.</p>
-  <canvas width="720" height="300" role="img" aria-label="A car path from wheel and steering data and a GPS path that drifts away when spoofing starts, with a plot of the gap between them against an alarm threshold"></canvas>
+  <p class="how">The blue square is the car; the red dots are its GPS fixes, one a second. Every second the car compares how far GPS says it moved over the last few seconds with how far its wheels say it moved. Start the spoofer, which drags the fix away slowly. A fast drag is caught; a slow one hides under the alarm while the fix drifts far off. The wheels&#x27; own small error sets how slow a drag can hide. Try a longer check window.</p>
+  <canvas width="720" height="300" role="img" aria-label="A winding road with the car and a trail of GPS fixes that drifts off the road when spoofing starts, and a plot over time of the mismatch between GPS distance and wheel distance against an alarm threshold"></canvas>
   <div class="ctrl"></div>
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet.</p>
   <p class="live-more"><a href="../tryit.html#vehicles">All 11 demos in connected vehicles →</a></p>
@@ -172,7 +172,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=cc169935"></script>
-<script src="../live/gnss.js?v=cc169935"></script>
+<script src="../site.js?v=06d081fb"></script>
+<script src="../live/gnss.js?v=06d081fb"></script>
 </body>
 </html>

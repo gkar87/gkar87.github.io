@@ -275,8 +275,8 @@ NOTE = {
 def demos(disc):
     return {
      'planned-dashcam': ('dashcam', 'Time the cars from a moving dash cam', 720, 320,
-        'Cars ahead of us in four lanes, as a dash cam sees them. Each box\'s bottom edge gives the car\'s distance; tracking it over a second, plus our own speed, gives the car\'s speed. Add pixel jitter to the boxes and watch the far cars\' speeds fall apart.',
-        'A road in perspective with boxes around cars in four lanes and an estimated speed above each box; far boxes are small and their speeds are less accurate', disc + ' The cars, camera and detector are invented.'),
+        "Cars ahead of us, as a dash cam sees them. The bottom edge of each car's box gives its distance; tracking it, plus our own speed, gives the car's speed. Far cars sit only a few pixels below the horizon, so a pixel of box jitter becomes meters of error, and the plot on the right collects every estimate. Add jitter or a bumpy road, and see cars hidden behind others lose their tracks.",
+        'A dash cam view with cars in four lanes, detection boxes and estimated speeds, and a scatter of speed error against distance that rises steeply for far cars', disc + ' The cars, camera and detector are invented.'),
      'planned-fewshot': ('shots', 'Learn a new object from a few examples', 720, 300,
         'Each dot is something a detector proposed, placed by what it looks like. The red dots are a new kind of object. The detector looks inside the dashed circle, centered on a text prompt, on the labeled examples, or on a mix. Change how many examples are labeled and pick them again.',
         'A scatter of proposals with a red cluster for the new object, a star for the text prompt, circled labeled examples, and a bar and dot strip showing average precision for each pick', disc + ' The objects, prompt and scores are invented.'),

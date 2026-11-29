@@ -84,57 +84,91 @@
   // 8. Seeing past the truck: share another car's sensor view
   demos.avr = fig => {
     const D = setup(fig), { ctx, W, H } = D;
-    const top = 120, bot = 250, lane = [152, 218], ex = 100, ey = lane[1];
-    let gap = 70, share = false, ob = { x: 560, y: lane[1] };
-    const RANGE = 560, HALF = .42, TR = 260, THALF = .5;
-    const truck = () => ({ x: ex + 34 + gap, y: lane[1] - 19, w: 110, h: 38 });
-    const shadowed = (p, T) => {
-      if (p.x <= T.x) return false;
-      const a1 = Math.atan2(T.y - ey, T.x - ex), a2 = Math.atan2(T.y + T.h - ey, T.x - ex), a = Math.atan2(p.y - ey, p.x - ex);
-      return a > a1 && a < a2;
-    };
-    const inCone = (p, ox, oy, r, half) => { const dx = p.x - ox, dy = p.y - oy; return dx > 0 && Math.hypot(dx, dy) < r && Math.abs(Math.atan2(dy, dx)) < half; };
-    const state = () => {
-      const T = truck(), own = inCone(ob, ex, ey, RANGE, HALF) && !shadowed(ob, T) && !(ob.x > T.x && ob.x < T.x + T.w && Math.abs(ob.y - ey) < 20);
-      const viaT = inCone(ob, T.x + T.w, ey, TR, THALF);
-      return { T, own, viaT, seen: own || (share && viaT) };
+    // A "cut-out": you follow a truck; the truck swerves around a stopped car at the last moment.
+    // Your own sensors see the car only once the truck is out of the way. With sharing, the truck's
+    // sensors report it earlier, after a network delay. Distances in meters, 4 px per meter.
+    const PX = 4, EX = 40, LY = [98, 144], TL = 16, CLEN = 4.6, CUT = 20, TRANGE = 60, REACT = .5, DEC = 7, X0 = 230;
+    let kmh = 90, gap = 20, share = false, delay = .2, sim = null, k = 0, hold = 0;
+    const smooth = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
+    const run = () => {                                   // simulate the whole scene once, then play it back
+      const v0 = kmh / 3.6, dt = 1 / 60, S = []; let xe = 0, ve = v0, xt = gap, tCut = null, tOwn = null, tSh = null, tBrake = null, hit = null;
+      for (let t = 0; t < 30; t += dt) {
+        const tf = xt + TL;                                // truck front
+        if (tCut === null && X0 - tf <= CUT) tCut = t;
+        const lat = tCut === null ? 0 : smooth((t - tCut) / 1.8);
+        if (tOwn === null && lat > .75 && X0 - xe < 150) tOwn = t;
+        if (tSh === null && X0 - tf <= TRANGE) tSh = t;
+        const known = Math.min(tOwn ?? 1e9, share ? (tSh ?? 1e9) + delay : 1e9);
+        if (tBrake === null && known < 1e9 && t >= known + REACT) tBrake = t;
+        if (tBrake !== null) ve = Math.max(0, ve - DEC * dt);
+        xe += ve * dt; xt += v0 * dt;
+        if (xe + CLEN >= X0 && hit === null) { hit = ve; xe = X0 - CLEN; ve = 0; }
+        S.push({ t, xe, ve, xt, lat, own: tOwn !== null && t >= tOwn, sh: share && tSh !== null && t >= tSh, shIn: share && tSh !== null && t >= tSh + delay });
+        if (ve === 0 && t > (tBrake ?? 0) + 1.5) break;
+      }
+      const know = Math.min(tOwn ?? 1e9, share ? (tSh ?? 1e9) + delay : 1e9), at = S[Math.min(S.length - 1, Math.round(know * 60))];
+      const need = v0 * REACT + v0 * v0 / (2 * DEC);
+      sim = { S, v0, need, knewAt: X0 - (at.xe + CLEN), byShare: share && (tSh ?? 1e9) + delay < (tOwn ?? 1e9), hit, stopGap: X0 - (S[S.length - 1].xe + CLEN) };
+      k = reduce ? S.length - 1 : 0; hold = 0;
     };
     const demo = {
       cv: D.cv,
+      step() { if (!sim) return; if (k < sim.S.length - 1) k++; else if (++hold > 150) { k = 0; hold = 0; } },
       draw() {
-        const s = state(), T = s.T;
+        const s = sim.S[k], cam = s.xe - EX / PX, X = m => (m - cam) * PX, done = k === sim.S.length - 1;
         ctx.clearRect(0, 0, W, H);
-        ctx.fillStyle = C.line; ctx.fillRect(0, top, W, bot - top);
-        ctx.strokeStyle = C.bg; ctx.lineWidth = 2; ctx.setLineDash([16, 12]); ctx.beginPath(); ctx.moveTo(0, 185); ctx.lineTo(W, 185); ctx.stroke(); ctx.setLineDash([]);
-        // own sensor cone
-        ctx.fillStyle = C.a; ctx.globalAlpha = .1; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.arc(ex, ey, RANGE, -HALF, HALF); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
-        // shadow behind the truck
-        const far = W + 40, k1 = (T.y - ey) / (T.x - ex), k2 = (T.y + T.h - ey) / (T.x - ex);
-        ctx.fillStyle = C.fg; ctx.globalAlpha = .16; ctx.beginPath(); ctx.moveTo(T.x, T.y); ctx.lineTo(far, ey + k1 * (far - ex)); ctx.lineTo(far, ey + k2 * (far - ex)); ctx.lineTo(T.x, T.y + T.h); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
-        if (share) { ctx.fillStyle = C.c; ctx.globalAlpha = .16; ctx.beginPath(); ctx.moveTo(T.x + T.w, ey); ctx.arc(T.x + T.w, ey, TR, -THALF, THALF); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }
-        // vehicles
-        rr(ctx, ex - 26, ey - 13, 52, 26, 7); ctx.fillStyle = C.a; ctx.fill(); txt(ctx, 'you', ex, ey + 4, { align: 'center', w: 700, size: 12, color: C.bg });
-        rr(ctx, T.x, T.y, T.w, T.h, 6); ctx.fillStyle = C.bg; ctx.fill(); ctx.strokeStyle = C.mu; ctx.lineWidth = 2; ctx.stroke();
-        txt(ctx, 'truck', T.x + T.w / 2, ey + 5, { align: 'center', w: 700 });
-        if (share) { ctx.strokeStyle = C.c; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.moveTo(T.x + 20, T.y); ctx.quadraticCurveTo((ex + T.x) / 2, top - 30, ex, ey - 14); ctx.stroke(); ctx.setLineDash([]); txt(ctx, 'shared view', (ex + T.x) / 2 + 10, top - 14, { align: 'center', size: 12, color: C.c, w: 600 }); }
-        rr(ctx, ob.x - 22, ob.y - 12, 44, 24, 6); ctx.fillStyle = s.seen ? C.b : C.bg; ctx.fill(); ctx.strokeStyle = C.b; ctx.lineWidth = 2; ctx.setLineDash(s.seen ? [] : [4, 4]); ctx.stroke(); ctx.setLineDash([]);
-        txt(ctx, 'stopped', ob.x, ob.y + 4, { align: 'center', size: 11, w: 700, color: s.seen ? C.bg : C.b });
-        let msg;
-        if (s.own) msg = 'Your own sensors see the stopped car.';
-        else if (s.seen) msg = 'Hidden from you, but seen through the truck\'s shared sensors.';
-        else if (s.viaT) msg = 'Hidden behind the truck. Its sensors can see it: turn on sharing.';
-        else msg = 'Nobody\'s sensors cover the stopped car from here.';
-        txt(ctx, msg, W / 2, 40, { align: 'center', w: 600, color: s.seen ? C.fg : C.b });
-        txt(ctx, 'Click the road to move the stopped car.', W / 2, 66, { align: 'center', size: 12, color: C.mu });
-        txt(ctx, 'shaded: blocked from your view', 14, H - 14, { size: 12, color: C.mu });
-        out.textContent = msg;
+        ctx.fillStyle = C.line; ctx.fillRect(0, 74, W, 94);
+        ctx.save(); ctx.beginPath(); ctx.rect(0, 74, W, 94); ctx.clip();
+        ctx.strokeStyle = C.bg; ctx.lineWidth = 2; ctx.setLineDash([16, 12]); ctx.lineDashOffset = (cam * PX) % 28;
+        ctx.beginPath(); ctx.moveTo(0, 121); ctx.lineTo(W, 121); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0;
+        const ex = X(s.xe), tx = X(s.xt), ty = LY[1] + (LY[0] - LY[1]) * s.lat, ox = X(X0);
+        // what the truck hides from you
+        if (s.lat < .75) {
+          const k1 = (ty - 11 - LY[1]) / (tx - ex), k2 = (ty + 11 - LY[1]) / (tx - ex), far = W + 40;
+          ctx.fillStyle = C.fg; ctx.globalAlpha = .13; ctx.beginPath(); ctx.moveTo(tx, ty - 11); ctx.lineTo(far, LY[1] + k1 * (far - ex)); ctx.lineTo(far, LY[1] + k2 * (far - ex)); ctx.lineTo(tx, ty + 11); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+        }
+        if (share) { ctx.fillStyle = C.c; ctx.globalAlpha = .13; ctx.beginPath(); ctx.moveTo(tx + TL * PX, ty); ctx.arc(tx + TL * PX, ty, TRANGE * PX, -.32, .32); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }
+        ctx.restore();
+        // distance marks every 20 m, so the scale is readable
+        for (let m = Math.ceil(cam / 20) * 20; X(m) < W; m += 20) { ctx.fillStyle = C.mu; ctx.fillRect(X(m), 168, 1, 6); }
+        // the stopped car
+        const seen = s.own || s.shIn;
+        rr(ctx, ox, LY[1] - 8, CLEN * PX, 16, 4); ctx.fillStyle = seen ? C.b : C.bg; ctx.fill(); ctx.strokeStyle = C.b; ctx.lineWidth = 2; ctx.setLineDash(seen ? [] : [3, 3]); ctx.stroke(); ctx.setLineDash([]);
+        if (ox < W - 10) txt(ctx, seen ? 'stopped car' : 'stopped car (hidden)', Math.min(ox + 9, W - 70), 188, { size: 11, w: 600, color: C.b, align: 'center' });
+        // truck and you
+        rr(ctx, tx, ty - 11, TL * PX, 22, 4); ctx.fillStyle = C.bg; ctx.fill(); ctx.strokeStyle = C.mu; ctx.lineWidth = 2; ctx.stroke();
+        txt(ctx, 'truck', tx + TL * PX / 2, ty + 4, { align: 'center', size: 11, w: 700 });
+        if (s.sh && s.lat < 1) { ctx.strokeStyle = C.c; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(tx + 10, ty - 12); ctx.quadraticCurveTo((ex + tx) / 2, 60, ex + 8, LY[1] - 10); ctx.stroke(); ctx.setLineDash([]);
+          txt(ctx, s.shIn ? 'shared: car stopped ahead' : 'sending…', Math.max(110, (ex + tx) / 2 + 8), 68, { align: 'center', size: 11, w: 600, color: C.c }); }
+        rr(ctx, ex, LY[1] - 8, CLEN * PX, 16, 4); ctx.fillStyle = C.a; ctx.fill();
+        if (s.ve < sim.v0 - .1 && s.ve > 0) { ctx.fillStyle = C.b; ctx.fillRect(ex - 3, LY[1] - 7, 3, 4); ctx.fillRect(ex - 3, LY[1] + 3, 3, 4); }
+        txt(ctx, 'you', ex + 9, 188, { align: 'center', size: 11, w: 700, color: C.a });
+        // headline
+        const sp = Math.round(s.ve * 3.6);
+        let head = s.ve === 0 ? (sim.hit === null ? `Stopped ${sim.stopGap.toFixed(0)} m short of the car.` : '') : s.ve < sim.v0 - .1 ? `Braking: ${sp} km/h` : `Driving at ${sp} km/h, ${gap} m behind the truck`;
+        if (sim.hit !== null && done) head = `Too late: you reach the stopped car at ${Math.round(sim.hit * 3.6)} km/h.`;
+        txt(ctx, head, 20, 22, { w: 700, size: 15, color: done ? (sim.hit === null ? C.c : C.b) : C.fg });
+        txt(ctx, `You see what your own sensors see. ${share ? `Sharing is on: the truck's sensors reach ${TRANGE} m, delay ${Math.round(delay * 1000)} ms.` : 'Sharing is off.'}`, 20, 42, { size: 12, color: C.mu });
+        // the budget: how far away the car was when you knew, against what stopping needs
+        const bx = 20, bw = W - 40, by = 246, sc = bw / 160;
+        txt(ctx, `When you knew: ${sim.knewAt.toFixed(0)} m to go${sim.byShare ? ' (thanks to the truck)' : ''}`, bx, by - 8, { size: 12, w: 600, color: sim.knewAt >= sim.need ? C.c : C.b });
+        txt(ctx, `stopping from ${kmh} km/h needs ${sim.need.toFixed(0)} m`, bx + bw, by - 8, { size: 12, color: C.mu, align: 'right' });
+        rr(ctx, bx, by, bw, 10, 5); ctx.fillStyle = C.line; ctx.fill();
+        rr(ctx, bx, by, Math.min(bw, sim.knewAt * sc), 10, 5); ctx.fillStyle = sim.knewAt >= sim.need ? C.c : C.b; ctx.fill();
+        ctx.fillStyle = C.fg; ctx.fillRect(bx + Math.min(bw, sim.need * sc) - 1, by - 4, 2, 18);
+        out.textContent = (sim.hit === null ? `You stop ${sim.stopGap.toFixed(0)} m short.` : `You reach the stopped car at ${Math.round(sim.hit * 3.6)} km/h.`) +
+          ` You knew about it ${sim.knewAt.toFixed(0)} m before it${sim.byShare ? ', from the truck' : ', once the truck moved'}; stopping from ${kmh} km/h needs ${sim.need.toFixed(0)} m.`;
       }
     };
-    slider(D.ctrl, 'Gap to the truck', 20, 220, 1, gap, v => { gap = v; demo.draw(); });
-    toggle(D.ctrl, 'Share the truck\'s view', share, v => { share = v; demo.draw(); });
-    D.cv.addEventListener('click', e => { const p = D.pos(e); ob = { x: clamp(p.x, 160, W - 26), y: p.y < 185 ? lane[0] : lane[1] }; demo.draw(); });
+    const L = loop(demo, D.ctrl);
+    const again = () => { run(); demo.draw(); L.kick(); };
+    button(D.ctrl, 'Replay', () => { k = 0; hold = 0; demo.draw(); L.kick(); });
+    toggle(D.ctrl, 'Share the truck\'s view', share, v => { share = v; again(); });
+    slider(D.ctrl, 'Speed (km/h)', 50, 130, 5, kmh, v => { kmh = v; again(); });
+    slider(D.ctrl, 'Gap to the truck (m)', 10, 60, 2, gap, v => { gap = v; again(); });
+    slider(D.ctrl, 'Sharing delay (ms)', 0, 1500, 50, delay * 1000, v => { delay = v / 1000; again(); });
     const out = readout(D.ctrl);
-    demo.draw();
+    run(); demo.draw();
     return demo;
   };
 
