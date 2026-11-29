@@ -10,6 +10,8 @@ What it does:
    (with "Last updated <month year>") from chrome.py into every top-level page.
 3. Sets every ?v= in the top-level pages and 404.html to that version.
 4. Rebuilds research/*.html and pages.json with build_projects.py, which uses the same chrome.
+4b. Groups the Demos page by research direction and writes each direction's demo button on
+   research.html (build_demos.py).
 5. Writes live/<demo>.js from live.js (split_live.py), so each project page loads only its own demo.
 6. Writes sitemap.xml with a last-modified date per page. The dates live in tools/sitemap_dates.json:
    a page's date moves to today only when its content (ignoring the footer date and asset version) changes.
@@ -138,6 +140,8 @@ def main(check=False):
             cur = ''
         if cur != xml:
             stale.append('sitemap.xml')
+        import build_demos
+        stale += build_demos.main(check=True)
         import llms
         if llms.main(check=True):
             stale.append('llms.txt or Markdown copies')
@@ -147,6 +151,8 @@ def main(check=False):
     import build_map
     import split_live
     build_map.main()
+    import build_demos
+    build_demos.main()
     bp.main()
     split_live.main()
     write_sitemap()

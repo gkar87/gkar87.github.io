@@ -13,7 +13,8 @@ We showed in 2015 that one phone can tell which keys you press from their sound.
 - Open to new graduate students
 - 3 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-acoustic.html#live-rate)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-acoustic.html#interested)
 

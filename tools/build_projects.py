@@ -206,9 +206,23 @@ def live(slug):
   <p class="how">{html.escape(how)}</p>
   <canvas width="{w}" height="{h}" role="img" aria-label="{html.escape(alt)}"></canvas>
   <div class="ctrl"></div>
-  <p class="disc">{html.escape(disc)}</p>
+  <p class="disc">{html.escape(disc)}</p>{_more_demos(slug)}
 </figure>
 """
+
+
+# Demos page section for each research direction (research.html id -> tryit.html id). Nov 29, 2026.
+DEMO_ANCHOR = {'dir-1': 'vehicles', 'dir-2': 'detection', 'dir-3': 'iot-identity', 'dir-4': 'side-channels'}
+
+
+def _more_demos(slug):
+    """Link under a project's demo to the other demos in its research direction on the Demos page."""
+    d = _area(slug)
+    if not d or d[0] not in DEMO_ANCHOR:
+        return ''
+    n = sum(1 for x in d[2] if x in DEMOS)
+    return (f'\n  <p class="live-more"><a href="../tryit.html#{DEMO_ANCHOR[d[0]]}">'
+            f'All {n} demos in {html.escape(_lower_first(d[1]))} →</a></p>')
 
 
 NEWDIR = {'planned-rag', 'planned-tinyml', 'planned-pqc', 'planned-blockchain'}
@@ -306,14 +320,15 @@ def _hero(slug, title, lead, body, planned):
         if not facts:
             facts = re.findall(r'<p class="pl"><a [^>]*>(.*?)</a>', body)
         facts = facts[:4]
-    if slug in DEMOS:
-        facts.append('Live demo')
-    chips = ''.join(f'<li>{f}</li>' for f in facts)
+    chips = ''.join(f'<li class="hl">{f}</li>' if f == 'Starter code' else f'<li>{f}</li>' for f in facts)
+    # a clear way into the demo from the top of the page (Nov 29, 2026; replaced a "Live demo" chip)
+    demo = (f'<p class="hero-demo"><a class="btn primary play" href="#live-{DEMOS[slug][0]}">Try the demo</a></p>'
+            if slug in DEMOS else '')
     return f'''<section class="phead">
   <span class="kicker">{kicker}</span>
   <h1>{title}</h1>
   <p class="lead">{lead}</p>
-  <ul class="facts" aria-label="At a glance">{chips}</ul>{'<p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>' if planned and slug not in HERO_OVERRIDE else ''}
+  <ul class="facts" aria-label="At a glance">{chips}</ul>{demo}{'<p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>' if planned and slug not in HERO_OVERRIDE else ''}
 </section>'''
 
 

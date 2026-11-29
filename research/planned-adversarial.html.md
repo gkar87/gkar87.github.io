@@ -13,7 +13,8 @@ Machine-learning detectors can be fooled by small changes to their input. For ne
 - Open to new graduate students
 - 3 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-adversarial.html#live-adv)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-adversarial.html#interested)
 

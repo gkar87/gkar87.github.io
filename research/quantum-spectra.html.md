@@ -12,7 +12,8 @@ Hybrid quantum-classical models are not only for network traffic. Raman spectra,
 
 - IEEE Access, 2025
 - AVS Quantum Science, 2026
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/quantum-spectra.html#live-quanv)
 
 ## The question
 

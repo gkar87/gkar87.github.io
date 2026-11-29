@@ -13,7 +13,8 @@ A network should know which devices are allowed on it and notice when one is clo
 - Open to new graduate students
 - 3 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-blockchain.html#live-chain)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-blockchain.html#interested)
 

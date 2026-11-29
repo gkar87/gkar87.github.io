@@ -13,7 +13,8 @@ Chatbots that answer from a university's own pages are spreading fast. This proj
 - Open to new graduate students
 - 3 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-rag.html#live-rag)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-rag.html#interested)
 

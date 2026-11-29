@@ -13,7 +13,8 @@ Security analysts are asked to act on alerts from models they cannot see inside.
 - Open to new graduate students
 - 4 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-xai.html#live-deletion)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-xai.html#interested)
 

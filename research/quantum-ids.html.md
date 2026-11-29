@@ -13,7 +13,8 @@ Can a small quantum circuit, paired with classical deep learning, help catch net
 - EPJ Quantum Technology, 2025
 - IEEE Access, 2025
 - AVS Quantum Science, 2026
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/quantum-ids.html#live-qubit)
 
 ## The question
 

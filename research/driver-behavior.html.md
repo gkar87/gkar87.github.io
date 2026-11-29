@@ -13,7 +13,8 @@ The same in-vehicle data that identifies a driver can also score how they drive,
 - IEEE VTC2019-Spring, 2019
 - MobiWIS, 2018
 - Applied Soft Computing, 2020
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/driver-behavior.html#live-score)
 
 ## The question
 

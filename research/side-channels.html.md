@@ -11,7 +11,8 @@ Published work
 A phone lying behind your keyboard can hear which keys you press. We showed how, with no training data and no language model, which means it works on random passwords too.
 
 - ACM MobiCom, 2015
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/side-channels.html#live-tdoa)
 
 ## The question
 

@@ -13,7 +13,8 @@ Many intrusion-detection and device-fingerprinting papers report near-perfect ac
 - Open to new graduate students
 - 3 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-benchmark.html#live-leak)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-benchmark.html#interested)
 

@@ -225,6 +225,8 @@ Learn a printed patch that hides people from a pedestrian detector, then test de
 
 Object detection · adversarial attacks · defenses See the plan →](https://gkar87.github.io/research/planned-patch.html)
 
+[Try the 11 demos in this area](https://gkar87.github.io/tryit.html#vehicles)
+
 02
 
 ### Lightweight and quantum-enhanced intrusion detection
@@ -313,6 +315,8 @@ Measure how much each gate in a small quantum classifier contributes, and prune 
 
 Explainability · quantum · Shapley values See the plan →](https://gkar87.github.io/research/planned-xai-quantum.html)
 
+[Try the 7 demos in this area](https://gkar87.github.io/tryit.html#detection)
+
 03
 
 ### Device identity and integrity in IoT
@@ -388,6 +392,8 @@ Blockchain · IoT · device identity See the plan →](https://gkar87.github.io/
 Explain what identifies a smart-home device in its traffic, with and without its addresses.
 
 Explainability · IoT · networks See the plan →](https://gkar87.github.io/research/planned-xai-iot.html)
+
+[Try the 6 demos in this area](https://gkar87.github.io/tryit.html#iot-identity)
 
 04
 
@@ -474,6 +480,8 @@ Explainability · web security · datasets See the plan →](https://gkar87.gith
 Compare ways of explaining a spam filter, then fool both the filter and its explanation.
 
 Explainability · text · language models See the plan →](https://gkar87.github.io/research/planned-xai-spam.html)
+
+[Try the 6 demos in this area](https://gkar87.github.io/tryit.html#side-channels)
 
 ## How I work
 

@@ -13,7 +13,8 @@ NIST published its first post-quantum cryptography standards in 2024. This proje
 - Open to new graduate students
 - 3 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-pqc.html#live-pqc)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-pqc.html#interested)
 

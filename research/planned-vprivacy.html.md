@@ -13,7 +13,8 @@ Connected cars share their position to make traffic maps and safety services wor
 - Open to new graduate students
 - 3 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-vprivacy.html#live-vpriv)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-vprivacy.html#interested)
 

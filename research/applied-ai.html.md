@@ -14,7 +14,8 @@ The methods behind my security work also answer questions in food safety, public
 - IEEE LA-CCI, 2025
 - J. Ambient Intelligence and Humanized Computing, 2023
 - J. Engineering Sciences and Design, 2022
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/applied-ai.html#live-shap)
 
 ## The question
 

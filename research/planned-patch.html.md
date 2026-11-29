@@ -13,7 +13,8 @@ A pattern printed on a shirt or a board can make a person detector stop seeing t
 - Open to new graduate students
 - 3 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-patch.html#live-patch)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-patch.html#interested)
 

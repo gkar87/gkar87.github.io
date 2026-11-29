@@ -11,7 +11,8 @@ Published work
 Before security, I worked on how cellular networks share spectrum. My M.S. thesis at Bilkent asked how to split a cell's subcarriers between users near the base station and users at the edge, so the network is both fast and fair.
 
 - M.S. thesis, Bilkent University, 2011
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/wireless-ffr.html#live-ffr)
 
 ## The question
 

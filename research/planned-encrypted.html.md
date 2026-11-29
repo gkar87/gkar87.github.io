@@ -13,7 +13,8 @@ Encryption hides what is inside a packet, but not its size, its timing or its di
 - Open to new graduate students
 - 3 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-encrypted.html#live-flows)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-encrypted.html#interested)
 

@@ -13,7 +13,8 @@ A car's own sensors stop at the truck in front of it, and the phone in the cabin
 - HotMobile, 2017
 - IEEE Transactions on Vehicular Technology, 2018
 - Manuscript, submitted
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/perception.html#live-avr)
 
 ## The question
 

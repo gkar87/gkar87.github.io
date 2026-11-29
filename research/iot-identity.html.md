@@ -13,7 +13,8 @@ A network that cannot tell which device sent a packet, or whether that device wa
 - ICISSP, 2024
 - Electronics, 2024
 - Sensors, 2022
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/iot-identity.html#live-packet)
 
 ## The question
 

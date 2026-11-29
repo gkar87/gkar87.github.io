@@ -13,7 +13,8 @@ No two radios are built exactly alike. Tiny flaws in each transmitter leave a si
 - Open to new graduate students
 - 3 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-rf.html#live-rfp)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-rf.html#interested)
 

@@ -13,7 +13,8 @@ In our SEC 2017 work, a car's dash cam counted the vehicles around it and estima
 - Open to new graduate students
 - 3 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-dashcam.html#live-dashcam)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-dashcam.html#interested)
 

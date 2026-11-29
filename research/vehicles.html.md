@@ -14,7 +14,8 @@ Cars are rolling sensor platforms. This line of work asks what their data can re
 - ACM/IEEE SEC, 2017
 - Applied Soft Computing, 2020
 - IEEE VTC2019-Spring, 2019
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/vehicles.html#live-jam)
 
 ## The question
 

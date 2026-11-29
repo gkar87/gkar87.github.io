@@ -13,7 +13,8 @@ A car's detector knows the objects it was trained on: cars, people, signs. The r
 - Open to new graduate students
 - 3 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-fewshot.html#live-shots)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-fewshot.html#interested)
 

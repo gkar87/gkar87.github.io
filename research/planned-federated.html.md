@@ -13,7 +13,8 @@ Every gateway sees different traffic, and most cannot share it. This project tra
 - Open to new graduate students
 - 3 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-federated.html#live-fed)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-federated.html#interested)
 

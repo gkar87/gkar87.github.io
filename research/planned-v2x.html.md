@@ -13,7 +13,8 @@ Connected cars broadcast their position and speed many times a second, and other
 - Open to new graduate students
 - 3 research questions
 - Starter code
-- Live demo
+
+[Try the demo](https://gkar87.github.io/research/planned-v2x.html#live-v2x)
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-v2x.html#interested)
 
