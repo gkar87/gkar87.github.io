@@ -32,7 +32,7 @@ DIR_OF = {}
 for d, slugs in {1: 'driver-behavior perception planned-can planned-ev planned-gnss planned-v2x planned-vprivacy vehicles planned-xai-signs planned-xai-driver planned-dashcam planned-fewshot planned-patch',
                  2: 'planned-adversarial planned-federated planned-quantum planned-tinyml planned-xai quantum-ids quantum-spectra planned-xai-malware planned-xai-quantum',
                  3: 'iot-identity planned-benchmark planned-blockchain planned-encrypted planned-pqc planned-rf planned-xai-iot',
-                 4: 'applied-ai planned-acoustic planned-llmsoc planned-rag side-channels wireless-ffr planned-xai-phishing planned-xai-spam'}.items():
+                 4: 'applied-ai planned-acoustic planned-llmsoc planned-rag side-channels wireless-ffr planned-xai-phishing planned-xai-spam planned-fairness'}.items():
     for s in slugs.split():
         DIR_OF[s] = d
 DIR_NAME = {1: 'Connected vehicles', 2: 'Intrusion detection', 3: 'IoT devices', 4: 'Side channels and applied AI'}

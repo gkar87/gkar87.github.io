@@ -95,6 +95,31 @@ Adaptive splits between the cell center and the cell edge improved the product o
 
 The trade-off between speed for most users and fairness for the worst-served returns in 5G scheduling, and in fairness work on machine learning today.
 
+## Open research questions
+
+Questions this work leaves open. They are directions, not results; each links to the planned project that takes it up.
+
+1. Is one combined score, throughput times fairness, a good way to pick a trade-off, or does it hide which users lose?
+
+- **Why it is open**
+  The thesis ranked every split by the product of throughput and Jain's fairness index. A single score can favor a split that gives edge users much less if the center gains enough, and machine learning faces the same question when fairness is tuned with one setting.
+- **Taken up in**
+  [fairness tuning](https://gkar87.github.io/research/planned-fairness.html)
+
+2. Do Jain's fairness index and the inequality measures used in machine learning agree on which choice is fairer?
+
+- **Why it is open**
+  Jain's index looks at how evenly throughput is shared; fairness work in machine learning measures how evenly benefit is spread across people. The thesis used only the first, so whether the two rank the same choices the same way is untested here.
+- **Taken up in**
+  [fairness tuning](https://gkar87.github.io/research/planned-fairness.html)
+
+3. Can a device that lies about where it is, or how good its signal is, pull spectrum toward itself when the split adapts to users?
+
+- **Why it is open**
+  The adaptive split follows where users are. A device that misreports its position or signal quality could shift the split, the same kind of false report our vehicle work tries to catch.
+- **Taken up in**
+  [ghost vehicles in V2X](https://gkar87.github.io/research/planned-v2x.html) · [RF fingerprinting](https://gkar87.github.io/research/planned-rf.html)
+
 ## Start here
 
 A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.

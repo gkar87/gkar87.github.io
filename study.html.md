@@ -830,6 +830,7 @@ The shared names for attacker tactics and techniques that security alerts are ma
   - [Language models triaging alerts](https://gkar87.github.io/research/planned-llmsoc.html)
   - [Explaining phishing detectors](https://gkar87.github.io/research/planned-xai-phishing.html)
   - [Explaining a spam filter](https://gkar87.github.io/research/planned-xai-spam.html)
+  - [Tuning fairness with one knob](https://gkar87.github.io/research/planned-fairness.html)
 
 [See every open project in this area →](https://gkar87.github.io/join.html?topic=privacy#projects)
 

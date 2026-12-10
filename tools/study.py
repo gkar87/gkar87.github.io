@@ -350,7 +350,8 @@ DIRECTIONS = [
       [('Keystrokes from phone microphones', 'research/side-channels.html'), ('Explainable and applied AI', 'research/applied-ai.html')],
       [('Earbuds and calls leaking keys', 'research/planned-acoustic.html'), ('Attacking a campus chatbot', 'research/planned-rag.html'),
        ('Language models triaging alerts', 'research/planned-llmsoc.html'), ('Explaining phishing detectors', 'research/planned-xai-phishing.html'),
-       ('Explaining a spam filter', 'research/planned-xai-spam.html')],
+       ('Explaining a spam filter', 'research/planned-xai-spam.html'),
+       ('Tuning fairness with one knob', 'research/planned-fairness.html')],
       'privacy')),
 ]
 

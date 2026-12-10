@@ -37,7 +37,7 @@ THREADS = [
      'A model earns trust when its reasons hold up, its benchmark has no shortcuts and it survives someone '
      'trying to fool it.',
      ['applied-ai', 'planned-xai', 'planned-benchmark', 'planned-adversarial', 'planned-xai-signs',
-      'planned-xai-malware', 'planned-xai-iot', 'planned-xai-phishing', 'planned-xai-spam']),
+      'planned-xai-malware', 'planned-xai-iot', 'planned-xai-phishing', 'planned-xai-spam', 'planned-fairness']),
     ('t-language', 'Language models as tools and targets',
      'From a fine-tuned BERT model that sorts scientific papers to a campus chatbot that a planted page can '
      'mislead, language models are both something we use and something we test.',

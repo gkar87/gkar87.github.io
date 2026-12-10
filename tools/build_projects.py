@@ -312,7 +312,7 @@ def _areas():
 def pnav(slug, group, crumb, back):
     """Previous and next project in the order research.html lists them. Within an area it steps through
     the area's cards (Nov 29, 2026); at an area's edge it continues into the neighbouring area, so a
-    reader can walk all 37 projects in order, and the very last one leads to how the areas connect."""
+    reader can walk all 38 projects in order, and the very last one leads to how the areas connect."""
     d = _area(slug)
     if not d:   # the student guide and anything outside the four directions
         i = [p[0] for p in group].index(slug)
@@ -2358,7 +2358,7 @@ DEMOS.update({
 OPENQ['applied-ai'].append(
   ('When fairness is tuned as one setting, can the result be trusted, and which fairness goal does the setting really serve?',
    'Our submitted study finds that equal outcomes across groups and an even spread of benefit across individuals pull against each other, and that tuning on a small validation set can fail without warning. Models that predict things about people, such as attrition or crime, make this matter.',
-   [('../publications.html#sum-nepal2026knob', 'student-led paper under submission')]))
+   [('../publications.html#sum-nepal2026knob', 'student-led paper under submission'), ('planned-fairness', 'fairness tuning')]))
 OPENQ['quantum-ids'].append(
   ('Does the robustness of hybrid models hold up against attackers who must keep traffic valid?',
    'Our hybrid quantum work measured a robustness advantage against adversarial perturbation. Whether it survives realistic, problem-space attacks is open.',
@@ -2387,6 +2387,18 @@ OPENQ['quantum-ids'].append(
   ('Can intrusion detectors be trained across many sites without pooling their traffic?',
    'Gateways see different traffic and often cannot share it. Federated training keeps data local, but it opens a new door to poisoned updates.',
    [('planned-federated', 'federated intrusion detection')]))
+
+OPENQ['wireless-ffr'] = [
+  ('Is one combined score, throughput times fairness, a good way to pick a trade-off, or does it hide which users lose?',
+   'The thesis ranked every split by the product of throughput and Jain\'s fairness index. A single score can favor a split that gives edge users much less if the center gains enough, and machine learning faces the same question when fairness is tuned with one setting.',
+   [('planned-fairness', 'fairness tuning')]),
+  ('Do Jain\'s fairness index and the inequality measures used in machine learning agree on which choice is fairer?',
+   'Jain\'s index looks at how evenly throughput is shared; fairness work in machine learning measures how evenly benefit is spread across people. The thesis used only the first, so whether the two rank the same choices the same way is untested here.',
+   [('planned-fairness', 'fairness tuning')]),
+  ('Can a device that lies about where it is, or how good its signal is, pull spectrum toward itself when the split adapts to users?',
+   'The adaptive split follows where users are. A device that misreports its position or signal quality could shift the split, the same kind of false report our vehicle work tries to catch.',
+   [('planned-v2x', 'ghost vehicles in V2X'), ('planned-rf', 'RF fingerprinting')]),
+]
 
 PL['planned-federated'] = ('Training intrusion detectors without pooling the data',
  'Every gateway sees different traffic, and most cannot share it. This project trains a shared intrusion detector across many sites while the data stays where it was collected, and asks what happens when one of those sites is malicious.',
@@ -2643,7 +2655,11 @@ PLANNED_XAI = newxai.add(globals())
 import newdet
 PLANNED_DET = newdet.add(globals())
 
-PLANNED = PLANNED + PLANNED_CORE_MORE + PLANNED_NEW + PLANNED_XAI + PLANNED_DET
+# ---------------------------------------------------------------- fairness tuning project (Dec 10, 2026)
+import newfair
+PLANNED_FAIR = newfair.add(globals())
+
+PLANNED = PLANNED + PLANNED_CORE_MORE + PLANNED_NEW + PLANNED_XAI + PLANNED_DET + PLANNED_FAIR
 
 
 def _plain(t):
@@ -2687,7 +2703,7 @@ def main():
         f.write(page('latex-overleaf', GT, GL, GUIDE_BODY, group=[('latex-overleaf', GT)], crumb='Students', back='students'))
     idx = [{'t': 'Research', 'd': 'Four research directions with every published and open project.', 'u': 'research.html', 'k': 'Page'},
            {'t': 'Demos', 'd': 'All 30 live demos on one page.', 'u': 'tryit.html', 'k': 'Page'},
-           {'t': 'Join my group', 'd': 'For students: how the first semester works, twenty-eight open projects with milestones and starter code, and what to send.', 'u': 'join.html', 'k': 'Page'},
+           {'t': 'Join my group', 'd': 'For students: how the first semester works, twenty-nine open projects with milestones and starter code, and what to send.', 'u': 'join.html', 'k': 'Page'},
            {'t': 'Open projects for new students', 'd': 'Planned projects with research questions, milestones, starter code and papers to read.', 'u': 'join.html#projects', 'k': 'Section'},
            {'t': 'Publications', 'd': 'Journal articles, conference papers, theses and patent, with filters.', 'u': 'publications.html', 'k': 'Page'},
            {'t': 'Teaching', 'd': 'Courses at the University of Central Missouri.', 'u': 'teaching.html', 'k': 'Page'},

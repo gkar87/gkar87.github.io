@@ -152,7 +152,7 @@ Questions this work leaves open. They are directions, not results; each links to
 - **Why it is open**
   Our submitted study finds that equal outcomes across groups and an even spread of benefit across individuals pull against each other, and that tuning on a small validation set can fail without warning. Models that predict things about people, such as attrition or crime, make this matter.
 - **Taken up in**
-  [student-led paper under submission](https://gkar87.github.io/publications.html#sum-nepal2026knob)
+  [student-led paper under submission](https://gkar87.github.io/publications.html#sum-nepal2026knob) · [fairness tuning](https://gkar87.github.io/research/planned-fairness.html)
 
 4. Can a language model help analysts triage security alerts without inventing facts?
 

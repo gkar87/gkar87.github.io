@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gkar87.github.io/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://gkar87.github.io/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://gkar87.github.io/join.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://gkar87.github.io/publications.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://gkar87.github.io/research.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://gkar87.github.io/study.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://gkar87.github.io/teaching.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://gkar87.github.io/study.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gkar87.github.io/teaching.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://gkar87.github.io/tryit.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://gkar87.github.io/work-with-me.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://gkar87.github.io/research/applied-ai.html</loc><lastmod>2026-12-10</lastmod></url>
@@ -21,6 +21,7 @@
   <url><loc>https://gkar87.github.io/research/planned-dashcam.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-encrypted.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-ev.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gkar87.github.io/research/planned-fairness.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-federated.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-fewshot.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://gkar87.github.io/research/planned-gnss.html</loc><lastmod>2026-12-10</lastmod></url>
@@ -43,7 +44,7 @@
   <url><loc>https://gkar87.github.io/research/planned-xai.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://gkar87.github.io/research/quantum-ids.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://gkar87.github.io/research/quantum-spectra.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://gkar87.github.io/research/side-channels.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://gkar87.github.io/research/side-channels.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://gkar87.github.io/research/vehicles.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://gkar87.github.io/research/wireless-ffr.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://gkar87.github.io/research/wireless-ffr.html</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

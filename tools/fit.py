@@ -216,6 +216,13 @@ FIT = {
     None,
     'text, language models and explaining a model',
     LAPTOP, 'Public data'),
+ 'planned-fairness': (
+    'Python and NumPy, and some statistics. The fairness measures are learned in the project.',
+    'A laptop.',
+    'Public US census survey data (folktables), by state and year.',
+    'The data describe real people, so results are written with care for how they could be read.',
+    'statistics, careful evaluation and questions about what counts as fair',
+    LAPTOP, 'Public data'),
 }
 
 

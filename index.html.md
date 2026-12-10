@@ -10,7 +10,7 @@ Assistant Professor of Computer Science and Cybersecurity
 
 Can the signals a system ignores, read by models small enough for the edge, tell us which devices, drivers and networks to trust?
 
-[Students **Join my group** 28 open projects, a first-semester plan and what to send me.](https://gkar87.github.io/join.html) [Collaborators and employers **Work together** Expertise with the evidence, and what my students can do.](https://gkar87.github.io/work-with-me.html) [Just curious **Try a live demo** 30 of them: hear which key was pressed, find the GPS jammer.](https://gkar87.github.io/tryit.html)
+[Students **Join my group** 29 open projects, a first-semester plan and what to send me.](https://gkar87.github.io/join.html) [Collaborators and employers **Work together** Expertise with the evidence, and what my students can do.](https://gkar87.github.io/work-with-me.html) [Just curious **Try a live demo** 30 of them: hear which key was pressed, find the GPS jammer.](https://gkar87.github.io/tryit.html)
 
 - [Email](mailto:kar@ucmo.edu)
 - [Google Scholar](https://scholar.google.com/citations?user=dz-6amUAAAAJ&hl=en)
@@ -75,7 +75,7 @@ One question runs through the work: can the signals a system ignores, read by sm
 - [Blockchain device identity*](https://gkar87.github.io/research/planned-blockchain.html)
 - [What gives a device away*](https://gkar87.github.io/research/planned-xai-iot.html)
 
-[04 **Side channels and applied AI** 6 papers · 5 open](https://gkar87.github.io/research.html#dir-4)
+[04 **Side channels and applied AI** 6 papers · 6 open](https://gkar87.github.io/research.html#dir-4)
 
 - [Keystrokes from phone mics*](https://gkar87.github.io/research/side-channels.html)
 - [Explainable applied AI*](https://gkar87.github.io/research/applied-ai.html)
@@ -85,12 +85,13 @@ One question runs through the work: can the signals a system ignores, read by sm
 - [Language models triaging alerts*](https://gkar87.github.io/research/planned-llmsoc.html)
 - [Explaining phishing detectors*](https://gkar87.github.io/research/planned-xai-phishing.html)
 - [Explaining a spam filter*](https://gkar87.github.io/research/planned-xai-spam.html)
+- [Tuning fairness with one knob*](https://gkar87.github.io/research/planned-fairness.html)
 
-published (9 projects, 20 papers) open for new students (28) · each dot opens its project
+published (9 projects, 20 papers) open for new students (29) · each dot opens its project
 
-[01 **Trustworthy edge AI for connected vehicles** Making GPS, sensor and vehicle-to-vehicle data trustworthy, with models small enough to run in the car. 8 papers · 10 open](https://gkar87.github.io/research.html#dir-1) [02 **Lightweight and quantum-enhanced intrusion detection** Detecting attacks with models that fit a gateway, and testing honestly whether a quantum layer helps. 3 papers · 7 open](https://gkar87.github.io/research.html#dir-2) [03 **Device identity and integrity in IoT** Knowing which physical device sent each packet, and whether it is still the device it claims to be. 3 papers · 6 open](https://gkar87.github.io/research.html#dir-3) [04 **Side channels and applied AI** What the sound of a keyboard gives away, and AI models whose decisions people can check. 6 papers · 5 open](https://gkar87.github.io/research.html#dir-4)
+[01 **Trustworthy edge AI for connected vehicles** Making GPS, sensor and vehicle-to-vehicle data trustworthy, with models small enough to run in the car. 8 papers · 10 open](https://gkar87.github.io/research.html#dir-1) [02 **Lightweight and quantum-enhanced intrusion detection** Detecting attacks with models that fit a gateway, and testing honestly whether a quantum layer helps. 3 papers · 7 open](https://gkar87.github.io/research.html#dir-2) [03 **Device identity and integrity in IoT** Knowing which physical device sent each packet, and whether it is still the device it claims to be. 3 papers · 6 open](https://gkar87.github.io/research.html#dir-3) [04 **Side channels and applied AI** What the sound of a keyboard gives away, and AI models whose decisions people can check. 6 papers · 6 open](https://gkar87.github.io/research.html#dir-4)
 
-[How the research fits together →](https://gkar87.github.io/research.html) [All 37 projects →](https://gkar87.github.io/research.html#dirs)
+[How the research fits together →](https://gkar87.github.io/research.html) [All 38 projects →](https://gkar87.github.io/research.html#dirs)
 
 Try one now
 

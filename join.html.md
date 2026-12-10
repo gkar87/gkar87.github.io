@@ -1,6 +1,6 @@
 # Join my group
 
-> Join Gorkem Kar's research group at UCM: how the first semester works, twenty-eight open projects to pick from, and what to send.
+> Join Gorkem Kar's research group at UCM: how the first semester works, twenty-nine open projects to pick from, and what to send.
 
 Source: https://gkar87.github.io/join.html (this is a plain-text copy of that page for AI assistants and readers).
 
@@ -210,7 +210,13 @@ Compare text prompts, prototypes and fine-tuning for teaching a detector a new r
 
 Learn a printed patch that hides people from a pedestrian detector, then test defenses that find and clean it.
 
-**Milestones** Wk 2 starter and baseline · Wk 6 digital attack · Wk 10 printed and defended · Wk 15 paper draft **At a glance** Needs a GPU · Public data, then lab photos Object detection · adversarial attacks · defenses See the plan →](https://gkar87.github.io/research/planned-patch.html)
+**Milestones** Wk 2 starter and baseline · Wk 6 digital attack · Wk 10 printed and defended · Wk 15 paper draft **At a glance** Needs a GPU · Public data, then lab photos Object detection · adversarial attacks · defenses See the plan →](https://gkar87.github.io/research/planned-patch.html) [
+
+### One knob for fairness: what does tuning it actually buy?
+
+Slide one fairness penalty between two goals, and test whether the chosen setting holds on new data.
+
+**Milestones** Wk 2 baseline · Wk 6 the trade-off · Wk 10 reliability · Wk 15 paper draft **At a glance** A laptop is enough · Public data Fairness · evaluation · tabular ML See the plan →](https://gkar87.github.io/research/planned-fairness.html)
 
 ## Questions students ask first
 

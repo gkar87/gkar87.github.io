@@ -1,12 +1,12 @@
 # Research
 
-> Research by Gorkem Kar in four directions: connected vehicles, intrusion detection, IoT device identity, side channels and applied AI, with 37 projects.
+> Research by Gorkem Kar in four directions: connected vehicles, intrusion detection, IoT device identity, side channels and applied AI, with 38 projects.
 
 Source: https://gkar87.github.io/research.html (this is a plain-text copy of that page for AI assistants and readers).
 
 What my group works on
 
-My group works out when cars, IoT devices and networks can be trusted. We read signals these systems ignore, such as how a car is started or the sound of a key press, with models small enough to run on the device itself. Twenty published journal and conference papers sit behind nine projects, and twenty-eight more projects are open for new graduate students.
+My group works out when cars, IoT devices and networks can be trusted. We read signals these systems ignore, such as how a car is started or the sound of a key press, with models small enough to run on the device itself. Twenty published journal and conference papers sit behind nine projects, and twenty-nine more projects are open for new graduate students.
 
 A car's start-up routine can identify its driver. A phone's two microphones can hear which key was pressed. A single packet header can say which device sent it. Each of these results treats a signal the system ignores as evidence, then asks whether a model small and fast enough for a vehicle, a phone or a gateway can act on it. That is the thread from my doctoral work on connected cars at Rutgers to the security and applied-AI work my group does at UCM.
 
@@ -50,7 +50,7 @@ One question Can the signals a system ignores, read by small models, tell us whi
 - [Blockchain device identity*](https://gkar87.github.io/research/planned-blockchain.html)
 - [What gives a device away*](https://gkar87.github.io/research/planned-xai-iot.html)
 
-[04 **Side channels and applied AI** 6 papers · 5 open](https://gkar87.github.io/research.html#dir-4)
+[04 **Side channels and applied AI** 6 papers · 6 open](https://gkar87.github.io/research.html#dir-4)
 
 - [Keystrokes from phone mics*](https://gkar87.github.io/research/side-channels.html)
 - [Explainable applied AI*](https://gkar87.github.io/research/applied-ai.html)
@@ -60,8 +60,9 @@ One question Can the signals a system ignores, read by small models, tell us whi
 - [Language models triaging alerts*](https://gkar87.github.io/research/planned-llmsoc.html)
 - [Explaining phishing detectors*](https://gkar87.github.io/research/planned-xai-phishing.html)
 - [Explaining a spam filter*](https://gkar87.github.io/research/planned-xai-spam.html)
+- [Tuning fairness with one knob*](https://gkar87.github.io/research/planned-fairness.html)
 
-published (9 projects, 20 papers) open for new students (28) · every project links to its page
+published (9 projects, 20 papers) open for new students (29) · every project links to its page
 
 - Connected and autonomous vehicles
 - Mobile and IoT security
@@ -96,11 +97,11 @@ The department funds graduate assistantships, open to students after their first
 - **Cars, GPS and cameras** [GNSS spoofing](https://gkar87.github.io/research/planned-gnss.html) [Intruders on the car network](https://gkar87.github.io/research/planned-can.html) [Traffic from a dash cam](https://gkar87.github.io/research/planned-dashcam.html) [Patches that hide people](https://gkar87.github.io/research/planned-patch.html) [All 10 →](https://gkar87.github.io/join.html?topic=vehicles#projects)
 - **Networks and IoT devices** [Leak-free benchmarks](https://gkar87.github.io/research/planned-benchmark.html) [Apps in encrypted traffic](https://gkar87.github.io/research/planned-encrypted.html) [Federated intrusion detection](https://gkar87.github.io/research/planned-federated.html) [Detection on the device](https://gkar87.github.io/research/planned-tinyml.html) [All 12 →](https://gkar87.github.io/join.html?topic=networks#projects)
 - **Explainable AI, an easy place to start** [Explanations you can check](https://gkar87.github.io/research/planned-xai.html) [Explaining phishing detectors](https://gkar87.github.io/research/planned-xai-phishing.html) [Explaining a spam filter](https://gkar87.github.io/research/planned-xai-spam.html) [What a sign classifier sees](https://gkar87.github.io/research/planned-xai-signs.html) [All 8 →](https://gkar87.github.io/join.html?topic=xai#projects)
-- **AI and language models** [Attacking a campus chatbot](https://gkar87.github.io/research/planned-rag.html) [Language models triaging alerts](https://gkar87.github.io/research/planned-llmsoc.html) [New road objects from few examples](https://gkar87.github.io/research/planned-fewshot.html) [All 16 →](https://gkar87.github.io/join.html?topic=ai#projects)
+- **AI and language models** [Attacking a campus chatbot](https://gkar87.github.io/research/planned-rag.html) [Language models triaging alerts](https://gkar87.github.io/research/planned-llmsoc.html) [New road objects from few examples](https://gkar87.github.io/research/planned-fewshot.html) [All 17 →](https://gkar87.github.io/join.html?topic=ai#projects)
 - **Quantum computing** [Does a quantum layer help?](https://gkar87.github.io/research/planned-quantum.html) [Which quantum gates matter](https://gkar87.github.io/research/planned-xai-quantum.html) [Post-quantum IoT](https://gkar87.github.io/research/planned-pqc.html) [All 3 →](https://gkar87.github.io/join.html?topic=quantum#projects)
 - **Privacy and side channels** [Earbuds and calls leaking keys](https://gkar87.github.io/research/planned-acoustic.html) [Location privacy for car data](https://gkar87.github.io/research/planned-vprivacy.html) [Signals that identify a driver](https://gkar87.github.io/research/planned-xai-driver.html) [All 5 →](https://gkar87.github.io/join.html?topic=privacy#projects)
 
-[Browse all 28 open projects](https://gkar87.github.io/join.html#projects) [How joining works](https://gkar87.github.io/join.html#how-it-works) [Study guide](https://gkar87.github.io/study.html) [Questions students ask](https://gkar87.github.io/join.html#faq)
+[Browse all 29 open projects](https://gkar87.github.io/join.html#projects) [How joining works](https://gkar87.github.io/join.html#how-it-works) [Study guide](https://gkar87.github.io/study.html) [Questions students ask](https://gkar87.github.io/join.html#faq)
 
 ## Four directions
 
@@ -486,7 +487,13 @@ Explainability · web security · datasets See the plan →](https://gkar87.gith
 
 Compare ways of explaining a spam filter, then fool both the filter and its explanation.
 
-Explainability · text · language models See the plan →](https://gkar87.github.io/research/planned-xai-spam.html)
+Explainability · text · language models See the plan →](https://gkar87.github.io/research/planned-xai-spam.html) [
+
+#### One knob for fairness: what does tuning it actually buy?
+
+Slide one fairness penalty between two goals, and test whether the chosen setting holds on new data.
+
+Fairness · evaluation · tabular ML See the plan →](https://gkar87.github.io/research/planned-fairness.html)
 
 [Try the 6 demos in this area](https://gkar87.github.io/tryit.html#side-channels)
 
@@ -555,7 +562,7 @@ Small quantum circuits inside learning pipelines, checked against classical mode
 
 A model earns trust when its reasons hold up, its benchmark has no shortcuts and it survives someone trying to fool it.
 
-9 projects in 4 areas
+10 projects in 4 areas
 
 - [ Explainable applied AIpublished](https://gkar87.github.io/research/applied-ai.html)
 - [ Explanations you can check](https://gkar87.github.io/research/planned-xai.html)
@@ -566,6 +573,7 @@ A model earns trust when its reasons hold up, its benchmark has no shortcuts and
 - [ What gives a device away](https://gkar87.github.io/research/planned-xai-iot.html)
 - [ Explaining phishing detectors](https://gkar87.github.io/research/planned-xai-phishing.html)
 - [ Explaining a spam filter](https://gkar87.github.io/research/planned-xai-spam.html)
+- [ Tuning fairness with one knob](https://gkar87.github.io/research/planned-fairness.html)
 
 ### Language models as tools and targets
 
