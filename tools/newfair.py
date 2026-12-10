@@ -2,7 +2,8 @@
 # project for point 4"). It grows out of the student-led paper under submission, Nepal and
 # Kar, "One knob, two objectives" (publications.html#sum-nepal2026knob), and links the fairness
 # trade-off of the M.S. thesis on spectrum sharing. Plans only: no results are claimed.
-# The reading list was written on Dec 10, 2026 without web access; check each link before merging.
+# The reading list was written on Dec 10, 2026 and checked on the web the same day: every paper
+# exists with the title, authors and link given (Retiring Adult's venue corrected to NeurIPS, 2021).
 
 import seo
 import discuss
@@ -21,7 +22,7 @@ REF_NEW = {
  'kleinberg17': ('Inherent trade-offs in the fair determination of risk scores', 'J. Kleinberg, S. Mullainathan, M. Raghavan', 'ITCS, 2017', 'https://arxiv.org/abs/1609.05807', 'Why common fairness goals cannot all hold at once.'),
  'speicher18': ('A unified approach to quantifying algorithmic unfairness: measuring individual and group unfairness via inequality indices', 'T. Speicher et al.', 'ACM KDD, 2018', 'https://arxiv.org/abs/1807.00787', 'The benefit-inequality measure the starter uses, and how it splits into within-group and between-group parts.'),
  'agarwal18': ('A reductions approach to fair classification', 'A. Agarwal, A. Beygelzimer, M. Dudík, J. Langford, H. Wallach', 'ICML, 2018', 'https://arxiv.org/abs/1803.02453', 'Fairness as a constraint instead of a penalty; the method behind Fairlearn\'s reductions.'),
- 'ding21': ('Retiring Adult: New datasets for fair machine learning', 'F. Ding, M. Hardt, J. Miller, L. Schmidt', 'NeurIPS Datasets and Benchmarks, 2021', 'https://arxiv.org/abs/2108.04884', 'Census tasks by state and year, so a fairness setting can be tested where the data shift.'),
+ 'ding21': ('Retiring Adult: New datasets for fair machine learning', 'F. Ding, M. Hardt, J. Miller, L. Schmidt', 'NeurIPS, 2021', 'https://arxiv.org/abs/2108.04884', 'Census tasks by state and year, so a fairness setting can be tested where the data shift.'),
 }
 
 RES_NEW = {

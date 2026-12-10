@@ -164,6 +164,28 @@ One Python file; the instructions are at the top. Without real data it runs on a
 - Is the driver recognized by habits (pedals, steering) or by the route and the car's state?
 - Do the explanations stay the same when you train on one week and test on another?
 
+### Recent work
+
+1. A critical roadmap to driver authentication via CAN bus: dataset review, introduction of the Kidmose CANid Dataset (KCID), and proof of concept
+
+B. E. Kidmose, A. B. Kidmose, C. C. Zou
+
+arXiv preprint, 2025
+
+Reviews the public driver datasets, this one included: one fixed route, decoded OBD-II signals at 1 Hz. Know these limits before you trust an explanation.
+
+[Read](https://arxiv.org/abs/2510.25856)
+
+2. Continual learning for behavior-based driver identification
+
+M. Fanan, D. Dalle Pezze, E. Efatinasab, R. Carli, M. Rampazzo, G. A. Susto
+
+Engineering Applications of Artificial Intelligence, 2025
+
+Driving habits drift over time on the same dataset, a reason to split by time and to check whether explanations drift too.
+
+[Read](https://doi.org/10.1016/j.engappai.2025.110459)
+
 ## Start here
 
 A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.

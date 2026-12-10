@@ -187,6 +187,26 @@ How explanations themselves can be attacked or fooled.
 
 [Read](https://oaklandsok.github.io/papers/noppel2024.pdf)
 
+2. Evaluating explanation quality in X-IDS using feature alignment metrics
+
+M. Alquliti, E. Karafili, B. Kang
+
+arXiv preprint, 2025
+
+Scores intrusion-detector explanations by whether they point at the features experts link to each attack, not only by fidelity.
+
+[Read](https://arxiv.org/abs/2505.08006)
+
+3. Evaluating explainable AI for deep learning-based network intrusion detection system alert classification
+
+R. Kalakoti, R. Vaarandi, H. Bahşi, S. Nõmm
+
+arXiv preprint, 2025
+
+LIME, SHAP, integrated gradients and DeepLIFT compared on real campus alerts, with faithfulness and robustness scores you can reuse.
+
+[Read](https://arxiv.org/abs/2506.07882)
+
 ## Start here
 
 A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.

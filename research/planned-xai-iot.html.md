@@ -159,6 +159,18 @@ One Python file; the instructions are at the top. Without real data it runs on a
 - Which features identify a device once addresses and server names are removed?
 - Do the explanations stay the same for a device recorded in a different month?
 
+### Recent work
+
+1. Evaluating machine learning-based IoT device identification models for security applications
+
+E. Maali, O. Alrawi, J. McCann
+
+NDSS Symposium, 2025
+
+Ten device classifiers re-run under shifts in time, place and traffic, with SHAP showing which features stop working.
+
+[Read](https://www.ndss-symposium.org/wp-content/uploads/2025-118-paper.pdf)
+
 ## Start here
 
 A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.

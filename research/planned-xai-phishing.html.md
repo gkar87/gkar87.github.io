@@ -159,6 +159,28 @@ One Python file; the instructions are at the top. Without real data it runs on a
 - Which ready-made features pass the shortcut check, and why?
 - Do explanations built from the URL alone match what a security analyst would point to?
 
+### Recent work
+
+1. Does phishing detection transfer? A cross-dataset audit of lexical URL classifiers, dataset artifacts and calibrated abstention
+
+A. U. R. Butt, M. Asif, M. Waris, A. M. Talib, S. Alshuhri, A. Alomran
+
+International Journal of Advanced Computer Science and Applications, 2026
+
+Finds a template in PhiUSIIL's legitimate URLs that models learn as a shortcut: the kind of flaw your shortcut check should catch.
+
+[Read](https://thesai.org/Downloads/Volume17No11/Paper_97-Does_Phishing_Detection_Transfer_A_Cross_Dataset_Audit.pdf)
+
+2. Can features for phishing URL detection be trusted across diverse datasets? A case study with explainable AI
+
+M. Mia, D. Derakhshan, M. M. A. Pritom
+
+arXiv preprint, 2024
+
+Accuracy falls to near chance across datasets, and SHAP shows the same feature pushing in opposite directions.
+
+[Read](https://arxiv.org/abs/2411.09813)
+
 ## Start here
 
 A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.

@@ -180,7 +180,7 @@ Fairness as a constraint instead of a penalty; the method behind Fairlearn's red
 
 F. Ding, M. Hardt, J. Miller, L. Schmidt
 
-NeurIPS Datasets and Benchmarks, 2021
+NeurIPS, 2021
 
 Census tasks by state and year, so a fairness setting can be tested where the data shift.
 
@@ -282,7 +282,7 @@ The benefit-inequality measure the starter uses, and how it splits into within-g
 
 F. Ding, M. Hardt, J. Miller, L. Schmidt
 
-NeurIPS Datasets and Benchmarks, 2021
+NeurIPS, 2021
 
 Census tasks by state and year, so a fairness setting can be tested where the data shift.
 

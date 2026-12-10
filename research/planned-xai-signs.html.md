@@ -159,6 +159,28 @@ One Python file; the instructions are at the top. Without real data it runs on a
 - Do the maps highlight the symbol inside the sign or the border and background?
 - How different are the maps of the real model and the shuffled-label model?
 
+### Recent work
+
+1. CAM-based methods can see through walls
+
+M. Taimeskhanov, R. Sicre, D. Garreau
+
+ECML PKDD, 2024
+
+Grad-CAM can light up parts of an image the model never saw, which is why the sanity checks matter.
+
+[Read](https://arxiv.org/abs/2404.01964)
+
+2. Exploring explainable artificial intelligence techniques for interpretable neural networks in traffic sign recognition systems
+
+M. A. Khan, H. Park
+
+Electronics, 2024
+
+LIME and Grad-CAM on a GTSRB sign classifier: a baseline for the heat maps you will draw.
+
+[Read](https://doi.org/10.3390/electronics13020306)
+
 ## Start here
 
 A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.

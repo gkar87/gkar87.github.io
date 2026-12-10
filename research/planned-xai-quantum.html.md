@@ -159,6 +159,28 @@ One Python file; the instructions are at the top. It runs on the iris data built
 - Are the CNOT (entangling) gates worth anything here, or do single-qubit rotations do it all?
 - Does the ranking stay the same with another value function (loss instead of accuracy) or another random start?
 
+### Recent work
+
+1. Component based quantum machine learning explainability
+
+B. White, K. Guha
+
+arXiv preprint, 2025
+
+Explains a variational quantum classifier part by part (feature map, ansatz, optimizer) with SHAP and ALE.
+
+[Read](https://arxiv.org/abs/2506.12378)
+
+2. QuXAI: explainers for hybrid quantum machine learning models
+
+S. Barua, M. Rahman, S. Khaled, M. J. Sadek, R. Islam, S. Siddique
+
+arXiv preprint, 2025
+
+Feature importance for hybrid quantum models, a different angle from gate-level values.
+
+[Read](https://arxiv.org/abs/2505.10167)
+
 ## Start here
 
 A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.

@@ -159,6 +159,28 @@ One Python file; the instructions are at the top. Without real data it runs on a
 - Do word-deletion explanations agree with the model's own weights?
 - How many harmless words does it take to flip a spam message, and do explanations warn of it?
 
+### Recent work
+
+1. Analysis of robustness and interpretability of multinomial naïve Bayes and tiny text CNN models for SMS spam detection under adversarial attacks
+
+M. A. Rassam, R. Shaddad
+
+Information, 2026
+
+Filler-word attacks on the same SMS collection, and how LIME and saliency shift when they work.
+
+[Read](https://doi.org/10.3390/info17050408)
+
+2. Can you walk me through it? Explainable SMS phishing detection using LLM-based agents
+
+Y. Wang, H. Zhai, C. Wang, Q. Hao, N. A. Cohen, R. Foulger, J. A. Handler, G. Wang
+
+USENIX SOUPS, 2025
+
+A user study of whether explanations help people judge suspicious texts, the reader's side of this project.
+
+[Read](https://www.usenix.org/system/files/soups2025-wang.pdf)
+
 ## Start here
 
 A first month for a student joining this work, in 3 steps. Do them in order: each one uses what the one before produced.
