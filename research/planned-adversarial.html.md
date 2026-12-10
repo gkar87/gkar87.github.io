@@ -11,7 +11,8 @@ Open project · Intrusion detection
 Machine-learning detectors can be fooled by small changes to their input. For network traffic, the attacker cannot change just anything: packets must stay valid and the attack must still work. This project measures how robust detectors really are against attackers who play by those rules.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-adversarial.html#live-adv)
@@ -29,6 +30,19 @@ Attacks that change features freely can overstate the risk, and defenses tested 
 ## How we will test it
 
 Attack the same detectors once in feature space and once under realistic constraints, compare evasion rates, then test defenses against adaptive attacks they have not seen.
+
+## Is this project for you?
+
+A good fit if you enjoy attacking models, network traffic and careful measurement. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and scikit-learn. Knowing how network flows are built helps.
+
+- **What you need**
+  A laptop.
+
+- **Data**
+  Public network flows (CIC-IDS2017).
 
 ## Background
 

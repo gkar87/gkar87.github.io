@@ -11,7 +11,8 @@ Open project · Connected vehicles
 Cars log dozens of signals every second, and those signals can identify the driver. This project trains a driver-identification model on a public dataset and explains which signals give each driver away, which matters for theft protection and for privacy.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough
+- Public data
 - Starter code
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-xai-driver.html#interested)
@@ -27,6 +28,22 @@ Telling drivers apart protects against theft, but the same signals can identify 
 ## How we will test it
 
 Train a driver classifier on a public dataset, explain it, and check how much a dongle or phone app could learn.
+
+## Is this project for you?
+
+A good fit if you enjoy cars, privacy and explaining a model's decisions. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python, pandas and scikit-learn.
+
+- **What you need**
+  A laptop.
+
+- **Data**
+  Public in-car data (HCRL driving dataset: ten drivers, 51 signals).
+
+- **Safety and ethics**
+  Public data only. No one's driving is recorded without their written consent.
 
 ## Background
 

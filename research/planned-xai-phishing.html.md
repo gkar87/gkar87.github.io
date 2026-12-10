@@ -11,7 +11,8 @@ Open project · Side channels and applied AI
 Phishing detectors trained on large lists of links often report near-perfect accuracy. This project explains what those detectors rely on and checks whether the accuracy comes from real warning signs or from quirks of how the dataset was built.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough
+- Public data
 - Starter code
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-xai-phishing.html#interested)
@@ -27,6 +28,19 @@ Reported accuracy is often near perfect, which can hide a shortcut that fails on
 ## How we will test it
 
 Explain a detector on a large public URL dataset, flag features that are too good to be true, and compare the model's reasons with a reader's.
+
+## Is this project for you?
+
+A good fit if you enjoy web security, data auditing and explaining a model. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and scikit-learn.
+
+- **What you need**
+  A laptop.
+
+- **Data**
+  Public phishing URLs (PhiUSIIL, 235,795 URLs).
 
 ## Background
 

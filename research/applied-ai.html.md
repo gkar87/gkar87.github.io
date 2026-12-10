@@ -63,6 +63,12 @@ A fine-tuned Turkish BERT model (BERTurk) sorts Turkish scientific articles into
 
 [J. Engineering Sciences and Design, 2022](https://doi.org/10.21923/jesd.973181)
 
+### Fairness as a tuning knob
+
+One training loss whose weight slides between two fairness goals, equal outcomes across groups and an even spread of benefit across individuals, measured over thousands of models on six tabular datasets. Led by UCM graduate student Tanushree Nepal; under submission.
+
+[Submitted, 2026 · summary](https://gkar87.github.io/publications.html#sum-nepal2026knob)
+
 ### Technology investment and resilience
 
 How strategic investment in technological innovation helps organizations stay resilient through digital transformation.
@@ -141,7 +147,14 @@ Questions this work leaves open. They are directions, not results; each links to
 - **Taken up in**
   [campus chatbot security](https://gkar87.github.io/research/planned-rag.html)
 
-3. Can a language model help analysts triage security alerts without inventing facts?
+3. When fairness is tuned as one setting, can the result be trusted, and which fairness goal does the setting really serve?
+
+- **Why it is open**
+  Our submitted study finds that equal outcomes across groups and an even spread of benefit across individuals pull against each other, and that tuning on a small validation set can fail without warning. Models that predict things about people, such as attrition or crime, make this matter.
+- **Taken up in**
+  [student-led paper under submission](https://gkar87.github.io/publications.html#sum-nepal2026knob)
+
+4. Can a language model help analysts triage security alerts without inventing facts?
 
 - **Why it is open**
   Our chatbot work showed how a model grounded in retrieved pages answers questions. Security triage raises the cost of a confident wrong answer.

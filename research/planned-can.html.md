@@ -11,7 +11,8 @@ Open project · Connected vehicles
 Inside every car, dozens of computers talk over one shared bus with no sender authentication. This project builds detectors that notice when a message on that bus does not belong there.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough to start
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-can.html#live-can)
@@ -29,6 +30,19 @@ Dozens of control units share one bus with no sender authentication, and an atta
 ## How we will test it
 
 Benchmark timing, content and learning detectors on public in-vehicle datasets, test them on another car or software version, and profile them on gateway-class hardware.
+
+## Is this project for you?
+
+A good fit if you enjoy cars, embedded systems and time-series data. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and pandas, and a Linux terminal for the virtual-bus step.
+
+- **What you need**
+  A laptop running Linux (or a Linux virtual machine). A Raspberry Pi-class board later, to time the detector.
+
+- **Data**
+  Public in-vehicle captures (HCRL Car-Hacking, then ROAD).
 
 ## Background
 

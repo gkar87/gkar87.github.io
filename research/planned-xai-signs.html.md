@@ -11,7 +11,8 @@ Open project · Connected vehicles
 A car's camera has to read signs correctly, even with stickers on them. This project draws heat maps of what a sign classifier looks at and tests whether those maps can be trusted: a good first project in explainable AI.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough to start
+- Public data
 - Starter code
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-xai-signs.html#interested)
@@ -27,6 +28,19 @@ Heat maps are the usual answer, but some of them look the same even for a model 
 ## How we will test it
 
 Draw heat maps for a sign classifier, put each method through sanity checks, and test whether the maps find a sticker that fools the model.
+
+## Is this project for you?
+
+A good fit if you enjoy images, heat maps and seeing what a model really looks at. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python, and a first deep-learning course or some PyTorch.
+
+- **What you need**
+  A laptop runs the starter. A GPU speeds up training the image classifier.
+
+- **Data**
+  Public traffic-sign images (GTSRB).
 
 ## Background
 

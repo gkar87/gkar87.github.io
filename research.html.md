@@ -407,7 +407,7 @@ Explainability · IoT · networks See the plan →](https://gkar87.github.io/res
 
 The same habit, reading a signal a system ignores, applied beyond the three core lines: the sound of a keyboard, the reasons behind a model's prediction, and the radio spectrum a cell shares.
 
-A phone's two microphones recovered keystrokes in our MobiCom paper, explainable models showed why food-fraud and attrition predictions were made, and my M.S. thesis balanced speed and fairness in shared spectrum. The open projects test keystroke leaks over earbuds and calls, the security of chatbots and language-model alert triage, and what phishing and spam detectors really rely on.
+A phone's two microphones recovered keystrokes in our MobiCom paper, explainable models showed why food-fraud and attrition predictions were made, a student-led study under submission measures how two fairness goals pull against each other when fairness is tuned as one setting, and my M.S. thesis balanced speed and fairness in shared spectrum. The open projects test keystroke leaks over earbuds and calls, the security of chatbots and language-model alert triage, and what phishing and spam detectors really rely on.
 
 **Core questions and why they matter**
 
@@ -415,6 +415,7 @@ A phone's two microphones recovered keystrokes in our MobiCom paper, explainable
 
 - What does everyday audio, from a phone, earbuds or a video call, reveal about what you type?
 - When a model makes a high-stakes call, can it show which inputs drove it, and can a chatbot or triage model be trusted with the text it retrieves?
+- When a model makes decisions about people, which kind of fairness does tuning it actually buy, and can that tuning be trusted?
 - How should a cell split its spectrum between users near the tower and users at the edge?
 
 #### Why it matters

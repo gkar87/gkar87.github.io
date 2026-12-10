@@ -11,7 +11,8 @@ Open project · Connected vehicles
 A pattern printed on a shirt or a board can make a person detector stop seeing the person carrying it. This project reproduces that attack against a current detector, safely in simulation and in the lab, and tests which defenses bring the person back and what they cost.
 
 - Open to new graduate students
-- 3 research questions
+- Needs a GPU
+- Public data, then lab photos
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-patch.html#live-patch)
@@ -29,6 +30,22 @@ Pedestrian detection is a safety function; a patch that hides people is a physic
 ## How we will test it
 
 Reproduce a patch attack on a modern detector in simulation and in the lab, then test two kinds of defense and what they cost.
+
+## Is this project for you?
+
+A good fit if you enjoy adversarial attacks, defenses and computer vision. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and PyTorch, and the basics of gradient-based optimization.
+
+- **What you need**
+  A GPU to train patches, and a printer for the lab tests.
+
+- **Data**
+  Public images (COCO) to start; lab photos of volunteers later.
+
+- **Safety and ethics**
+  Volunteers are photographed only in the lab, with their written consent.
 
 ## Background
 

@@ -13,6 +13,7 @@ What it does:
 4b. Groups the Demos page by research direction and writes each direction's demo button on
    research.html (build_demos.py).
 4c. Writes "How the four areas connect" and each area's "Next area" link on research.html (threads.py).
+4d. Writes the "At a glance" line on each open-project card on join.html from fit.py (joinfit.py).
 5. Writes live/<demo>.js from live.js (split_live.py), so each project page loads only its own demo.
 6. Writes sitemap.xml with a last-modified date per page. The dates live in tools/sitemap_dates.json:
    a page's date moves to today only when its content (ignoring the footer date and asset version) changes.
@@ -148,6 +149,9 @@ def main(check=False):
         import threads
         if threads.main(check=True):
             stale.append('research.html connections (threads.py)')
+        import joinfit
+        if joinfit.main(check=True):
+            stale.append('join.html "At a glance" lines (joinfit.py)')
         import llms
         if llms.main(check=True):
             stale.append('llms.txt or Markdown copies')
@@ -161,6 +165,8 @@ def main(check=False):
     build_demos.main()
     import threads
     threads.main()
+    import joinfit
+    joinfit.main()
     bp.main()
     split_live.main()
     write_sitemap()

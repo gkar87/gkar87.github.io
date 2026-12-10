@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=62adb592">
+<link rel="stylesheet" href="../style.css?v=701dcc89">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -57,10 +57,10 @@
   <span class="kicker">Open project · Side channels and applied AI</span>
   <h1>Do earbuds, smart speakers and video calls leak what you type?</h1>
   <p class="lead">We showed in 2015 that one phone can tell which keys you press from their sound. Microphones are now in earbuds, speakers and every video call. This project measures how much they leak, and what stops it.</p>
-  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>3 research questions</li><li class="hl">Starter code</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-rate">Try the demo</a></p><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
+  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>A laptop, phone and earbuds</li><li>Your own recordings</li><li class="hl">Starter code</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-rate">Try the demo</a></p><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rate">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rate">Live demo</a></li><li><a href="#is-this-project-for-you">Is this project for you?</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Do earbuds, smart speakers and video calls leak what you type, the way a phone did in our 2015 attack?</p></div><div><h2>Why it matters</h2><p>People type passwords during calls every day, surrounded by more microphones than ever.</p></div><div><h2>How we will test it</h2><p>Record the same typing through each device and app, run a timing attack and a deep-learning attack, and switch each audio-processing stage on and off to see which one removes the leak.</p></div></section>
 <figure class="live" data-demo="rate" aria-labelledby="live-rate">
@@ -71,6 +71,11 @@
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The keystroke waveform and spectrum are invented; real attacks refine timing below one sample.</p>
   <p class="live-more"><a href="../tryit.html#side-channels">All 6 demos in side channels and applied AI →</a></p>
 </figure>
+<section class="fit">
+<h2 id="is-this-project-for-you">Is this project for you?</h2>
+<p class="fit-like">A good fit if you enjoy audio, privacy and attacks you can hear. No research experience is needed: the first month below is a step-by-step plan.</p>
+<dl class="fitgrid"><div><dt>Before you start</dt><dd>Python and NumPy, and signal basics.</dd></div><div><dt>What you need</dt><dd>A laptop, a phone and earbuds for recording.</dd></div><div><dt>Data</dt><dd>Your own recordings of a typing session, captured at once by a phone, earbuds and a video call.</dd></div><div><dt>Safety and ethics</dt><dd>Volunteers are recorded only with their consent, under an IRB-approved protocol, and findings are disclosed responsibly.</dd></div></dl>
+</section>
 
 <section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>Our MobiCom 2015 attack placed each keystroke by the tiny difference in when its sound reached a phone's two microphones, with no training data. Since then, deep learning has made keystroke recognition from recorded audio much easier, and the microphones around a keyboard have multiplied: wireless earbuds, smart speakers, laptops on video calls. Each of these processes sound differently, and some of that processing may blur or preserve the clues an attacker needs. Knowing which settings leak, and which simple defenses work, matters for anyone typing a password on a call.</p>
@@ -162,10 +167,10 @@
       <li><a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a></li><li>MIC D159, Missouri Innovation Campus</li><li>1101 NW Innovation Parkway, Lee’s Summit, MO 64086</li>
       <li><a href="../research/latex-overleaf.html">LaTeX and Overleaf guide</a></li></ul></nav>
   </div>
-  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
+  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated December 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=62adb592"></script>
-<script src="../live/rate.js?v=62adb592"></script>
+<script src="../site.js?v=701dcc89"></script>
+<script src="../live/rate.js?v=701dcc89"></script>
 </body>
 </html>

@@ -11,7 +11,8 @@ Open project · Side channels and applied AI
 Security teams face far more alerts than they can read, and most turn out to be harmless. This project tests whether a language model that reads the context around each alert can put the real incidents first, and how to catch it when it gets the facts wrong.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-llmsoc.html#live-soc)
@@ -29,6 +30,19 @@ Analysts are buried in false positives, and a confident wrong answer can close a
 ## How we will test it
 
 Replay labeled alerts, rank them by rule severity, by a model alone and by a model with retrieved context, and check every claim the model makes against the records.
+
+## Is this project for you?
+
+A good fit if you enjoy security operations, language models and evaluation. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and pandas.
+
+- **What you need**
+  A laptop, with access to a language-model API or an open model.
+
+- **Data**
+  Public security data (Boss of the SOC v3), plus alerts you label by hand.
 
 ## Background
 

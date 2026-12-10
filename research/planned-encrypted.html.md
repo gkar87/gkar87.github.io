@@ -11,7 +11,8 @@ Open project · IoT device identity
 Encryption hides what is inside a packet, but not its size, its timing or its direction. This project asks how much that metadata reveals, how to use it to manage and secure networks without decrypting anything, and how to protect users from the same leak.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-encrypted.html#live-flows)
@@ -29,6 +30,19 @@ Operators need to manage networks without breaking encryption, and the same meta
 ## How we will test it
 
 Evolve small feature sets on labeled encrypted captures, compare classical models with fine-tuned language models, and measure what padding and timing defenses cost.
+
+## Is this project for you?
+
+A good fit if you enjoy network traffic, privacy and feature selection. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and scikit-learn. Wireshark basics help.
+
+- **What you need**
+  A laptop.
+
+- **Data**
+  Public encrypted traffic (ISCX VPN-nonVPN).
 
 ## Background
 

@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from directions import start_here_detailed  # detailed Start here steps (Nov 27)
 from discuss import discussion
 import headstart  # milestones, starter code and recent papers for open projects (Nov 28)
+import fit  # "Is this project for you?" card and hero facts for open projects (Dec 2026)
 import json
 import seo  # search-result titles and descriptions
 from chrome import header, footer, asset_version, head_extras, SITE  # shared header, footer and asset version
@@ -270,7 +271,7 @@ def _openq(slug):
     out = ('<section>\n<h2>Open research questions</h2>\n<p class="muted">Questions this work leaves open. '
            'They are directions, not results; each links to the planned project that takes it up.</p>\n<ol class="rqx open">')
     for q, why, links in items:
-        ls = ' · '.join(f'<a href="{s}.html">{t}</a>' for s, t in links)
+        ls = ' · '.join(f'<a href="{s if s.startswith("../") else s + ".html"}">{t}</a>' for s, t in links)
         out += (f'<li class="reveal"><p class="q">{q}</p><dl><dt>Why it is open</dt><dd>{why}</dd>'
                 f'<dt>Taken up in</dt><dd>{ls}</dd></dl></li>')
     return out + '</ol>\n</section>\n'
@@ -359,7 +360,8 @@ def _hero(slug, title, lead, body, planned):
         area = _direction(slug)
         kicker = 'Open project · ' + area if area else 'Open project'
         n = body.count('<p class="q">')
-        facts = ['Open to new graduate students', f'{n} research questions']
+        # Dec 2026: what a student needs (kit, data) says more at a glance than a count of questions
+        facts = ['Open to new graduate students'] + (fit.chips(slug) or [f'{n} research questions'])
         if os.path.exists(os.path.join(OUT, 'code', slug + '.py')):
             facts.append('Starter code')
     else:
@@ -834,6 +836,8 @@ def page(slug, title, lead, body, group=None, crumb='Published work', back='rese
         import urllib.parse
         subj = urllib.parse.quote('Open project: ' + html.unescape(re.sub('<.*?>', '', title)))
         body = body.replace('subject=Interested%20in%20an%20open%20project', 'subject=' + subj)
+    if planned:   # Dec 2026: "Is this project for you?" opens the page body
+        body = fit.section(slug) + body
     body = fold(body, FOLD_PLANNED if planned else FOLD_PUBLISHED)
     toc = [('live-' + DEMOS[slug][0], 'Live demo')] if slug in DEMOS else []
     def _id(m):
@@ -1160,6 +1164,7 @@ P['applied-ai'] = ('Explainable and applied AI',
   <div class="card"><h3>Employee attrition</h3><p>Explainable AI used to uncover which factors drive employees to leave, so HR decisions rest on reasons rather than a black-box score.</p><p class="pl"><a href="''' + SC + '''0EnyYjriUFMC">IEEE LA-CCI, 2025</a></p></div>
   <div class="card"><h3>Crime prediction</h3><p>A systematic review of 68 studies (2010 to 2022) that use machine learning to predict crime. Most rely on supervised learning, which needs labeled data that real deployments often lack.</p><p class="pl"><a href="https://doi.org/10.1007/s12652-023-04530-y">J. Ambient Intelligence and Humanized Computing, 2023</a></p></div>
   <div class="card"><h3>Turkish scientific texts</h3><p>A fine-tuned Turkish BERT model (BERTurk) sorts Turkish scientific articles into five fields, from AI to signal processing, with 96% accuracy. Led by my M.Sc. student Mustafa Özkan.</p><p class="pl"><a href="https://doi.org/10.21923/jesd.973181">J. Engineering Sciences and Design, 2022</a></p></div>
+  <div class="card"><h3>Fairness as a tuning knob</h3><p>One training loss whose weight slides between two fairness goals, equal outcomes across groups and an even spread of benefit across individuals, measured over thousands of models on six tabular datasets. Led by UCM graduate student Tanushree Nepal; under submission.</p><p class="pl"><a href="../publications.html#sum-nepal2026knob">Submitted, 2026 · summary</a></p></div>
   <div class="card"><h3>Technology investment and resilience</h3><p>How strategic investment in technological innovation helps organizations stay resilient through digital transformation.</p><p class="pl"><a href="''' + SC + '''LkGwnXOMwfcC">J. Innovative Digital Transformation, 2025</a></p></div>
 </div>
 </section>
@@ -2350,6 +2355,10 @@ DEMOS.update({
         'A ranked list of twelve alerts with severity tags and scores; the ones the analyst reviews are highlighted and the real incidents are marked', DISC_PLANNED + ' The alerts and scores are invented.'),
 })
 
+OPENQ['applied-ai'].append(
+  ('When fairness is tuned as one setting, can the result be trusted, and which fairness goal does the setting really serve?',
+   'Our submitted study finds that equal outcomes across groups and an even spread of benefit across individuals pull against each other, and that tuning on a small validation set can fail without warning. Models that predict things about people, such as attrition or crime, make this matter.',
+   [('../publications.html#sum-nepal2026knob', 'student-led paper under submission')]))
 OPENQ['quantum-ids'].append(
   ('Does the robustness of hybrid models hold up against attackers who must keep traffic valid?',
    'Our hybrid quantum work measured a robustness advantage against adversarial perturbation. Whether it survives realistic, problem-space attacks is open.',

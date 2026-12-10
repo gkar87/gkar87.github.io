@@ -11,7 +11,8 @@ Open project · Connected vehicles
 A car's detector knows the objects it was trained on: cars, people, signs. The road also brings debris, fallen cargo and vehicles that did not exist when the model was trained. This project measures how few labeled examples a detector needs to learn such an object, and when describing it in words is enough.
 
 - Open to new graduate students
-- 3 research questions
+- Needs a GPU
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-fewshot.html#live-shots)
@@ -29,6 +30,19 @@ Debris, fallen cargo and new kinds of scooters are rare, so there are never enou
 ## How we will test it
 
 Compare fine-tuning on a few examples with asking an open-vocabulary model in words, on rare road classes and a public benchmark.
+
+## Is this project for you?
+
+A good fit if you enjoy computer vision and vision-language models. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and PyTorch, and having trained at least one neural network.
+
+- **What you need**
+  A GPU for fine-tuning detectors. The starter's simulation runs on a laptop.
+
+- **Data**
+  Public detection sets (Roboflow100-VL, BDD100K), plus your own photos of rare objects.
 
 ## Background
 

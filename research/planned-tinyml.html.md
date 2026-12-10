@@ -11,7 +11,8 @@ Open project · Intrusion detection
 Most IoT devices cannot run a full intrusion detector. This project shrinks detectors until they run on a microcontroller, and measures what accuracy that costs.
 
 - Open to new graduate students
-- 3 research questions
+- Needs a microcontroller board
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-tinyml.html#live-tiny)
@@ -29,6 +30,19 @@ Most IoT devices cannot run a full detector, and one on the device keeps working
 ## How we will test it
 
 Compress detectors step by step, plot detection rate and false alarms against model size, and compare model families on a microcontroller by energy per inference.
+
+## Is this project for you?
+
+A good fit if you enjoy embedded systems, small models and measuring energy. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python, and some C or the willingness to learn it for the microcontroller.
+
+- **What you need**
+  A laptop and a microcontroller board.
+
+- **Data**
+  Public IoT network data (TON_IoT).
 
 ## Background
 

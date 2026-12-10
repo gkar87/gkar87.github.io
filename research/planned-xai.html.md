@@ -11,7 +11,8 @@ Open project · Intrusion detection
 Security analysts are asked to act on alerts from models they cannot see inside. This project tests whether today's explanation methods tell them the truth about why a detector fired, and builds explanations an analyst can check.
 
 - Open to new graduate students
-- 4 research questions
+- A laptop is enough
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-xai.html#live-deletion)
@@ -29,6 +30,22 @@ Analysts must act on alerts quickly, explanation methods can disagree, and a con
 ## How we will test it
 
 Measure agreement and faithfulness of LIME, SHAP and gradient methods on several detectors, plant known shortcuts to see which explainers find them, and run a study with analysts.
+
+## Is this project for you?
+
+A good fit if you enjoy explainable AI, security data and how people use model output. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and scikit-learn.
+
+- **What you need**
+  A laptop.
+
+- **Data**
+  Public intrusion and malware features (CIC-IDS2017 or CIC-AndMal2020).
+
+- **Safety and ethics**
+  The analyst study is small and runs only with IRB approval.
 
 ## Background
 

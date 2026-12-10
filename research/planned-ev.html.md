@@ -11,7 +11,8 @@ Open project · Connected vehicles
 Electric-vehicle chargers are networked computers connected to the power grid. If an attacker controls many of them at once, switching them together could stress the local grid. This project studies those attacks and how to detect them early.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough
+- Public data and simulation
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-ev.html#live-evc)
@@ -29,6 +30,22 @@ One compromised management server can reach thousands of chargers, and switching
 ## How we will test it
 
 Simulate charging on standard distribution test feeders as the share of compromised chargers grows, then test detectors on graded attacks for detection delay and false alarms.
+
+## Is this project for you?
+
+A good fit if you enjoy energy systems, simulation and anomaly detection. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and pandas, and some time-series basics.
+
+- **What you need**
+  A laptop. Charging stations and the grid are simulated.
+
+- **Data**
+  Public charging sessions (ACN-Data) on standard distribution test feeders.
+
+- **Safety and ethics**
+  All attacks run in simulation or an isolated lab test bed, never on real chargers or grids.
 
 ## Background
 

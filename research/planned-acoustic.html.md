@@ -11,7 +11,8 @@ Open project · Side channels and applied AI
 We showed in 2015 that one phone can tell which keys you press from their sound. Microphones are now in earbuds, speakers and every video call. This project measures how much they leak, and what stops it.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop, phone and earbuds
+- Your own recordings
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-acoustic.html#live-rate)
@@ -29,6 +30,22 @@ People type passwords during calls every day, surrounded by more microphones tha
 ## How we will test it
 
 Record the same typing through each device and app, run a timing attack and a deep-learning attack, and switch each audio-processing stage on and off to see which one removes the leak.
+
+## Is this project for you?
+
+A good fit if you enjoy audio, privacy and attacks you can hear. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and NumPy, and signal basics.
+
+- **What you need**
+  A laptop, a phone and earbuds for recording.
+
+- **Data**
+  Your own recordings of a typing session, captured at once by a phone, earbuds and a video call.
+
+- **Safety and ethics**
+  Volunteers are recorded only with their consent, under an IRB-approved protocol, and findings are disclosed responsibly.
 
 ## Background
 

@@ -11,7 +11,8 @@ Open project · IoT device identity
 No two radios are built exactly alike. Tiny flaws in each transmitter leave a signature in every signal it sends. This project asks whether those signatures can identify IoT devices reliably, even as the radio moves and conditions change.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough to start
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-rf.html#live-rfp)
@@ -29,6 +30,22 @@ Addresses and certificates can be copied; the analog flaws of a radio are much h
 ## How we will test it
 
 Record the same devices over days, temperatures and battery levels, train in one place and test in another, and stage cloning attacks that fake one fingerprint.
+
+## Is this project for you?
+
+A good fit if you enjoy radios, signals and deep learning. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python, and signal basics such as sampling and frequency.
+
+- **What you need**
+  A laptop for the public recordings. Software-defined radios to record your own.
+
+- **Data**
+  Public radio recordings (ORACLE), or bursts you record with GNU Radio.
+
+- **Safety and ethics**
+  Collecting labeled signals needs radio hardware and a careful setup.
 
 ## Background
 

@@ -11,7 +11,8 @@ Open project · Connected vehicles
 Can a car notice that its GPS is lying, using only the data it already has? This project builds a lightweight spoofing detector from the vehicle's own motion data.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough to start
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-gnss.html#live-gnss)
@@ -29,6 +30,22 @@ A spoofer feeds the receiver fake signals and quietly moves the car to the wrong
 ## How we will test it
 
 Replay recorded drives with injected attacks of graded speed, plot detection delay against false alarms per hour, and run the detector in real time on a phone and an embedded board.
+
+## Is this project for you?
+
+A good fit if you enjoy cars, GPS and sensor data, and checking one signal against another. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and NumPy. The Kalman filter and the alarm test are learned in the project.
+
+- **What you need**
+  A laptop. A phone and an embedded board come in later, to time the detector in real time.
+
+- **Data**
+  Public driving logs (comma2k19). Every spoofing attack is simulated in recorded data.
+
+- **Safety and ethics**
+  Transmitting on GPS frequencies is illegal and is never part of the project.
 
 ## Background
 

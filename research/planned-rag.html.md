@@ -11,7 +11,8 @@ Open project · Side channels and applied AI
 Chatbots that answer from a university's own pages are spreading fast. This project red-teams one: can a planted page or a crafted question make it give wrong or harmful answers, and which defenses hold up?
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough
+- Public pages, sandboxed
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-rag.html#live-rag)
@@ -29,6 +30,22 @@ Universities are putting these chatbots in front of students for admissions, aid
 ## How we will test it
 
 Red-team a sandboxed copy of our chatbot, compare keyword-plus-vector retrieval with vector search alone, and measure what each defense blocks and what it costs.
+
+## Is this project for you?
+
+A good fit if you enjoy language models, search and red-teaming. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python. Having called a language-model API, or used LangChain or LlamaIndex, helps.
+
+- **What you need**
+  A laptop, with access to a language-model API or a small open model.
+
+- **Data**
+  A local copy of public university pages, in a sandbox.
+
+- **Safety and ethics**
+  All testing happens on the sandbox copy, never on the live chatbot.
 
 ## Background
 

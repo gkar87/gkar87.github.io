@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=62adb592">
+<link rel="stylesheet" href="../style.css?v=701dcc89">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -57,10 +57,10 @@
   <span class="kicker">Open project · Side channels and applied AI</span>
   <h1>Can a language model help triage security alerts?</h1>
   <p class="lead">Security teams face far more alerts than they can read, and most turn out to be harmless. This project tests whether a language model that reads the context around each alert can put the real incidents first, and how to catch it when it gets the facts wrong.</p>
-  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>3 research questions</li><li class="hl">Starter code</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-soc">Try the demo</a></p><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
+  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>A laptop is enough</li><li>Public data</li><li class="hl">Starter code</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-soc">Try the demo</a></p><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-soc">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-soc">Live demo</a></li><li><a href="#is-this-project-for-you">Is this project for you?</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can a language model that reads the records around each alert put real incidents ahead of false alarms?</p></div><div><h2>Why it matters</h2><p>Analysts are buried in false positives, and a confident wrong answer can close a real incident.</p></div><div><h2>How we will test it</h2><p>Replay labeled alerts, rank them by rule severity, by a model alone and by a model with retrieved context, and check every claim the model makes against the records.</p></div></section>
 <figure class="live" data-demo="soc" aria-labelledby="live-soc">
@@ -71,6 +71,11 @@
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The alerts and scores are invented.</p>
   <p class="live-more"><a href="../tryit.html#side-channels">All 6 demos in side channels and applied AI →</a></p>
 </figure>
+<section class="fit">
+<h2 id="is-this-project-for-you">Is this project for you?</h2>
+<p class="fit-like">A good fit if you enjoy security operations, language models and evaluation. No research experience is needed: the first month below is a step-by-step plan.</p>
+<dl class="fitgrid"><div><dt>Before you start</dt><dd>Python and pandas.</dd></div><div><dt>What you need</dt><dd>A laptop, with access to a language-model API or an open model.</dd></div><div><dt>Data</dt><dd>Public security data (Boss of the SOC v3), plus alerts you label by hand.</dd></div></dl>
+</section>
 
 <section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>Analysts in security operations centers report being buried in false positives, and rule-based severity labels are a weak guide to what matters. Language models can read an alert together with asset records, recent tickets and related events, which is what an experienced analyst does. They can also state context that is not there, and an attacker who controls a log field can try to talk to them.</p>
@@ -154,10 +159,10 @@
       <li><a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a></li><li>MIC D159, Missouri Innovation Campus</li><li>1101 NW Innovation Parkway, Lee’s Summit, MO 64086</li>
       <li><a href="../research/latex-overleaf.html">LaTeX and Overleaf guide</a></li></ul></nav>
   </div>
-  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
+  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated December 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=62adb592"></script>
-<script src="../live/soc.js?v=62adb592"></script>
+<script src="../site.js?v=701dcc89"></script>
+<script src="../live/soc.js?v=701dcc89"></script>
 </body>
 </html>

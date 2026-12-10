@@ -11,7 +11,8 @@ Open project · Side channels and applied AI
 Spam filters are one of the oldest uses of machine learning, and their inputs are words anyone can read. This project compares ways of explaining a text classifier, then tests how easily a spammer can fool both the filter and its explanation.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough
+- Public data
 - Starter code
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-xai-spam.html#interested)
@@ -27,6 +28,19 @@ Text is the easiest place to compare explanation methods, because everyone can r
 ## How we will test it
 
 Compare four ways of explaining a spam filter, then pad spam with harmless words and see whether the explanations notice.
+
+## Is this project for you?
+
+A good fit if you enjoy text, language models and explaining a model. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and scikit-learn. Hugging Face Transformers is learned in the project.
+
+- **What you need**
+  A laptop. A GPU helps for the transformer filter.
+
+- **Data**
+  Public SMS messages (SMS Spam Collection, 5,574 messages).
 
 ## Background
 
