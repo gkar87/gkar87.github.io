@@ -11,7 +11,8 @@ Open project · Connected vehicles
 Connected cars share their position to make traffic maps and safety services work. A handful of those points can reveal where a driver lives and works. This project measures that risk and tests protections that keep the shared data useful.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough to start
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-vprivacy.html#live-vpriv)
@@ -29,6 +30,19 @@ A few points in space and time are enough to single out most people, and every m
 ## How we will test it
 
 Re-identify pseudonymous traces in public mobility datasets, then apply noise, cloaking and trip-end hiding and plot re-identification against traffic-estimate error.
+
+## Is this project for you?
+
+A good fit if you enjoy privacy, maps and data you can see on a screen. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and pandas. Map data and differential privacy are learned in the project.
+
+- **What you need**
+  A laptop. A small board later, to run the protection on a stream of points.
+
+- **Data**
+  Public GPS trajectories (GeoLife).
 
 ## Background
 

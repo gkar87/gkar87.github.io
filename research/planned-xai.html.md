@@ -11,7 +11,8 @@ Open project · Intrusion detection
 Security analysts are asked to act on alerts from models they cannot see inside. This project tests whether today's explanation methods tell them the truth about why a detector fired, and builds explanations an analyst can check.
 
 - Open to new graduate students
-- 4 research questions
+- A laptop is enough
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-xai.html#live-deletion)
@@ -29,6 +30,22 @@ Analysts must act on alerts quickly, explanation methods can disagree, and a con
 ## How we will test it
 
 Measure agreement and faithfulness of LIME, SHAP and gradient methods on several detectors, plant known shortcuts to see which explainers find them, and run a study with analysts.
+
+## Is this project for you?
+
+A good fit if you enjoy explainable AI, security data and how people use model output. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and scikit-learn.
+
+- **What you need**
+  A laptop.
+
+- **Data**
+  Public intrusion and malware features (CIC-IDS2017 or CIC-AndMal2020).
+
+- **Safety and ethics**
+  The analyst study is small and runs only with IRB approval.
 
 ## Background
 
@@ -169,6 +186,26 @@ IEEE Symposium on Security and Privacy, 2024
 How explanations themselves can be attacked or fooled.
 
 [Read](https://oaklandsok.github.io/papers/noppel2024.pdf)
+
+2. Evaluating explanation quality in X-IDS using feature alignment metrics
+
+M. Alquliti, E. Karafili, B. Kang
+
+arXiv preprint, 2025
+
+Scores intrusion-detector explanations by whether they point at the features experts link to each attack, not only by fidelity.
+
+[Read](https://arxiv.org/abs/2505.08006)
+
+3. Evaluating explainable AI for deep learning-based network intrusion detection system alert classification
+
+R. Kalakoti, R. Vaarandi, H. Bahşi, S. Nõmm
+
+arXiv preprint, 2025
+
+LIME, SHAP, integrated gradients and DeepLIFT compared on real campus alerts, with faithfulness and robustness scores you can reuse.
+
+[Read](https://arxiv.org/abs/2506.07882)
 
 ## Start here
 

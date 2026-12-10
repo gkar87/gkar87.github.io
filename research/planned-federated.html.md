@@ -11,7 +11,8 @@ Open project · Intrusion detection
 Every gateway sees different traffic, and most cannot share it. This project trains a shared intrusion detector across many sites while the data stays where it was collected, and asks what happens when one of those sites is malicious.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough to start
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-federated.html#live-fed)
@@ -29,6 +30,19 @@ Traffic is private and often cannot leave the site that recorded it, and any sit
 ## How we will test it
 
 Split public IoT intrusion datasets across simulated gateways, compare federated, local and pooled models, and measure how few poisoned sites it takes to plant a backdoor under each aggregation rule.
+
+## Is this project for you?
+
+A good fit if you enjoy distributed learning, IoT and robustness. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and some PyTorch.
+
+- **What you need**
+  A laptop simulates many sites. Gateway-class boards come in later for profiling.
+
+- **Data**
+  Public IoT flows (CICIoT2023 or TON_IoT), then the same experiment in Flower.
 
 ## Background
 

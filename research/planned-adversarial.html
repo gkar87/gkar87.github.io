@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=62adb592">
+<link rel="stylesheet" href="../style.css?v=701dcc89">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -57,10 +57,10 @@
   <span class="kicker">Open project · Intrusion detection</span>
   <h1>Can an attacker slip past the intrusion detector?</h1>
   <p class="lead">Machine-learning detectors can be fooled by small changes to their input. For network traffic, the attacker cannot change just anything: packets must stay valid and the attack must still work. This project measures how robust detectors really are against attackers who play by those rules.</p>
-  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>3 research questions</li><li class="hl">Starter code</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-adv">Try the demo</a></p><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
+  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>A laptop is enough</li><li>Public data</li><li class="hl">Starter code</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-adv">Try the demo</a></p><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-adv">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-adv">Live demo</a></li><li><a href="#is-this-project-for-you">Is this project for you?</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can an attacker fool a network intrusion detector when the traffic must stay valid and the attack must still work?</p></div><div><h2>Why it matters</h2><p>Attacks that change features freely can overstate the risk, and defenses tested only against them give false comfort.</p></div><div><h2>How we will test it</h2><p>Attack the same detectors once in feature space and once under realistic constraints, compare evasion rates, then test defenses against adaptive attacks they have not seen.</p></div></section>
 <figure class="live" data-demo="adv" aria-labelledby="live-adv">
@@ -71,6 +71,11 @@
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The flows and detector are invented.</p>
   <p class="live-more"><a href="../tryit.html#detection">All 7 demos in intrusion detection →</a></p>
 </figure>
+<section class="fit">
+<h2 id="is-this-project-for-you">Is this project for you?</h2>
+<p class="fit-like">A good fit if you enjoy attacking models, network traffic and careful measurement. No research experience is needed: the first month below is a step-by-step plan.</p>
+<dl class="fitgrid"><div><dt>Before you start</dt><dd>Python and scikit-learn. Knowing how network flows are built helps.</dd></div><div><dt>What you need</dt><dd>A laptop.</dd></div><div><dt>Data</dt><dd>Public network flows (CIC-IDS2017).</dd></div></dl>
+</section>
 
 <section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>Much of the work on adversarial attacks against intrusion detectors changes feature values freely, as if traffic were an image. Real traffic is not like that. A flood that is slowed down to evade a detector may no longer be a flood, and a packet field cannot take any value it likes. Results from unconstrained attacks can overstate the risk, and defenses tested only against them can give false comfort.</p>
@@ -154,10 +159,10 @@
       <li><a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a></li><li>MIC D159, Missouri Innovation Campus</li><li>1101 NW Innovation Parkway, Lee’s Summit, MO 64086</li>
       <li><a href="../research/latex-overleaf.html">LaTeX and Overleaf guide</a></li></ul></nav>
   </div>
-  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
+  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated December 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=62adb592"></script>
-<script src="../live/adv.js?v=62adb592"></script>
+<script src="../site.js?v=701dcc89"></script>
+<script src="../live/adv.js?v=701dcc89"></script>
 </body>
 </html>

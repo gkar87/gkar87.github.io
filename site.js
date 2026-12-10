@@ -546,3 +546,15 @@ window.addEventListener('load', function () {
     if (el) el.scrollIntoView({ block: 'start' });
   }, 250);
 });
+
+// Print every folded section open, then fold them back as they were (Dec 2026).
+(function () {
+  var opened = [];
+  addEventListener('beforeprint', function () {
+    opened = Array.prototype.filter.call(document.querySelectorAll('details:not([open])'), function (d) { d.open = true; return true; });
+  });
+  addEventListener('afterprint', function () {
+    opened.forEach(function (d) { d.open = false; });
+    opened = [];
+  });
+})();

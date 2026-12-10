@@ -11,7 +11,8 @@ Open project · Connected vehicles
 In our SEC 2017 work, a car's dash cam counted the vehicles around it and estimated their lanes and speeds, so every car could act as a traffic sensor. Detectors and trackers have improved enormously since. This project rebuilds that pipeline with today's open-source tools and measures how far a moving camera can be trusted.
 
 - Open to new graduate students
-- 3 research questions
+- Needs a GPU
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-dashcam.html#live-dashcam)
@@ -29,6 +30,19 @@ Traffic maps rely on phones and fixed cameras; every car with a dash cam could a
 ## How we will test it
 
 Run a modern detector and tracker on dash-cam video, turn boxes into road positions, and measure count, lane and speed error against ground truth.
+
+## Is this project for you?
+
+A good fit if you enjoy video, object detection and tracking. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and PyTorch. An introduction to computer vision helps.
+
+- **What you need**
+  A computer with a GPU (or lab GPU time) to run detectors on video, and a Jetson-class board for the real-time milestone.
+
+- **Data**
+  Public driving videos (BDD100K).
 
 ## Background
 

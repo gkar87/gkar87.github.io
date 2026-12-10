@@ -11,7 +11,8 @@ Open project · IoT device identity
 A network should know which devices are allowed on it and notice when one is cloned or tampered with. This project records device identities on a permissioned blockchain and checks live traffic against them.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough to start
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-blockchain.html#live-chain)
@@ -29,6 +30,19 @@ A cloned device can present a valid credential; the network should notice that i
 ## How we will test it
 
 Stage cloning, spoofing and tampering attacks in an IoT testbed, compare detection by the ledger check, the traffic check and both, and load-test the ledger on fog-class hardware.
+
+## Is this project for you?
+
+A good fit if you enjoy distributed systems, IoT devices and threat modeling. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python, and JavaScript or Go for smart contracts (or the willingness to learn one).
+
+- **What you need**
+  A laptop runs a test ledger. Fog-class hardware and an IoT test bed come in for load tests.
+
+- **Data**
+  Public IoT traffic (CICIoT2023) or traffic you capture yourself.
 
 ## Background
 

@@ -11,7 +11,8 @@ Open project · IoT device identity
 Many intrusion-detection and device-fingerprinting papers report near-perfect accuracy. This project measures how much of it survives once shortcuts in the data are removed.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough to start
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-benchmark.html#live-leak)
@@ -29,6 +30,19 @@ A model can score 99% because a field such as an IP address or a timestamp gives
 ## How we will test it
 
 Train on each field alone to flag shortcuts, then rerun representative pipelines under random, time, network and device splits and report the gap for each.
+
+## Is this project for you?
+
+A good fit if you enjoy finding flaws in data and making results others can trust. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python, pandas and scikit-learn.
+
+- **What you need**
+  A laptop. Router-class hardware comes in at the end, to time the final model.
+
+- **Data**
+  Public IoT flows (CICIoT2023 or TON_IoT).
 
 ## Background
 

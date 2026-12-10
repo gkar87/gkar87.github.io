@@ -11,7 +11,8 @@ Open project · IoT device identity
 NIST published its first post-quantum cryptography standards in 2024. This project measures what moving to them costs on small IoT devices, and whether it quietly breaks the security tools that watch their traffic.
 
 - Open to new graduate students
-- 3 research questions
+- Needs lab boards
+- Your own measurements
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-pqc.html#live-pqc)
@@ -29,6 +30,19 @@ Traffic recorded today can be decrypted later, and the new standards use much la
 ## How we will test it
 
 Measure TLS and MQTT-over-TLS handshakes on several boards with an energy meter, and run traffic models on captures from before and after the switch.
+
+## Is this project for you?
+
+A good fit if you enjoy cryptography, embedded boards and careful measurement. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Some C, or the willingness to learn it, and Python for analysis.
+
+- **What you need**
+  A Raspberry Pi first, then a microcontroller, and an energy meter.
+
+- **Data**
+  Your own measurements on boards in the lab.
 
 ## Background
 

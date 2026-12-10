@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=62adb592">
+<link rel="stylesheet" href="../style.css?v=701dcc89">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -57,10 +57,10 @@
   <span class="kicker">Open project · Connected vehicles</span>
   <h1>Can a printed patch hide a pedestrian from the detector?</h1>
   <p class="lead">A pattern printed on a shirt or a board can make a person detector stop seeing the person carrying it. This project reproduces that attack against a current detector, safely in simulation and in the lab, and tests which defenses bring the person back and what they cost.</p>
-  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>3 research questions</li><li class="hl">Starter code</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-patch">Try the demo</a></p><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
+  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>Needs a GPU</li><li>Public data, then lab photos</li><li class="hl">Starter code</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-patch">Try the demo</a></p><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-patch">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-patch">Live demo</a></li><li><a href="#is-this-project-for-you">Is this project for you?</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can a printed patch on a shirt make a person invisible to a car&#x27;s detector, and can we catch it?</p></div><div><h2>Why it matters</h2><p>Pedestrian detection is a safety function; a patch that hides people is a physical attack on it.</p></div><div><h2>How we will test it</h2><p>Reproduce a patch attack on a modern detector in simulation and in the lab, then test two kinds of defense and what they cost.</p></div></section>
 <figure class="live" data-demo="patch" aria-labelledby="live-patch">
@@ -71,6 +71,11 @@
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The detector and its scores are invented.</p>
   <p class="live-more"><a href="../tryit.html#vehicles">All 11 demos in connected vehicles →</a></p>
 </figure>
+<section class="fit">
+<h2 id="is-this-project-for-you">Is this project for you?</h2>
+<p class="fit-like">A good fit if you enjoy adversarial attacks, defenses and computer vision. No research experience is needed: the first month below is a step-by-step plan.</p>
+<dl class="fitgrid"><div><dt>Before you start</dt><dd>Python and PyTorch, and the basics of gradient-based optimization.</dd></div><div><dt>What you need</dt><dd>A GPU to train patches, and a printer for the lab tests.</dd></div><div><dt>Data</dt><dd>Public images (COCO) to start; lab photos of volunteers later.</dd></div><div><dt>Safety and ethics</dt><dd>Volunteers are photographed only in the lab, with their written consent.</dd></div></dl>
+</section>
 
 <section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>Our perception work asks how a car can see more: past the truck ahead, through other cars' sensors. This project asks the opposite question: how easily can someone make a car see less? Thys and colleagues showed that a printed board held in front of the body can hide a person from a detector. Detectors have changed since, and so have defenses: ObjectSeeker masks the image so that no patch can hide everything, and PAD finds the patch by how unlike its surroundings it is.</p><p>The project is a good fit for a student who likes both deep learning and security. Everything starts in simulation on public images; printed tests happen only in the lab, on volunteers who agreed in writing.</p>
@@ -152,10 +157,10 @@
       <li><a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a></li><li>MIC D159, Missouri Innovation Campus</li><li>1101 NW Innovation Parkway, Lee’s Summit, MO 64086</li>
       <li><a href="../research/latex-overleaf.html">LaTeX and Overleaf guide</a></li></ul></nav>
   </div>
-  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
+  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated December 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=62adb592"></script>
-<script src="../live/patch.js?v=62adb592"></script>
+<script src="../site.js?v=701dcc89"></script>
+<script src="../live/patch.js?v=701dcc89"></script>
 </body>
 </html>

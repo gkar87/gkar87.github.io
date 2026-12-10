@@ -11,7 +11,8 @@ Open project · Connected vehicles
 A car's camera has to read signs correctly, even with stickers on them. This project draws heat maps of what a sign classifier looks at and tests whether those maps can be trusted: a good first project in explainable AI.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough to start
+- Public data
 - Starter code
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-xai-signs.html#interested)
@@ -27,6 +28,19 @@ Heat maps are the usual answer, but some of them look the same even for a model 
 ## How we will test it
 
 Draw heat maps for a sign classifier, put each method through sanity checks, and test whether the maps find a sticker that fools the model.
+
+## Is this project for you?
+
+A good fit if you enjoy images, heat maps and seeing what a model really looks at. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python, and a first deep-learning course or some PyTorch.
+
+- **What you need**
+  A laptop runs the starter. A GPU speeds up training the image classifier.
+
+- **Data**
+  Public traffic-sign images (GTSRB).
 
 ## Background
 
@@ -144,6 +158,28 @@ One Python file; the instructions are at the top. Without real data it runs on a
 
 - Do the maps highlight the symbol inside the sign or the border and background?
 - How different are the maps of the real model and the shuffled-label model?
+
+### Recent work
+
+1. CAM-based methods can see through walls
+
+M. Taimeskhanov, R. Sicre, D. Garreau
+
+ECML PKDD, 2024
+
+Grad-CAM can light up parts of an image the model never saw, which is why the sanity checks matter.
+
+[Read](https://arxiv.org/abs/2404.01964)
+
+2. Exploring explainable artificial intelligence techniques for interpretable neural networks in traffic sign recognition systems
+
+M. A. Khan, H. Park
+
+Electronics, 2024
+
+LIME and Grad-CAM on a GTSRB sign classifier: a baseline for the heat maps you will draw.
+
+[Read](https://doi.org/10.3390/electronics13020306)
 
 ## Start here
 

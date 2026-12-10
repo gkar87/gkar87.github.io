@@ -55,6 +55,22 @@ REF = {
  'unsw': ('Classifying IoT devices in smart environments using network traffic characteristics', 'A. Sivanathan et al.', 'IEEE Transactions on Mobile Computing, 2019', 'https://www2.ee.unsw.edu.au/~hhabibi/pubs/jrnl/19TMC.pdf', 'The UNSW traces this project uses, and the features they found useful.'),
  'qshap': ('Explaining quantum circuits with Shapley values: towards explainable quantum machine learning', 'R. Heese, T. Gerlach, S. Mücke, S. Müller, M. Jakobs, N. Piatkowski', 'Quantum Machine Intelligence, 2025', 'https://doi.org/10.1007/s42484-025-00254-8', 'Gate-level Shapley values, the method the starter re-implements.'),
  'qxai': ('Opportunities and limitations of explaining quantum machine learning', 'Gil-Fuster, Naujoks, Montavon, Wiegand, Samek, Eisert', 'arXiv preprint, 2024', 'https://arxiv.org/abs/2412.14753', 'What explanation methods can and cannot say about quantum models.'),
+ # recent explainability work, added Dec 10, 2026: each paper's own page was opened on the web that day
+ 'alquliti25': ('Evaluating explanation quality in X-IDS using feature alignment metrics', 'M. Alquliti, E. Karafili, B. Kang', 'arXiv preprint, 2025', 'https://arxiv.org/abs/2505.08006', 'Scores intrusion-detector explanations by whether they point at the features experts link to each attack, not only by fidelity.'),
+ 'kalakoti25': ('Evaluating explainable AI for deep learning-based network intrusion detection system alert classification', 'R. Kalakoti, R. Vaarandi, H. Bahşi, S. Nõmm', 'arXiv preprint, 2025', 'https://arxiv.org/abs/2506.07882', 'LIME, SHAP, integrated gradients and DeepLIFT compared on real campus alerts, with faithfulness and robustness scores you can reuse.'),
+ 'khan24': ('Exploring explainable artificial intelligence techniques for interpretable neural networks in traffic sign recognition systems', 'M. A. Khan, H. Park', 'Electronics, 2024', 'https://doi.org/10.3390/electronics13020306', 'LIME and Grad-CAM on a GTSRB sign classifier: a baseline for the heat maps you will draw.'),
+ 'taimeskhanov24': ('CAM-based methods can see through walls', 'M. Taimeskhanov, R. Sicre, D. Garreau', 'ECML PKDD, 2024', 'https://arxiv.org/abs/2404.01964', 'Grad-CAM can light up parts of an image the model never saw, which is why the sanity checks matter.'),
+ 'kidmose25': ('A critical roadmap to driver authentication via CAN bus: dataset review, introduction of the Kidmose CANid Dataset (KCID), and proof of concept', 'B. E. Kidmose, A. B. Kidmose, C. C. Zou', 'arXiv preprint, 2025', 'https://arxiv.org/abs/2510.25856', 'Reviews the public driver datasets, this one included: one fixed route, decoded OBD-II signals at 1 Hz. Know these limits before you trust an explanation.'),
+ 'fanan25': ('Continual learning for behavior-based driver identification', 'M. Fanan, D. Dalle Pezze, E. Efatinasab, R. Carli, M. Rampazzo, G. A. Susto', 'Engineering Applications of Artificial Intelligence, 2025', 'https://doi.org/10.1016/j.engappai.2025.110459', 'Driving habits drift over time on the same dataset, a reason to split by time and to check whether explanations drift too.'),
+ 'mia24': ('Can features for phishing URL detection be trusted across diverse datasets? A case study with explainable AI', 'M. Mia, D. Derakhshan, M. M. A. Pritom', 'arXiv preprint, 2024', 'https://arxiv.org/abs/2411.09813', 'Accuracy falls to near chance across datasets, and SHAP shows the same feature pushing in opposite directions.'),
+ 'butt26': ('Does phishing detection transfer? A cross-dataset audit of lexical URL classifiers, dataset artifacts and calibrated abstention', 'A. U. R. Butt, M. Asif, M. Waris, A. M. Talib, S. Alshuhri, A. Alomran', 'International Journal of Advanced Computer Science and Applications, 2026', 'https://thesai.org/Downloads/Volume17No11/Paper_97-Does_Phishing_Detection_Transfer_A_Cross_Dataset_Audit.pdf', 'Finds a template in PhiUSIIL\'s legitimate URLs that models learn as a shortcut: the kind of flaw your shortcut check should catch.'),
+ 'brosolo25': ('Through the static: demystifying malware visualization via explainability', 'M. Brosolo, V. Puthuvath, M. Conti', 'arXiv preprint, 2025', 'https://arxiv.org/abs/2503.02441', 'Class activation maps trace malware-image classifiers to headers, resources and high-entropy regions, the question this project asks.'),
+ 'nazim25': ('Advancing malware imagery classification with explainable deep learning: a state-of-the-art approach using SHAP, LIME and Grad-CAM', 'S. Nazim, M. M. Alam, S. S. Rizvi, J. C. Mustapha, S. S. Hussain, M. M. Suud', 'PLOS ONE, 2025', 'https://doi.org/10.1371/journal.pone.0318542', 'Three explanation methods on Malimg images, a recent baseline to compare your maps with.'),
+ 'rassam26': ('Analysis of robustness and interpretability of multinomial naïve Bayes and tiny text CNN models for SMS spam detection under adversarial attacks', 'M. A. Rassam, R. Shaddad', 'Information, 2026', 'https://doi.org/10.3390/info17050408', 'Filler-word attacks on the same SMS collection, and how LIME and saliency shift when they work.'),
+ 'smishx25': ('Can you walk me through it? Explainable SMS phishing detection using LLM-based agents', 'Y. Wang, H. Zhai, C. Wang, Q. Hao, N. A. Cohen, R. Foulger, J. A. Handler, G. Wang', 'USENIX SOUPS, 2025', 'https://www.usenix.org/system/files/soups2025-wang.pdf', 'A user study of whether explanations help people judge suspicious texts, the reader\'s side of this project.'),
+ 'maali25': ('Evaluating machine learning-based IoT device identification models for security applications', 'E. Maali, O. Alrawi, J. McCann', 'NDSS Symposium, 2025', 'https://www.ndss-symposium.org/wp-content/uploads/2025-118-paper.pdf', 'Ten device classifiers re-run under shifts in time, place and traffic, with SHAP showing which features stop working.'),
+ 'white25': ('Component based quantum machine learning explainability', 'B. White, K. Guha', 'arXiv preprint, 2025', 'https://arxiv.org/abs/2506.12378', 'Explains a variational quantum classifier part by part (feature map, ansatz, optimizer) with SHAP and ALE.'),
+ 'quxai25': ('QuXAI: explainers for hybrid quantum machine learning models', 'S. Barua, M. Rahman, S. Khaled, M. J. Sadek, R. Islam, S. Siddique', 'arXiv preprint, 2025', 'https://arxiv.org/abs/2505.10167', 'Feature importance for hybrid quantum models, a different angle from gate-level values.'),
 }
 
 # ---------------------------------------------------------------- per project
@@ -86,7 +102,7 @@ HS = {
       ('Sweep and noise', 'Encoding, depth and qubit sweeps, then the best setting under a hardware noise model.', 'you can say which settings matter and how much noise costs.'),
       ('Paper draft', 'A paper draft with the comparison protocol, whatever the answer turns out to be.', 'the draft states plainly where, if anywhere, the quantum layer helped.')]),
  'planned-xai': dict(
-  recent=['noppel'],
+  recent=['noppel', 'alquliti25', 'kalakoti25'],
   code='Trains a detector, explains alerts with occlusion and SHAP, and runs a deletion test: if an explanation is faithful, removing its top features should hurt the model more than removing random ones.',
   data='CIC-AndMal2020 or CIC-IDS2017 features.',
   ms=[('Explain', 'A malware or intrusion detector with two explanation methods on twenty alerts.', 'each alert has two saved feature rankings.'),
@@ -264,6 +280,17 @@ HS = {
 }
 
 
+RECENT_XAI = {
+ 'planned-xai-signs': ['taimeskhanov24', 'khan24'],
+ 'planned-xai-driver': ['kidmose25', 'fanan25'],
+ 'planned-xai-phishing': ['butt26', 'mia24'],
+ 'planned-xai-malware': ['brosolo25', 'nazim25'],
+ 'planned-xai-spam': ['rassam26', 'smishx25'],
+ 'planned-xai-iot': ['maali25'],
+ 'planned-xai-quantum': ['white25', 'quxai25'],
+}
+
+
 def brief(slug):
     """One line for the project cards: the four checkpoints."""
     d = HS.get(slug)
@@ -324,7 +351,10 @@ def headstart(slug, code_text):
            f'<p class="note">One Python file; the instructions are at the top. {sample}</p>\n')
     if qs:
         out += '<h3>First open questions</h3>\n<ul>' + ''.join(f'<li>{E(q)}</li>' for q in qs) + '</ul>\n'
-    if not slug.startswith('planned-xai-'):   # the new explainability pages list these papers under "Papers to read first"
-        out += '<h3>Recent work</h3>\n' + _reading(d['recent']) + '\n'
+    # the explainability pages list their 'recent' papers under "Papers to read first", so they
+    # show newer work from RECENT_XAI here instead (added Dec 10, 2026)
+    keys = RECENT_XAI.get(slug) if slug.startswith('planned-xai-') else d['recent']
+    if keys:
+        out += '<h3>Recent work</h3>\n' + _reading(keys) + '\n'
     out += '</section>\n'
     return out

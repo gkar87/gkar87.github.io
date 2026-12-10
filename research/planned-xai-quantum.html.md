@@ -11,7 +11,8 @@ Open project · Intrusion detection
 Quantum machine learning models are hard to look inside, even for the people who design them. This project measures how much each gate in a small quantum classifier contributes, and uses that to test claims about entanglement and to shorten circuits.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough
+- Public data
 - Starter code
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-xai-quantum.html#interested)
@@ -27,6 +28,19 @@ Quantum models are hard to inspect, and claims about what entanglement adds are 
 ## How we will test it
 
 Measure each gate's contribution with Shapley values, check the ranking is stable, and prune low-value gates.
+
+## Is this project for you?
+
+A good fit if you enjoy quantum circuits and Shapley values. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and NumPy, and linear algebra.
+
+- **What you need**
+  A laptop. Circuits run in simulation, then under a hardware noise model or on IBM Quantum.
+
+- **Data**
+  The iris data that ships with scikit-learn, then a small security dataset.
 
 ## Background
 
@@ -144,6 +158,28 @@ One Python file; the instructions are at the top. It runs on the iris data built
 
 - Are the CNOT (entangling) gates worth anything here, or do single-qubit rotations do it all?
 - Does the ranking stay the same with another value function (loss instead of accuracy) or another random start?
+
+### Recent work
+
+1. Component based quantum machine learning explainability
+
+B. White, K. Guha
+
+arXiv preprint, 2025
+
+Explains a variational quantum classifier part by part (feature map, ansatz, optimizer) with SHAP and ALE.
+
+[Read](https://arxiv.org/abs/2506.12378)
+
+2. QuXAI: explainers for hybrid quantum machine learning models
+
+S. Barua, M. Rahman, S. Khaled, M. J. Sadek, R. Islam, S. Siddique
+
+arXiv preprint, 2025
+
+Feature importance for hybrid quantum models, a different angle from gate-level values.
+
+[Read](https://arxiv.org/abs/2505.10167)
 
 ## Start here
 

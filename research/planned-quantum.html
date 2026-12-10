@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=62adb592">
+<link rel="stylesheet" href="../style.css?v=701dcc89">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -57,10 +57,10 @@
   <span class="kicker">Open project · Intrusion detection</span>
   <h1>Does a quantum layer really help? Honest benchmarks for quantum intrusion detection</h1>
   <p class="lead">Hybrid quantum-classical models have reported strong intrusion-detection results in simulation. This project asks which part of that comes from the quantum layer, and what survives on real quantum hardware.</p>
-  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>3 research questions</li><li class="hl">Starter code</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-ci">Try the demo</a></p><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
+  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>A laptop is enough to start</li><li>Public data</li><li class="hl">Starter code</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-ci">Try the demo</a></p><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-ci">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-ci">Live demo</a></li><li><a href="#is-this-project-for-you">Is this project for you?</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Does a quantum layer really improve intrusion detection, and what survives on real quantum hardware?</p></div><div><h2>Why it matters</h2><p>A large 2024 benchmark found classical models often beat quantum classifiers on small tasks, so a quantum security result has to clear a high bar.</p></div><div><h2>How we will test it</h2><p>Compare quantum layers with classical twins of the same size over many random seeds, then run the same circuits on a noisy simulator and on a quantum processor.</p></div></section>
 <figure class="live" data-demo="ci" aria-labelledby="live-ci">
@@ -71,6 +71,11 @@
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The two accuracies are invented.</p>
   <p class="live-more"><a href="../tryit.html#detection">All 7 demos in intrusion detection →</a></p>
 </figure>
+<section class="fit">
+<h2 id="is-this-project-for-you">Is this project for you?</h2>
+<p class="fit-like">A good fit if you enjoy quantum computing, fair experiments and statistics. No research experience is needed: the first month below is a step-by-step plan.</p>
+<dl class="fitgrid"><div><dt>Before you start</dt><dd>Python and linear algebra (vectors and matrices). PennyLane or Qiskit is learned in the project.</dd></div><div><dt>What you need</dt><dd>A laptop. Circuits run in a simulator first; quantum hardware runs come later.</dd></div><div><dt>Data</dt><dd>Public network flows (CIC-IDS2017 or CICIoT2023), reduced to a few features.</dd></div></dl>
+</section>
 
 <section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>Our hybrid quantum-classical framework (EPJ Quantum Technology, 2025) detected DDoS traffic and classified Android malware with high accuracy in simulation, and a 2026 paper I co-authored ran a hybrid model on an IonQ quantum processor. A large 2024 benchmark study found that, on the small tasks it tested, out-of-the-box classical models outperformed the quantum classifiers overall, and that removing entanglement often did not hurt. Those findings set a high bar, and meeting it honestly is what makes a quantum security result credible.</p>
@@ -168,10 +173,10 @@
       <li><a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a></li><li>MIC D159, Missouri Innovation Campus</li><li>1101 NW Innovation Parkway, Lee’s Summit, MO 64086</li>
       <li><a href="../research/latex-overleaf.html">LaTeX and Overleaf guide</a></li></ul></nav>
   </div>
-  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
+  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated December 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=62adb592"></script>
-<script src="../live/ci.js?v=62adb592"></script>
+<script src="../site.js?v=701dcc89"></script>
+<script src="../live/ci.js?v=701dcc89"></script>
 </body>
 </html>

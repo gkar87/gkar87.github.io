@@ -11,7 +11,8 @@ Open project · IoT device identity
 A network can often tell a camera from a smart plug by its traffic alone. This project explains what device classifiers rely on and checks whether they learned the device's behavior or just its addresses, which decides whether they work in another home.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough
+- Public data
 - Starter code
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-xai-iot.html#interested)
@@ -27,6 +28,19 @@ If a device classifier learned addresses instead of behavior, it will fail in th
 ## How we will test it
 
 Explain a device classifier on public smart-home traffic, remove identifier fields, and see what the model relies on then.
+
+## Is this project for you?
+
+A good fit if you enjoy networks, smart-home devices and explaining a model. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and scikit-learn.
+
+- **What you need**
+  A laptop.
+
+- **Data**
+  Public smart-home traffic (UNSW IoT traces).
 
 ## Background
 
@@ -144,6 +158,18 @@ One Python file; the instructions are at the top. Without real data it runs on a
 
 - Which features identify a device once addresses and server names are removed?
 - Do the explanations stay the same for a device recorded in a different month?
+
+### Recent work
+
+1. Evaluating machine learning-based IoT device identification models for security applications
+
+E. Maali, O. Alrawi, J. McCann
+
+NDSS Symposium, 2025
+
+Ten device classifiers re-run under shifts in time, place and traffic, with SHAP showing which features stop working.
+
+[Read](https://www.ndss-symposium.org/wp-content/uploads/2025-118-paper.pdf)
 
 ## Start here
 

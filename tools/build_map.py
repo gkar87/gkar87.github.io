@@ -30,7 +30,7 @@ SHORT = {
     'planned-pqc': 'Post-quantum IoT', 'planned-blockchain': 'Blockchain device identity',
     'side-channels': 'Keystrokes from phone mics', 'applied-ai': 'Explainable applied AI',
     'wireless-ffr': 'Fair spectrum sharing', 'planned-acoustic': 'Earbuds and calls leaking keys',
-    'planned-rag': 'Attacking a campus chatbot', 'planned-llmsoc': 'Language models triaging alerts',
+    'planned-rag': 'Attacking a campus chatbot', 'planned-llmsoc': 'Language models triaging alerts', 'planned-fairness': 'Tuning fairness with one knob',
     'planned-xai-signs': 'What a sign classifier sees', 'planned-xai-driver': 'Signals that identify a driver',
     'planned-xai-phishing': 'Explaining phishing detectors', 'planned-xai-malware': 'Explaining malware images',
     'planned-xai-spam': 'Explaining a spam filter', 'planned-xai-iot': 'What gives a device away',

@@ -11,7 +11,8 @@ Open project · Intrusion detection
 Hybrid quantum-classical models have reported strong intrusion-detection results in simulation. This project asks which part of that comes from the quantum layer, and what survives on real quantum hardware.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough to start
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-quantum.html#live-ci)
@@ -29,6 +30,19 @@ A large 2024 benchmark found classical models often beat quantum classifiers on 
 ## How we will test it
 
 Compare quantum layers with classical twins of the same size over many random seeds, then run the same circuits on a noisy simulator and on a quantum processor.
+
+## Is this project for you?
+
+A good fit if you enjoy quantum computing, fair experiments and statistics. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and linear algebra (vectors and matrices). PennyLane or Qiskit is learned in the project.
+
+- **What you need**
+  A laptop. Circuits run in a simulator first; quantum hardware runs come later.
+
+- **Data**
+  Public network flows (CIC-IDS2017 or CICIoT2023), reduced to a few features.
 
 ## Background
 

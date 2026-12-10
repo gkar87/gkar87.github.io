@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from directions import start_here_detailed  # detailed Start here steps (Nov 27)
 from discuss import discussion
 import headstart  # milestones, starter code and recent papers for open projects (Nov 28)
+import fit  # "Is this project for you?" card and hero facts for open projects (Dec 2026)
 import json
 import seo  # search-result titles and descriptions
 from chrome import header, footer, asset_version, head_extras, SITE  # shared header, footer and asset version
@@ -270,7 +271,7 @@ def _openq(slug):
     out = ('<section>\n<h2>Open research questions</h2>\n<p class="muted">Questions this work leaves open. '
            'They are directions, not results; each links to the planned project that takes it up.</p>\n<ol class="rqx open">')
     for q, why, links in items:
-        ls = ' · '.join(f'<a href="{s}.html">{t}</a>' for s, t in links)
+        ls = ' · '.join(f'<a href="{s if s.startswith("../") else s + ".html"}">{t}</a>' for s, t in links)
         out += (f'<li class="reveal"><p class="q">{q}</p><dl><dt>Why it is open</dt><dd>{why}</dd>'
                 f'<dt>Taken up in</dt><dd>{ls}</dd></dl></li>')
     return out + '</ol>\n</section>\n'
@@ -311,7 +312,7 @@ def _areas():
 def pnav(slug, group, crumb, back):
     """Previous and next project in the order research.html lists them. Within an area it steps through
     the area's cards (Nov 29, 2026); at an area's edge it continues into the neighbouring area, so a
-    reader can walk all 37 projects in order, and the very last one leads to how the areas connect."""
+    reader can walk all 38 projects in order, and the very last one leads to how the areas connect."""
     d = _area(slug)
     if not d:   # the student guide and anything outside the four directions
         i = [p[0] for p in group].index(slug)
@@ -359,7 +360,8 @@ def _hero(slug, title, lead, body, planned):
         area = _direction(slug)
         kicker = 'Open project · ' + area if area else 'Open project'
         n = body.count('<p class="q">')
-        facts = ['Open to new graduate students', f'{n} research questions']
+        # Dec 2026: what a student needs (kit, data) says more at a glance than a count of questions
+        facts = ['Open to new graduate students'] + (fit.chips(slug) or [f'{n} research questions'])
         if os.path.exists(os.path.join(OUT, 'code', slug + '.py')):
             facts.append('Starter code')
     else:
@@ -834,6 +836,8 @@ def page(slug, title, lead, body, group=None, crumb='Published work', back='rese
         import urllib.parse
         subj = urllib.parse.quote('Open project: ' + html.unescape(re.sub('<.*?>', '', title)))
         body = body.replace('subject=Interested%20in%20an%20open%20project', 'subject=' + subj)
+    if planned:   # Dec 2026: "Is this project for you?" opens the page body
+        body = fit.section(slug) + body
     body = fold(body, FOLD_PLANNED if planned else FOLD_PUBLISHED)
     toc = [('live-' + DEMOS[slug][0], 'Live demo')] if slug in DEMOS else []
     def _id(m):
@@ -1160,6 +1164,7 @@ P['applied-ai'] = ('Explainable and applied AI',
   <div class="card"><h3>Employee attrition</h3><p>Explainable AI used to uncover which factors drive employees to leave, so HR decisions rest on reasons rather than a black-box score.</p><p class="pl"><a href="''' + SC + '''0EnyYjriUFMC">IEEE LA-CCI, 2025</a></p></div>
   <div class="card"><h3>Crime prediction</h3><p>A systematic review of 68 studies (2010 to 2022) that use machine learning to predict crime. Most rely on supervised learning, which needs labeled data that real deployments often lack.</p><p class="pl"><a href="https://doi.org/10.1007/s12652-023-04530-y">J. Ambient Intelligence and Humanized Computing, 2023</a></p></div>
   <div class="card"><h3>Turkish scientific texts</h3><p>A fine-tuned Turkish BERT model (BERTurk) sorts Turkish scientific articles into five fields, from AI to signal processing, with 96% accuracy. Led by my M.Sc. student Mustafa Özkan.</p><p class="pl"><a href="https://doi.org/10.21923/jesd.973181">J. Engineering Sciences and Design, 2022</a></p></div>
+  <div class="card"><h3>Fairness as a tuning knob</h3><p>One training loss whose weight slides between two fairness goals, equal outcomes across groups and an even spread of benefit across individuals, measured over thousands of models on six tabular datasets. Led by UCM graduate student Tanushree Nepal; under submission.</p><p class="pl"><a href="../publications.html#sum-nepal2026knob">Submitted, 2026 · summary</a></p></div>
   <div class="card"><h3>Technology investment and resilience</h3><p>How strategic investment in technological innovation helps organizations stay resilient through digital transformation.</p><p class="pl"><a href="''' + SC + '''LkGwnXOMwfcC">J. Innovative Digital Transformation, 2025</a></p></div>
 </div>
 </section>
@@ -2350,6 +2355,10 @@ DEMOS.update({
         'A ranked list of twelve alerts with severity tags and scores; the ones the analyst reviews are highlighted and the real incidents are marked', DISC_PLANNED + ' The alerts and scores are invented.'),
 })
 
+OPENQ['applied-ai'].append(
+  ('When fairness is tuned as one setting, can the result be trusted, and which fairness goal does the setting really serve?',
+   'Our submitted study finds that equal outcomes across groups and an even spread of benefit across individuals pull against each other, and that tuning on a small validation set can fail without warning. Models that predict things about people, such as attrition or crime, make this matter.',
+   [('../publications.html#sum-nepal2026knob', 'student-led paper under submission'), ('planned-fairness', 'fairness tuning')]))
 OPENQ['quantum-ids'].append(
   ('Does the robustness of hybrid models hold up against attackers who must keep traffic valid?',
    'Our hybrid quantum work measured a robustness advantage against adversarial perturbation. Whether it survives realistic, problem-space attacks is open.',
@@ -2378,6 +2387,18 @@ OPENQ['quantum-ids'].append(
   ('Can intrusion detectors be trained across many sites without pooling their traffic?',
    'Gateways see different traffic and often cannot share it. Federated training keeps data local, but it opens a new door to poisoned updates.',
    [('planned-federated', 'federated intrusion detection')]))
+
+OPENQ['wireless-ffr'] = [
+  ('Is one combined score, throughput times fairness, a good way to pick a trade-off, or does it hide which users lose?',
+   'The thesis ranked every split by the product of throughput and Jain\'s fairness index. A single score can favor a split that gives edge users much less if the center gains enough, and machine learning faces the same question when fairness is tuned with one setting.',
+   [('planned-fairness', 'fairness tuning')]),
+  ('Do Jain\'s fairness index and the inequality measures used in machine learning agree on which choice is fairer?',
+   'Jain\'s index looks at how evenly throughput is shared; fairness work in machine learning measures how evenly benefit is spread across people. The thesis used only the first, so whether the two rank the same choices the same way is untested here.',
+   [('planned-fairness', 'fairness tuning')]),
+  ('Can a device that lies about where it is, or how good its signal is, pull spectrum toward itself when the split adapts to users?',
+   'The adaptive split follows where users are. A device that misreports its position or signal quality could shift the split, the same kind of false report our vehicle work tries to catch.',
+   [('planned-v2x', 'ghost vehicles in V2X'), ('planned-rf', 'RF fingerprinting')]),
+]
 
 PL['planned-federated'] = ('Training intrusion detectors without pooling the data',
  'Every gateway sees different traffic, and most cannot share it. This project trains a shared intrusion detector across many sites while the data stays where it was collected, and asks what happens when one of those sites is malicious.',
@@ -2634,7 +2655,11 @@ PLANNED_XAI = newxai.add(globals())
 import newdet
 PLANNED_DET = newdet.add(globals())
 
-PLANNED = PLANNED + PLANNED_CORE_MORE + PLANNED_NEW + PLANNED_XAI + PLANNED_DET
+# ---------------------------------------------------------------- fairness tuning project (Dec 10, 2026)
+import newfair
+PLANNED_FAIR = newfair.add(globals())
+
+PLANNED = PLANNED + PLANNED_CORE_MORE + PLANNED_NEW + PLANNED_XAI + PLANNED_DET + PLANNED_FAIR
 
 
 def _plain(t):
@@ -2678,7 +2703,7 @@ def main():
         f.write(page('latex-overleaf', GT, GL, GUIDE_BODY, group=[('latex-overleaf', GT)], crumb='Students', back='students'))
     idx = [{'t': 'Research', 'd': 'Four research directions with every published and open project.', 'u': 'research.html', 'k': 'Page'},
            {'t': 'Demos', 'd': 'All 30 live demos on one page.', 'u': 'tryit.html', 'k': 'Page'},
-           {'t': 'Join my group', 'd': 'For students: how the first semester works, twenty-eight open projects with milestones and starter code, and what to send.', 'u': 'join.html', 'k': 'Page'},
+           {'t': 'Join my group', 'd': 'For students: how the first semester works, twenty-nine open projects with milestones and starter code, and what to send.', 'u': 'join.html', 'k': 'Page'},
            {'t': 'Open projects for new students', 'd': 'Planned projects with research questions, milestones, starter code and papers to read.', 'u': 'join.html#projects', 'k': 'Section'},
            {'t': 'Publications', 'd': 'Journal articles, conference papers, theses and patent, with filters.', 'u': 'publications.html', 'k': 'Page'},
            {'t': 'Teaching', 'd': 'Courses at the University of Central Missouri.', 'u': 'teaching.html', 'k': 'Page'},

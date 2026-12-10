@@ -11,7 +11,8 @@ Open project · Side channels and applied AI
 Spam filters are one of the oldest uses of machine learning, and their inputs are words anyone can read. This project compares ways of explaining a text classifier, then tests how easily a spammer can fool both the filter and its explanation.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough
+- Public data
 - Starter code
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-xai-spam.html#interested)
@@ -27,6 +28,19 @@ Text is the easiest place to compare explanation methods, because everyone can r
 ## How we will test it
 
 Compare four ways of explaining a spam filter, then pad spam with harmless words and see whether the explanations notice.
+
+## Is this project for you?
+
+A good fit if you enjoy text, language models and explaining a model. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and scikit-learn. Hugging Face Transformers is learned in the project.
+
+- **What you need**
+  A laptop. A GPU helps for the transformer filter.
+
+- **Data**
+  Public SMS messages (SMS Spam Collection, 5,574 messages).
 
 ## Background
 
@@ -144,6 +158,28 @@ One Python file; the instructions are at the top. Without real data it runs on a
 
 - Do word-deletion explanations agree with the model's own weights?
 - How many harmless words does it take to flip a spam message, and do explanations warn of it?
+
+### Recent work
+
+1. Analysis of robustness and interpretability of multinomial naïve Bayes and tiny text CNN models for SMS spam detection under adversarial attacks
+
+M. A. Rassam, R. Shaddad
+
+Information, 2026
+
+Filler-word attacks on the same SMS collection, and how LIME and saliency shift when they work.
+
+[Read](https://doi.org/10.3390/info17050408)
+
+2. Can you walk me through it? Explainable SMS phishing detection using LLM-based agents
+
+Y. Wang, H. Zhai, C. Wang, Q. Hao, N. A. Cohen, R. Foulger, J. A. Handler, G. Wang
+
+USENIX SOUPS, 2025
+
+A user study of whether explanations help people judge suspicious texts, the reader's side of this project.
+
+[Read](https://www.usenix.org/system/files/soups2025-wang.pdf)
 
 ## Start here
 

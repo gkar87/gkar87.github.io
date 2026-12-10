@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=62adb592">
+<link rel="stylesheet" href="../style.css?v=701dcc89">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -57,10 +57,10 @@
   <span class="kicker">Open project · Side channels and applied AI</span>
   <h1>Attacking and defending a campus chatbot</h1>
   <p class="lead">Chatbots that answer from a university's own pages are spreading fast. This project red-teams one: can a planted page or a crafted question make it give wrong or harmful answers, and which defenses hold up?</p>
-  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>3 research questions</li><li class="hl">Starter code</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-rag">Try the demo</a></p><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
+  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>A laptop is enough</li><li>Public pages, sandboxed</li><li class="hl">Starter code</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-rag">Try the demo</a></p><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rag">Live demo</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-rag">Live demo</a></li><li><a href="#is-this-project-for-you">Is this project for you?</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can a planted web page or a crafted question make a campus chatbot give wrong or harmful answers?</p></div><div><h2>Why it matters</h2><p>Universities are putting these chatbots in front of students for admissions, aid and IT help, and they trust whatever they retrieve.</p></div><div><h2>How we will test it</h2><p>Red-team a sandboxed copy of our chatbot, compare keyword-plus-vector retrieval with vector search alone, and measure what each defense blocks and what it costs.</p></div></section>
 <figure class="live" data-demo="rag" aria-labelledby="live-rag">
@@ -71,6 +71,11 @@
   <p class="disc">A simplified model of the idea, for illustration. This project has not started; there are no results yet. The passages and dates are invented.</p>
   <p class="live-more"><a href="../tryit.html#side-channels">All 6 demos in side channels and applied AI →</a></p>
 </figure>
+<section class="fit">
+<h2 id="is-this-project-for-you">Is this project for you?</h2>
+<p class="fit-like">A good fit if you enjoy language models, search and red-teaming. No research experience is needed: the first month below is a step-by-step plan.</p>
+<dl class="fitgrid"><div><dt>Before you start</dt><dd>Python. Having called a language-model API, or used LangChain or LlamaIndex, helps.</dd></div><div><dt>What you need</dt><dd>A laptop, with access to a language-model API or a small open model.</dd></div><div><dt>Data</dt><dd>A local copy of public university pages, in a sandbox.</dd></div><div><dt>Safety and ethics</dt><dd>All testing happens on the sandbox copy, never on the live chatbot.</dd></div></dl>
+</section>
 
 <section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>My students and I recently built a retrieval-augmented chatbot for UCM from the university's own web pages (manuscript submitted). Systems like it read whatever their retriever finds, which opens two doors for an attacker: instructions hidden in a page the bot retrieves (indirect prompt injection), and pages written to be retrieved for a target question so the bot repeats a false answer (knowledge poisoning). Universities are deploying these chatbots for admissions, financial aid and IT help, so getting the security right early matters.</p>
@@ -146,7 +151,7 @@
 <p class="cta-row"><a class="btn primary" href="mailto:kar@ucmo.edu?subject=Open%20project%3A%20Attacking%20and%20defending%20a%20campus%20chatbot">Email me</a><a class="btn" href="../join.html">How joining my group works</a><a class="btn" href="../join.html#projects">All open projects</a></p>
 </section>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">More in side channels and applied AI</h2><div class="rgrid"><a class="rcard" href="side-channels.html"><span class="kicker">Published work</span><span class="rt">Acoustic side channels on phones</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="applied-ai.html"><span class="kicker">Published work</span><span class="rt">Explainable and applied AI</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="wireless-ffr.html"><span class="kicker">Published work</span><span class="rt">Sharing spectrum fairly: fractional frequency reuse</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-acoustic.html"><span class="kicker">Open project</span><span class="rt">Do earbuds, smart speakers and video calls leak what you type?</span><span class="ra" aria-hidden="true">→</span></a></div><ul class="wfit" aria-label="Where this project fits"><li><b>Shares a question with other areas</b><span><a href="../research.html#t-language">Language models as tools and targets</a></span></li><li><b>Background to read first</b><span><a href="../study.html#side-channels">Study guide: side channels and applied AI</a></span></li></ul></section>
-<section><nav class="pnav pn-area" aria-label="Previous and next project"><p class="pn-pos">Project 5 of 8 in <a href="../research.html#dir-4">Side channels and applied AI</a></p><a class="pn pn-prev" href="planned-acoustic.html" rel="prev"><span class="kicker">Previous · open project</span><span class="pt">← Do earbuds, smart speakers and video calls leak what you type?</span></a><a class="pn pn-next" href="planned-llmsoc.html" rel="next"><span class="kicker">Next · open project</span><span class="pt">Can a language model help triage security alerts? →</span></a></nav></section>
+<section><nav class="pnav pn-area" aria-label="Previous and next project"><p class="pn-pos">Project 5 of 9 in <a href="../research.html#dir-4">Side channels and applied AI</a></p><a class="pn pn-prev" href="planned-acoustic.html" rel="prev"><span class="kicker">Previous · open project</span><span class="pt">← Do earbuds, smart speakers and video calls leak what you type?</span></a><a class="pn pn-next" href="planned-llmsoc.html" rel="next"><span class="kicker">Next · open project</span><span class="pt">Can a language model help triage security alerts? →</span></a></nav></section>
 </div>
 </div>
 </main>
@@ -165,10 +170,10 @@
       <li><a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a></li><li>MIC D159, Missouri Innovation Campus</li><li>1101 NW Innovation Parkway, Lee’s Summit, MO 64086</li>
       <li><a href="../research/latex-overleaf.html">LaTeX and Overleaf guide</a></li></ul></nav>
   </div>
-  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
+  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated December 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=62adb592"></script>
-<script src="../live/rag.js?v=62adb592"></script>
+<script src="../site.js?v=701dcc89"></script>
+<script src="../live/rag.js?v=701dcc89"></script>
 </body>
 </html>

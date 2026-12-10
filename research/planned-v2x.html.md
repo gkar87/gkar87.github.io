@@ -11,7 +11,8 @@ Open project · Connected vehicles
 Connected cars broadcast their position and speed many times a second, and other cars act on those messages. This project detects messages that describe cars that are not there.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough to start
+- Public data
 - Starter code
 
 [Try the demo](https://gkar87.github.io/research/planned-v2x.html#live-v2x)
@@ -29,6 +30,19 @@ A signature proves who sent a message, not that it is true, and a fake car braki
 ## How we will test it
 
 Evaluate plausibility checks on public misbehavior datasets and simulated attacks, add roadside and on-board sensors, and profile each detector on embedded boards.
+
+## Is this project for you?
+
+A good fit if you enjoy vehicles that talk to each other, simulation and plausibility checks. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python and pandas, and the basic physics of position, speed and heading.
+
+- **What you need**
+  A laptop for the traffic simulation. An embedded board later, to profile each detector.
+
+- **Data**
+  Public misbehavior logs (VeReMi and VeReMi Extension), plus simulated traffic.
 
 ## Background
 

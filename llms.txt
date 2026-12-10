@@ -7,10 +7,10 @@ Every page below has a plain Markdown copy at the same address with .md added.
 ## Main pages
 
 - [Gorkem Kar, Ph.D. · Computer Science and Cybersecurity](https://gkar87.github.io/index.html.md): Gorkem Kar, Ph.D., Assistant Professor at the University of Central Missouri: vehicle, mobile and IoT security, and machine learning for network defense.
-- [Research](https://gkar87.github.io/research.html.md): Research by Gorkem Kar in four directions: connected vehicles, intrusion detection, IoT device identity, side channels and applied AI, with 37 projects.
+- [Research](https://gkar87.github.io/research.html.md): Research by Gorkem Kar in four directions: connected vehicles, intrusion detection, IoT device identity, side channels and applied AI, with 38 projects.
 - [Projects](https://gkar87.github.io/projects.html.md): The projects now live on the Research page, and the open projects for new students on the Join my group page.
 - [Publications](https://gkar87.github.io/publications.html.md): Publications of Gorkem Kar: journal articles, conference papers (ACM MobiCom, ACM CCS, ACM/IEEE SEC), theses and a U.S. patent with General Motors.
-- [Join my group](https://gkar87.github.io/join.html.md): Join Gorkem Kar's research group at UCM: how the first semester works, twenty-eight open projects to pick from, and what to send.
+- [Join my group](https://gkar87.github.io/join.html.md): Join Gorkem Kar's research group at UCM: how the first semester works, twenty-nine open projects to pick from, and what to send.
 - [Study guide](https://gkar87.github.io/study.html.md): Free readings, videos, datasets and tools for students who want to work on vehicle, network and IoT security, side channels and applied AI with Gorkem Kar.
 - [Work with me](https://gkar87.github.io/work-with-me.html.md): How students, employers and collaborators can work with Gorkem Kar, with first steps for new graduate students and areas of expertise backed by published work.
 - [Teaching](https://gkar87.github.io/teaching.html.md): Courses taught by Gorkem Kar at the University of Central Missouri, with interactive course sites for databases, AI, machine learning and algorithms.
@@ -38,6 +38,7 @@ Every page below has a plain Markdown copy at the same address with .md added.
 - [Counting and timing traffic from a dash cam](https://gkar87.github.io/research/planned-dashcam.html.md): An open student project: count vehicles and estimate their lane and speed from a moving dash cam with a modern detector and tracker.
 - [Naming the app without reading the traffic](https://gkar87.github.io/research/planned-encrypted.html.md): Encryption hides what is inside a packet, but not its size, timing or direction. How much does that metadata reveal, and how can networks use or hide it?
 - [Securing the EV charging network](https://gkar87.github.io/research/planned-ev.html.md): EV chargers are networked computers on the power grid. An open project on attacks that switch many at once to stress the grid, and on catching them early.
+- [Fairness with one knob: what does tuning buy?](https://gkar87.github.io/research/planned-fairness.html.md): An open student project: tune a fairness penalty that slides between two fairness goals, and test whether the setting holds on new data.
 - [Training intrusion detectors without pooling](https://gkar87.github.io/research/planned-federated.html.md): Training a shared intrusion detector across many sites while the data stays where it was collected, and asking what happens when one site is malicious.
 - [Few-shot detection of rare road objects](https://gkar87.github.io/research/planned-fewshot.html.md): An open student project: teach a detector a rare road object from a few examples, and compare with text-prompted detectors.
 - [Catching GNSS spoofing with car sensors](https://gkar87.github.io/research/planned-gnss.html.md): Can a car notice that its GPS is lying, using only data it already has? An open project building a lightweight spoofing detector from vehicle motion data.

@@ -11,7 +11,8 @@ Open project · Connected vehicles
 Cars log dozens of signals every second, and those signals can identify the driver. This project trains a driver-identification model on a public dataset and explains which signals give each driver away, which matters for theft protection and for privacy.
 
 - Open to new graduate students
-- 3 research questions
+- A laptop is enough
+- Public data
 - Starter code
 
 [Interested in this project? How to start →](https://gkar87.github.io/research/planned-xai-driver.html#interested)
@@ -27,6 +28,22 @@ Telling drivers apart protects against theft, but the same signals can identify 
 ## How we will test it
 
 Train a driver classifier on a public dataset, explain it, and check how much a dongle or phone app could learn.
+
+## Is this project for you?
+
+A good fit if you enjoy cars, privacy and explaining a model's decisions. No research experience is needed: the first month below is a step-by-step plan.
+
+- **Before you start**
+  Python, pandas and scikit-learn.
+
+- **What you need**
+  A laptop.
+
+- **Data**
+  Public in-car data (HCRL driving dataset: ten drivers, 51 signals).
+
+- **Safety and ethics**
+  Public data only. No one's driving is recorded without their written consent.
 
 ## Background
 
@@ -146,6 +163,28 @@ One Python file; the instructions are at the top. Without real data it runs on a
 
 - Is the driver recognized by habits (pedals, steering) or by the route and the car's state?
 - Do the explanations stay the same when you train on one week and test on another?
+
+### Recent work
+
+1. A critical roadmap to driver authentication via CAN bus: dataset review, introduction of the Kidmose CANid Dataset (KCID), and proof of concept
+
+B. E. Kidmose, A. B. Kidmose, C. C. Zou
+
+arXiv preprint, 2025
+
+Reviews the public driver datasets, this one included: one fixed route, decoded OBD-II signals at 1 Hz. Know these limits before you trust an explanation.
+
+[Read](https://arxiv.org/abs/2510.25856)
+
+2. Continual learning for behavior-based driver identification
+
+M. Fanan, D. Dalle Pezze, E. Efatinasab, R. Carli, M. Rampazzo, G. A. Susto
+
+Engineering Applications of Artificial Intelligence, 2025
+
+Driving habits drift over time on the same dataset, a reason to split by time and to check whether explanations drift too.
+
+[Read](https://doi.org/10.1016/j.engappai.2025.110459)
 
 ## Start here
 

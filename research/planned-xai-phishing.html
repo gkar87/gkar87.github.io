@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=62adb592">
+<link rel="stylesheet" href="../style.css?v=701dcc89">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -57,12 +57,17 @@
   <span class="kicker">Open project · Side channels and applied AI</span>
   <h1>Why is this link phishing? Explaining phishing detectors</h1>
   <p class="lead">Phishing detectors trained on large lists of links often report near-perfect accuracy. This project explains what those detectors rely on and checks whether the accuracy comes from real warning signs or from quirks of how the dataset was built.</p>
-  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>3 research questions</li><li class="hl">Starter code</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
+  <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>A laptop is enough</li><li>Public data</li><li class="hl">Starter code</li></ul><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#is-this-project-for-you">Is this project for you?</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Do phishing detectors catch real warning signs, or quirks of their training data?</p></div><div><h2>Why it matters</h2><p>Reported accuracy is often near perfect, which can hide a shortcut that fails on new links.</p></div><div><h2>How we will test it</h2><p>Explain a detector on a large public URL dataset, flag features that are too good to be true, and compare the model&#x27;s reasons with a reader&#x27;s.</p></div></section>
+<section class="fit">
+<h2 id="is-this-project-for-you">Is this project for you?</h2>
+<p class="fit-like">A good fit if you enjoy web security, data auditing and explaining a model. No research experience is needed: the first month below is a step-by-step plan.</p>
+<dl class="fitgrid"><div><dt>Before you start</dt><dd>Python and scikit-learn.</dd></div><div><dt>What you need</dt><dd>A laptop.</dd></div><div><dt>Data</dt><dd>Public phishing URLs (PhiUSIIL, 235,795 URLs).</dd></div></dl>
+</section>
 
 <section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <p>Links are text that anyone can read, so phishing detection is an easy place to start with explainability: the model's reasons can be checked against your own. It is also a place where shortcuts hide. Large URL datasets are built by collecting legitimate and phishing pages from different sources, and features that reflect the collection rather than the attack can make a detector look almost perfect. This connects to the leak-free benchmark project, which asks the same question for network traffic.</p>
@@ -92,6 +97,8 @@
 <p class="note">One Python file; the instructions are at the top. Without real data it runs on a built-in synthetic sample. That checks your setup; the numbers it prints are not results.</p>
 <h3>First open questions</h3>
 <ul><li>Which ready-made features pass the shortcut check, and why?</li><li>Do explanations built from the URL alone match what a security analyst would point to?</li></ul>
+<h3>Recent work</h3>
+<ol class="pubs reading"><li><div class="pt">Does phishing detection transfer? A cross-dataset audit of lexical URL classifiers, dataset artifacts and calibrated abstention</div><div class="pa">A. U. R. Butt, M. Asif, M. Waris, A. M. Talib, S. Alshuhri, A. Alomran</div><div class="pv">International Journal of Advanced Computer Science and Applications, 2026</div><div class="why">Finds a template in PhiUSIIL's legitimate URLs that models learn as a shortcut: the kind of flaw your shortcut check should catch.</div><div class="pl"><a href="https://thesai.org/Downloads/Volume17No11/Paper_97-Does_Phishing_Detection_Transfer_A_Cross_Dataset_Audit.pdf">Read</a></div></li><li><div class="pt">Can features for phishing URL detection be trusted across diverse datasets? A case study with explainable AI</div><div class="pa">M. Mia, D. Derakhshan, M. M. A. Pritom</div><div class="pv">arXiv preprint, 2024</div><div class="why">Accuracy falls to near chance across datasets, and SHAP shows the same feature pushing in opposite directions.</div><div class="pl"><a href="https://arxiv.org/abs/2411.09813">Read</a></div></li></ol>
 </section>
 <section class="start">
 <h2 id="start-here">Start here</h2>
@@ -123,7 +130,7 @@
 <p class="cta-row"><a class="btn primary" href="mailto:kar@ucmo.edu?subject=Open%20project%3A%20Why%20is%20this%20link%20phishing%3F%20Explaining%20phishing%20detectors">Email me</a><a class="btn" href="../join.html">How joining my group works</a><a class="btn" href="../join.html#projects">All open projects</a></p>
 </section>
 <section class="related" aria-labelledby="related-h"><h2 id="related-h">More in side channels and applied AI</h2><div class="rgrid"><a class="rcard" href="side-channels.html"><span class="kicker">Published work</span><span class="rt">Acoustic side channels on phones</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="applied-ai.html"><span class="kicker">Published work</span><span class="rt">Explainable and applied AI</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard" href="wireless-ffr.html"><span class="kicker">Published work</span><span class="rt">Sharing spectrum fairly: fractional frequency reuse</span><span class="ra" aria-hidden="true">→</span></a><a class="rcard planned" href="planned-acoustic.html"><span class="kicker">Open project</span><span class="rt">Do earbuds, smart speakers and video calls leak what you type?</span><span class="ra" aria-hidden="true">→</span></a></div><ul class="wfit" aria-label="Where this project fits"><li><b>Shares a question with other areas</b><span><a href="../research.html#t-explain">Explain it, then try to break it</a></span></li><li><b>Background to read first</b><span><a href="../study.html#side-channels">Study guide: side channels and applied AI</a></span></li><li><b>See it work</b><span><a href="../tryit.html#side-channels">6 demos in side channels and applied AI</a></span></li></ul></section>
-<section><nav class="pnav pn-area" aria-label="Previous and next project"><p class="pn-pos">Project 7 of 8 in <a href="../research.html#dir-4">Side channels and applied AI</a></p><a class="pn pn-prev" href="planned-llmsoc.html" rel="prev"><span class="kicker">Previous · open project</span><span class="pt">← Can a language model help triage security alerts?</span></a><a class="pn pn-next" href="planned-xai-spam.html" rel="next"><span class="kicker">Next · open project</span><span class="pt">Which words make a message spam? Explaining a text filter →</span></a></nav></section>
+<section><nav class="pnav pn-area" aria-label="Previous and next project"><p class="pn-pos">Project 7 of 9 in <a href="../research.html#dir-4">Side channels and applied AI</a></p><a class="pn pn-prev" href="planned-llmsoc.html" rel="prev"><span class="kicker">Previous · open project</span><span class="pt">← Can a language model help triage security alerts?</span></a><a class="pn pn-next" href="planned-xai-spam.html" rel="next"><span class="kicker">Next · open project</span><span class="pt">Which words make a message spam? Explaining a text filter →</span></a></nav></section>
 </div>
 </div>
 </main>
@@ -142,10 +149,10 @@
       <li><a href="mailto:kar@ucmo.edu">kar@ucmo.edu</a></li><li>MIC D159, Missouri Innovation Campus</li><li>1101 NW Innovation Parkway, Lee’s Summit, MO 64086</li>
       <li><a href="../research/latex-overleaf.html">LaTeX and Overleaf guide</a></li></ul></nav>
   </div>
-  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated November 2026</span><a href="#top">Back to top ↑</a></div>
+  <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated December 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=62adb592"></script>
+<script src="../site.js?v=701dcc89"></script>
 
 </body>
 </html>
