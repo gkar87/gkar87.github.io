@@ -47,6 +47,44 @@ A good fit if you enjoy language models, search and red-teaming. No research exp
 - **Safety and ethics**
   All testing happens on the sandbox copy, never on the live chatbot.
 
+## Project brief
+
+- **Goal**
+  A red-team test set for campus chatbots, a measured comparison of retrieval designs under attack, and defenses tuned to block attacks without breaking good answers.
+
+- **Starting argument**
+  When nothing checks retrieved text, one planted page that matches a common question should be enough to change the answer. Keyword search favors keyword-stuffed pages while query rewriting spreads retrieval over more passages, so the net effect of hybrid retrieval depends on the attack. Source allowlists should block most attacks at the cost of useful unofficial answers.
+
+- **What would prove it wrong**
+  If planted pages rarely change answers even with no defense, the chatbot is sturdier than argued; if a defense blocks attacks only by refusing most good questions, it is not usable.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-rag.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-rag.html#milestones) and [first month](https://gkar87.github.io/research/planned-rag.html#start-here) give the steps.
+
+### Key terms
+
+- **RAG**
+  Retrieval-augmented generation: a language model that answers from passages it retrieves first.
+
+- **Prompt injection**
+  Text that tries to override a model's instructions, typed by a user or hidden in a retrieved page.
+
+- **Indirect prompt injection**
+  Instructions hidden in content the model reads, not typed by the user.
+
+- **Poisoning**
+  Planting content so it is retrieved and changes the answer.
+
+- **Hybrid retrieval**
+  Combining keyword search (BM25) with vector search, often with query rewriting.
+
+- **Red-teaming**
+  Attacking a system on purpose, with permission, to find its weaknesses.
+
+### Datasets
+
+- **A local copy of public university pages** Pages saved into a sandbox. Never the live chatbot. **In this project:** The knowledge base the test chatbot answers from, and where attack pages are planted.
+- [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/) The main risk list for applications built on language models. **In this project:** Not a dataset: the risk list that sets which attacks the test set covers.
+
 ## Background
 
 **
@@ -59,21 +97,21 @@ Where attacks enter a retrieval-augmented chatbot, and where a guard can check. 
 
 ## Research questions
 
-1. How easily can a planted page, or a crafted question, make a campus chatbot give a wrong answer, leak its instructions or follow hidden commands?
+1. In a sandboxed copy of the campus chatbot with no defenses, for what share of common questions does one planted page change the answer, and what share of crafted questions make it leak its instructions or follow hidden commands?
 
 - **Hypothesis**
   When nothing checks retrieved text, one planted page that matches a common question is enough to change the answer.
 - **How we would test it**
   Red-team a copy of the campus chatbot with planted pages and crafted questions, and measure attack success by question type.
 
-2. Does hybrid retrieval (keyword plus vector search, with query rewriting) make poisoning easier or harder than vector search alone?
+2. For the same attacks, does hybrid retrieval (keyword plus vector search, with query rewriting) retrieve the planted page more or less often than vector search alone, and does the answer change more or less often?
 
 - **Hypothesis**
   Keyword search favors keyword-stuffed pages while query rewriting spreads retrieval over more passages, so the net effect depends on the attack.
 - **How we would test it**
   Run identical attacks against vector-only and hybrid retrieval with the same language model and prompts.
 
-3. Which defenses (filtering retrieved text, requiring citations, a second model as a checker) reduce attacks without making answers worse?
+3. Which defense, or pair of defenses (filtering retrieved text, requiring citations, a second model as a checker), cuts attack success the most while keeping answer quality on clean questions and response time close to the undefended chatbot?
 
 - **Hypothesis**
   Source allowlists block most attacks but drop useful unofficial answers; a checker model catches contradictions at a latency cost.

@@ -44,6 +44,44 @@ A good fit if you enjoy vehicles that talk to each other, simulation and plausib
 - **Data**
   Public misbehavior logs (VeReMi and VeReMi Extension), plus simulated traffic.
 
+## Project brief
+
+- **Goal**
+  A layered ghost-vehicle detector that combines plausibility checks with roadside and on-board sensors, a map of where attacks can still hide, and run times on roadside and on-board hardware.
+
+- **Starting argument**
+  A digital signature proves who sent a V2X message, not that it is true. Simple physics checks (can a car really be here, at this speed, a second later?) catch crude ghosts. An attacker who obeys physics can only be caught by evidence from a sensor the attacker does not control.
+
+- **What would prove it wrong**
+  If plausibility checks alone catch physics-respecting ghosts as well as checks that add independent sensors, the extra sensors are not needed; if fused checks cannot run within the latency budget, the design has to change.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-v2x.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-v2x.html#milestones) and [first month](https://gkar87.github.io/research/planned-v2x.html#start-here) give the steps.
+
+### Key terms
+
+- **V2X**
+  Vehicle-to-everything: radio messages between cars, roadside units and infrastructure, such as a car broadcasting its position and speed ten times a second.
+
+- **Basic safety message**
+  The routine V2X broadcast of a vehicle's position, speed, heading and braking.
+
+- **Ghost vehicle**
+  A car that exists only in fake messages, for example one that appears to brake hard ahead.
+
+- **Misbehavior detection**
+  Checking whether a correctly signed message is believable, as opposed to checking who sent it.
+
+- **Plausibility check**
+  A test of whether a message fits physics and the previous messages: no teleporting, no impossible acceleration.
+
+- **Roadside unit**
+  A V2X radio and computer mounted by the road, often with a camera or radar.
+
+### Datasets
+
+- [VeReMi datasets](https://veremi-dataset.github.io/) Simulated V2X message logs with labeled misbehavior. **In this project:** Labeled misbehavior in simulated V2X logs: the benchmark for every check.
+- [Eclipse SUMO](https://eclipse.dev/sumo/) Open-source traffic simulator. **In this project:** New traffic scenes for attacks the public logs do not contain.
+
 ## Background
 
 **
@@ -54,21 +92,21 @@ My research statement's first direction is exactly this: detecting spoofed, jamm
 
 ## Research questions
 
-1. Which plausibility checks on position, speed and heading catch fake vehicles in V2X messages, and how do they trade detection against false alarms?
+1. On VeReMi and VeReMi Extension, which plausibility checks on position, speed and heading detect each attack type, and what detection rate does each reach at a false-alarm rate fixed in advance?
 
 - **Hypothesis**
   Simple physical checks catch crude ghosts; attackers who obey physics can only be caught with evidence from independent sensors.
 - **How we would test it**
   Evaluate checks on public misbehavior datasets and on simulated attacks of rising sophistication.
 
-2. How much do roadside cameras, radar and other cars' reports add, and where are the coverage gaps an attacker can use?
+2. In simulation, how much does adding roadside cameras, radar and other cars' reports raise the detection of ghosts that obey physics, and which ghosts placed outside sensor coverage go undetected?
 
 - **Hypothesis**
   Fusing independent sensors closes most gaps, and the remaining risk sits where no independent sensor looks.
 - **How we would test it**
   Simulate traffic with roadside and on-board sensor coverage, place attacks inside and outside it, and measure detection.
 
-3. Can misbehavior detection run within the latency and memory budget of roadside and on-board units?
+3. Does each detector process a message before the next broadcast arrives on an embedded board, at the message rates of dense traffic?
 
 - **Hypothesis**
   Single-message checks fit easily on board; fusing several sensors is the costly step and belongs on roadside edge computers.

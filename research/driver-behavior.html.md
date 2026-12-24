@@ -53,6 +53,26 @@ Data: Helvaci et al., MobiWIS 2018, abstract.
 
 Distracted-driving detection, which combines driver-facing cameras with in-vehicle sensor data, is on the [connected vehicles](https://gkar87.github.io/research/vehicles.html) page.
 
+## Key terms
+
+- **Driver scoring**
+  Turning driving events, such as harsh braking, into a score of how safely someone drives.
+
+- **Harsh braking and harsh start**
+  Deceleration or acceleration beyond a threshold, read from the car's own data.
+
+- **Real time**
+  During the trip, so feedback arrives while it can still change behavior.
+
+- **Gamification**
+  Using game elements such as achievements and leaderboards to motivate people.
+
+- **In-vehicle data**
+  Signals the car itself records, such as speed, pedal positions and steering.
+
+- **Simulated trip**
+  A drive in a driving simulator, used here to compare with real-world trips.
+
 ## Discussion
 
 **

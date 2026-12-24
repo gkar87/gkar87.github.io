@@ -47,6 +47,43 @@ A good fit if you enjoy cars, GPS and sensor data, and checking one signal again
 - **Safety and ethics**
   Transmitting on GPS frequencies is illegal and is never part of the project.
 
+## Project brief
+
+- **Goal**
+  A spoofing detector that uses only the car's own motion data, with its detection delay and false alarms measured for every attack type and its run time measured on a phone and an embedded board.
+
+- **Starting argument**
+  A car already knows roughly how it moved from its wheel speeds, steering and yaw rate. A GPS fix that disagrees with that motion is suspect, so spoofing can be caught without new hardware. Crude jumps should show up within seconds; slow drift is the hard case, because it hides inside the error that dead reckoning builds up as the car drives.
+
+- **What would prove it wrong**
+  If slow, road-following drift cannot be caught before it moves the car a useful distance, at a false-alarm rate a driver would accept, the car's own sensors are not enough on their own.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-gnss.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-gnss.html#milestones) and [first month](https://gkar87.github.io/research/planned-gnss.html#start-here) give the steps.
+
+### Key terms
+
+- **GNSS**
+  Global navigation satellite systems: GPS and its European, Russian and Chinese counterparts.
+
+- **Spoofing**
+  Sending fake satellite signals so a receiver computes a wrong position. Jamming only blocks the signal; spoofing lies.
+
+- **Dead reckoning**
+  Working out where you are from where you started plus how far and in which direction you moved. Its error grows with distance.
+
+- **Kalman filter**
+  A method that blends a motion model with noisy measurements to track a position. Its residual, the gap between prediction and measurement, is what the detector watches.
+
+- **Yaw rate**
+  How fast the car is turning, in degrees per second, measured by the car's own sensors.
+
+- **Detection delay**
+  The time from the start of an attack until the alarm. The project trades it against false alarms per hour.
+
+### Datasets
+
+- [comma2k19](https://github.com/commaai/comma2k19) Driving logs with raw GNSS and all CAN data, including wheel speeds and steering. **In this project:** Real drives with GPS and the car's own signals. Every attack is simulated on top of these recordings.
+
 ## Background
 
 **
@@ -61,21 +98,21 @@ The idea: the path computed from wheel speed and steering keeps going straight w
 
 ## Research questions
 
-1. How quickly can wheel-speed, steering and yaw-rate data expose a GPS position that disagrees with how the car really moved, and at what false-alarm rate?
+1. On recorded comma2k19 drives with injected spoofing, how many seconds after an attack starts does a test on the car's own wheel-speed, steering and yaw-rate data raise the alarm, at a false-alarm rate fixed in advance on clean drives?
 
 - **Hypothesis**
   Crude position jumps show up within seconds; slow drift is caught only once it outgrows the dead-reckoning error, which itself grows with distance driven.
 - **How we would test it**
-  Replay recorded drives with injected attacks of graded speed, and plot detection delay against false alarms per hour for each attack type.
+  Inject position jumps and drifts of graded speed into recorded drives, fix the alarm threshold on clean drives, and report the detection delay for each attack type.
 
-2. Can the detector run on a phone or an in-vehicle processor in real time, with a memory and power budget an automaker would accept?
+2. Does the detector finish each GPS fix before the next one arrives on a phone and on an embedded board, and how much memory and energy does it use per fix?
 
 - **Hypothesis**
   A Kalman-filter residual test is cheap; any learned component is what has to be sized carefully.
 - **How we would test it**
-  Replay drives in real time on a phone and an embedded board, and profile latency, memory and energy per fix.
+  Replay drives at real speed on a phone and an embedded board, and record latency, memory and energy per fix; the test passes if no fix is still being processed when the next one arrives.
 
-3. How does a careful attacker who drifts the position slowly, or follows the real road network, evade it, and what does it take to catch them?
+3. How far off its true route can an attacker who knows the detector move the car, by drifting slowly or by following real roads, before the alarm fires?
 
 - **Hypothesis**
   To stay under the alarm, a road-following attacker has to mirror the car's real turns, which limits how far it can take the car.

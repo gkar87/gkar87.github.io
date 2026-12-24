@@ -42,6 +42,43 @@ A good fit if you enjoy text, language models and explaining a model. No researc
 - **Data**
   Public SMS messages (SMS Spam Collection, 5,574 messages).
 
+## Project brief
+
+- **Goal**
+  A side-by-side test of four explanation methods on the same text filter, and a measure of how easily added harmless words fool both the filter and its explanations.
+
+- **Starting argument**
+  Explanation methods should agree on obvious spam words and disagree on short or unusual messages. A spammer who adds a few harmless words can flip the filter while the explanations still point at the original spam words, so the explanation should reveal the trick even when the filter misses it.
+
+- **What would prove it wrong**
+  If padding changes the explanations as much as it changes the filter, explanations give no warning of the attack.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-xai-spam.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-xai-spam.html#milestones) and [first month](https://gkar87.github.io/research/planned-xai-spam.html#start-here) give the steps.
+
+### Key terms
+
+- **Spam and ham**
+  Unwanted messages, and legitimate ones.
+
+- **TF-IDF**
+  A word weight that grows with how often a word appears in a message and shrinks with how common it is overall.
+
+- **Word deletion**
+  Removing one word at a time and measuring how much the spam score drops.
+
+- **Padding attack**
+  Adding harmless words to a spam message until the filter lets it through.
+
+- **Attention weights**
+  Internal weights of a transformer model, sometimes read as an explanation, though they may not reflect what the model used.
+
+- **Integrated gradients**
+  An explanation method that adds up gradients along a path from a blank input to the real one.
+
+### Datasets
+
+- [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) 5,574 text messages labeled spam or ham. **In this project:** Labeled text messages for the filter, the explanations and the padding attack.
+
 ## Background
 
 **
@@ -50,21 +87,21 @@ Spam filtering is where many people first meet machine learning, and the inputs 
 
 ## Research questions
 
-1. Do word-deletion, LIME, SHAP and a model's own weights agree on which words made a message spam?
+1. On fifty SMS messages, how closely do word deletion, LIME, SHAP and the model's own weights agree on the top three spam words, measured by rank correlation?
 
 - **Hypothesis**
   They agree on obvious spam words and disagree on short or unusual messages.
 - **How we would test it**
   Compare the top words from each method on fifty messages with rank correlation.
 
-2. When a spammer adds harmless words to slip past the filter, do the explanations reveal the trick?
+2. How many harmless words must be added before the filter lets a spam message through, and do the explanations still rank the original spam words first?
 
 - **Hypothesis**
   The filter flips after a few added words, and the explanations still point at the original spam words.
 - **How we would test it**
   Pad spam with common ham words until it flips, and check what the explanations say before and after.
 
-3. Do explanations of a small transformer model agree with those of a simple word-count model, and are attention weights a fair shortcut?
+3. Do integrated gradients and attention weights from a small fine-tuned transformer rank the same words as the explanations of the word-count model?
 
 - **Hypothesis**
   The transformer's explanations are less stable, and its attention weights often disagree with gradient-based ones.

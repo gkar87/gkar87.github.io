@@ -44,6 +44,45 @@ A good fit if you enjoy computer vision and vision-language models. No research 
 - **Data**
   Public detection sets (Roboflow100-VL, BDD100K), plus your own photos of rare objects.
 
+## Project brief
+
+- **Goal**
+  A comparison of few-shot fine-tuning and text prompts on rare road objects, with the spread across example picks, a small labeled set of rare road objects, and advice on how many examples to label.
+
+- **Starting argument**
+  Describing an object in words should win when only one or two labeled pictures exist, and a handful of labeled pictures should overtake words for objects that are unusual. Which few pictures were picked matters about as much as which method is used, so every result needs its spread.
+
+- **What would prove it wrong**
+  If text prompts beat fine-tuning at every number of examples, or if results barely change between picks, the starting picture is wrong.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-fewshot.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-fewshot.html#milestones) and [first month](https://gkar87.github.io/research/planned-fewshot.html#start-here) give the steps.
+
+### Key terms
+
+- **Few-shot learning**
+  Teaching a model a new class from a handful (K) of labeled examples.
+
+- **Open-vocabulary detector**
+  A detector that finds objects from a text prompt, such as "fallen cargo", with no labeled examples.
+
+- **K-shot**
+  The number of labeled examples per class: 1-shot, 5-shot and so on.
+
+- **AP**
+  Average precision: the standard detection score, combining how many objects are found with how many boxes are wrong.
+
+- **Fine-tuning**
+  Continuing to train a pre-trained model on new data.
+
+- **Auto-labeling**
+  Letting a large model draw the boxes, then correcting some by hand.
+
+### Datasets
+
+- [Roboflow100-VL](https://rf100-vl.org/) One hundred detection datasets of rare classes, for few-shot and zero-shot tests (Apache 2.0). **In this project:** Rare classes in many domains, with a protocol to copy.
+- [BDD100K](https://github.com/bdd100k/bdd100k) Dash-cam videos from many cities, with boxes and tracks at five frames a second. **In this project:** Road scenes in which to find rare road objects.
+- **Your own photos** Pictures of a rare road object you choose. **In this project:** A small, documented class that no benchmark has.
+
 ## Background
 
 **
@@ -54,21 +93,21 @@ Few-shot results are known to swing with which examples are picked, and large vi
 
 ## Research questions
 
-1. For a rare road object, how many labeled examples does a detector need before it beats a text prompt to an open-vocabulary model?
+1. On rare road classes and RF100-VL, at what number of labeled examples does a fine-tuned small detector first beat Grounding DINO and OWLv2 text prompts on average precision?
 
 - **Hypothesis**
   Prompts win at one or two examples; a handful of labeled examples overtakes them for unusual objects.
 - **How we would test it**
   Fine-tune small detectors on K = 1 to 30 examples and compare with Grounding DINO and OWLv2 prompts on the same test images.
 
-2. How much does the result depend on which few examples were labeled?
+2. With only a few labeled examples, is the spread in average precision across random picks of those examples as large as the gap between methods?
 
 - **Hypothesis**
   The spread across random picks is as large as the gap between methods at small K.
 - **How we would test it**
   Repeat every K with several random picks and report the mean and spread, as TFA recommends.
 
-3. Can an open-vocabulary model label the examples instead of a person, and how much correcting do its labels need?
+3. How close does a detector trained on Grounding DINO's labels, with a share of them corrected by hand, come to one trained on hand labels, measured by average precision?
 
 - **Hypothesis**
   Auto-labels plus a few corrected boxes come close to hand labels for common shapes and fail for unusual ones.

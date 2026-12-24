@@ -42,6 +42,43 @@ A good fit if you enjoy web security, data auditing and explaining a model. No r
 - **Data**
   Public phishing URLs (PhiUSIIL, 235,795 URLs).
 
+## Project brief
+
+- **Goal**
+  A shortcut audit of a large phishing URL dataset, a comparison of model explanations with what readers point to, and a test on links from a newer source.
+
+- **Starting argument**
+  Near-perfect accuracy on a phishing dataset can come from how the legitimate and phishing pages were collected rather than from real warning signs. Some ready-made features should score almost perfectly on their own for that reason, and a detector that leans on them should lose accuracy on newer links.
+
+- **What would prove it wrong**
+  If no single feature scores suspiciously well and accuracy holds on newer links, the dataset is sounder than argued.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-xai-phishing.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-xai-phishing.html#milestones) and [first month](https://gkar87.github.io/research/planned-xai-phishing.html#start-here) give the steps.
+
+### Key terms
+
+- **Phishing URL**
+  A link made to look like a trusted site in order to steal logins or money.
+
+- **Shortcut**
+  A feature that predicts the label in a dataset for a reason that will not hold in real use.
+
+- **Single-feature test**
+  Training on one feature alone: a near-perfect score is a warning sign.
+
+- **LIME**
+  An explanation method that fits a simple model around one prediction by trying small changes to the input.
+
+- **Distribution shift**
+  When new data differ from the training data, such as links collected a year later.
+
+- **Domain**
+  The part of a link that names the site, such as example.com, which readers check first.
+
+### Datasets
+
+- [PhiUSIIL phishing URL dataset](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset) 235,795 legitimate and phishing URLs with 54 features. **In this project:** The dataset under audit, with ready-made features and the raw URLs.
+
 ## Background
 
 **
@@ -50,21 +87,21 @@ Links are text that anyone can read, so phishing detection is an easy place to s
 
 ## Research questions
 
-1. Which features of a phishing URL dataset predict the label almost perfectly on their own, and are they real warning signs or artifacts of how the data was collected?
+1. Which PhiUSIIL features score near perfectly in a one-feature model, and is each one a real warning sign or an artifact of how the data were collected?
 
 - **Hypothesis**
   Some ready-made features score near perfectly alone because of how legitimate and phishing pages were collected.
 - **How we would test it**
   Train one-feature models on each feature, then read samples of the flagged ones to explain why they work.
 
-2. Do SHAP and LIME explanations of a URL detector point to the same parts of a link that a security-aware reader would?
+2. For fifty links, how often do the top features from SHAP and LIME fall on the part of the link that two security-aware readers mark as suspicious?
 
 - **Hypothesis**
   The methods agree with each other more than with readers, who look at the domain first.
 - **How we would test it**
   Have two readers mark the suspicious part of fifty links, and compare with each method's top features.
 
-3. How well does a detector built only from the URL text hold up on links from a newer source?
+3. How much accuracy does a URL-only detector trained on PhiUSIIL lose on a newer, separately collected list of links, and which features lose their weight?
 
 - **Hypothesis**
   Accuracy drops on newer links, and the explanations show which features stopped working.

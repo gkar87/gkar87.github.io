@@ -47,6 +47,44 @@ A good fit if you enjoy explainable AI, security data and how people use model o
 - **Safety and ethics**
   The analyst study is small and runs only with IRB approval.
 
+## Project brief
+
+- **Goal**
+  A faithfulness test suite for explanations of security models, evidence on whether explanations reveal planted shortcuts, small readable detectors where they can match black boxes, and a study with analysts.
+
+- **Starting argument**
+  Explanation methods should agree on the top reason for an alert far more often than on the full ranking, and how faithful they are should depend on the model. Faithful explainers should reliably reveal a planted shortcut; unfaithful ones can hide it. Explanations may speed up analysts while also making them too confident in wrong alerts.
+
+- **What would prove it wrong**
+  If all methods are equally faithful, choosing between them does not matter; if none of them reveals a planted shortcut, explanations cannot be used to audit detectors.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-xai.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-xai.html#milestones) and [first month](https://gkar87.github.io/research/planned-xai.html#start-here) give the steps.
+
+### Key terms
+
+- **Explainer**
+  A method that says which inputs drove a model's decision, such as LIME, SHAP or a gradient method.
+
+- **Faithfulness**
+  Whether an explanation reflects what the model really used.
+
+- **Deletion test**
+  Remove the inputs an explanation ranks highest; if the prediction does not change, the explanation was not faithful.
+
+- **Planted shortcut**
+  A fake clue added to the training data on purpose, to see which explainers find it.
+
+- **Surrogate model**
+  A small, readable model, such as a shallow tree, trained to copy a black box.
+
+- **Triage**
+  Sorting alerts so the most likely real incidents get looked at first.
+
+### Datasets
+
+- [CIC-AndMal2020 dataset](https://www.unb.ca/cic/datasets/andmal2020.html) Android malware in 14 categories and 191 families. **In this project:** Android malware with families, for the malware detector.
+- [CIC-IDS2017 dataset](https://www.unb.ca/cic/datasets/ids-2017.html) Benign and attack network traffic, a common intrusion detection benchmark. **In this project:** Network traffic with attacks, for the intrusion detector.
+
 ## Background
 
 **
@@ -59,33 +97,33 @@ The idea: for each alert, show how much each input pushed the decision, then che
 
 ## Research questions
 
-1. For the same intrusion or malware detector, how often do LIME, SHAP and gradient-based explanations agree on the top reasons for an alert, and which of them are faithful to what the model really uses?
+1. Which of LIME, SHAP and a gradient method is most faithful to an intrusion or malware detector, measured by how much deleting each method's top-ranked features changes the prediction?
 
 - **Hypothesis**
-  Explainers agree on the top reason far more often than on the full ranking, and how faithful they are depends on the model family.
+  How faithful a method is depends on the model family, and the methods agree on the top reason far more often than on the full ranking.
 - **How we would test it**
-  Measure rank agreement across explainers, and faithfulness with deletion and insertion tests, on several detectors and datasets.
+  Run deletion and insertion tests for each method on several detectors and datasets, and report rank agreement between the methods alongside.
 
-2. Can explanations reliably expose shortcuts, such as a detector keying on capture artifacts instead of attack behavior?
+2. When a known shortcut is planted in the training data, how often does each explainer rank it among the top three reasons for an alert?
 
 - **Hypothesis**
   Faithful explainers surface a planted shortcut reliably; unfaithful ones can hide it.
 - **How we would test it**
   Plant known shortcuts in training data and count how often each explainer names them as a top reason.
 
-3. Where does a small interpretable model (rules or a shallow tree) match a black-box detector closely enough to replace it?
+3. For which traffic types does a shallow tree or rule list, distilled from the black-box detector, agree with it on almost every prediction, and how large does it have to be?
 
 - **Hypothesis**
   On header-level features, a shallow tree or rule list matches the black box on most traffic types.
 - **How we would test it**
   Distill each detector into trees and rule lists, and report fidelity to the original, accuracy and model size.
 
-4. Do explanations help analysts triage alerts faster and more accurately, or only make them more confident?
+4. When some of the alerts are wrong, do explanations make people triage more accurately, or only faster and more confident?
 
 - **Hypothesis**
   Explanations speed up triage but can also make analysts more confident in wrong alerts.
 - **How we would test it**
-  A controlled study with students and practitioners triaging alerts with and without explanations, measuring time, accuracy and confidence.
+  A controlled study with students and practitioners triaging the same alert set, which includes wrong alerts, with and without explanations; measure accuracy, time and confidence on the wrong alerts.
 
 ### Expected contributions
 

@@ -66,6 +66,26 @@ Data: MobiCom 2015, Figs. 10a and 12a (192 kHz on the Microsoft keyboard).
 
 The lesson for defenders: sensors a system does not treat as security-relevant can leak secrets. The same thinking now drives my work on vehicle and network signals.
 
+## Key terms
+
+- **Side channel**
+  Information leaked by a system's physical behavior, such as sound, timing or power, rather than by its data.
+
+- **TDoA**
+  Time difference of arrival: the gap between when a sound reaches two microphones, which places its source.
+
+- **Cross-correlation**
+  Sliding two signals past each other to find the lag at which they match best.
+
+- **Sampling rate**
+  How many audio samples are taken per second; higher rates give finer timing.
+
+- **Clustering**
+  Grouping similar items without labels, here keystrokes that sound alike.
+
+- **Language model**
+  A model of which words are likely; this attack needs none, so it works on random passwords.
+
 ## Discussion
 
 **

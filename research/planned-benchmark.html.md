@@ -44,6 +44,44 @@ A good fit if you enjoy finding flaws in data and making results others can trus
 - **Data**
   Public IoT flows (CICIoT2023 or TON_IoT).
 
+## Project brief
+
+- **Goal**
+  An audit tool that flags shortcut fields in traffic datasets, re-measured accuracy for representative pipelines under honest splits, and a checklist for leak-free IoT benchmarks.
+
+- **Starting argument**
+  Fields that describe the capture setup, such as addresses, ports, timestamps and TTL values, explain much of the near-perfect accuracy reported on some public datasets. Accuracy should fall most when the test traffic comes from an unseen network, then from unseen devices, and least for later traffic from the same network.
+
+- **What would prove it wrong**
+  If pipelines keep their accuracy under time, network and device splits, the reported scores are honest and the shortcut worry is overstated.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-benchmark.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-benchmark.html#milestones) and [first month](https://gkar87.github.io/research/planned-benchmark.html#start-here) give the steps.
+
+### Key terms
+
+- **Shortcut feature**
+  A field that predicts the label in a dataset for a reason that will not hold in real use.
+
+- **Random split**
+  Shuffling all rows into train and test; it lets near-identical rows land on both sides.
+
+- **Time, network and device splits**
+  Testing on later traffic, on another network, or on devices never seen in training.
+
+- **Data leakage**
+  Any way the test set gives away its answers to the model.
+
+- **TTL**
+  Time to live: a packet header field that often reveals the operating system or the capture setup.
+
+- **Generalization gap**
+  The drop from the score on a random split to the score on an honest split.
+
+### Datasets
+
+- [CICIoT2023 dataset](https://www.unb.ca/cic/datasets/iotdataset-2023.html) IoT attack traffic from a 105-device testbed, 33 attacks. **In this project:** A popular IoT benchmark to audit.
+- [TON_IoT datasets](https://research.unsw.edu.au/projects/toniot-datasets) IoT and industrial IoT telemetry and network data with attacks. **In this project:** A second benchmark, to see whether shortcuts are common.
+
 ## Background
 
 **
@@ -58,21 +96,21 @@ Two ideas behind a leak-free benchmark: drop fields that identify the capture ra
 
 ## Research questions
 
-1. Which packet and flow features act as shortcuts in popular IoT and intrusion datasets, and how can they be found automatically?
+1. Which single fields in CICIoT2023 and TON_IoT predict the label far above chance on their own, while describing the capture setup rather than how the device or attack behaves?
 
 - **Hypothesis**
   Fields that describe the capture setup (addresses, ports, timestamps, TTL artifacts) explain much of the accuracy reported on some public datasets.
 - **How we would test it**
-  Train on each field alone; any field that predicts the label without carrying device behavior is flagged and audited.
+  Train a one-field model for every field, flag the fields that score far above chance, and check each flagged field by hand to decide whether it describes the setup or the behavior.
 
-2. How much accuracy do published-style pipelines keep under time-based splits, unseen networks and unseen devices?
+2. By how many points does the accuracy of representative published pipelines fall when a random split is replaced by a time split, an unseen-network split and an unseen-device split?
 
 - **Hypothesis**
   Accuracy falls most for unseen networks, then unseen devices, and least for later traffic from the same network.
 - **How we would test it**
   Re-run representative pipelines under random, time, network and device splits with the same tuning budget, and report the gap for each split.
 
-3. Which features stay useful after the audit, and can a model built on them run on a home or campus gateway?
+3. Using only the features that pass the audit, how close does a model come to the original accuracy on the honest splits, and does it fit the memory and latency of a home or campus gateway?
 
 - **Hypothesis**
   A small set of protocol-behavior features survives the audit and fits on a home or campus gateway.

@@ -47,6 +47,44 @@ A good fit if you enjoy radios, signals and deep learning. No research experienc
 - **Safety and ethics**
   Collecting labeled signals needs radio hardware and a careful setup.
 
+## Project brief
+
+- **Goal**
+  A multi-day, multi-place radio fingerprint dataset from low-cost IoT radios, measurements of which radio features stay stable as conditions change, and a joint radio-and-traffic identity check tested against cloning.
+
+- **Starting argument**
+  Every radio has tiny manufacturing flaws, and frequency offset and IQ imbalance should give the most stable cues, although some shift with temperature and supply voltage. A classifier trained in one place partly learns the channel, so training across channels or removing the channel first should keep more accuracy after a move. A clone that must fake both the radio and the traffic fingerprint is much harder to build.
+
+- **What would prove it wrong**
+  If fingerprints learned on one day or in one room fall to chance on another, radio flaws are not stable enough to identify devices.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-rf.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-rf.html#milestones) and [first month](https://gkar87.github.io/research/planned-rf.html#start-here) give the steps.
+
+### Key terms
+
+- **RF fingerprint**
+  The pattern of a radio's analog imperfections, which can identify one device among identical models.
+
+- **IQ samples**
+  The raw in-phase and quadrature values a software-defined radio records.
+
+- **Carrier frequency offset**
+  How far a transmitter's frequency is from where it should be.
+
+- **IQ imbalance**
+  A mismatch between a radio's two signal paths, unique to each device.
+
+- **Channel**
+  Everything between the transmitter and receiver, such as walls and reflections, which also shapes the signal.
+
+- **Software-defined radio**
+  A radio whose signal processing runs in software, such as GNU Radio.
+
+### Datasets
+
+- [ORACLE RF fingerprinting dataset](https://www.genesys-lab.org/oracle) IQ recordings from bit-similar radios, released with the ORACLE paper. **In this project:** Recordings from bit-similar radios: the public benchmark.
+- **Your own recordings** Bursts from lab IoT radios recorded with GNU Radio over days and in different rooms. **In this project:** The stability tests that no public dataset covers.
+
 ## Background
 
 **
@@ -57,21 +95,21 @@ My work on device identity reads fingerprints from packet headers (ICISSP 2024),
 
 ## Research questions
 
-1. Which radio imperfections give a stable fingerprint for low-cost IoT radios over days and changing conditions?
+1. For low-cost IoT radios recorded over several days, temperatures and battery levels, which features (such as frequency offset and IQ imbalance) drift less than the gap between devices?
 
 - **Hypothesis**
   Frequency offset and IQ imbalance give the most stable cues, but some of them shift with temperature and supply voltage.
 - **How we would test it**
   Record the same devices over days, temperatures and battery levels, and measure how far each feature drifts compared with the gap between devices.
 
-2. Does a fingerprint learned in one place still work after the radio moves to another, and how can the channel be kept out of it?
+2. How much accuracy does a fingerprint classifier lose when it is trained in one room or on one day and tested in another, and how much of that loss does channel equalization or augmentation recover?
 
 - **Hypothesis**
   Classifiers trained in a single environment partly learn the channel; training across channels, or removing the channel first, keeps more accuracy after a move.
 - **How we would test it**
   Train in one room or day and test in another, with and without channel equalization and augmentation, and report the drop in accuracy.
 
-3. Can RF fingerprints and traffic fingerprints check each other, so that a cloned device must fake both?
+3. When a clone fakes either the radio fingerprint or the traffic fingerprint, how often does requiring both to match catch it, compared with either check alone?
 
 - **Hypothesis**
   Requiring both the radio signature and the packet-level behavior to match makes cloning a device much harder than either check alone.

@@ -44,6 +44,44 @@ A good fit if you enjoy video, object detection and tracking. No research experi
 - **Data**
   Public driving videos (BDD100K).
 
+## Project brief
+
+- **Goal**
+  Count, lane and speed error from a moving dash cam, by distance and traffic level, with today's detectors and trackers, and a measured answer to whether it runs in real time on in-car hardware.
+
+- **Starting argument**
+  Counting and lane placement stay accurate near the car, but a pixel of box jitter far away becomes meters of position error, so speed error grows quickly with distance. A distance cut-off should matter more than which detector is used, and lost tracks, not missed boxes, should cause most counting error in dense traffic.
+
+- **What would prove it wrong**
+  If speed error stays flat with distance, or if better detectors fix most of the error, the bottleneck is not geometry and tracking as argued.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-dashcam.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-dashcam.html#milestones) and [first month](https://gkar87.github.io/research/planned-dashcam.html#start-here) give the steps.
+
+### Key terms
+
+- **Object detector**
+  A model that draws a box around each car, person or sign in an image and names it.
+
+- **Tracker**
+  Code that links boxes across frames so each car keeps one ID.
+
+- **ID switch**
+  When a tracker gives one car a new ID or swaps two cars' IDs.
+
+- **Flat-road camera model**
+  Turning a box's bottom edge into a distance by assuming the road is flat and knowing the camera's height and angle.
+
+- **Ground truth**
+  The true count, lane or speed that an estimate is scored against.
+
+- **MOT format**
+  A plain text format for tracking results: frame, ID and box per line.
+
+### Datasets
+
+- [BDD100K](https://github.com/bdd100k/bdd100k) Dash-cam videos from many cities, with boxes and tracks at five frames a second. **In this project:** Dash-cam video with boxes and tracks to score counts and lanes.
+- [BrnoCompSpeed](https://arxiv.org/abs/1702.06441) Video with car speeds measured by laser gates; the link is the paper. **In this project:** Shows how to check a speed estimate honestly against measured speeds.
+
 ## Background
 
 **
@@ -54,21 +92,21 @@ Detectors such as YOLO and RF-DETR and trackers such as ByteTrack are now far be
 
 ## Research questions
 
-1. How accurately can a dash cam on a moving car count vehicles and estimate their lane and speed with today's detectors and trackers, and how does the error grow with distance?
+1. On BDD100K video from a moving car, how do count, lane and speed error grow with the distance between the dash cam and the vehicle it sees?
 
 - **Hypothesis**
   Counts and lanes stay accurate near the car; speed error grows quickly with distance, so a distance cut-off matters more than the detector.
 - **How we would test it**
   Run two detectors and a tracker on BDD100K video, estimate speeds from a flat-road camera model plus our own speed, and score them by distance and traffic level.
 
-2. Which errors dominate at peak hours: missed detections, hidden cars or lost tracks?
+2. In dense traffic, what share of counting error comes from missed detections, from hidden cars and from lost or restarted tracks?
 
 - **Hypothesis**
   Lost and restarted tracks, not missed boxes, cause most of the counting error in dense traffic.
 - **How we would test it**
   Count ID switches and fragmented tracks per minute, and compare one-stage and two-stage matching on the same detections.
 
-3. Can it all run on in-car hardware in real time, and what does a smaller model or a lower resolution cost in accuracy?
+3. What is the smallest detector size and input resolution that keeps up with the video frame rate on a Jetson-class board, and how much accuracy does it lose against the full model?
 
 - **Hypothesis**
   A small detector at reduced resolution keeps up with the video on an embedded board while losing little accuracy.

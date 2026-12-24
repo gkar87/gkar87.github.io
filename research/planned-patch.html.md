@@ -47,6 +47,44 @@ A good fit if you enjoy adversarial attacks, defenses and computer vision. No re
 - **Safety and ethics**
   Volunteers are photographed only in the lab, with their written consent.
 
+## Project brief
+
+- **Goal**
+  A reproduced patch attack on a current person detector, in simulation and printed in the lab, and a side-by-side test of two defenses with their cost in false alarms.
+
+- **Starting argument**
+  A printed patch covering part of the torso can hide a person from the detector it was optimized against, at short range. It should carry over partly to similar detectors and much less to a transformer detector, and removing unusually sharp regions should defeat plain patches at a cost in false alarms.
+
+- **What would prove it wrong**
+  If patches stop working once printed and seen from a car's distances and angles, the physical threat is smaller than argued; if a defense costs more false alarms than it recovers people, it is not worth using.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-patch.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-patch.html#milestones) and [first month](https://gkar87.github.io/research/planned-patch.html#start-here) give the steps.
+
+### Key terms
+
+- **Adversarial patch**
+  A printed pattern optimized so a model makes a chosen mistake, here missing a person.
+
+- **Recall**
+  The share of real people the detector finds.
+
+- **Transfer**
+  Whether an attack made for one model also works on another it never saw.
+
+- **White-box attack**
+  An attack that uses the model's own gradients, which needs full access to the model.
+
+- **Localize-and-remove defense**
+  Find the part of the image that looks like a patch and gray it out before detection.
+
+- **Certified defense**
+  A defense with a proof that no patch of a given size can hide everything.
+
+### Datasets
+
+- [COCO](https://cocodataset.org/) The standard detection dataset, with a person class and the AP scoring everyone uses. **In this project:** People in everyday scenes, for the baseline and the digital attack.
+- **Lab photos of volunteers** Pictures taken only with written consent. **In this project:** The printed-patch test at real distances, angles and lighting.
+
 ## Background
 
 **
@@ -57,21 +95,21 @@ The project is a good fit for a student who likes both deep learning and securit
 
 ## Research questions
 
-1. How large and where must a printed patch be to hide a person from a modern detector, at the distances and angles a car sees?
+1. What share of the torso must a printed patch cover to hide most people from a modern detector (person recall below one half), at the distances and angles a car sees?
 
 - **Hypothesis**
   A patch covering a modest share of the torso hides most people from the detector it was made for, at short range.
 - **How we would test it**
   Optimize patches of several sizes in simulation and on COCO people, then print the best ones and test in the lab.
 
-2. Does a patch made for one detector also hide people from another, including a transformer detector?
+2. How much does a patch optimized for one detector lower person recall on YOLO-style and RF-DETR detectors it was not trained on?
 
 - **Hypothesis**
   Patches carry over partly between detectors of the same family and much less to a transformer detector.
 - **How we would test it**
   Test each patch on YOLO-style and RF-DETR detectors it was not trained on.
 
-3. Which defense finds the hidden people, and what does it cost in false alarms and speed?
+3. Which defense, localize-and-remove or certified masking, recovers more hidden people, and how many false alarms and how much time does each add?
 
 - **Hypothesis**
   Removing unusually sharp regions works against plain patches; masking with guarantees costs more but survives smoother patches.

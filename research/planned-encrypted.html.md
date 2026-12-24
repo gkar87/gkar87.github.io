@@ -44,6 +44,43 @@ A good fit if you enjoy network traffic, privacy and feature selection. No resea
 - **Data**
   Public encrypted traffic (ISCX VPN-nonVPN).
 
+## Project brief
+
+- **Goal**
+  A traffic classifier that never decrypts payloads, built on a small evolved feature set, an explanation-based audit of what it relies on, and a measured privacy-versus-overhead trade-off for padding and shaping defenses.
+
+- **Starting argument**
+  Encryption hides what is said, not how much or when. A small set of packet-size and timing features should identify most apps, as feature selection did for device fingerprints. Padding alone should leave timing leaks, and only combined defenses should cut accuracy sharply, at a cost in bandwidth and delay.
+
+- **What would prove it wrong**
+  If sizes and timing alone cannot identify apps reliably, the privacy risk is smaller than argued; if padding alone stops the classifier, the combined defenses are not needed.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-encrypted.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-encrypted.html#milestones) and [first month](https://gkar87.github.io/research/planned-encrypted.html#start-here) give the steps.
+
+### Key terms
+
+- **Encrypted traffic classification**
+  Naming the app or service behind traffic without reading its contents.
+
+- **Metadata**
+  What remains visible under encryption: packet sizes, timing, direction and handshake fields.
+
+- **Genetic algorithm**
+  A search that evolves feature sets by keeping and mixing the best ones, as in our incident identification work.
+
+- **Padding**
+  Adding bytes so packets look the same size.
+
+- **Traffic shaping**
+  Changing when packets are sent to hide timing patterns.
+
+- **VPN**
+  A virtual private network that wraps all traffic in one encrypted tunnel.
+
+### Datasets
+
+- [ISCX VPN-nonVPN dataset](https://www.unb.ca/cic/datasets/vpn.html) Labeled encrypted traffic across application categories. **In this project:** Labeled encrypted traffic across app categories, with and without a VPN.
+
 ## Background
 
 **
@@ -54,21 +91,21 @@ My group already identifies IoT devices from single packet headers (ICISSP 2024)
 
 ## Research questions
 
-1. Which flow metadata (packet sizes, timing, direction, handshake fields) identifies an app or service from encrypted traffic, and how few features are needed?
+1. On ISCX VPN-nonVPN, how few packet-size, timing and direction features does evolutionary selection need to match the accuracy of a model that uses every feature?
 
 - **Hypothesis**
   A small, evolved subset of size and timing features identifies most apps, as feature selection did for device fingerprints.
 - **How we would test it**
   Run evolutionary feature selection on labeled encrypted captures and compare accuracy and feature count with using every feature.
 
-2. Can explanations and language models fine-tuned on traffic make these classifiers more accurate on unseen apps, or easier to audit, and at what cost?
+2. On apps held out of training, does a language model fine-tuned on packet sequences classify traffic more accurately than classical and sequence models, and at what cost in training and inference time?
 
 - **Hypothesis**
-  Explanations show which flow traits drive each decision, and fine-tuned language models help most on apps not seen in training.
+  Fine-tuned language models help most on apps not seen in training, at a much higher compute cost; explanations show which flow traits each model relies on.
 - **How we would test it**
-  Compare classical, sequence and fine-tuned language models on the same splits, auditing each one's top features with explanations.
+  Compare the three kinds of model on the same split with some apps held out, and audit each model's top features with explanations.
 
-3. Which defenses (padding, timing changes, traffic shaping) protect users against these classifiers, and what do they cost in bandwidth and delay?
+3. After the classifier is retrained on defended traffic, how much do padding, timing changes and their combination lower its accuracy, and what does each add in bandwidth and delay?
 
 - **Hypothesis**
   Padding alone leaves timing leaks; combined defenses cut accuracy sharply but cost bandwidth and delay.

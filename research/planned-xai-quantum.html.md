@@ -42,6 +42,43 @@ A good fit if you enjoy quantum circuits and Shapley values. No research experie
 - **Data**
   The iris data that ships with scikit-learn, then a small security dataset.
 
+## Project brief
+
+- **Goal**
+  Gate-level Shapley values for small quantum classifiers with stability checks, a test of whether the entangling gates add value, and pruned circuits with their accuracy and depth.
+
+- **Starting argument**
+  In a small quantum classifier on simple data, a few rotation gates should carry most of the accuracy, the ranking should be stable across random starts, and the entangling gates should add little. If so, low-value gates can be removed to make circuits shorter and less noisy without losing accuracy.
+
+- **What would prove it wrong**
+  If gate rankings change from one random start to the next, the values do not describe the circuit; if removing entangling gates costs real accuracy, they matter more than argued.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-xai-quantum.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-xai-quantum.html#milestones) and [first month](https://gkar87.github.io/research/planned-xai-quantum.html#start-here) give the steps.
+
+### Key terms
+
+- **Qubit**
+  The basic unit of a quantum computer, which can be in a combination of 0 and 1.
+
+- **Gate**
+  An operation on one or two qubits; rotation gates have trainable angles.
+
+- **Entangling gate**
+  A two-qubit gate, such as CNOT, that links qubits so they cannot be described separately.
+
+- **Variational quantum classifier**
+  A circuit with trainable gate angles, trained like a small neural network.
+
+- **Shapley value**
+  A fair share of credit for each player in a game, here each gate's share of the accuracy.
+
+- **Circuit depth**
+  The number of gate layers; deeper circuits pick up more noise on real hardware.
+
+### Datasets
+
+- [scikit-learn](https://scikit-learn.org/stable/getting_started.html) Classical machine learning, pipelines and cross-validation. **In this project:** Ships the iris data used to check the method before any security data.
+
 ## Background
 
 **
@@ -50,21 +87,21 @@ Our hybrid quantum-classical detectors reached good accuracy with very few param
 
 ## Research questions
 
-1. Which gates in a small variational quantum classifier contribute most to its accuracy, and is the ranking stable across random starts?
+1. Across several random starts, do the same gates of a small variational quantum classifier rank in the top five by Shapley value?
 
 - **Hypothesis**
   A few rotation gates carry most of the accuracy, and the ranking is stable across random starts.
 - **How we would test it**
   Estimate gate Shapley values over several random starts and value functions, and compare rankings.
 
-2. Do the entangling gates add value, or could a circuit without them do as well?
+2. Does a circuit retrained without its entangling gates lose more accuracy than the variation across random starts?
 
 - **Hypothesis**
   In small classifiers on simple data, entangling gates add little.
 - **How we would test it**
   Compare the entangling gates' values with the rotations', and retrain a circuit without them.
 
-3. Can gates with low value be removed to make circuits shorter and less noisy on real hardware, without losing accuracy?
+3. How many of the lowest-value gates can be pruned before accuracy falls by more than the variation across random starts, in simulation and under a hardware noise model?
 
 - **Hypothesis**
   Pruning low-value gates keeps accuracy while cutting depth.

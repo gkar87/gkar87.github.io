@@ -79,6 +79,26 @@ Seeing past the truck and reading the road both depend on finding objects in wha
 
 Three open projects take this into the car: [counting and timing traffic from a moving dash cam](https://gkar87.github.io/research/planned-dashcam.html), [teaching a car's detector a new object from a few examples](https://gkar87.github.io/research/planned-fewshot.html), and [testing whether a printed patch can hide a pedestrian](https://gkar87.github.io/research/planned-patch.html).
 
+## Key terms
+
+- **Line of sight**
+  The straight path a camera or lidar can see along; anything behind a truck is out of it.
+
+- **Lidar**
+  A sensor that measures distance with laser pulses and builds a 3D point cloud.
+
+- **Augmented vehicular reality**
+  Cars sharing what their sensors see so each can place hidden objects into its own view.
+
+- **Sensor fusion**
+  Combining several sensors, here phone and car sensors, into one estimate.
+
+- **Crowd-sensing**
+  Combining data from many drives or many users over the same road.
+
+- **Few-shot detection**
+  Teaching a detector a new kind of object from a handful of labeled examples.
+
 ## Discussion
 
 **

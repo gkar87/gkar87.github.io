@@ -44,6 +44,44 @@ A good fit if you enjoy distributed systems, IoT devices and threat modeling. No
 - **Data**
   Public IoT traffic (CICIoT2023) or traffic you capture yourself.
 
+## Project brief
+
+- **Goal**
+  A prototype that pairs ledger credentials with traffic fingerprints, capacity measurements on fog-class hardware, and design rules drawn from attacks on the contracts and gateways.
+
+- **Starting argument**
+  A ledger credential and a traffic fingerprint fail in different ways: a clone can copy a credential but behaves like a different device. Together they should catch clones that pass either check alone. The ledger itself should keep up if fingerprint baselines are updated in batches; the weak point is more likely a compromised gateway.
+
+- **What would prove it wrong**
+  If the combined check catches no more clones than the better single check, the ledger adds cost without adding security.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-blockchain.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-blockchain.html#milestones) and [first month](https://gkar87.github.io/research/planned-blockchain.html#start-here) give the steps.
+
+### Key terms
+
+- **Permissioned blockchain**
+  A shared ledger that only approved organizations can write to, such as Hyperledger Fabric.
+
+- **Smart contract**
+  Code stored on the ledger that runs the same way for every participant, here the identity rules.
+
+- **Device cloning**
+  Copying a device's credentials onto another device.
+
+- **Fog node**
+  A small computer between devices and the cloud, such as a gateway, that can run the ledger.
+
+- **Revocation**
+  Marking a credential as no longer valid, for every participant at once.
+
+- **Traffic fingerprint**
+  A summary of how a device normally talks, used to check that it is what it claims.
+
+### Datasets
+
+- [CICIoT2023 dataset](https://www.unb.ca/cic/datasets/iotdataset-2023.html) IoT attack traffic from a 105-device testbed, 33 attacks. **In this project:** IoT traffic for the fingerprints that the ledger check is compared with.
+- **Traffic you capture** Captures from testbed devices, including staged clones. **In this project:** The cloning and tampering attacks.
+
 ## Background
 
 **
@@ -56,21 +94,21 @@ The ledger records who each device is; the gateway checks behavior against it an
 
 ## Research questions
 
-1. Does combining a ledger credential with a traffic fingerprint catch cloned, spoofed or tampered devices better than either check alone?
+1. In a testbed with staged cloning, spoofing and tampering, does the combined ledger-and-fingerprint check catch more attacks than the better of the two checks alone, at the same false-alarm rate?
 
 - **Hypothesis**
   The two checks fail in different ways, so together they catch clones that pass either one alone.
 - **How we would test it**
   Stage cloning, spoofing and tampering attacks in an IoT testbed and compare detection by each check and by both.
 
-2. How many devices and identity checks per second can a permissioned ledger on fog nodes handle before it becomes the bottleneck?
+2. As the number of devices grows, how many identity checks per second can a permissioned ledger on fog-class hardware handle before check latency passes a budget fixed in advance?
 
 - **Hypothesis**
   Edge identity checks fit within a permissioned ledger's capacity if fingerprint baselines are updated in batches.
 - **How we would test it**
   Load-test the ledger on fog-class hardware with growing device counts and update rates.
 
-3. Which attacks on the smart contracts and on the gateways themselves undermine the scheme, and which design rules prevent them?
+3. Which known attacks on the smart contracts and on the gateways succeed against the prototype, and which design rule stops each one?
 
 - **Hypothesis**
   A compromised gateway, not the ledger, is the weak point.

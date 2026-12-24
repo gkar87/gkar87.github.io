@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=701dcc89">
+<link rel="stylesheet" href="../style.css?v=747ddbca">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -60,7 +60,7 @@
   <ul class="facts" aria-label="At a glance"><li>EPJ Quantum Technology, 2025</li><li>IEEE Access, 2025</li><li>AVS Quantum Science, 2026</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-qubit">Try the demo</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-qubit">Live demo</a></li><li><a href="#one-framework-for-ddos-and-android-malware">One framework for DDoS and Android malware</a></li><li><a href="#the-same-idea-in-spectroscopy">The same idea in spectroscopy</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#open-research-questions">Open research questions</a></li><li><a href="#start-here">Start here</a></li><li><a href="#papers">Papers</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-qubit">Live demo</a></li><li><a href="#one-framework-for-ddos-and-android-malware">One framework for DDoS and Android malware</a></li><li><a href="#the-same-idea-in-spectroscopy">The same idea in spectroscopy</a></li><li><a href="#key-terms">Key terms</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#open-research-questions">Open research questions</a></li><li><a href="#start-here">Start here</a></li><li><a href="#papers">Papers</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief b4" aria-label="In short"><div><h2>The question</h2><p>Can a small quantum circuit inside a deep-learning pipeline help catch network attacks and mobile malware?</p></div><div><h2>Why it matters</h2><p>A quantum layer has very few parameters, which matters for detectors that must run on gateways and phones.</p></div><div><h2>How we did it</h2><p>Traffic records and app features become wavelet images, a convolutional network extracts features and a 2-qubit quantum circuit makes the final call, simulated and compared with classical networks.</p></div><div><h2>What we found</h2><p>In simulation, one hybrid framework detected DDoS traffic with 99.86% accuracy and classified 12 Android malware families with 95.33%, against 86.80% and 78.94% for classical CNNs.</p></div></section>
 <figure class="live" data-demo="qubit" aria-labelledby="live-qubit">
@@ -101,6 +101,10 @@
 <p>Moving hybrid and compact deep models from offline benchmarks to deployable detectors for IoT gateways and mobile devices, with explanations a network operator can act on.</p>
 </section>
 
+<section class="pbrief">
+<h2 id="key-terms">Key terms</h2>
+<dl class="terms"><div><dt>Hybrid quantum-classical network</dt><dd>A deep-learning model in which a small quantum circuit makes part of the decision.</dd></div><div><dt>Qubit</dt><dd>The basic unit of a quantum computer, which can be in a combination of 0 and 1.</dd></div><div><dt>DDoS</dt><dd>Distributed denial of service: flooding a network or service with traffic from many machines.</dd></div><div><dt>Wavelet transform</dt><dd>A way to break a signal into patterns at different scales; here it turns records into images a CNN can read.</dd></div><div><dt>CNN</dt><dd>Convolutional neural network: a model that learns local patterns in images.</dd></div><div><dt>Software-defined network</dt><dd>A network whose routing is controlled by software from a central controller.</dd></div></dl>
+</section>
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Fingerprint, Decide, Stress-test"><ol><li style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:0"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:1"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:2"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li class="on" style="--i:2"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Wavelets turn traffic into images, a CNN extracts features, and a two-qubit circuit makes the final call.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>What it shows</h3><p>A very small quantum circuit can sit inside a classical deep-learning pipeline and reach high accuracy on two different security tasks, DDoS detection and Android malware classification.</p></div><div class="dc d-b reveal"><h3>Where it falls short</h3><ul><li>These results come from quantum simulators, which have no hardware noise and no cost per run.</li><li>Public benchmark datasets can contain shortcuts that inflate accuracy for any model, quantum or not.</li><li>Showing that the quantum layer itself is responsible needs classical models of the same size and tuning budget.</li></ul></div><div class="dc d-c reveal"><h3>What it means</h3><p>A quantum advantage is a hypothesis to test, not a result to assume. That is exactly what the honest quantum benchmarks project sets out to do.</p></div></div>
 </div></details></section>
@@ -148,7 +152,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated December 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=701dcc89"></script>
-<script src="../live/qubit.js?v=701dcc89"></script>
+<script src="../site.js?v=747ddbca"></script>
+<script src="../live/qubit.js?v=747ddbca"></script>
 </body>
 </html>

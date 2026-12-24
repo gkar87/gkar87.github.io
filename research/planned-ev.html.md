@@ -47,6 +47,43 @@ A good fit if you enjoy energy systems, simulation and anomaly detection. No res
 - **Safety and ethics**
   All attacks run in simulation or an isolated lab test bed, never on real chargers or grids.
 
+## Project brief
+
+- **Goal**
+  A test bed that couples charging stations with a distribution feeder, detectors for coordinated charging attacks with their detection delay and false alarms, and a threat analysis of the charger management link.
+
+- **Starting argument**
+  One compromised management server can reach many chargers, and switching them together leaves sharp, synchronized steps in load that normal charging does not. A detector that watches each station's sessions should therefore catch the attack sooner than one that watches only total load.
+
+- **What would prove it wrong**
+  If realistic attacks cannot move a feeder's load enough to matter, the threat is smaller than argued; if per-station detectors are not faster than total-load ones, the detection argument fails.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-ev.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-ev.html#milestones) and [first month](https://gkar87.github.io/research/planned-ev.html#start-here) give the steps.
+
+### Key terms
+
+- **Feeder**
+  A local power line from a substation that serves a neighborhood; it has a limit on how much load it can carry.
+
+- **OCPP**
+  Open Charge Point Protocol: how chargers talk to the server that manages them.
+
+- **Charging session**
+  One car's charge: start, end and the power drawn over time.
+
+- **Load swing**
+  A sudden change in power demand on the feeder.
+
+- **Anomaly detection**
+  Learning what normal looks like and flagging what does not fit, without labeled attacks.
+
+- **Test feeder**
+  A standard model of a distribution network used so results can be compared.
+
+### Datasets
+
+- [ACN-Data](https://ev.caltech.edu/dataset) Public dataset of real EV charging sessions. **In this project:** Real charging sessions that drive the simulated feeder and train the detector.
+
 ## Background
 
 **
@@ -57,21 +94,21 @@ This is a new direction for my group that joins two existing lines: vehicles as 
 
 ## Research questions
 
-1. How much can a coordinated attack on many chargers move the load on a local grid, and which attack patterns matter most?
+1. On standard distribution test feeders driven by ACN-Data charging sessions, what share of chargers must switch together to cause voltage or load violations, and does the timing of the switching matter more than how many chargers switch?
 
 - **Hypothesis**
   Switching a modest share of chargers at once produces load swings large enough to matter for a local feeder, and the timing of the switching matters more than its size.
 - **How we would test it**
   Simulate charging stations on standard distribution test feeders with realistic charging sessions, and measure voltage and load violations as the share of compromised chargers grows.
 
-2. Can anomaly detection on charging sessions and load data catch such attacks early, with few false alarms?
+2. Does a detector on per-station session data catch coordinated switching sooner than one on total feeder load, at the same number of false alarms per day?
 
 - **Hypothesis**
   Coordinated switching leaves sharp, synchronized steps that normal charging does not; a detector on per-station session data catches them sooner than one on total load alone.
 - **How we would test it**
   Train detectors on simulated normal days and test them on graded attacks, reporting detection delay and false alarms per day.
 
-3. Where are the weak points in the protocol stack between charger, operator and vehicle, and which hardening steps matter most?
+3. In a lab model of the protocol between chargers and their management server, which attack paths reach many chargers at once, and which hardening step blocks each one?
 
 - **Hypothesis**
   The management link between charger and operator is the easiest place to start a coordinated attack, because one compromised server reaches many chargers.

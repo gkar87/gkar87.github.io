@@ -45,6 +45,43 @@ A good fit if you enjoy cars, privacy and explaining a model's decisions. No res
 - **Safety and ethics**
   Public data only. No one's driving is recorded without their written consent.
 
+## Project brief
+
+- **Goal**
+  A ranked, explained list of the in-car signals that identify drivers, a check of whether they describe the driver or the trip, and a measured answer to how much a dongle or phone app could learn.
+
+- **Starting argument**
+  Pedal and steering habits carry most of a driver's identity, and explanation methods should agree on the top few signals. Some highly ranked signals, such as engine temperature, describe the trip rather than the person and should lose value on new trips. Even the few signals a dongle collects should tell drivers apart well above chance.
+
+- **What would prove it wrong**
+  If the top signals are all trip conditions, the model recognizes trips, not people; if dongle signals alone are near chance, the privacy risk is smaller than argued.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-xai-driver.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-xai-driver.html#milestones) and [first month](https://gkar87.github.io/research/planned-xai-driver.html#start-here) give the steps.
+
+### Key terms
+
+- **Driver identification**
+  Telling who is driving from how the car is driven.
+
+- **SHAP value**
+  A per-prediction share of credit for each input, from Shapley values in game theory.
+
+- **Permutation importance**
+  How much accuracy drops when one signal's values are shuffled.
+
+- **Data leakage**
+  When a test sample is too close to the training data, such as two seconds from the same drive, so scores look better than they are.
+
+- **OBD-II dongle**
+  A small device plugged into the car's diagnostic port, used by insurers and apps to read a few signals.
+
+- **Correlated features**
+  Signals that move together, which makes explanation methods split credit in confusing ways.
+
+### Datasets
+
+- [HCRL driving dataset](https://sites.google.com/hksecurity.net/hcrl/Datasets/driving-dataset) Ten drivers, 51 in-car signals logged once a second; cite the paper when you use it. **In this project:** Ten drivers on fixed routes: who drove is the label.
+
 ## Background
 
 **
@@ -53,21 +90,21 @@ Our PredriveID work showed that the rhythm of starting a car is enough to tell d
 
 ## Research questions
 
-1. Which in-car signals identify a driver, and do different explanation methods agree on them?
+1. On the HCRL driving data split in time, do permutation importance, SHAP and drop-and-retrain put the same signals in their top five?
 
 - **Hypothesis**
   Pedal and steering behavior carry most of the identity, and the methods agree on the top few signals.
 - **How we would test it**
   Compare permutation importance, SHAP and drop-and-retrain on the HCRL data with a split in time.
 
-2. Is the driver recognized by habits, or by the route and the car's state on that trip?
+2. Do the top signals stay on top when the model is tested on separate stretches of driving rather than nearby seconds, or are they trip conditions such as engine temperature?
 
 - **Hypothesis**
   Some top signals describe the trip (engine temperature, fuel) rather than the person, and lose value on new trips.
 - **How we would test it**
   Explain models tested on nearby and on separate stretches of driving, and compare which signals stay on top.
 
-3. How much of a driver's identity leaks through the few signals an insurance dongle or phone app collects?
+3. Using only the signals an insurance dongle or phone app collects, how far above chance can a model tell the ten drivers apart?
 
 - **Hypothesis**
   A handful of signals still tells drivers apart well above chance.

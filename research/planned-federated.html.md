@@ -44,6 +44,44 @@ A good fit if you enjoy distributed learning, IoT and robustness. No research ex
 - **Data**
   Public IoT flows (CICIoT2023 or TON_IoT), then the same experiment in Flower.
 
+## Project brief
+
+- **Goal**
+  A federated intrusion-detection benchmark with controlled data skew across sites, a comparison of aggregation rules under poisoning with their cost to unusual honest sites, and gateway-level profiles of training traffic, time and energy.
+
+- **Starting argument**
+  With mildly different traffic at each site, a federated model should come close to one trained on pooled data, and the gap should widen as sites become more distinct unless each keeps a small local layer. One client that scales its update can steer plain averaging; median-style rules resist it, but they also push aside honest sites whose normal traffic looks unusual.
+
+- **What would prove it wrong**
+  If robust aggregation stops poisoning without hurting unusual honest sites, the trade-off the project starts from does not exist.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-federated.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-federated.html#milestones) and [first month](https://gkar87.github.io/research/planned-federated.html#start-here) give the steps.
+
+### Key terms
+
+- **Federated learning**
+  Training one model across many sites that share model updates, never their data.
+
+- **Client**
+  One participating site, here a gateway.
+
+- **Aggregation rule**
+  How the server combines client updates: plain averaging, median, trimmed mean and others.
+
+- **Non-IID data**
+  When each site's data come from a different distribution, such as different devices and attacks.
+
+- **Backdoor**
+  A hidden behavior planted in a model, such as ignoring one attack.
+
+- **Personalization**
+  Keeping a small part of the model local to each site.
+
+### Datasets
+
+- [CICIoT2023 dataset](https://www.unb.ca/cic/datasets/iotdataset-2023.html) IoT attack traffic from a 105-device testbed, 33 attacks. **In this project:** IoT attack traffic split across simulated gateways.
+- [TON_IoT datasets](https://research.unsw.edu.au/projects/toniot-datasets) IoT and industrial IoT telemetry and network data with attacks. **In this project:** A second dataset to check that the findings hold.
+
 ## Background
 
 **
@@ -54,21 +92,21 @@ My group's detectors are built to be small enough for IoT gateways (EPJ Quantum 
 
 ## Research questions
 
-1. Does a federated intrusion detector trained across many gateways match one trained on pooled data, and how does that change as sites see more different traffic?
+1. How much detection rate does a federated detector lose against one trained on pooled data, as each simulated gateway's traffic becomes more different from the others'?
 
 - **Hypothesis**
   With mildly skewed data the federated model comes close to one trained on pooled data; as each site's traffic becomes more distinct, the gap widens unless each site keeps a small local layer.
 - **How we would test it**
   Split public IoT intrusion datasets across simulated gateways with controlled skew, and compare federated, local-only and pooled models on held-out sites and held-out attack types.
 
-2. How few poisoned clients does it take to plant a backdoor in a federated detector, and which aggregation rules stop it without hurting honest sites that look unusual?
+2. How many poisoned clients does it take to plant a backdoor under plain averaging and under median-style rules, and how much accuracy does each rule cost honest sites whose traffic is unusual?
 
 - **Hypothesis**
   A single client that scales its update can steer plain averaging; median-style rules resist it, but they also drift away from minority sites whose normal traffic looks unusual.
 - **How we would test it**
   Run poisoning and backdoor attacks with a growing share of malicious clients, and measure attack success and clean accuracy for each aggregation rule, including on minority sites.
 
-3. Can federated training fit the bandwidth and compute of real IoT gateways?
+3. Can each training round fit within a gateway's uplink and compute budget, and how much detection is lost when updates are compressed to fit?
 
 - **Hypothesis**
   Compressed updates and fewer, larger local steps keep traffic small enough for gateway uplinks with little loss in detection.

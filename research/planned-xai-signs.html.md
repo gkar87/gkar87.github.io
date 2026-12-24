@@ -42,6 +42,43 @@ A good fit if you enjoy images, heat maps and seeing what a model really looks a
 - **Data**
   Public traffic-sign images (GTSRB).
 
+## Project brief
+
+- **Goal**
+  Sanity-check results for common heat-map methods on a traffic-sign classifier, and a patch test that shows whether the maps notice a physical attack.
+
+- **Starting argument**
+  A heat map is only useful if it changes when the model changes. Occlusion and Grad-CAM should pass that test; some plain gradient maps look much the same even for a model with random weights. A faithful map should move to a sticker when the sticker flips the answer.
+
+- **What would prove it wrong**
+  If every method passes the sanity checks, or none of them points at the sticker, the test does not separate trustworthy maps from the rest.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-xai-signs.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-xai-signs.html#milestones) and [first month](https://gkar87.github.io/research/planned-xai-signs.html#start-here) give the steps.
+
+### Key terms
+
+- **Heat map (saliency map)**
+  An image that colors each pixel by how much it mattered to the prediction.
+
+- **Grad-CAM**
+  A heat-map method that uses the gradients of a network's last convolution layer.
+
+- **Occlusion**
+  Covering part of the image and measuring how much the prediction drops.
+
+- **Sanity check**
+  Randomizing the model or the labels; a trustworthy heat map must change when they do.
+
+- **Faithfulness**
+  Whether an explanation reflects what the model really used, not just what looks plausible.
+
+- **Rank correlation**
+  A number that says how similar two orderings are, used to compare heat maps.
+
+### Datasets
+
+- [GTSRB, German traffic sign benchmark](https://benchmark.ini.rub.de/) More than 50,000 images of 43 sign classes. **In this project:** Traffic signs to train the classifier and draw maps for every class.
+
 ## Background
 
 **
@@ -50,21 +87,21 @@ My perception work asks how a car can see more of the road; this project asks wh
 
 ## Research questions
 
-1. Which heat-map methods for a traffic-sign classifier pass sanity checks, and which look the same for a trained and a randomized model?
+1. On GTSRB, which heat-map methods change clearly when the model's weights are randomized or its labels shuffled, measured by rank correlation with the trained model's maps?
 
 - **Hypothesis**
   Occlusion and Grad-CAM pass; some plain gradient maps look much the same for a randomized model.
 - **How we would test it**
   Compare maps from the trained model, a shuffled-label model and a randomized model with rank correlation on GTSRB.
 
-2. When a sticker-like patch flips the prediction, does the heat map point at the patch?
+2. When a sticker-like patch flips the prediction, what share of each method's heat map falls inside the patch?
 
 - **Hypothesis**
   Faithful methods move to the patch when it changes the answer; others stay on the sign's outline.
 - **How we would test it**
   Add patches of different sizes and places, and measure the share of the map inside the patch when the prediction flips.
 
-3. Do the maps show the model leaning on the background around a sign rather than the sign itself?
+3. For which sign classes does a large share of the heat map fall outside the sign, and does masking the background change accuracy on those classes?
 
 - **Hypothesis**
   For a few classes, part of the evidence comes from around the sign, not from the sign itself.

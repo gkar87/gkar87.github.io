@@ -44,6 +44,43 @@ A good fit if you enjoy attacking models, network traffic and careful measuremen
 - **Data**
   Public network flows (CIC-IDS2017).
 
+## Project brief
+
+- **Goal**
+  A library of evasion attacks that keep network traffic valid, re-measured robustness of common detectors under those limits, and evidence on which defenses hold against adaptive attackers and at what false-alarm cost.
+
+- **Starting argument**
+  Many attacks that change features freely produce traffic that could not exist or no longer attacks anything. Once packets must stay valid and the attack must still work, far fewer evasions should remain, so the reported weakness of intrusion detectors is overstated. Training on realistic adversarial traffic should harden a detector at a modest false-alarm cost, though adaptive attackers will still find gaps.
+
+- **What would prove it wrong**
+  If realistic, constraint-respecting attacks evade detectors about as often as unconstrained ones, the reported weakness is real.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-adversarial.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-adversarial.html#milestones) and [first month](https://gkar87.github.io/research/planned-adversarial.html#start-here) give the steps.
+
+### Key terms
+
+- **Evasion attack**
+  Changing an input at test time so a trained model misclassifies it.
+
+- **Feature space vs problem space**
+  Changing the numbers a model sees, versus changing the real packets; only the second has to stay valid.
+
+- **Constraint**
+  A rule the attack must keep, such as valid packet sizes or a working attack.
+
+- **Adversarial training**
+  Adding attack examples to training so the model learns to resist them.
+
+- **Adaptive attacker**
+  An attacker who knows the defense and designs around it.
+
+- **Evasion rate**
+  The share of attack samples that get past the detector.
+
+### Datasets
+
+- [CIC-IDS2017 dataset](https://www.unb.ca/cic/datasets/ids-2017.html) Benign and attack network traffic, a common intrusion detection benchmark. **In this project:** Network flows with attacks: the detectors under test and the traffic to perturb.
+
 ## Background
 
 **
@@ -54,21 +91,21 @@ Our hybrid quantum-classical detector (EPJ Quantum Technology, 2025) showed a me
 
 ## Research questions
 
-1. How much of the reported weakness of network intrusion detectors survives when attacks must keep the traffic valid and the attack working?
+1. On CIC-IDS2017, how much lower is the evasion rate of attacks that must keep packets valid and the attack working than that of attacks that change features freely?
 
 - **Hypothesis**
   Many feature-space attacks that look successful break the traffic they describe; once packets must stay valid and the attack must still work, far fewer evasions remain.
 - **How we would test it**
   Attack the same detectors twice, once in feature space and once with constraints that keep the traffic valid and the attack functional, and compare evasion rates.
 
-2. Which defenses survive realistic attackers who adapt to them, and what do they cost in false alarms?
+2. After adversarial training on realistic attacks, what evasion rate do adaptive attacks the detector never saw reach, and how many extra false alarms does the training cost?
 
 - **Hypothesis**
   Training on realistic adversarial traffic hardens a detector against the attacks it saw at a modest cost in false alarms; adaptive attackers will still find gaps.
 - **How we would test it**
   Train detectors with and without adversarial examples, then attack them with adaptive attacks they did not see, reporting evasion and false-alarm rates together.
 
-3. Do compact and hybrid quantum-classical detectors resist evasion better than classical models of the same size?
+3. Under the same realistic attacks, is a hybrid quantum-classical detector harder to evade than a classical model with the same parameter count and input encoding?
 
 - **Hypothesis**
   Our hybrid quantum work measured a robustness advantage against adversarial perturbation; part of it may come from model size and input encoding rather than the quantum layer.

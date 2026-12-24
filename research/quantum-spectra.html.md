@@ -71,6 +71,26 @@ Data: IEEE Access 13 (2025), abstract and Table 5.
 
 In *AVS Quantum Science* (2026), with H. G. Kulkarni, A. R. Banerjee, T. Mandloi, S. Sridevi and S. Geetha, a classical-quantum neural network with dual-channel feature extraction ran on an IonQ quantum processor to classify weathered microplastics from their Raman spectra. Running on hardware, not only a simulator, is what makes the results a test of today's machines.
 
+## Key terms
+
+- **Raman spectrum**
+  The pattern of light a sample scatters under a laser; each molecule has its own fingerprint.
+
+- **Quanvolution**
+  A convolution in which a small quantum circuit, instead of a classical filter, slides over the input.
+
+- **Expectation value**
+  The average result of measuring a qubit many times; it becomes the feature the network reads.
+
+- **Entanglement**
+  A link between qubits so that they cannot be described separately.
+
+- **QPU**
+  Quantum processing unit: real quantum hardware, here an IonQ processor, as opposed to a simulator.
+
+- **Weathered microplastics**
+  Small plastic particles changed by sun and water, which makes them harder to identify.
+
 ## Discussion
 
 **
