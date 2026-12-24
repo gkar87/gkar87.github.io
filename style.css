@@ -1188,5 +1188,5 @@ ul.teach-how li{padding-left:1rem;border-left:3px solid var(--accent)}
   section.pbrief dl.garg>div{padding:.7rem .75rem .75rem}
 }
 @media (max-width:600px) and (orientation:portrait){
-  .live .ctrl::before{content:"Turn your phone sideways to see this demo larger.";flex-basis:100%;font-size:.8rem;color:var(--muted)}
+  .live:not(.phone) .ctrl::before,.live.phone-wide .ctrl::before{content:"Turn your phone sideways to see this demo larger.";flex-basis:100%;font-size:.8rem;color:var(--muted)}
 }
