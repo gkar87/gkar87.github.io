@@ -107,6 +107,26 @@ With my M.Sc. student Furkan Omerustaoglu, we detected nine distracted-driving b
 
 Connected vehicles now trust data from roadside units, other cars and the cloud, and all three can be spoofed. The next step is detecting spoofed, jammed or manipulated sensor and V2X data in real time on the vehicle and roadside hardware itself, where latency and memory are tight.
 
+## Key terms
+
+- **GPS jammer**
+  A cheap transmitter that drowns out satellite signals, so receivers nearby lose their position.
+
+- **Software-defined radio**
+  A radio whose signal processing runs in software, used here as a roadside monitoring point.
+
+- **Received signal strength**
+  How strong a signal arrives at a receiver; phones report it for GPS satellites, and a jammer distorts it.
+
+- **CAN bus**
+  The shared network inside a car over which its computers exchange messages, readable through the diagnostic port.
+
+- **Driver identification**
+  Telling who is driving from how the car is driven or started.
+
+- **Edge computing**
+  Running the analysis on or near the device, here in the car, so results arrive while they are still useful.
+
 ## Discussion
 
 **

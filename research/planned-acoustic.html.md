@@ -47,6 +47,43 @@ A good fit if you enjoy audio, privacy and attacks you can hear. No research exp
 - **Safety and ethics**
   Volunteers are recorded only with their consent, under an IRB-approved protocol, and findings are disclosed responsibly.
 
+## Project brief
+
+- **Goal**
+  A side-by-side measurement of keystroke leakage through earbuds, smart speakers and call apps, an account of which audio-processing stages remove the leak, and cheap defenses with their cost to call quality.
+
+- **Starting argument**
+  Call compression and lower sample rates should remove much of the fine timing that ranging attacks need, while attacks on spectral features degrade less. Noise suppression and resampling should remove the most, and mixing down to mono should remove ranging entirely. Quiet masking noise in the keystroke band should cut leakage with little cost to the call.
+
+- **What would prove it wrong**
+  If keystrokes are recovered through call apps about as well as from a phone next to the keyboard, the audio pipeline does not protect users as argued.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-acoustic.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-acoustic.html#milestones) and [first month](https://gkar87.github.io/research/planned-acoustic.html#start-here) give the steps.
+
+### Key terms
+
+- **Acoustic side channel**
+  Information leaked by sound, here which keys are pressed.
+
+- **TDoA**
+  Time difference of arrival: the gap between when a sound reaches two microphones, which places its source.
+
+- **Sample rate**
+  How many times per second audio is measured; lower rates lose fine timing.
+
+- **Codec**
+  Software that compresses audio for a call, such as Opus.
+
+- **Noise suppression**
+  Processing that removes sounds that are not speech, often including key presses.
+
+- **IRB**
+  Institutional Review Board: approves research that records people.
+
+### Datasets
+
+- **Your own recordings** One typing session captured at once by a phone, earbuds and a video call, from consenting volunteers. **In this project:** The leakage measurement for every device and app.
+
 ## Background
 
 **

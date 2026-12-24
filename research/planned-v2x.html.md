@@ -44,6 +44,44 @@ A good fit if you enjoy vehicles that talk to each other, simulation and plausib
 - **Data**
   Public misbehavior logs (VeReMi and VeReMi Extension), plus simulated traffic.
 
+## Project brief
+
+- **Goal**
+  A layered ghost-vehicle detector that combines plausibility checks with roadside and on-board sensors, a map of where attacks can still hide, and run times on roadside and on-board hardware.
+
+- **Starting argument**
+  A digital signature proves who sent a V2X message, not that it is true. Simple physics checks (can a car really be here, at this speed, a second later?) catch crude ghosts. An attacker who obeys physics can only be caught by evidence from a sensor the attacker does not control.
+
+- **What would prove it wrong**
+  If plausibility checks alone catch physics-respecting ghosts as well as checks that add independent sensors, the extra sensors are not needed; if fused checks cannot run within the latency budget, the design has to change.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-v2x.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-v2x.html#milestones) and [first month](https://gkar87.github.io/research/planned-v2x.html#start-here) give the steps.
+
+### Key terms
+
+- **V2X**
+  Vehicle-to-everything: radio messages between cars, roadside units and infrastructure, such as a car broadcasting its position and speed ten times a second.
+
+- **Basic safety message**
+  The routine V2X broadcast of a vehicle's position, speed, heading and braking.
+
+- **Ghost vehicle**
+  A car that exists only in fake messages, for example one that appears to brake hard ahead.
+
+- **Misbehavior detection**
+  Checking whether a correctly signed message is believable, as opposed to checking who sent it.
+
+- **Plausibility check**
+  A test of whether a message fits physics and the previous messages: no teleporting, no impossible acceleration.
+
+- **Roadside unit**
+  A V2X radio and computer mounted by the road, often with a camera or radar.
+
+### Datasets
+
+- [VeReMi datasets](https://veremi-dataset.github.io/) Simulated V2X message logs with labeled misbehavior. **In this project:** Labeled misbehavior in simulated V2X logs: the benchmark for every check.
+- [Eclipse SUMO](https://eclipse.dev/sumo/) Open-source traffic simulator. **In this project:** New traffic scenes for attacks the public logs do not contain.
+
 ## Background
 
 **

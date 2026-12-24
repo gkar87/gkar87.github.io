@@ -42,6 +42,43 @@ A good fit if you enjoy text, language models and explaining a model. No researc
 - **Data**
   Public SMS messages (SMS Spam Collection, 5,574 messages).
 
+## Project brief
+
+- **Goal**
+  A side-by-side test of four explanation methods on the same text filter, and a measure of how easily added harmless words fool both the filter and its explanations.
+
+- **Starting argument**
+  Explanation methods should agree on obvious spam words and disagree on short or unusual messages. A spammer who adds a few harmless words can flip the filter while the explanations still point at the original spam words, so the explanation should reveal the trick even when the filter misses it.
+
+- **What would prove it wrong**
+  If padding changes the explanations as much as it changes the filter, explanations give no warning of the attack.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-xai-spam.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-xai-spam.html#milestones) and [first month](https://gkar87.github.io/research/planned-xai-spam.html#start-here) give the steps.
+
+### Key terms
+
+- **Spam and ham**
+  Unwanted messages, and legitimate ones.
+
+- **TF-IDF**
+  A word weight that grows with how often a word appears in a message and shrinks with how common it is overall.
+
+- **Word deletion**
+  Removing one word at a time and measuring how much the spam score drops.
+
+- **Padding attack**
+  Adding harmless words to a spam message until the filter lets it through.
+
+- **Attention weights**
+  Internal weights of a transformer model, sometimes read as an explanation, though they may not reflect what the model used.
+
+- **Integrated gradients**
+  An explanation method that adds up gradients along a path from a blank input to the real one.
+
+### Datasets
+
+- [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) 5,574 text messages labeled spam or ham. **In this project:** Labeled text messages for the filter, the explanations and the padding attack.
+
 ## Background
 
 **

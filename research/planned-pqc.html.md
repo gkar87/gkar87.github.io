@@ -44,6 +44,44 @@ A good fit if you enjoy cryptography, embedded boards and careful measurement. N
 - **Data**
   Your own measurements on boards in the lab.
 
+## Project brief
+
+- **Goal**
+  Measured post-quantum handshake costs on common IoT boards in a real protocol, a map of which devices can move now and which need protocol changes, and a test of how traffic-based security tools cope with post-quantum traffic.
+
+- **Starting argument**
+  Post-quantum key exchange should be affordable on mid-range boards; signatures and certificate chains, not key exchange, should dominate the bytes on the air. For the smallest radios, protocol changes such as cached or compressed certificates should matter more than faster cryptography, and fingerprinting and intrusion models trained on today's handshakes should misread post-quantum ones until retrained.
+
+- **What would prove it wrong**
+  If post-quantum key exchange is too slow or too large even on mid-range boards, the cheap path the project argues for does not exist.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-pqc.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-pqc.html#milestones) and [first month](https://gkar87.github.io/research/planned-pqc.html#start-here) give the steps.
+
+### Key terms
+
+- **Post-quantum cryptography**
+  Encryption and signatures designed to resist attacks by future quantum computers.
+
+- **ML-KEM and ML-DSA**
+  The NIST-standard post-quantum key exchange (FIPS 203) and signature (FIPS 204) schemes.
+
+- **Handshake**
+  The start of a secure connection, where keys are agreed and certificates checked.
+
+- **Harvest now, decrypt later**
+  Recording encrypted traffic today in order to decrypt it once quantum computers can.
+
+- **Hybrid mode**
+  Using a post-quantum and a classical algorithm together, so the connection is safe if either holds.
+
+- **MQTT**
+  A lightweight messaging protocol used by many IoT devices, often run over TLS.
+
+### Datasets
+
+- **Your own measurements** Handshake time, memory, energy and bytes on lab boards (Raspberry Pi first, then a microcontroller). **In this project:** The main data of the project.
+- [Open Quantum Safe](https://openquantumsafe.org/) Open-source post-quantum cryptography libraries for prototyping. **In this project:** Not a dataset: the libraries that produce the post-quantum handshakes you measure.
+
 ## Background
 
 **

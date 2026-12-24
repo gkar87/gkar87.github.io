@@ -44,6 +44,44 @@ A good fit if you enjoy quantum computing, fair experiments and statistics. No r
 - **Data**
   Public network flows (CIC-IDS2017 or CICIoT2023), reduced to a few features.
 
+## Project brief
+
+- **Goal**
+  A fair comparison protocol for quantum and classical detectors with matched budgets and statistics, an open benchmark that runs on simulators and real hardware, and guidance on when a quantum layer is worth its cost.
+
+- **Starting argument**
+  Once model size, tuning budget and preprocessing are matched, most of the gap between a quantum layer and its classical twin should fall within test-set noise. The data encoding should matter more than depth, and shallow circuits should keep most of their accuracy on real hardware, at a cost that rules out frequent retraining.
+
+- **What would prove it wrong**
+  If a quantum layer beats a matched classical twin by more than the noise across many seeds, the argument is wrong, and that would be a result worth reporting.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-quantum.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-quantum.html#milestones) and [first month](https://gkar87.github.io/research/planned-quantum.html#start-here) give the steps.
+
+### Key terms
+
+- **Hybrid model**
+  A neural network with a small quantum circuit as one of its layers.
+
+- **Classical twin**
+  A classical layer with the same number of parameters and tuning budget, used as the fair comparison.
+
+- **Encoding**
+  How classical features are turned into qubit states, for example as rotation angles.
+
+- **Barren plateau**
+  A flat training landscape in which gradients vanish, so a deep circuit stops learning.
+
+- **Confidence interval**
+  A range that shows how much a score would vary on another sample; overlapping ranges mean no clear winner.
+
+- **Noisy simulator**
+  Software that imitates a real quantum processor's errors.
+
+### Datasets
+
+- [CIC-IDS2017 dataset](https://www.unb.ca/cic/datasets/ids-2017.html) Benign and attack network traffic, a common intrusion detection benchmark. **In this project:** Network flows reduced to a few features, so a small circuit can read them.
+- [CICIoT2023 dataset](https://www.unb.ca/cic/datasets/iotdataset-2023.html) IoT attack traffic from a 105-device testbed, 33 attacks. **In this project:** A second, IoT-focused check of the same comparison.
+
 ## Background
 
 **

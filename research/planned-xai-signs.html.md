@@ -42,6 +42,43 @@ A good fit if you enjoy images, heat maps and seeing what a model really looks a
 - **Data**
   Public traffic-sign images (GTSRB).
 
+## Project brief
+
+- **Goal**
+  Sanity-check results for common heat-map methods on a traffic-sign classifier, and a patch test that shows whether the maps notice a physical attack.
+
+- **Starting argument**
+  A heat map is only useful if it changes when the model changes. Occlusion and Grad-CAM should pass that test; some plain gradient maps look much the same even for a model with random weights. A faithful map should move to a sticker when the sticker flips the answer.
+
+- **What would prove it wrong**
+  If every method passes the sanity checks, or none of them points at the sticker, the test does not separate trustworthy maps from the rest.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-xai-signs.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-xai-signs.html#milestones) and [first month](https://gkar87.github.io/research/planned-xai-signs.html#start-here) give the steps.
+
+### Key terms
+
+- **Heat map (saliency map)**
+  An image that colors each pixel by how much it mattered to the prediction.
+
+- **Grad-CAM**
+  A heat-map method that uses the gradients of a network's last convolution layer.
+
+- **Occlusion**
+  Covering part of the image and measuring how much the prediction drops.
+
+- **Sanity check**
+  Randomizing the model or the labels; a trustworthy heat map must change when they do.
+
+- **Faithfulness**
+  Whether an explanation reflects what the model really used, not just what looks plausible.
+
+- **Rank correlation**
+  A number that says how similar two orderings are, used to compare heat maps.
+
+### Datasets
+
+- [GTSRB, German traffic sign benchmark](https://benchmark.ini.rub.de/) More than 50,000 images of 43 sign classes. **In this project:** Traffic signs to train the classifier and draw maps for every class.
+
 ## Background
 
 **

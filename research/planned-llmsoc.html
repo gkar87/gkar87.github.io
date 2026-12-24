@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=701dcc89">
+<link rel="stylesheet" href="../style.css?v=747ddbca">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -60,7 +60,7 @@
   <ul class="facts" aria-label="At a glance"><li>Open to new graduate students</li><li>A laptop is enough</li><li>Public data</li><li class="hl">Starter code</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-soc">Try the demo</a></p><p class="hero-join"><a href="#interested">Interested in this project? How to start →</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-soc">Live demo</a></li><li><a href="#is-this-project-for-you">Is this project for you?</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-soc">Live demo</a></li><li><a href="#is-this-project-for-you">Is this project for you?</a></li><li><a href="#project-brief">Project brief</a></li><li><a href="#background">Background</a></li><li><a href="#research-questions">Research questions</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#approach-step-by-step">Approach, step by step</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#head-start">Head start</a></li><li><a href="#start-here">Start here</a></li><li><a href="#skills-you-will-use-and-learn">Skills you will use and learn</a></li><li><a href="#papers-to-read-first">Papers to read first</a></li><li><a href="#interested">Interested?</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief" aria-label="In short"><div><h2>The question</h2><p>Can a language model that reads the records around each alert put real incidents ahead of false alarms?</p></div><div><h2>Why it matters</h2><p>Analysts are buried in false positives, and a confident wrong answer can close a real incident.</p></div><div><h2>How we will test it</h2><p>Replay labeled alerts, rank them by rule severity, by a model alone and by a model with retrieved context, and check every claim the model makes against the records.</p></div></section>
 <figure class="live" data-demo="soc" aria-labelledby="live-soc">
@@ -75,6 +75,15 @@
 <h2 id="is-this-project-for-you">Is this project for you?</h2>
 <p class="fit-like">A good fit if you enjoy security operations, language models and evaluation. No research experience is needed: the first month below is a step-by-step plan.</p>
 <dl class="fitgrid"><div><dt>Before you start</dt><dd>Python and pandas.</dd></div><div><dt>What you need</dt><dd>A laptop, with access to a language-model API or an open model.</dd></div><div><dt>Data</dt><dd>Public security data (Boss of the SOC v3), plus alerts you label by hand.</dd></div></dl>
+</section>
+<section class="pbrief">
+<h2 id="project-brief">Project brief</h2>
+<dl class="garg"><div class="g"><dt>Goal</dt><dd>An alert-triage test set with labeled incidents and analyst-style context, a comparison of rule, model and retrieval-based triage at fixed analyst budgets, and a claim checker for triage notes.</dd></div><div class="a"><dt>Starting argument</dt><dd>Adding asset records, recent tickets and related alerts should let a language model separate real incidents from noisy rule hits better than severity labels alone. Most of its errors should come from context it claims but the records do not contain, so checking each claim against the records should catch many of them. Text an attacker controls inside an alert can carry instructions into the model.</dd></div><div class="w"><dt>What would prove it wrong</dt><dd>If the model with context ranks alerts no better than rule severity within the analyst&#x27;s budget, it does not earn its cost.</dd></div></dl>
+<p class="muted small">A starting argument is the position the project begins from. The research tests it; it is not a result. The <a href="#research-questions">research questions</a> split it into parts, and the <a href="#milestones">milestones</a> and <a href="#start-here">first month</a> give the steps.</p>
+<h3>Key terms</h3>
+<dl class="terms"><div><dt>SOC</dt><dd>Security operations center: the team that watches alerts and responds to incidents.</dd></div><div><dt>Alert triage</dt><dd>Deciding which alerts to look at first.</dd></div><div><dt>False positive</dt><dd>An alert that turns out not to be an attack.</dd></div><div><dt>Analyst budget</dt><dd>How many alerts an analyst can check in a shift; triage is scored on what lands inside it.</dd></div><div><dt>Hallucination</dt><dd>A confident statement by a model that the sources do not support.</dd></div><div><dt>Retrieval</dt><dd>Fetching records related to an alert to give the model context.</dd></div></dl>
+<h3>Datasets</h3>
+<ul class="dsets"><li><span class="dn"><a href="https://github.com/splunk/botsv3">Boss of the SOC v3 dataset</a></span><span class="dw">Public security operations dataset of logs and alerts.</span><span class="du"><b>In this project:</b> Logs and alerts from a staged attack; you label twenty or more alerts by hand.</span></li><li><span class="dn"><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a></span><span class="dw">Knowledge base of adversary tactics and techniques.</span><span class="du"><b>In this project:</b> Not a dataset: the shared names for attacker techniques, used to tag the labeled incidents.</span></li></ul>
 </section>
 
 <section class="folded"><details class="fold"><summary><h2 id="background">Background</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
@@ -162,7 +171,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated December 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=701dcc89"></script>
-<script src="../live/soc.js?v=701dcc89"></script>
+<script src="../site.js?v=747ddbca"></script>
+<script src="../live/soc.js?v=747ddbca"></script>
 </body>
 </html>

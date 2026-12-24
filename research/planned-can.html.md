@@ -44,6 +44,44 @@ A good fit if you enjoy cars, embedded systems and time-series data. No research
 - **Data**
   Public in-vehicle captures (HCRL Car-Hacking, then ROAD).
 
+## Project brief
+
+- **Goal**
+  A common benchmark of timing, content and learned detectors for the car's internal network, a test of how they carry over to another car, and a gateway-sized detector shown flagging a replayed attack live.
+
+- **Starting argument**
+  Most messages on a car's bus repeat at a steady rhythm, so injected and flooding messages break that rhythm and a cheap timing detector catches them. An attacker who impersonates a control unit and keeps its rhythm is the hard case, and needs what the message says or who physically sent it.
+
+- **What would prove it wrong**
+  If timing detectors miss most injections on the newer ROAD data, or if learned detectors transfer between cars as well as they work on the car they were trained on, the starting picture is wrong.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-can.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-can.html#milestones) and [first month](https://gkar87.github.io/research/planned-can.html#start-here) give the steps.
+
+### Key terms
+
+- **CAN bus**
+  Controller Area Network: the shared wire over which a car's computers exchange short messages. Messages carry no proof of who sent them.
+
+- **ECU**
+  Electronic control unit: one of the dozens of small computers in a car, such as the engine or brake controller.
+
+- **Arbitration ID**
+  The number at the start of each CAN message that says what kind of message it is. Each ID usually repeats at a fixed period.
+
+- **Injection, flooding, masquerade**
+  Adding extra messages; sending so many high-priority messages that others are blocked; and pretending to be a real ECU while keeping its rhythm.
+
+- **Gateway**
+  The unit that connects the car's internal networks to each other and to the outside, and a natural place for a detector.
+
+- **False alarms per hour**
+  How often the detector fires on normal driving. In a car, even a few an hour is too many.
+
+### Datasets
+
+- [HCRL Car-Hacking dataset](https://ocslab.hksecurity.net/Datasets/car-hacking-dataset) CAN traffic from a real car with injection attacks. **In this project:** The first benchmark: flooding, fuzzing and spoofing attacks with labels.
+- [ROAD dataset](https://doi.org/10.1371/journal.pone.0296879) Newer CAN captures with stealthier attacks; the link is the paper that introduces it. **In this project:** The harder test, where attacks keep closer to normal timing.
+
 ## Background
 
 **

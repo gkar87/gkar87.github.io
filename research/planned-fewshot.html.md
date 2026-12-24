@@ -44,6 +44,45 @@ A good fit if you enjoy computer vision and vision-language models. No research 
 - **Data**
   Public detection sets (Roboflow100-VL, BDD100K), plus your own photos of rare objects.
 
+## Project brief
+
+- **Goal**
+  A comparison of few-shot fine-tuning and text prompts on rare road objects, with the spread across example picks, a small labeled set of rare road objects, and advice on how many examples to label.
+
+- **Starting argument**
+  Describing an object in words should win when only one or two labeled pictures exist, and a handful of labeled pictures should overtake words for objects that are unusual. Which few pictures were picked matters about as much as which method is used, so every result needs its spread.
+
+- **What would prove it wrong**
+  If text prompts beat fine-tuning at every number of examples, or if results barely change between picks, the starting picture is wrong.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-fewshot.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-fewshot.html#milestones) and [first month](https://gkar87.github.io/research/planned-fewshot.html#start-here) give the steps.
+
+### Key terms
+
+- **Few-shot learning**
+  Teaching a model a new class from a handful (K) of labeled examples.
+
+- **Open-vocabulary detector**
+  A detector that finds objects from a text prompt, such as "fallen cargo", with no labeled examples.
+
+- **K-shot**
+  The number of labeled examples per class: 1-shot, 5-shot and so on.
+
+- **AP**
+  Average precision: the standard detection score, combining how many objects are found with how many boxes are wrong.
+
+- **Fine-tuning**
+  Continuing to train a pre-trained model on new data.
+
+- **Auto-labeling**
+  Letting a large model draw the boxes, then correcting some by hand.
+
+### Datasets
+
+- [Roboflow100-VL](https://rf100-vl.org/) One hundred detection datasets of rare classes, for few-shot and zero-shot tests (Apache 2.0). **In this project:** Rare classes in many domains, with a protocol to copy.
+- [BDD100K](https://github.com/bdd100k/bdd100k) Dash-cam videos from many cities, with boxes and tracks at five frames a second. **In this project:** Road scenes in which to find rare road objects.
+- **Your own photos** Pictures of a rare road object you choose. **In this project:** A small, documented class that no benchmark has.
+
 ## Background
 
 **

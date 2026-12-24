@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=701dcc89">
+<link rel="stylesheet" href="../style.css?v=747ddbca">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -60,7 +60,7 @@
   <ul class="facts" aria-label="At a glance"><li>ACM CCS, 2014</li><li>ACM/IEEE SEC, 2017</li><li>Applied Soft Computing, 2020</li><li>IEEE VTC2019-Spring, 2019</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-jam">Try the demo</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-jam">Live demo</a></li><li><a href="#finding-the-car-with-the-gps-jammer">Finding the car with the GPS jammer</a></li><li><a href="#who-is-driving-predriveid-and-a-gm-patent">Who is driving? PredriveID and a GM patent</a></li><li><a href="#traffic-from-dash-cams-at-the-vehicle-edge">Traffic from dash cams at the vehicle edge</a></li><li><a href="#distracted-driving-from-cameras-and-car-sensors">Distracted driving from cameras and car sensors</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#open-research-questions">Open research questions</a></li><li><a href="#start-here">Start here</a></li><li><a href="#papers">Papers</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-jam">Live demo</a></li><li><a href="#finding-the-car-with-the-gps-jammer">Finding the car with the GPS jammer</a></li><li><a href="#who-is-driving-predriveid-and-a-gm-patent">Who is driving? PredriveID and a GM patent</a></li><li><a href="#traffic-from-dash-cams-at-the-vehicle-edge">Traffic from dash cams at the vehicle edge</a></li><li><a href="#distracted-driving-from-cameras-and-car-sensors">Distracted driving from cameras and car sensors</a></li><li><a href="#key-terms">Key terms</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#open-research-questions">Open research questions</a></li><li><a href="#start-here">Start here</a></li><li><a href="#papers">Papers</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief b4" aria-label="In short"><div><h2>The question</h2><p>Can data that cars and phones already produce single out a car jamming GPS, or tell who is behind the wheel?</p></div><div><h2>Why it matters</h2><p>One cheap jammer knocks out GPS for everyone nearby, and knowing who is driving matters for safety, insurance and theft.</p></div><div><h2>How we did it</h2><p>Roadside monitoring points (a software-defined radio, a directional antenna and a camera) worked with the GPS signal strength phones already report, and a classifier learned the gaps between the steps a driver takes to start the car, read from the car&#x27;s own data bus.</p></div><div><h2>What we found</h2><p>Two roadside monitoring points together picked out the jamming car in every highway test pass, and the rhythm of starting the car identified the driver with over 90% accuracy within 20 seconds.</p></div></section>
 <figure class="live" data-demo="jam" aria-labelledby="live-jam">
@@ -132,6 +132,10 @@
 <p>Connected vehicles now trust data from roadside units, other cars and the cloud, and all three can be spoofed. The next step is detecting spoofed, jammed or manipulated sensor and V2X data in real time on the vehicle and roadside hardware itself, where latency and memory are tight.</p>
 </section>
 
+<section class="pbrief">
+<h2 id="key-terms">Key terms</h2>
+<dl class="terms"><div><dt>GPS jammer</dt><dd>A cheap transmitter that drowns out satellite signals, so receivers nearby lose their position.</dd></div><div><dt>Software-defined radio</dt><dd>A radio whose signal processing runs in software, used here as a roadside monitoring point.</dd></div><div><dt>Received signal strength</dt><dd>How strong a signal arrives at a receiver; phones report it for GPS satellites, and a jammer distorts it.</dd></div><div><dt>CAN bus</dt><dd>The shared network inside a car over which its computers exchange messages, readable through the diagnostic port.</dd></div><div><dt>Driver identification</dt><dd>Telling who is driving from how the car is driven or started.</dd></div><div><dt>Edge computing</dt><dd>Running the analysis on or near the device, here in the car, so results arrive while they are still useful.</dd></div></dl>
+</section>
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Sense, Fingerprint, Decide, Deploy"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:2"><small>03</small><b>Decide</b><span>with a small model</span></li><li class="on" style="--i:3"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li style="--i:4"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>The jammer and driver work start from signals cars and phones already produce, and run where the car is: at the roadside and on the vehicle.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>What it shows</h3><p>Signals that are already there, from GPS signal strength on phones to the rhythm of a door, an ignition and a seat belt, were enough to single out a jamming car and to recognize a driver. No new sensor had to be built into the car.</p></div><div class="dc d-b reveal"><h3>Where it falls short</h3><ul><li>The field tests were modest: highway passes with an emulated jammer, and a few hundred trips for driver identification. Bigger and more varied fleets would show how far the results carry.</li><li>A driver who knows about the system can change their routine, so pre-trip identification is a strong hint, not proof of identity.</li><li>Roadside cameras that photograph suspects raise privacy questions of their own.</li></ul></div><div class="dc d-c reveal"><h3>What it means</h3><p>For automakers and fleets, cheap signals that are already present can carry security value before new hardware is added. The open projects test the same idea against an attacker who is trying to fool the car.</p></div></div>
 </div></details></section>
@@ -179,7 +183,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated December 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=701dcc89"></script>
-<script src="../live/jam.js?v=701dcc89"></script>
+<script src="../site.js?v=747ddbca"></script>
+<script src="../live/jam.js?v=747ddbca"></script>
 </body>
 </html>

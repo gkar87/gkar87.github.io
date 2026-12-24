@@ -110,6 +110,26 @@ Data: Sensors 22(4), 1304 (2022). Ethereum was used in 77.8% of the studies.
 
 Combining traffic fingerprints with ledger-based attestation, so a network knows which devices are present and whether any has been tampered with, cheaply enough for resource-constrained IoT deployments.
 
+## Key terms
+
+- **Device fingerprinting**
+  Telling what kind of device sent traffic from the traffic itself.
+
+- **Packet header**
+  The fields at the start of a packet, such as addresses, ports and flags, readable without the payload.
+
+- **Feature selection**
+  Choosing a small set of inputs that carries most of the information; filter, wrapper, embedded and search methods are its four families.
+
+- **Genetic algorithm**
+  A search that evolves candidate solutions by keeping and mixing the best ones.
+
+- **Weighted accuracy**
+  Accuracy averaged over classes in proportion to how many samples each has.
+
+- **Botnet**
+  A network of compromised machines controlled by an attacker.
+
 ## Discussion
 
 **

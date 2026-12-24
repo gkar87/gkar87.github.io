@@ -47,6 +47,44 @@ A good fit if you enjoy radios, signals and deep learning. No research experienc
 - **Safety and ethics**
   Collecting labeled signals needs radio hardware and a careful setup.
 
+## Project brief
+
+- **Goal**
+  A multi-day, multi-place radio fingerprint dataset from low-cost IoT radios, measurements of which radio features stay stable as conditions change, and a joint radio-and-traffic identity check tested against cloning.
+
+- **Starting argument**
+  Every radio has tiny manufacturing flaws, and frequency offset and IQ imbalance should give the most stable cues, although some shift with temperature and supply voltage. A classifier trained in one place partly learns the channel, so training across channels or removing the channel first should keep more accuracy after a move. A clone that must fake both the radio and the traffic fingerprint is much harder to build.
+
+- **What would prove it wrong**
+  If fingerprints learned on one day or in one room fall to chance on another, radio flaws are not stable enough to identify devices.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-rf.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-rf.html#milestones) and [first month](https://gkar87.github.io/research/planned-rf.html#start-here) give the steps.
+
+### Key terms
+
+- **RF fingerprint**
+  The pattern of a radio's analog imperfections, which can identify one device among identical models.
+
+- **IQ samples**
+  The raw in-phase and quadrature values a software-defined radio records.
+
+- **Carrier frequency offset**
+  How far a transmitter's frequency is from where it should be.
+
+- **IQ imbalance**
+  A mismatch between a radio's two signal paths, unique to each device.
+
+- **Channel**
+  Everything between the transmitter and receiver, such as walls and reflections, which also shapes the signal.
+
+- **Software-defined radio**
+  A radio whose signal processing runs in software, such as GNU Radio.
+
+### Datasets
+
+- [ORACLE RF fingerprinting dataset](https://www.genesys-lab.org/oracle) IQ recordings from bit-similar radios, released with the ORACLE paper. **In this project:** Recordings from bit-similar radios: the public benchmark.
+- **Your own recordings** Bursts from lab IoT radios recorded with GNU Radio over days and in different rooms. **In this project:** The stability tests that no public dataset covers.
+
 ## Background
 
 **

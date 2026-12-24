@@ -1143,3 +1143,26 @@ body.proj .foldbody>p,body.proj .foldbody>ul:not(.chips){max-width:68ch}
   .phead{box-shadow:none;background:none}
   .phead::after{display:none}
 }
+
+/* =====================================================================
+   Dec 24, 2026: project brief (goal, starting argument, key terms, datasets), tools/brief.py
+   ===================================================================== */
+section.pbrief h3{margin:1.4rem 0 .6rem;font-size:1.1rem}
+dl.garg{display:grid;gap:.7rem;margin:0 0 .6rem}
+dl.garg>div{padding:.8rem 1rem .85rem;border:1px solid var(--line);border-left:4px solid var(--c,var(--accent));border-radius:0 12px 12px 0;background:var(--surface)}
+dl.garg>div.g{--c:var(--accent)} dl.garg>div.a{--c:var(--accent-3)} dl.garg>div.w{--c:var(--accent-2)}
+dl.garg dt{margin:0 0 .25rem;font:700 .7rem/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--c,var(--accent))}
+dl.garg dd{margin:0;max-width:68ch;line-height:1.6}
+section.pbrief p.small{font-size:.88rem;margin:.2rem 0 0}
+dl.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem 1.2rem;margin:0}
+dl.terms>div{padding:.55rem 0;border-bottom:1px dashed var(--line)}
+dl.terms dt{font-weight:700;font-size:.95rem}
+dl.terms dd{margin:.15rem 0 0;font-size:.92rem;line-height:1.55;color:var(--muted)}
+ul.dsets{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+ul.dsets li{display:grid;gap:.15rem;padding:.75rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+ul.dsets .dn{font-weight:700}
+ul.dsets .dw{font-size:.92rem;color:var(--muted)}
+ul.dsets .du{font-size:.92rem}
+ul.dsets .du b{font-weight:600;color:var(--accent-3)}
+@media (max-width:640px){dl.terms{grid-template-columns:1fr}}
+@media print{dl.garg>div,ul.dsets li{break-inside:avoid}}

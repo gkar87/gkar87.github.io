@@ -44,6 +44,44 @@ A good fit if you enjoy security operations, language models and evaluation. No 
 - **Data**
   Public security data (Boss of the SOC v3), plus alerts you label by hand.
 
+## Project brief
+
+- **Goal**
+  An alert-triage test set with labeled incidents and analyst-style context, a comparison of rule, model and retrieval-based triage at fixed analyst budgets, and a claim checker for triage notes.
+
+- **Starting argument**
+  Adding asset records, recent tickets and related alerts should let a language model separate real incidents from noisy rule hits better than severity labels alone. Most of its errors should come from context it claims but the records do not contain, so checking each claim against the records should catch many of them. Text an attacker controls inside an alert can carry instructions into the model.
+
+- **What would prove it wrong**
+  If the model with context ranks alerts no better than rule severity within the analyst's budget, it does not earn its cost.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-llmsoc.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-llmsoc.html#milestones) and [first month](https://gkar87.github.io/research/planned-llmsoc.html#start-here) give the steps.
+
+### Key terms
+
+- **SOC**
+  Security operations center: the team that watches alerts and responds to incidents.
+
+- **Alert triage**
+  Deciding which alerts to look at first.
+
+- **False positive**
+  An alert that turns out not to be an attack.
+
+- **Analyst budget**
+  How many alerts an analyst can check in a shift; triage is scored on what lands inside it.
+
+- **Hallucination**
+  A confident statement by a model that the sources do not support.
+
+- **Retrieval**
+  Fetching records related to an alert to give the model context.
+
+### Datasets
+
+- [Boss of the SOC v3 dataset](https://github.com/splunk/botsv3) Public security operations dataset of logs and alerts. **In this project:** Logs and alerts from a staged attack; you label twenty or more alerts by hand.
+- [MITRE ATT&CK](https://attack.mitre.org/) Knowledge base of adversary tactics and techniques. **In this project:** Not a dataset: the shared names for attacker techniques, used to tag the labeled incidents.
+
 ## Background
 
 **

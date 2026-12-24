@@ -44,6 +44,44 @@ A good fit if you enjoy privacy, maps and data you can see on a screen. No resea
 - **Data**
   Public GPS trajectories (GeoLife).
 
+## Project brief
+
+- **Goal**
+  A re-identification test for shared vehicle traces, a map of how much each protection costs in traffic-estimate accuracy, and edge versions of the protections with their run times.
+
+- **Starting argument**
+  Removing names from location traces does not make them anonymous: the start and end of a morning trip point to a home and a workplace. Hiding trip ends and adding calibrated noise should block most re-identification while road-level traffic estimates, which average many cars, degrade only slowly.
+
+- **What would prove it wrong**
+  If the protections that block re-identification also ruin the traffic estimates, or if traces stay linkable after trip ends are hidden, there is no good trade-off on this data.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-vprivacy.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-vprivacy.html#milestones) and [first month](https://gkar87.github.io/research/planned-vprivacy.html#start-here) give the steps.
+
+### Key terms
+
+- **Trace**
+  A sequence of time-stamped positions from one vehicle or person.
+
+- **Pseudonym**
+  A replacement ID in place of a name. It hides who someone is until the trace itself gives them away.
+
+- **Re-identification**
+  Linking a nameless trace back to a person or a place such as a home.
+
+- **Differential privacy**
+  A guarantee that adding or removing one person's data changes what is released by only a bounded amount, usually achieved by adding calibrated noise.
+
+- **Spatial cloaking**
+  Reporting a region instead of an exact point.
+
+- **Utility**
+  How useful the protected data still is, here measured as traffic-estimate error.
+
+### Datasets
+
+- [GeoLife GPS trajectories](https://www.microsoft.com/en-us/download/details.aspx?id=52367) Public GPS traces from 182 users, Microsoft Research. **In this project:** Real GPS traces to attack and to protect.
+- [Eclipse SUMO](https://eclipse.dev/sumo/) Open-source traffic simulator. **In this project:** Simulated traffic to measure what each protection costs in traffic estimates.
+
 ## Background
 
 **

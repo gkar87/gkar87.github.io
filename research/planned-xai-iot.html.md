@@ -42,6 +42,43 @@ A good fit if you enjoy networks, smart-home devices and explaining a model. No 
 - **Data**
   Public smart-home traffic (UNSW IoT traces).
 
+## Project brief
+
+- **Goal**
+  An explained account of what identifies each type of IoT device, with and without identifier fields, and a check of whether those explanations hold over time.
+
+- **Starting argument**
+  Packet sizes and timing should identify most devices. A classifier that leans on addresses, ports and server names will fail in the next home, so removing those fields should cost some accuracy while the model shifts to behavior. Explanations that drift after firmware updates signal when the model needs retraining.
+
+- **What would prove it wrong**
+  If accuracy collapses once identifiers are removed, the model was learning the testbed, not the devices.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-xai-iot.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-xai-iot.html#milestones) and [first month](https://gkar87.github.io/research/planned-xai-iot.html#start-here) give the steps.
+
+### Key terms
+
+- **Device fingerprinting**
+  Telling what kind of device is on a network from its traffic.
+
+- **Flow**
+  All packets between two endpoints in one conversation, summarized as one row.
+
+- **Identifier fields**
+  Addresses, ports and server names that point to one network rather than to device behavior.
+
+- **Firmware update**
+  New software on the device, which can change how it talks.
+
+- **Explanation drift**
+  Explanations for the same device changing over time.
+
+- **SHAP value**
+  A per-prediction share of credit for each input feature.
+
+### Datasets
+
+- [UNSW IoT traffic traces](https://iotanalytics.unsw.edu.au/iottraces.html) Packet captures from a smart home with a list of each device's address. **In this project:** Real smart-home traffic with the address of each device, so each flow can be labeled.
+
 ## Background
 
 **

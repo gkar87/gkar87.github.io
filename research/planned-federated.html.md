@@ -44,6 +44,44 @@ A good fit if you enjoy distributed learning, IoT and robustness. No research ex
 - **Data**
   Public IoT flows (CICIoT2023 or TON_IoT), then the same experiment in Flower.
 
+## Project brief
+
+- **Goal**
+  A federated intrusion-detection benchmark with controlled data skew across sites, a comparison of aggregation rules under poisoning with their cost to unusual honest sites, and gateway-level profiles of training traffic, time and energy.
+
+- **Starting argument**
+  With mildly different traffic at each site, a federated model should come close to one trained on pooled data, and the gap should widen as sites become more distinct unless each keeps a small local layer. One client that scales its update can steer plain averaging; median-style rules resist it, but they also push aside honest sites whose normal traffic looks unusual.
+
+- **What would prove it wrong**
+  If robust aggregation stops poisoning without hurting unusual honest sites, the trade-off the project starts from does not exist.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-federated.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-federated.html#milestones) and [first month](https://gkar87.github.io/research/planned-federated.html#start-here) give the steps.
+
+### Key terms
+
+- **Federated learning**
+  Training one model across many sites that share model updates, never their data.
+
+- **Client**
+  One participating site, here a gateway.
+
+- **Aggregation rule**
+  How the server combines client updates: plain averaging, median, trimmed mean and others.
+
+- **Non-IID data**
+  When each site's data come from a different distribution, such as different devices and attacks.
+
+- **Backdoor**
+  A hidden behavior planted in a model, such as ignoring one attack.
+
+- **Personalization**
+  Keeping a small part of the model local to each site.
+
+### Datasets
+
+- [CICIoT2023 dataset](https://www.unb.ca/cic/datasets/iotdataset-2023.html) IoT attack traffic from a 105-device testbed, 33 attacks. **In this project:** IoT attack traffic split across simulated gateways.
+- [TON_IoT datasets](https://research.unsw.edu.au/projects/toniot-datasets) IoT and industrial IoT telemetry and network data with attacks. **In this project:** A second dataset to check that the findings hold.
+
 ## Background
 
 **

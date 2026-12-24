@@ -44,6 +44,43 @@ A good fit if you enjoy network traffic, privacy and feature selection. No resea
 - **Data**
   Public encrypted traffic (ISCX VPN-nonVPN).
 
+## Project brief
+
+- **Goal**
+  A traffic classifier that never decrypts payloads, built on a small evolved feature set, an explanation-based audit of what it relies on, and a measured privacy-versus-overhead trade-off for padding and shaping defenses.
+
+- **Starting argument**
+  Encryption hides what is said, not how much or when. A small set of packet-size and timing features should identify most apps, as feature selection did for device fingerprints. Padding alone should leave timing leaks, and only combined defenses should cut accuracy sharply, at a cost in bandwidth and delay.
+
+- **What would prove it wrong**
+  If sizes and timing alone cannot identify apps reliably, the privacy risk is smaller than argued; if padding alone stops the classifier, the combined defenses are not needed.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-encrypted.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-encrypted.html#milestones) and [first month](https://gkar87.github.io/research/planned-encrypted.html#start-here) give the steps.
+
+### Key terms
+
+- **Encrypted traffic classification**
+  Naming the app or service behind traffic without reading its contents.
+
+- **Metadata**
+  What remains visible under encryption: packet sizes, timing, direction and handshake fields.
+
+- **Genetic algorithm**
+  A search that evolves feature sets by keeping and mixing the best ones, as in our incident identification work.
+
+- **Padding**
+  Adding bytes so packets look the same size.
+
+- **Traffic shaping**
+  Changing when packets are sent to hide timing patterns.
+
+- **VPN**
+  A virtual private network that wraps all traffic in one encrypted tunnel.
+
+### Datasets
+
+- [ISCX VPN-nonVPN dataset](https://www.unb.ca/cic/datasets/vpn.html) Labeled encrypted traffic across application categories. **In this project:** Labeled encrypted traffic across app categories, with and without a VPN.
+
 ## Background
 
 **

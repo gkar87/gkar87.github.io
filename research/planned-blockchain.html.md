@@ -44,6 +44,44 @@ A good fit if you enjoy distributed systems, IoT devices and threat modeling. No
 - **Data**
   Public IoT traffic (CICIoT2023) or traffic you capture yourself.
 
+## Project brief
+
+- **Goal**
+  A prototype that pairs ledger credentials with traffic fingerprints, capacity measurements on fog-class hardware, and design rules drawn from attacks on the contracts and gateways.
+
+- **Starting argument**
+  A ledger credential and a traffic fingerprint fail in different ways: a clone can copy a credential but behaves like a different device. Together they should catch clones that pass either check alone. The ledger itself should keep up if fingerprint baselines are updated in batches; the weak point is more likely a compromised gateway.
+
+- **What would prove it wrong**
+  If the combined check catches no more clones than the better single check, the ledger adds cost without adding security.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-blockchain.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-blockchain.html#milestones) and [first month](https://gkar87.github.io/research/planned-blockchain.html#start-here) give the steps.
+
+### Key terms
+
+- **Permissioned blockchain**
+  A shared ledger that only approved organizations can write to, such as Hyperledger Fabric.
+
+- **Smart contract**
+  Code stored on the ledger that runs the same way for every participant, here the identity rules.
+
+- **Device cloning**
+  Copying a device's credentials onto another device.
+
+- **Fog node**
+  A small computer between devices and the cloud, such as a gateway, that can run the ledger.
+
+- **Revocation**
+  Marking a credential as no longer valid, for every participant at once.
+
+- **Traffic fingerprint**
+  A summary of how a device normally talks, used to check that it is what it claims.
+
+### Datasets
+
+- [CICIoT2023 dataset](https://www.unb.ca/cic/datasets/iotdataset-2023.html) IoT attack traffic from a 105-device testbed, 33 attacks. **In this project:** IoT traffic for the fingerprints that the ledger check is compared with.
+- **Traffic you capture** Captures from testbed devices, including staged clones. **In this project:** The cloning and tampering attacks.
+
 ## Background
 
 **

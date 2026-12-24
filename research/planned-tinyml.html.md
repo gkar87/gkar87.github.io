@@ -44,6 +44,43 @@ A good fit if you enjoy embedded systems, small models and measuring energy. No 
 - **Data**
   Public IoT network data (TON_IoT).
 
+## Project brief
+
+- **Goal**
+  Intrusion detectors compressed to microcontroller size with code, accuracy per kilobyte and per millijoule across model families, and an update rule that keeps learning without being poisoned.
+
+- **Starting argument**
+  A detector on packet-header features should keep its detection rate down to a few kilobytes, and quantization should cost less than pruning. Small trees should give the best accuracy per kilobyte; tiny networks should win only when timing patterns matter. Unguarded on-device learning can be poisoned by a slow attack, and gating updates on confidence should prevent most of it.
+
+- **What would prove it wrong**
+  If accuracy falls off well before the model fits a microcontroller, on-device detection needs a different approach.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-tinyml.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-tinyml.html#milestones) and [first month](https://gkar87.github.io/research/planned-tinyml.html#start-here) give the steps.
+
+### Key terms
+
+- **TinyML**
+  Machine learning on microcontrollers with kilobytes of memory and milliwatts of power.
+
+- **Microcontroller**
+  A small, cheap processor with its own memory, found in most IoT devices.
+
+- **Quantization**
+  Storing model weights with fewer bits, for example 8-bit integers instead of 32-bit floats.
+
+- **Pruning**
+  Removing weights or features that contribute little.
+
+- **Energy per inference**
+  How much energy one prediction takes, measured in millijoules.
+
+- **Poisoning**
+  Feeding a learning system crafted data so that it learns to accept an attack.
+
+### Datasets
+
+- [TON_IoT datasets](https://research.unsw.edu.au/projects/toniot-datasets) IoT and industrial IoT telemetry and network data with attacks. **In this project:** IoT network data with attacks to train and shrink the detector.
+
 ## Background
 
 **

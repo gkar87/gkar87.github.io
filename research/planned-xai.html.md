@@ -47,6 +47,44 @@ A good fit if you enjoy explainable AI, security data and how people use model o
 - **Safety and ethics**
   The analyst study is small and runs only with IRB approval.
 
+## Project brief
+
+- **Goal**
+  A faithfulness test suite for explanations of security models, evidence on whether explanations reveal planted shortcuts, small readable detectors where they can match black boxes, and a study with analysts.
+
+- **Starting argument**
+  Explanation methods should agree on the top reason for an alert far more often than on the full ranking, and how faithful they are should depend on the model. Faithful explainers should reliably reveal a planted shortcut; unfaithful ones can hide it. Explanations may speed up analysts while also making them too confident in wrong alerts.
+
+- **What would prove it wrong**
+  If all methods are equally faithful, choosing between them does not matter; if none of them reveals a planted shortcut, explanations cannot be used to audit detectors.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-xai.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-xai.html#milestones) and [first month](https://gkar87.github.io/research/planned-xai.html#start-here) give the steps.
+
+### Key terms
+
+- **Explainer**
+  A method that says which inputs drove a model's decision, such as LIME, SHAP or a gradient method.
+
+- **Faithfulness**
+  Whether an explanation reflects what the model really used.
+
+- **Deletion test**
+  Remove the inputs an explanation ranks highest; if the prediction does not change, the explanation was not faithful.
+
+- **Planted shortcut**
+  A fake clue added to the training data on purpose, to see which explainers find it.
+
+- **Surrogate model**
+  A small, readable model, such as a shallow tree, trained to copy a black box.
+
+- **Triage**
+  Sorting alerts so the most likely real incidents get looked at first.
+
+### Datasets
+
+- [CIC-AndMal2020 dataset](https://www.unb.ca/cic/datasets/andmal2020.html) Android malware in 14 categories and 191 families. **In this project:** Android malware with families, for the malware detector.
+- [CIC-IDS2017 dataset](https://www.unb.ca/cic/datasets/ids-2017.html) Benign and attack network traffic, a common intrusion detection benchmark. **In this project:** Network traffic with attacks, for the intrusion detector.
+
 ## Background
 
 **

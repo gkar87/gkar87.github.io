@@ -45,6 +45,43 @@ A good fit if you enjoy statistics, careful evaluation and questions about what 
 - **Safety and ethics**
   The data describe real people, so results are written with care for how they could be read.
 
+## Project brief
+
+- **Goal**
+  A map of how far apart the settings that serve group parity and benefit inequality sit on census tasks from many states, a measured answer to how small a validation set can be, and a tuning procedure that reports its own uncertainty.
+
+- **Starting argument**
+  Two reasonable fairness goals, equal outcomes across groups and an even spread of benefit across individuals, should pull apart on most tasks, most of all where the groups' base rates differ. Below a few hundred rows per group, the setting picked on validation data should often not be the best one on fresh data.
+
+- **What would prove it wrong**
+  If the two goals move together, one setting serves both and the trade-off disappears; if small validation sets pick the same setting as large ones, tuning is more reliable than argued.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-fairness.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-fairness.html#milestones) and [first month](https://gkar87.github.io/research/planned-fairness.html#start-here) give the steps.
+
+### Key terms
+
+- **Group parity**
+  Equal rates of positive predictions across groups.
+
+- **Benefit inequality**
+  How unevenly the benefit of the predictions is spread across individuals, measured here with a generalized entropy index.
+
+- **Base rate**
+  How common the positive label is in each group.
+
+- **Fairness penalty**
+  An extra term in the training loss that pushes a model toward a fairness goal; its weight is the knob.
+
+- **Validation set**
+  Held-out data used to pick settings; if it is too small, the pick is noise.
+
+- **Distribution shift**
+  When new data, such as another state or year, differ from the data used for tuning.
+
+### Datasets
+
+- [folktables](https://github.com/socialfoundations/folktables) American Community Survey prediction tasks for every state and several years. **In this project:** Census prediction tasks for every state and several years, so a setting can be tested where the data shift.
+
 ## Background
 
 **

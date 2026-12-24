@@ -47,6 +47,43 @@ A good fit if you enjoy cars, GPS and sensor data, and checking one signal again
 - **Safety and ethics**
   Transmitting on GPS frequencies is illegal and is never part of the project.
 
+## Project brief
+
+- **Goal**
+  A spoofing detector that uses only the car's own motion data, with its detection delay and false alarms measured for every attack type and its run time measured on a phone and an embedded board.
+
+- **Starting argument**
+  A car already knows roughly how it moved from its wheel speeds, steering and yaw rate. A GPS fix that disagrees with that motion is suspect, so spoofing can be caught without new hardware. Crude jumps should show up within seconds; slow drift is the hard case, because it hides inside the error that dead reckoning builds up as the car drives.
+
+- **What would prove it wrong**
+  If slow, road-following drift cannot be caught before it moves the car a useful distance, at a false-alarm rate a driver would accept, the car's own sensors are not enough on their own.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-gnss.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-gnss.html#milestones) and [first month](https://gkar87.github.io/research/planned-gnss.html#start-here) give the steps.
+
+### Key terms
+
+- **GNSS**
+  Global navigation satellite systems: GPS and its European, Russian and Chinese counterparts.
+
+- **Spoofing**
+  Sending fake satellite signals so a receiver computes a wrong position. Jamming only blocks the signal; spoofing lies.
+
+- **Dead reckoning**
+  Working out where you are from where you started plus how far and in which direction you moved. Its error grows with distance.
+
+- **Kalman filter**
+  A method that blends a motion model with noisy measurements to track a position. Its residual, the gap between prediction and measurement, is what the detector watches.
+
+- **Yaw rate**
+  How fast the car is turning, in degrees per second, measured by the car's own sensors.
+
+- **Detection delay**
+  The time from the start of an attack until the alarm. The project trades it against false alarms per hour.
+
+### Datasets
+
+- [comma2k19](https://github.com/commaai/comma2k19) Driving logs with raw GNSS and all CAN data, including wheel speeds and steering. **In this project:** Real drives with GPS and the car's own signals. Every attack is simulated on top of these recordings.
+
 ## Background
 
 **

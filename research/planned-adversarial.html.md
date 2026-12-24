@@ -44,6 +44,43 @@ A good fit if you enjoy attacking models, network traffic and careful measuremen
 - **Data**
   Public network flows (CIC-IDS2017).
 
+## Project brief
+
+- **Goal**
+  A library of evasion attacks that keep network traffic valid, re-measured robustness of common detectors under those limits, and evidence on which defenses hold against adaptive attackers and at what false-alarm cost.
+
+- **Starting argument**
+  Many attacks that change features freely produce traffic that could not exist or no longer attacks anything. Once packets must stay valid and the attack must still work, far fewer evasions should remain, so the reported weakness of intrusion detectors is overstated. Training on realistic adversarial traffic should harden a detector at a modest false-alarm cost, though adaptive attackers will still find gaps.
+
+- **What would prove it wrong**
+  If realistic, constraint-respecting attacks evade detectors about as often as unconstrained ones, the reported weakness is real.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-adversarial.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-adversarial.html#milestones) and [first month](https://gkar87.github.io/research/planned-adversarial.html#start-here) give the steps.
+
+### Key terms
+
+- **Evasion attack**
+  Changing an input at test time so a trained model misclassifies it.
+
+- **Feature space vs problem space**
+  Changing the numbers a model sees, versus changing the real packets; only the second has to stay valid.
+
+- **Constraint**
+  A rule the attack must keep, such as valid packet sizes or a working attack.
+
+- **Adversarial training**
+  Adding attack examples to training so the model learns to resist them.
+
+- **Adaptive attacker**
+  An attacker who knows the defense and designs around it.
+
+- **Evasion rate**
+  The share of attack samples that get past the detector.
+
+### Datasets
+
+- [CIC-IDS2017 dataset](https://www.unb.ca/cic/datasets/ids-2017.html) Benign and attack network traffic, a common intrusion detection benchmark. **In this project:** Network flows with attacks: the detectors under test and the traffic to perturb.
+
 ## Background
 
 **

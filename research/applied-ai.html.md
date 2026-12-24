@@ -103,6 +103,26 @@ Image processing 0.94
 
 Reported results: same paper, Table 7.
 
+## Key terms
+
+- **Explainable AI**
+  Methods that show which inputs drove a model's decision.
+
+- **LIME**
+  An explanation method that fits a simple model around one prediction by trying small changes to the input.
+
+- **SHAP**
+  An explanation method that shares credit for a prediction among the inputs, based on Shapley values.
+
+- **What-If Tool**
+  Google's tool for probing a model by changing inputs and comparing outcomes.
+
+- **Employee attrition**
+  Employees leaving an organization; predicting it is a common HR use of machine learning.
+
+- **Fairness tuning**
+  Adjusting a setting during training so that a model's decisions meet a fairness goal.
+
 ## Discussion
 
 **

@@ -11,6 +11,7 @@ from directions import start_here_detailed  # detailed Start here steps (Nov 27)
 from discuss import discussion
 import headstart  # milestones, starter code and recent papers for open projects (Nov 28)
 import fit  # "Is this project for you?" card and hero facts for open projects (Dec 2026)
+import brief as projbrief  # goal, starting argument, key terms and datasets for open projects (Dec 24, 2026)
 import json
 import seo  # search-result titles and descriptions
 from chrome import header, footer, asset_version, head_extras, SITE  # shared header, footer and asset version
@@ -819,7 +820,7 @@ def page(slug, title, lead, body, group=None, crumb='Published work', back='rese
     st = start_here_detailed(slug, RES, STARTS, start_here)
     dsc = discussion(slug, planned)
     if not planned:
-        oq = dsc + _openq(slug) + st
+        oq = projbrief.terms_section(slug) + dsc + _openq(slug) + st
         m = re.search(r'<section>\s*<h2>(Papers|Paper|Thesis)</h2>', body)
         body = body[:m.start()] + oq + body[m.start():] if m else body + oq
     elif st or dsc:
@@ -837,7 +838,7 @@ def page(slug, title, lead, body, group=None, crumb='Published work', back='rese
         subj = urllib.parse.quote('Open project: ' + html.unescape(re.sub('<.*?>', '', title)))
         body = body.replace('subject=Interested%20in%20an%20open%20project', 'subject=' + subj)
     if planned:   # Dec 2026: "Is this project for you?" opens the page body
-        body = fit.section(slug) + body
+        body = fit.section(slug) + projbrief.section(slug, RES, headstart.REF) + body
     body = fold(body, FOLD_PLANNED if planned else FOLD_PUBLISHED)
     toc = [('live-' + DEMOS[slug][0], 'Live demo')] if slug in DEMOS else []
     def _id(m):

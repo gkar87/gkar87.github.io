@@ -47,6 +47,44 @@ A good fit if you enjoy adversarial attacks, defenses and computer vision. No re
 - **Safety and ethics**
   Volunteers are photographed only in the lab, with their written consent.
 
+## Project brief
+
+- **Goal**
+  A reproduced patch attack on a current person detector, in simulation and printed in the lab, and a side-by-side test of two defenses with their cost in false alarms.
+
+- **Starting argument**
+  A printed patch covering part of the torso can hide a person from the detector it was optimized against, at short range. It should carry over partly to similar detectors and much less to a transformer detector, and removing unusually sharp regions should defeat plain patches at a cost in false alarms.
+
+- **What would prove it wrong**
+  If patches stop working once printed and seen from a car's distances and angles, the physical threat is smaller than argued; if a defense costs more false alarms than it recovers people, it is not worth using.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-patch.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-patch.html#milestones) and [first month](https://gkar87.github.io/research/planned-patch.html#start-here) give the steps.
+
+### Key terms
+
+- **Adversarial patch**
+  A printed pattern optimized so a model makes a chosen mistake, here missing a person.
+
+- **Recall**
+  The share of real people the detector finds.
+
+- **Transfer**
+  Whether an attack made for one model also works on another it never saw.
+
+- **White-box attack**
+  An attack that uses the model's own gradients, which needs full access to the model.
+
+- **Localize-and-remove defense**
+  Find the part of the image that looks like a patch and gray it out before detection.
+
+- **Certified defense**
+  A defense with a proof that no patch of a given size can hide everything.
+
+### Datasets
+
+- [COCO](https://cocodataset.org/) The standard detection dataset, with a person class and the AP scoring everyone uses. **In this project:** People in everyday scenes, for the baseline and the digital attack.
+- **Lab photos of volunteers** Pictures taken only with written consent. **In this project:** The printed-patch test at real distances, angles and lighting.
+
 ## Background
 
 **

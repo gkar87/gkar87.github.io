@@ -42,6 +42,43 @@ A good fit if you enjoy web security, data auditing and explaining a model. No r
 - **Data**
   Public phishing URLs (PhiUSIIL, 235,795 URLs).
 
+## Project brief
+
+- **Goal**
+  A shortcut audit of a large phishing URL dataset, a comparison of model explanations with what readers point to, and a test on links from a newer source.
+
+- **Starting argument**
+  Near-perfect accuracy on a phishing dataset can come from how the legitimate and phishing pages were collected rather than from real warning signs. Some ready-made features should score almost perfectly on their own for that reason, and a detector that leans on them should lose accuracy on newer links.
+
+- **What would prove it wrong**
+  If no single feature scores suspiciously well and accuracy holds on newer links, the dataset is sounder than argued.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-xai-phishing.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-xai-phishing.html#milestones) and [first month](https://gkar87.github.io/research/planned-xai-phishing.html#start-here) give the steps.
+
+### Key terms
+
+- **Phishing URL**
+  A link made to look like a trusted site in order to steal logins or money.
+
+- **Shortcut**
+  A feature that predicts the label in a dataset for a reason that will not hold in real use.
+
+- **Single-feature test**
+  Training on one feature alone: a near-perfect score is a warning sign.
+
+- **LIME**
+  An explanation method that fits a simple model around one prediction by trying small changes to the input.
+
+- **Distribution shift**
+  When new data differ from the training data, such as links collected a year later.
+
+- **Domain**
+  The part of a link that names the site, such as example.com, which readers check first.
+
+### Datasets
+
+- [PhiUSIIL phishing URL dataset](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset) 235,795 legitimate and phishing URLs with 54 features. **In this project:** The dataset under audit, with ready-made features and the raw URLs.
+
 ## Background
 
 **

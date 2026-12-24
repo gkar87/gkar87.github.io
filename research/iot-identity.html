@@ -26,7 +26,7 @@
 <!-- /shared head -->
 <meta name="theme-color" content="#1d4f91">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../style.css?v=701dcc89">
+<link rel="stylesheet" href="../style.css?v=747ddbca">
 </head>
 <body class="proj" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -60,7 +60,7 @@
   <ul class="facts" aria-label="At a glance"><li>ICISSP, 2024</li><li>Electronics, 2024</li><li>Sensors, 2022</li></ul><p class="hero-demo"><a class="btn primary play" href="#live-packet">Try the demo</a></p>
 </section>
 <div class="pgrid">
-<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-packet">Live demo</a></li><li><a href="#fingerprinting-iot-devices-from-a-single-packet">Fingerprinting IoT devices from a single packet</a></li><li><a href="#identifying-network-attacks-with-a-genetic-algor">Identifying network attacks with a genetic algorithm</a></li><li><a href="#hybrid-blockchains-for-iot">Hybrid blockchains for IoT</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#open-research-questions">Open research questions</a></li><li><a href="#start-here">Start here</a></li><li><a href="#papers">Papers</a></li></ul></details></nav>
+<nav class="toc" aria-label="On this page"><details><summary>On this page</summary><ul><li><a href="#live-packet">Live demo</a></li><li><a href="#fingerprinting-iot-devices-from-a-single-packet">Fingerprinting IoT devices from a single packet</a></li><li><a href="#identifying-network-attacks-with-a-genetic-algor">Identifying network attacks with a genetic algorithm</a></li><li><a href="#hybrid-blockchains-for-iot">Hybrid blockchains for IoT</a></li><li><a href="#key-terms">Key terms</a></li><li><a href="#discussion">Discussion</a></li><li><a href="#open-research-questions">Open research questions</a></li><li><a href="#start-here">Start here</a></li><li><a href="#papers">Papers</a></li></ul></details></nav>
 <div class="pcontent">
 <section class="brief b4" aria-label="In short"><div><h2>The question</h2><p>Can a network tell which device sent a packet, and which attack it is facing, from packet headers alone?</p></div><div><h2>Why it matters</h2><p>Vulnerable IoT devices have to be found and isolated quickly, without installing software on them.</p></div><div><h2>How we did it</h2><p>We compared feature selection methods from four families on the header fields of single TCP/IP packets, and let a genetic algorithm evolve the small set of traffic features an attack classifier uses.</p></div><div><h2>What we found</h2><p>One packet&#x27;s header named the device with 95.3% weighted accuracy, and features chosen by a genetic algorithm caught two denial-of-service floods every time and DNS botnets and OS scans about 95% of the time.</p></div></section>
 <figure class="live" data-demo="packet" aria-labelledby="live-packet">
@@ -113,6 +113,10 @@
 <p>Combining traffic fingerprints with ledger-based attestation, so a network knows which devices are present and whether any has been tampered with, cheaply enough for resource-constrained IoT deployments.</p>
 </section>
 
+<section class="pbrief">
+<h2 id="key-terms">Key terms</h2>
+<dl class="terms"><div><dt>Device fingerprinting</dt><dd>Telling what kind of device sent traffic from the traffic itself.</dd></div><div><dt>Packet header</dt><dd>The fields at the start of a packet, such as addresses, ports and flags, readable without the payload.</dd></div><div><dt>Feature selection</dt><dd>Choosing a small set of inputs that carries most of the information; filter, wrapper, embedded and search methods are its four families.</dd></div><div><dt>Genetic algorithm</dt><dd>A search that evolves candidate solutions by keeping and mixing the best ones.</dd></div><div><dt>Weighted accuracy</dt><dd>Accuracy averaged over classes in proportion to how many samples each has.</dd></div><div><dt>Botnet</dt><dd>A network of compromised machines controlled by an attacker.</dd></div></dl>
+</section>
 <section class="folded discussion"><details class="fold"><summary><h2 id="discussion">Discussion</h2><span class="ftag" aria-hidden="true"></span></summary><div class="foldbody">
 <figure class="pipe" aria-label="Where this work sits in the method: Sense, Fingerprint, Decide"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span></li><li class="on" style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span></li><li class="on" style="--i:2"><small>03</small><b>Decide</b><span>with a small model</span></li><li style="--i:3"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span></li><li style="--i:3"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span></li></ol><figcaption>Header fields that the network already sees become a device fingerprint, and a genetic algorithm picks the few that name each attack.</figcaption></figure><div class="disc"><div class="dc d-a reveal"><h3>What it shows</h3><p>One packet's header fields carried enough of a device's habits to name it most of the time (95.3% in our study), and a genetic algorithm found the small set of features that tell network attacks apart.</p></div><div class="dc d-b reveal"><h3>Where it falls short</h3><ul><li>Header fingerprints can pick up details of the capture, such as addresses and timestamps, instead of the device itself.</li><li>Devices change with firmware updates, so a fingerprint learned once drifts.</li><li>More traffic is encrypted every year, which limits what headers alone can say.</li></ul></div><div class="dc d-c reveal"><h3>What it means</h3><p>Network operators can build a device inventory from traffic they already collect, with no software on the devices. The leak-free benchmark and encrypted-traffic projects test how far that holds.</p></div></div>
 </div></details></section>
@@ -160,7 +164,7 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated December 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="../site.js?v=701dcc89"></script>
-<script src="../live/packet.js?v=701dcc89"></script>
+<script src="../site.js?v=747ddbca"></script>
+<script src="../live/packet.js?v=747ddbca"></script>
 </body>
 </html>

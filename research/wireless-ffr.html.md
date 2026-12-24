@@ -70,6 +70,26 @@ Reported results: same thesis, Table 4.4. FFR is fractional frequency reuse, sho
 
 The same physical-layer facts, shared spectrum and interference, sit under my later security work on [GPS jamming](https://gkar87.github.io/research/vehicles.html) and [V2X messages](https://gkar87.github.io/research/planned-v2x.html).
 
+## Key terms
+
+- **Subcarrier**
+  One of the many narrow frequency slices into which a cell's band is divided.
+
+- **Frequency reuse**
+  Using the same frequencies again in other cells; neighbors must avoid sharing at their edges.
+
+- **Fractional frequency reuse**
+  Cell centers reuse the whole band while cell edges get slices their neighbors do not use.
+
+- **Interference**
+  Signals from neighboring cells that drown out the wanted signal, worst at the cell edge.
+
+- **Throughput**
+  How much data the cell delivers per second.
+
+- **Jain's fairness index**
+  A number from 0 to 1 for how evenly throughput is shared; 1 means everyone gets the same.
+
 ## Discussion
 
 **

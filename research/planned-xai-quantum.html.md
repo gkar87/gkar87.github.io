@@ -42,6 +42,43 @@ A good fit if you enjoy quantum circuits and Shapley values. No research experie
 - **Data**
   The iris data that ships with scikit-learn, then a small security dataset.
 
+## Project brief
+
+- **Goal**
+  Gate-level Shapley values for small quantum classifiers with stability checks, a test of whether the entangling gates add value, and pruned circuits with their accuracy and depth.
+
+- **Starting argument**
+  In a small quantum classifier on simple data, a few rotation gates should carry most of the accuracy, the ranking should be stable across random starts, and the entangling gates should add little. If so, low-value gates can be removed to make circuits shorter and less noisy without losing accuracy.
+
+- **What would prove it wrong**
+  If gate rankings change from one random start to the next, the values do not describe the circuit; if removing entangling gates costs real accuracy, they matter more than argued.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-xai-quantum.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-xai-quantum.html#milestones) and [first month](https://gkar87.github.io/research/planned-xai-quantum.html#start-here) give the steps.
+
+### Key terms
+
+- **Qubit**
+  The basic unit of a quantum computer, which can be in a combination of 0 and 1.
+
+- **Gate**
+  An operation on one or two qubits; rotation gates have trainable angles.
+
+- **Entangling gate**
+  A two-qubit gate, such as CNOT, that links qubits so they cannot be described separately.
+
+- **Variational quantum classifier**
+  A circuit with trainable gate angles, trained like a small neural network.
+
+- **Shapley value**
+  A fair share of credit for each player in a game, here each gate's share of the accuracy.
+
+- **Circuit depth**
+  The number of gate layers; deeper circuits pick up more noise on real hardware.
+
+### Datasets
+
+- [scikit-learn](https://scikit-learn.org/stable/getting_started.html) Classical machine learning, pipelines and cross-validation. **In this project:** Ships the iris data used to check the method before any security data.
+
 ## Background
 
 **

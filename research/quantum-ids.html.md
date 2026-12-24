@@ -84,6 +84,26 @@ The wavelet-to-quantum pipeline also works on light. In *IEEE Access* (2025) we 
 
 Moving hybrid and compact deep models from offline benchmarks to deployable detectors for IoT gateways and mobile devices, with explanations a network operator can act on.
 
+## Key terms
+
+- **Hybrid quantum-classical network**
+  A deep-learning model in which a small quantum circuit makes part of the decision.
+
+- **Qubit**
+  The basic unit of a quantum computer, which can be in a combination of 0 and 1.
+
+- **DDoS**
+  Distributed denial of service: flooding a network or service with traffic from many machines.
+
+- **Wavelet transform**
+  A way to break a signal into patterns at different scales; here it turns records into images a CNN can read.
+
+- **CNN**
+  Convolutional neural network: a model that learns local patterns in images.
+
+- **Software-defined network**
+  A network whose routing is controlled by software from a central controller.
+
 ## Discussion
 
 **

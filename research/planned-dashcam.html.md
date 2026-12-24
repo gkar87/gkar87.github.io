@@ -44,6 +44,44 @@ A good fit if you enjoy video, object detection and tracking. No research experi
 - **Data**
   Public driving videos (BDD100K).
 
+## Project brief
+
+- **Goal**
+  Count, lane and speed error from a moving dash cam, by distance and traffic level, with today's detectors and trackers, and a measured answer to whether it runs in real time on in-car hardware.
+
+- **Starting argument**
+  Counting and lane placement stay accurate near the car, but a pixel of box jitter far away becomes meters of position error, so speed error grows quickly with distance. A distance cut-off should matter more than which detector is used, and lost tracks, not missed boxes, should cause most counting error in dense traffic.
+
+- **What would prove it wrong**
+  If speed error stays flat with distance, or if better detectors fix most of the error, the bottleneck is not geometry and tracking as argued.
+
+A starting argument is the position the project begins from. The research tests it; it is not a result. The [research questions](https://gkar87.github.io/research/planned-dashcam.html#research-questions) split it into parts, and the [milestones](https://gkar87.github.io/research/planned-dashcam.html#milestones) and [first month](https://gkar87.github.io/research/planned-dashcam.html#start-here) give the steps.
+
+### Key terms
+
+- **Object detector**
+  A model that draws a box around each car, person or sign in an image and names it.
+
+- **Tracker**
+  Code that links boxes across frames so each car keeps one ID.
+
+- **ID switch**
+  When a tracker gives one car a new ID or swaps two cars' IDs.
+
+- **Flat-road camera model**
+  Turning a box's bottom edge into a distance by assuming the road is flat and knowing the camera's height and angle.
+
+- **Ground truth**
+  The true count, lane or speed that an estimate is scored against.
+
+- **MOT format**
+  A plain text format for tracking results: frame, ID and box per line.
+
+### Datasets
+
+- [BDD100K](https://github.com/bdd100k/bdd100k) Dash-cam videos from many cities, with boxes and tracks at five frames a second. **In this project:** Dash-cam video with boxes and tracks to score counts and lanes.
+- [BrnoCompSpeed](https://arxiv.org/abs/1702.06441) Video with car speeds measured by laser gates; the link is the paper. **In this project:** Shows how to check a speed estimate honestly against measured speeds.
+
 ## Background
 
 **
