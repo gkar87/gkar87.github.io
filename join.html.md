@@ -40,7 +40,7 @@ Need background first? The [study guide](https://gkar87.github.io/study.html) li
 
 ## Find a project
 
-Twenty-eight projects I will start with incoming students, eight of them in explainable AI, an easy place to start, and three in object detection. Pick what interests you; each page gives the research questions, milestones, starter code and a step-by-step plan.
+Twenty-nine projects I will start with incoming students, eight of them in explainable AI, an easy place to start, and three in object detection. Pick what interests you; each page gives the research questions, milestones, starter code and a step-by-step plan.
 
 [
 

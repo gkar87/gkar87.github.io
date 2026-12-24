@@ -34,7 +34,7 @@ PAPER = {
     'quantum-spectra': ('dutta2025quanvolutional', 'IEEE Access, 2025'),
     'iot-identity': ('aksoy2024comparative', 'ICISSP, 2024'),
     'side-channels': ('liu2015snooping', 'ACM MobiCom, 2015'),
-    'applied-ai': ('aydogan2025attrition', 'Expert Systems, 2025'),
+    'applied-ai': ('aydogan2025attrition', 'IEEE LA-CCI, 2025'),
     'wireless-ffr': ('kar2011performance', 'M.S. thesis, Bilkent University, 2011'),
 }
 
