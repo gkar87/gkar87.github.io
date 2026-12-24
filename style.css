@@ -1166,3 +1166,14 @@ ul.dsets .du{font-size:.92rem}
 ul.dsets .du b{font-weight:600;color:var(--accent-3)}
 @media (max-width:640px){dl.terms{grid-template-columns:1fr}}
 @media print{dl.garg>div,ul.dsets li{break-inside:avoid}}
+
+/* Dec 24, 2026: five-year plan (research.html) and teaching approach (teaching.html) */
+.plan5 .thread p{font-size:.94rem}
+.plan5 .thread .tareas a{color:var(--accent)}
+ol.plan-steps{list-style:none;margin:1.2rem 0 1rem;padding:0;display:grid;gap:.7rem}
+ol.plan-steps li{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.8rem 1rem;border:1px solid var(--line);border-left:4px solid var(--accent-3);border-radius:0 12px 12px 0;background:var(--surface)}
+ol.plan-steps b{font-family:var(--serif);font-size:1.05rem}
+ol.plan-steps span{line-height:1.6}
+ul.teach-how{list-style:none;margin:0 0 1.2rem;padding:0;display:grid;gap:.6rem;max-width:68ch}
+ul.teach-how li{padding-left:1rem;border-left:3px solid var(--accent)}
+@media (max-width:640px){ol.plan-steps li{grid-template-columns:1fr;gap:.2rem}}

@@ -25,7 +25,7 @@
 <meta property="og:site_name" content="Gorkem Kar">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /shared head -->
-<link rel="stylesheet" href="style.css?v=747ddbca">
+<link rel="stylesheet" href="style.css?v=e79d0c1e">
 </head>
 <body class="sub" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -436,6 +436,22 @@
   <p class="dirs-intro">Every project on this site follows the same five steps. The published work is strongest on the first four; several open projects are built around the fifth.</p>
   <figure class="pipe" aria-label="Where this work sits in the method: Sense, Fingerprint, Decide, Deploy, Stress-test"><ol><li class="on" style="--i:0"><small>01</small><b>Sense</b><span>a signal the system ignores</span><em>GPS signal strength on phones, the sound of a key press, packet headers</em></li><li class="on" style="--i:1"><small>02</small><b>Fingerprint</b><span>the behavior inside it</span><em>pre-trip timing gaps, time difference of arrival, wavelet scaleograms</em></li><li class="on" style="--i:2"><small>03</small><b>Decide</b><span>with a small model</span><em>SVMs, CNNs and LSTMs, two-qubit circuits, BERTurk</em></li><li class="on" style="--i:3"><small>04</small><b>Deploy</b><span>at the edge or on real hardware</span><em>roadside points, vehicle edge nodes, an IonQ quantum processor</em></li><li class="on" style="--i:4"><small>05</small><b>Stress-test</b><span>attack it, explain it, benchmark it fairly</span><em>matched baselines, leak-free splits, constrained attacks (open projects)</em></li></ol><figcaption>Examples under each step come from published papers, except where marked as open projects.</figcaption></figure>
 </section>
+<section id="next-five">
+  <h2>The next five years</h2>
+  <p class="dirs-intro">From 2027 to 2031 my group works toward one goal: security that uses AI people can check, runs on the device that needs it, and is tested on honest data. Four lines of work lead there. Each builds on published results and on open projects already planned on this site.</p>
+  <div class="threads plan5">
+    <div class="thread"><h3>Trustworthy data in connected vehicles</h3><p class="tareas">Builds on: finding GPS jammers (ACM CCS 2014), identifying drivers from bus data and dash-cam traffic estimation (ACM/IEEE SEC 2017)</p><p>Check GPS, in-vehicle network and V2X data against what the car itself measures, with detectors small enough for in-car hardware.</p><p class="tareas">Open projects: <a href="research/planned-gnss.html">GNSS spoofing</a>, <a href="research/planned-can.html">in-vehicle intrusions</a>, <a href="research/planned-v2x.html">ghost vehicles</a>, <a href="research/planned-dashcam.html">dash-cam traffic</a></p></div>
+    <div class="thread"><h3>Honest, lightweight intrusion detection</h3><p class="tareas">Builds on: hybrid quantum-classical detection (EPJ Quantum Technology 2025) and evolved traffic features (Electronics 2024)</p><p>Remove shortcuts from intrusion benchmarks, test fairly whether a quantum layer helps, and shrink detectors to fit a gateway or a microcontroller.</p><p class="tareas">Open projects: <a href="research/planned-benchmark.html">leak-free benchmarks</a>, <a href="research/planned-quantum.html">does a quantum layer help?</a>, <a href="research/planned-tinyml.html">detection on the device</a>, <a href="research/planned-federated.html">federated detection</a></p></div>
+    <div class="thread"><h3>Device identity that is hard to fake</h3><p class="tareas">Builds on: identifying IoT devices from a single packet (ICISSP 2024)</p><p>Pair traffic fingerprints with radio fingerprints so a clone has to fake both, and measure what post-quantum cryptography costs small devices.</p><p class="tareas">Open projects: <a href="research/planned-rf.html">radio fingerprints</a>, <a href="research/planned-blockchain.html">ledger identity</a>, <a href="research/planned-pqc.html">post-quantum IoT</a></p></div>
+    <div class="thread"><h3>Language models as tools and targets</h3><p class="tareas">Builds on: explainable food-fraud detection (Expert Systems 2025) and student-led work on a campus chatbot and on fairness tuning, both under submission</p><p>Use language models to analyze encrypted traffic and triage alerts without inventing facts, and test how they can be attacked and how fairly they decide.</p><p class="tareas">Open projects: <a href="research/planned-encrypted.html">encrypted traffic</a>, <a href="research/planned-llmsoc.html">alert triage</a>, <a href="research/planned-rag.html">chatbot security</a>, <a href="research/planned-fairness.html">fairness tuning</a></p></div>
+  </div>
+  <p class="dirs-intro">Across all four, explanations are tested the way detectors are: an explanation counts only if it holds up when someone checks it (<a href="research/planned-xai.html">explanations you can check</a>).</p>
+  <ol class="plan-steps">
+    <li><b>2027 and 2028</b><span>Students start on the open projects with the starter code and first-month plans on this site. The three student-led papers under submission are brought to publication, with code and data released alongside. External proposals build on the traffic-fingerprinting work.</span></li>
+    <li><b>2029 to 2031</b><span>The four lines meet around one question: can a small model, whose explanations have been checked, be trusted on the device? Shared datasets of recorded drives, device traffic and radio signals let later students start from what earlier ones built.</span></li>
+  </ol>
+  <p class="dirs-intro">Success means student-led papers in refereed venues, datasets and code that other groups reuse, and external funding for the group.</p>
+</section>
 <section class="next-steps">
   <div class="grid3">
     <a class="ncard" href="join.html"><b>Join my group</b><span>Pick an open project, follow its first-month plan, and email me.</span></a>
@@ -465,6 +481,6 @@
   <div class="wrap fbase"><span>© 2026 Gorkem Kar · Last updated December 2026</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<script src="site.js?v=747ddbca"></script>
+<script src="site.js?v=e79d0c1e"></script>
 </body>
 </html>
