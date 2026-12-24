@@ -600,4 +600,47 @@ Every project on this site follows the same five steps. The published work is st
 
 Examples under each step come from published papers, except where marked as open projects.
 
+## The next five years
+
+From 2027 to 2031 my group works toward one goal: security that uses AI people can check, runs on the device that needs it, and is tested on honest data. Four lines of work lead there. Each builds on published results and on open projects already planned on this site.
+
+### Trustworthy data in connected vehicles
+
+Builds on: finding GPS jammers (ACM CCS 2014), identifying drivers from bus data and dash-cam traffic estimation (ACM/IEEE SEC 2017)
+
+Check GPS, in-vehicle network and V2X data against what the car itself measures, with detectors small enough for in-car hardware.
+
+Open projects: [GNSS spoofing](https://gkar87.github.io/research/planned-gnss.html), [in-vehicle intrusions](https://gkar87.github.io/research/planned-can.html), [ghost vehicles](https://gkar87.github.io/research/planned-v2x.html), [dash-cam traffic](https://gkar87.github.io/research/planned-dashcam.html)
+
+### Honest, lightweight intrusion detection
+
+Builds on: hybrid quantum-classical detection (EPJ Quantum Technology 2025) and evolved traffic features (Electronics 2024)
+
+Remove shortcuts from intrusion benchmarks, test fairly whether a quantum layer helps, and shrink detectors to fit a gateway or a microcontroller.
+
+Open projects: [leak-free benchmarks](https://gkar87.github.io/research/planned-benchmark.html), [does a quantum layer help?](https://gkar87.github.io/research/planned-quantum.html), [detection on the device](https://gkar87.github.io/research/planned-tinyml.html), [federated detection](https://gkar87.github.io/research/planned-federated.html)
+
+### Device identity that is hard to fake
+
+Builds on: identifying IoT devices from a single packet (ICISSP 2024)
+
+Pair traffic fingerprints with radio fingerprints so a clone has to fake both, and measure what post-quantum cryptography costs small devices.
+
+Open projects: [radio fingerprints](https://gkar87.github.io/research/planned-rf.html), [ledger identity](https://gkar87.github.io/research/planned-blockchain.html), [post-quantum IoT](https://gkar87.github.io/research/planned-pqc.html)
+
+### Language models as tools and targets
+
+Builds on: explainable food-fraud detection (Expert Systems 2025) and student-led work on a campus chatbot and on fairness tuning, both under submission
+
+Use language models to analyze encrypted traffic and triage alerts without inventing facts, and test how they can be attacked and how fairly they decide.
+
+Open projects: [encrypted traffic](https://gkar87.github.io/research/planned-encrypted.html), [alert triage](https://gkar87.github.io/research/planned-llmsoc.html), [chatbot security](https://gkar87.github.io/research/planned-rag.html), [fairness tuning](https://gkar87.github.io/research/planned-fairness.html)
+
+Across all four, explanations are tested the way detectors are: an explanation counts only if it holds up when someone checks it ([explanations you can check](https://gkar87.github.io/research/planned-xai.html)).
+
+1. **2027 and 2028** Students start on the open projects with the starter code and first-month plans on this site. The three student-led papers under submission are brought to publication, with code and data released alongside. External proposals build on the traffic-fingerprinting work.
+2. **2029 to 2031** The four lines meet around one question: can a small model, whose explanations have been checked, be trusted on the device? Shared datasets of recorded drives, device traffic and radio signals let later students start from what earlier ones built.
+
+Success means student-led papers in refereed venues, datasets and code that other groups reuse, and external funding for the group.
+
 [**Join my group** Pick an open project, follow its first-month plan, and email me.](https://gkar87.github.io/join.html) [**Read the papers** Every paper, with Cite buttons and free-to-read links.](https://gkar87.github.io/publications.html) [**Demos** All 30 live demos on one page.](https://gkar87.github.io/tryit.html)

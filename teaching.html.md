@@ -10,6 +10,20 @@ Students learn computing by building it on real problems.
 
 Every graduate course I teach comes with interactive, browser-based notes, so students can run SQL, Python, and algorithms live as they read, with nothing to install. In machine learning that means training and debugging on a messy, real dataset; in algorithms, proving a time bound and then watching it in running code; in databases, designing a schema that survives real queries. My research comes into the classroom too: intrusion detection, IoT fingerprinting and connected vehicles are case studies, and Advanced Algorithms opens by turning GPS navigation into a graph and rerunning Dijkstra's algorithm as traffic changes. My courses use the same tools as the [29 open research projects](https://gkar87.github.io/join.html#projects), so students who enjoy a course can carry it into research.
 
+## How I teach
+
+- **Build it to learn it.** Students write and run code on real problems from the first week, in each course's interactive notes.
+- **One standard for everyone.** In courses that undergraduate and graduate students take together, both meet the same expectations, with the same assignments and the same grading.
+- **From the classroom into research.** Students who enjoy a course can continue in a Master's project or one of the open research projects, which use the same tools.
+
+**1,190+** students taught at UCM since 2023
+
+**5** courses taught at UCM, each with its own site of interactive notes
+
+**6** M.Sc. theses supervised, 4 became student-led journal papers
+
+**2015** Teaching Assistant of the Year, Rutgers University
+
 ## Spring 2027
 
 CS 4600/5200 · Spring 2027
@@ -20,7 +34,7 @@ E-R modeling, relational design, normalization, SQL, query optimization and conc
 
 [Course site](https://gkar87.github.io/Spring2027_Database/) [Materials on GitHub](https://github.com/gkar87/Spring2027_Database)
 
-CS 5700 · Spring 2027
+CS 4700/5700 · Spring 2027
 
 ### Artificial Intelligence
 
