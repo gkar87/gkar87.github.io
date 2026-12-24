@@ -1177,3 +1177,16 @@ ol.plan-steps span{line-height:1.6}
 ul.teach-how{list-style:none;margin:0 0 1.2rem;padding:0;display:grid;gap:.6rem;max-width:68ch}
 ul.teach-how li{padding-left:1rem;border-left:3px solid var(--accent)}
 @media (max-width:640px){ol.plan-steps li{grid-template-columns:1fr;gap:.2rem}}
+/* Dec 24, 2026: phone pass. Touch-size dots on the home research map, wider demos and a turn-sideways hint on narrow screens, roomier brief boxes */
+@media (pointer:coarse){
+  .rmap.mini .rm-p{width:1.75rem;height:1.75rem}
+  .rmap.mini .rm-dir ul{gap:.1rem}
+}
+@media (max-width:560px){
+  .live{margin-left:-1.25rem;margin-right:-1.25rem;border-radius:0;border-left:0;border-right:0}
+  dialog.demo-dlg .live{margin-left:0;margin-right:0}
+  section.pbrief dl.garg>div{padding:.7rem .75rem .75rem}
+}
+@media (max-width:600px) and (orientation:portrait){
+  .live .ctrl::before{content:"Turn your phone sideways to see this demo larger.";flex-basis:100%;font-size:.8rem;color:var(--muted)}
+}

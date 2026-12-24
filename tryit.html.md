@@ -374,7 +374,7 @@ Explainable models for food fraud and employee attrition, crime prediction, and 
 - **Project**
   [Explainable and applied AI](https://gkar87.github.io/research/applied-ai.html)
 - **Paper**
-  [Explainable AI-driven exploration of employee attrition mechanisms](https://gkar87.github.io/publications.html#aydogan2025attrition) Expert Systems, 2025
+  [Explainable AI-driven exploration of employee attrition mechanisms](https://gkar87.github.io/publications.html#aydogan2025attrition) IEEE LA-CCI, 2025
 
 [Play](https://gkar87.github.io/research/applied-ai.html#live-shap)
 
