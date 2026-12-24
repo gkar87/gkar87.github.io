@@ -90,21 +90,21 @@ Our PredriveID work showed that the rhythm of starting a car is enough to tell d
 
 ## Research questions
 
-1. Which in-car signals identify a driver, and do different explanation methods agree on them?
+1. On the HCRL driving data split in time, do permutation importance, SHAP and drop-and-retrain put the same signals in their top five?
 
 - **Hypothesis**
   Pedal and steering behavior carry most of the identity, and the methods agree on the top few signals.
 - **How we would test it**
   Compare permutation importance, SHAP and drop-and-retrain on the HCRL data with a split in time.
 
-2. Is the driver recognized by habits, or by the route and the car's state on that trip?
+2. Do the top signals stay on top when the model is tested on separate stretches of driving rather than nearby seconds, or are they trip conditions such as engine temperature?
 
 - **Hypothesis**
   Some top signals describe the trip (engine temperature, fuel) rather than the person, and lose value on new trips.
 - **How we would test it**
   Explain models tested on nearby and on separate stretches of driving, and compare which signals stay on top.
 
-3. How much of a driver's identity leaks through the few signals an insurance dongle or phone app collects?
+3. Using only the signals an insurance dongle or phone app collects, how far above chance can a model tell the ten drivers apart?
 
 - **Hypothesis**
   A handful of signals still tells drivers apart well above chance.

@@ -93,21 +93,21 @@ Few-shot results are known to swing with which examples are picked, and large vi
 
 ## Research questions
 
-1. For a rare road object, how many labeled examples does a detector need before it beats a text prompt to an open-vocabulary model?
+1. On rare road classes and RF100-VL, at what number of labeled examples does a fine-tuned small detector first beat Grounding DINO and OWLv2 text prompts on average precision?
 
 - **Hypothesis**
   Prompts win at one or two examples; a handful of labeled examples overtakes them for unusual objects.
 - **How we would test it**
   Fine-tune small detectors on K = 1 to 30 examples and compare with Grounding DINO and OWLv2 prompts on the same test images.
 
-2. How much does the result depend on which few examples were labeled?
+2. With only a few labeled examples, is the spread in average precision across random picks of those examples as large as the gap between methods?
 
 - **Hypothesis**
   The spread across random picks is as large as the gap between methods at small K.
 - **How we would test it**
   Repeat every K with several random picks and report the mean and spread, as TFA recommends.
 
-3. Can an open-vocabulary model label the examples instead of a person, and how much correcting do its labels need?
+3. How close does a detector trained on Grounding DINO's labels, with a share of them corrected by hand, come to one trained on hand labels, measured by average precision?
 
 - **Hypothesis**
   Auto-labels plus a few corrected boxes come close to hand labels for common shapes and fail for unusual ones.

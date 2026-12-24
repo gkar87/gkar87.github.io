@@ -101,14 +101,14 @@ Post-quantum keys are larger, and recorded traffic can be attacked later. Illust
 - **How we would test it**
   Measure TLS and MQTT-over-TLS handshakes on several boards with an energy meter, alone and in hybrid mode.
 
-2. Which devices and protocols cannot make the move without hardware changes, and what is the cheapest workable path for them?
+2. Which of the tested boards cannot finish a post-quantum TLS handshake within their memory, time or energy limits, and does a protocol change such as cached or compressed certificates bring them within those limits?
 
 - **Hypothesis**
   For the smallest radios, protocol changes such as cached or compressed certificates matter more than faster cryptography.
 - **How we would test it**
   Map device classes against measured costs and test cheaper protocol options on the hardest cases.
 
-3. Do larger post-quantum handshakes confuse traffic-based tools, such as device fingerprinting and intrusion detectors trained on today's traffic?
+3. How much accuracy do device-fingerprinting and intrusion models trained on today's handshakes lose on post-quantum handshakes, and how much new traffic does retraining need?
 
 - **Hypothesis**
   Fingerprinting and intrusion models trained on today's handshakes misread post-quantum ones until retrained.

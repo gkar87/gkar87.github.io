@@ -93,21 +93,21 @@ Shrink a detector until it fits on a microcontroller, then check packets on the 
 
 ## Research questions
 
-1. How small can a packet-header detector get, through feature selection, pruning and quantization, before detection accuracy or false-alarm rate degrades?
+1. On TON_IoT, what is the smallest size to which feature selection, pruning and quantization can shrink a packet-header detector while its detection rate and false-alarm rate stay within a margin of the full model fixed in advance?
 
 - **Hypothesis**
   Header-level detectors keep their detection rate down to a few kilobytes, and quantization costs less than pruning.
 - **How we would test it**
   Compress step by step and plot detection rate and false alarms against model size on fixed test sets.
 
-2. Which model families (small trees, tiny neural networks, autoencoders) give the best accuracy per kilobyte and per millijoule?
+2. At the same memory budget on a microcontroller, which family (small trees, tiny neural networks or autoencoders) gives the highest detection rate per kilobyte and per millijoule?
 
 - **Hypothesis**
   Small trees give the best accuracy per kilobyte on header features; tiny networks win only when timing patterns matter.
 - **How we would test it**
   Compare families at matched memory budgets on a microcontroller, measuring energy per inference.
 
-3. Can an on-device detector keep learning normal traffic without being taught to accept an attack?
+3. Under a slow poisoning attack during on-device learning, how long does an unguarded update rule take to start missing the attack, and does gating updates on confidence prevent it?
 
 - **Hypothesis**
   Unguarded online updates can be poisoned by a slow attack; gating updates on confidence prevents most of it.

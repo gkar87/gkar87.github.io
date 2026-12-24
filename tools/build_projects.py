@@ -11,6 +11,7 @@ from directions import start_here_detailed  # detailed Start here steps (Nov 27)
 from discuss import discussion
 import headstart  # milestones, starter code and recent papers for open projects (Nov 28)
 import fit  # "Is this project for you?" card and hero facts for open projects (Dec 2026)
+import sharpen  # sharpened research questions (Dec 24, 2026)
 import brief as projbrief  # goal, starting argument, key terms and datasets for open projects (Dec 24, 2026)
 import json
 import seo  # search-result titles and descriptions
@@ -1352,6 +1353,7 @@ def rqs(items):
     out = '<ol class="rqx">'
     for q in items:
         h, t = RQX.get(q[:40], (None, None))
+        q, h, t = sharpen.apply(q, h, t)   # Dec 24, 2026: sharpened wording lives in tools/sharpen.py
         out += f'<li class="reveal"><p class="q">{q}</p>'
         if h:
             out += f'<dl><dt>Hypothesis</dt><dd>{h}</dd><dt>How we would test it</dt><dd>{t}</dd></dl>'
@@ -2390,13 +2392,13 @@ OPENQ['quantum-ids'].append(
    [('planned-federated', 'federated intrusion detection')]))
 
 OPENQ['wireless-ffr'] = [
-  ('Is one combined score, throughput times fairness, a good way to pick a trade-off, or does it hide which users lose?',
+  ('When splits are ranked by throughput times fairness, how often is the top-ranked split one that gives edge users less throughput than another split near the top?',
    'The thesis ranked every split by the product of throughput and Jain\'s fairness index. A single score can favor a split that gives edge users much less if the center gains enough, and machine learning faces the same question when fairness is tuned with one setting.',
    [('planned-fairness', 'fairness tuning')]),
-  ('Do Jain\'s fairness index and the inequality measures used in machine learning agree on which choice is fairer?',
+  ('Do Jain\'s fairness index and a generalized entropy index, the inequality measure used in machine learning fairness work, rank the same subcarrier splits in the same order?',
    'Jain\'s index looks at how evenly throughput is shared; fairness work in machine learning measures how evenly benefit is spread across people. The thesis used only the first, so whether the two rank the same choices the same way is untested here.',
    [('planned-fairness', 'fairness tuning')]),
-  ('Can a device that lies about where it is, or how good its signal is, pull spectrum toward itself when the split adapts to users?',
+  ('How far can one device that misreports its position or signal quality shift an adaptive split toward itself?',
    'The adaptive split follows where users are. A device that misreports its position or signal quality could shift the split, the same kind of false report our vehicle work tries to catch.',
    [('planned-v2x', 'ghost vehicles in V2X'), ('planned-rf', 'RF fingerprinting')]),
 ]

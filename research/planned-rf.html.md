@@ -95,21 +95,21 @@ My work on device identity reads fingerprints from packet headers (ICISSP 2024),
 
 ## Research questions
 
-1. Which radio imperfections give a stable fingerprint for low-cost IoT radios over days and changing conditions?
+1. For low-cost IoT radios recorded over several days, temperatures and battery levels, which features (such as frequency offset and IQ imbalance) drift less than the gap between devices?
 
 - **Hypothesis**
   Frequency offset and IQ imbalance give the most stable cues, but some of them shift with temperature and supply voltage.
 - **How we would test it**
   Record the same devices over days, temperatures and battery levels, and measure how far each feature drifts compared with the gap between devices.
 
-2. Does a fingerprint learned in one place still work after the radio moves to another, and how can the channel be kept out of it?
+2. How much accuracy does a fingerprint classifier lose when it is trained in one room or on one day and tested in another, and how much of that loss does channel equalization or augmentation recover?
 
 - **Hypothesis**
   Classifiers trained in a single environment partly learn the channel; training across channels, or removing the channel first, keeps more accuracy after a move.
 - **How we would test it**
   Train in one room or day and test in another, with and without channel equalization and augmentation, and report the drop in accuracy.
 
-3. Can RF fingerprints and traffic fingerprints check each other, so that a cloned device must fake both?
+3. When a clone fakes either the radio fingerprint or the traffic fingerprint, how often does requiring both to match catch it, compared with either check alone?
 
 - **Hypothesis**
   Requiring both the radio signature and the packet-level behavior to match makes cloning a device much harder than either check alone.

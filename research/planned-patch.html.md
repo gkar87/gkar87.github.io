@@ -95,21 +95,21 @@ The project is a good fit for a student who likes both deep learning and securit
 
 ## Research questions
 
-1. How large and where must a printed patch be to hide a person from a modern detector, at the distances and angles a car sees?
+1. What share of the torso must a printed patch cover to hide most people from a modern detector (person recall below one half), at the distances and angles a car sees?
 
 - **Hypothesis**
   A patch covering a modest share of the torso hides most people from the detector it was made for, at short range.
 - **How we would test it**
   Optimize patches of several sizes in simulation and on COCO people, then print the best ones and test in the lab.
 
-2. Does a patch made for one detector also hide people from another, including a transformer detector?
+2. How much does a patch optimized for one detector lower person recall on YOLO-style and RF-DETR detectors it was not trained on?
 
 - **Hypothesis**
   Patches carry over partly between detectors of the same family and much less to a transformer detector.
 - **How we would test it**
   Test each patch on YOLO-style and RF-DETR detectors it was not trained on.
 
-3. Which defense finds the hidden people, and what does it cost in false alarms and speed?
+3. Which defense, localize-and-remove or certified masking, recovers more hidden people, and how many false alarms and how much time does each add?
 
 - **Hypothesis**
   Removing unusually sharp regions works against plain patches; masking with guarantees costs more but survives smoother patches.

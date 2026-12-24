@@ -87,21 +87,21 @@ Links are text that anyone can read, so phishing detection is an easy place to s
 
 ## Research questions
 
-1. Which features of a phishing URL dataset predict the label almost perfectly on their own, and are they real warning signs or artifacts of how the data was collected?
+1. Which PhiUSIIL features score near perfectly in a one-feature model, and is each one a real warning sign or an artifact of how the data were collected?
 
 - **Hypothesis**
   Some ready-made features score near perfectly alone because of how legitimate and phishing pages were collected.
 - **How we would test it**
   Train one-feature models on each feature, then read samples of the flagged ones to explain why they work.
 
-2. Do SHAP and LIME explanations of a URL detector point to the same parts of a link that a security-aware reader would?
+2. For fifty links, how often do the top features from SHAP and LIME fall on the part of the link that two security-aware readers mark as suspicious?
 
 - **Hypothesis**
   The methods agree with each other more than with readers, who look at the domain first.
 - **How we would test it**
   Have two readers mark the suspicious part of fifty links, and compare with each method's top features.
 
-3. How well does a detector built only from the URL text hold up on links from a newer source?
+3. How much accuracy does a URL-only detector trained on PhiUSIIL lose on a newer, separately collected list of links, and which features lose their weight?
 
 - **Hypothesis**
   Accuracy drops on newer links, and the explanations show which features stopped working.

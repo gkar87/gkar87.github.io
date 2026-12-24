@@ -94,19 +94,19 @@ The core experiment: give a quantum circuit layer and a classical layer with the
 
 ## Research questions
 
-1. Against classical twins with matched parameter counts and the same tuning budget, where does the quantum layer change detection accuracy, if anywhere?
+1. On CIC-IDS2017 flows reduced to a few features, does a hybrid quantum layer beat a classical twin with the same parameter count and tuning budget by more than the variation across random seeds?
 
 - **Hypothesis**
   Once size, tuning budget and preprocessing are matched, most of the gap between quantum and classical layers falls within test-set noise.
 - **How we would test it**
   Paired comparisons over many random seeds, with confidence intervals and McNemar's test, and the classical twin tuned as hard as the quantum model.
 
-2. How do the data encoding, the circuit depth and the number of qubits affect what the model can learn and whether it still trains?
+2. At a fixed number of qubits, does changing the data encoding move test accuracy more than changing the circuit depth, and at what depth do gradients become too small to train?
 
 - **Hypothesis**
   The encoding matters more than depth; deeper circuits run into flat training landscapes (barren plateaus) before they help.
 - **How we would test it**
-  Sweep encodings, depths and qubit counts, and track gradient variance during training next to accuracy.
+  Sweep encodings and depths at two or three qubit counts, and report test accuracy and the variance of gradients during training for every setting.
 
 3. How much of the simulator result survives real hardware noise, and what does a run cost in time and money?
 

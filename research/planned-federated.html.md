@@ -92,21 +92,21 @@ My group's detectors are built to be small enough for IoT gateways (EPJ Quantum 
 
 ## Research questions
 
-1. Does a federated intrusion detector trained across many gateways match one trained on pooled data, and how does that change as sites see more different traffic?
+1. How much detection rate does a federated detector lose against one trained on pooled data, as each simulated gateway's traffic becomes more different from the others'?
 
 - **Hypothesis**
   With mildly skewed data the federated model comes close to one trained on pooled data; as each site's traffic becomes more distinct, the gap widens unless each site keeps a small local layer.
 - **How we would test it**
   Split public IoT intrusion datasets across simulated gateways with controlled skew, and compare federated, local-only and pooled models on held-out sites and held-out attack types.
 
-2. How few poisoned clients does it take to plant a backdoor in a federated detector, and which aggregation rules stop it without hurting honest sites that look unusual?
+2. How many poisoned clients does it take to plant a backdoor under plain averaging and under median-style rules, and how much accuracy does each rule cost honest sites whose traffic is unusual?
 
 - **Hypothesis**
   A single client that scales its update can steer plain averaging; median-style rules resist it, but they also drift away from minority sites whose normal traffic looks unusual.
 - **How we would test it**
   Run poisoning and backdoor attacks with a growing share of malicious clients, and measure attack success and clean accuracy for each aggregation rule, including on minority sites.
 
-3. Can federated training fit the bandwidth and compute of real IoT gateways?
+3. Can each training round fit within a gateway's uplink and compute budget, and how much detection is lost when updates are compressed to fit?
 
 - **Hypothesis**
   Compressed updates and fewer, larger local steps keep traffic small enough for gateway uplinks with little loss in detection.

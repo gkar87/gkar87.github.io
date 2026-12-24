@@ -92,21 +92,21 @@ My dissertation at Rutgers was about making vehicle data available while keeping
 
 ## Research questions
 
-1. How identifying are the traces that connected cars share, and how many points does an attacker need to link one to a home or workplace?
+1. On GeoLife traces with names removed, what share can a simple home-and-work attack link to a home, as the number of points the attacker sees grows?
 
 - **Hypothesis**
   A few points near the start and end of a trip are enough to link most traces to a home or workplace, even when names are removed.
 - **How we would test it**
   Re-identify pseudonymous traces in public mobility datasets with simple home-and-work linking attacks, and report how the success rate grows with the number of points.
 
-2. Which protections keep traffic estimates useful while blocking re-identification: noise, cloaking, hiding trip ends or changing pseudonyms?
+2. At the same re-identification rate, which protection (noise, cloaking, hiding trip ends or changing pseudonyms) keeps road-level traffic estimates the most accurate?
 
 - **Hypothesis**
   Hiding trip ends and adding calibrated noise lowers re-identification sharply while road-level traffic estimates degrade only slowly.
 - **How we would test it**
   Apply noise, cloaking, trip-end suppression and pseudonym changes at several strengths, and plot re-identification against the error of the traffic estimates built from the same data.
 
-3. Can the protection run on the car or at the roadside edge, so no central collector ever holds raw traces?
+3. Can the privacy filter run on an embedded board in the car or at the roadside, at the message rates of a busy road, within delay and memory budgets fixed in advance?
 
 - **Hypothesis**
   Privacy filtering at the vehicle or roadside unit costs little compute and removes the need to trust a central collector with raw traces.

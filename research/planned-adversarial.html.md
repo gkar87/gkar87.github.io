@@ -91,21 +91,21 @@ Our hybrid quantum-classical detector (EPJ Quantum Technology, 2025) showed a me
 
 ## Research questions
 
-1. How much of the reported weakness of network intrusion detectors survives when attacks must keep the traffic valid and the attack working?
+1. On CIC-IDS2017, how much lower is the evasion rate of attacks that must keep packets valid and the attack working than that of attacks that change features freely?
 
 - **Hypothesis**
   Many feature-space attacks that look successful break the traffic they describe; once packets must stay valid and the attack must still work, far fewer evasions remain.
 - **How we would test it**
   Attack the same detectors twice, once in feature space and once with constraints that keep the traffic valid and the attack functional, and compare evasion rates.
 
-2. Which defenses survive realistic attackers who adapt to them, and what do they cost in false alarms?
+2. After adversarial training on realistic attacks, what evasion rate do adaptive attacks the detector never saw reach, and how many extra false alarms does the training cost?
 
 - **Hypothesis**
   Training on realistic adversarial traffic hardens a detector against the attacks it saw at a modest cost in false alarms; adaptive attackers will still find gaps.
 - **How we would test it**
   Train detectors with and without adversarial examples, then attack them with adaptive attacks they did not see, reporting evasion and false-alarm rates together.
 
-3. Do compact and hybrid quantum-classical detectors resist evasion better than classical models of the same size?
+3. Under the same realistic attacks, is a hybrid quantum-classical detector harder to evade than a classical model with the same parameter count and input encoding?
 
 - **Hypothesis**
   Our hybrid quantum work measured a robustness advantage against adversarial perturbation; part of it may come from model size and input encoding rather than the quantum layer.

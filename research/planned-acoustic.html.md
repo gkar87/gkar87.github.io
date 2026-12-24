@@ -96,21 +96,21 @@ Every key press makes a sound that reaches the microphones around it. Illustrati
 
 ## Research questions
 
-1. How accurately can keystrokes be recovered from audio captured by earbuds, smart speakers and common video-call apps, compared with a phone next to the keyboard?
+1. For the same typing sessions, what share of keystrokes do a ranging attack and a learning attack recover from earbuds, a smart speaker and each common call app, compared with a phone beside the keyboard?
 
 - **Hypothesis**
   Call compression and lower sample rates remove much of the timing detail ranging needs; attacks on spectral features degrade less.
 - **How we would test it**
   Record the same typing sessions through each device and app, and run ranging and learning attacks on identical keyboards and typists.
 
-2. Which parts of each pipeline (compression, noise suppression, echo cancellation, stereo or mono) remove the clues that ranging and learning attacks need?
+2. When each audio stage (compression, noise suppression, echo cancellation, mixing down to mono) is switched on by itself, how much does each attack's keystroke accuracy fall?
 
 - **Hypothesis**
   Noise suppression and resampling remove the most; mixing down to mono removes ranging entirely.
 - **How we would test it**
   Switch each processing stage on and off in an open audio pipeline and measure attack accuracy after each.
 
-3. Which cheap defenses, such as masking sounds or app settings, cut leakage without hurting the call?
+3. Which cheap defense lowers keystroke recovery the most while keeping a standard speech-quality score close to that of the undefended call?
 
 - **Hypothesis**
   Quiet masking noise in the keystroke band cuts leakage with little cost to call quality.

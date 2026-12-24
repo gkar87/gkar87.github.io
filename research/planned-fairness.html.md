@@ -92,21 +92,21 @@ The same tension appears in my M.S. thesis on [sharing spectrum in a cell](https
 
 ## Research questions
 
-1. Do the settings that serve group parity and benefit inequality move together, or does each step toward one cost the other?
+1. Across folktables tasks for several states, as the penalty slides from group parity toward benefit inequality, does improving one measure make the other worse?
 
 - **Hypothesis**
   The two goals pull apart on most tasks, and the gap is widest where the groups' base rates differ most.
 - **How we would test it**
   Sweep the mix and the strength of the penalty on folktables tasks for several states, and plot both measures for every model.
 
-2. How small can the validation set be before the chosen setting stops being the best one on fresh data?
+2. Below what validation-set size does the setting picked on validation differ from the best setting on a large held-out set in more than half of repeated draws?
 
 - **Hypothesis**
   Below a few hundred rows per group, the setting picked on validation is often not the best one on fresh data.
 - **How we would test it**
   Repeat the tuning on validation sets of many sizes and count how often the pick differs from the best setting on a large held-out set.
 
-3. Does a setting tuned on one state or year keep its meaning on another?
+3. When a setting is tuned on one state and year, how much does the parity gap it buys change on other states and later years, and does the order of settings stay the same?
 
 - **Hypothesis**
   The parity gap a setting buys shifts between states, while the order of settings stays roughly the same.

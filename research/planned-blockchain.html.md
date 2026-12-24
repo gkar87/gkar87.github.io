@@ -94,21 +94,21 @@ The ledger records who each device is; the gateway checks behavior against it an
 
 ## Research questions
 
-1. Does combining a ledger credential with a traffic fingerprint catch cloned, spoofed or tampered devices better than either check alone?
+1. In a testbed with staged cloning, spoofing and tampering, does the combined ledger-and-fingerprint check catch more attacks than the better of the two checks alone, at the same false-alarm rate?
 
 - **Hypothesis**
   The two checks fail in different ways, so together they catch clones that pass either one alone.
 - **How we would test it**
   Stage cloning, spoofing and tampering attacks in an IoT testbed and compare detection by each check and by both.
 
-2. How many devices and identity checks per second can a permissioned ledger on fog nodes handle before it becomes the bottleneck?
+2. As the number of devices grows, how many identity checks per second can a permissioned ledger on fog-class hardware handle before check latency passes a budget fixed in advance?
 
 - **Hypothesis**
   Edge identity checks fit within a permissioned ledger's capacity if fingerprint baselines are updated in batches.
 - **How we would test it**
   Load-test the ledger on fog-class hardware with growing device counts and update rates.
 
-3. Which attacks on the smart contracts and on the gateways themselves undermine the scheme, and which design rules prevent them?
+3. Which known attacks on the smart contracts and on the gateways succeed against the prototype, and which design rule stops each one?
 
 - **Hypothesis**
   A compromised gateway, not the ledger, is the weak point.

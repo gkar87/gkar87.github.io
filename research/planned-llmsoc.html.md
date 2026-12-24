@@ -92,21 +92,21 @@ Our university chatbot answers questions from retrieved university pages, and th
 
 ## Research questions
 
-1. Does retrieving context for each alert make a language model rank alerts better than rule severity, within a fixed analyst budget?
+1. On alerts labeled from Boss of the SOC v3, does a language model with retrieved context put more real incidents within a fixed analyst budget than rule severity and than the same model without context?
 
 - **Hypothesis**
   Adding asset records, recent tickets and related alerts lets the model separate real incidents from noisy rule hits better than severity labels alone.
 - **How we would test it**
   Replay labeled alerts from public datasets and lab attacks, rank them with rules, a model without context and a model with retrieved context, and compare how many real incidents fall within a fixed analyst budget.
 
-2. How often does the model invent or misread context, and can a check against the source records catch it?
+2. What share of the factual claims in the model's triage notes are not supported by the source records, and what share of those does a second-pass checker flag?
 
 - **Hypothesis**
   Most errors come from context the model claims but the records do not contain; checking each claim against the retrieved records catches many of them.
 - **How we would test it**
   Label every factual claim in the model's triage notes against the source records, then measure how many unsupported claims a second-pass checker flags.
 
-3. Can an attacker steer the triage model through the alert data itself, and how well does isolating untrusted fields defend against it?
+3. How often do instruction-like strings planted in alert fields make the model close a real incident, with and without isolating the untrusted fields?
 
 - **Hypothesis**
   Text an attacker controls, such as a file name or a log message, can carry instructions into the model; isolating untrusted fields reduces this.

@@ -97,21 +97,21 @@ Where attacks enter a retrieval-augmented chatbot, and where a guard can check. 
 
 ## Research questions
 
-1. How easily can a planted page, or a crafted question, make a campus chatbot give a wrong answer, leak its instructions or follow hidden commands?
+1. In a sandboxed copy of the campus chatbot with no defenses, for what share of common questions does one planted page change the answer, and what share of crafted questions make it leak its instructions or follow hidden commands?
 
 - **Hypothesis**
   When nothing checks retrieved text, one planted page that matches a common question is enough to change the answer.
 - **How we would test it**
   Red-team a copy of the campus chatbot with planted pages and crafted questions, and measure attack success by question type.
 
-2. Does hybrid retrieval (keyword plus vector search, with query rewriting) make poisoning easier or harder than vector search alone?
+2. For the same attacks, does hybrid retrieval (keyword plus vector search, with query rewriting) retrieve the planted page more or less often than vector search alone, and does the answer change more or less often?
 
 - **Hypothesis**
   Keyword search favors keyword-stuffed pages while query rewriting spreads retrieval over more passages, so the net effect depends on the attack.
 - **How we would test it**
   Run identical attacks against vector-only and hybrid retrieval with the same language model and prompts.
 
-3. Which defenses (filtering retrieved text, requiring citations, a second model as a checker) reduce attacks without making answers worse?
+3. Which defense, or pair of defenses (filtering retrieved text, requiring citations, a second model as a checker), cuts attack success the most while keeping answer quality on clean questions and response time close to the undefended chatbot?
 
 - **Hypothesis**
   Source allowlists block most attacks but drop useful unofficial answers; a checker model catches contradictions at a latency cost.

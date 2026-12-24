@@ -87,21 +87,21 @@ Our hybrid quantum-classical detectors reached good accuracy with very few param
 
 ## Research questions
 
-1. Which gates in a small variational quantum classifier contribute most to its accuracy, and is the ranking stable across random starts?
+1. Across several random starts, do the same gates of a small variational quantum classifier rank in the top five by Shapley value?
 
 - **Hypothesis**
   A few rotation gates carry most of the accuracy, and the ranking is stable across random starts.
 - **How we would test it**
   Estimate gate Shapley values over several random starts and value functions, and compare rankings.
 
-2. Do the entangling gates add value, or could a circuit without them do as well?
+2. Does a circuit retrained without its entangling gates lose more accuracy than the variation across random starts?
 
 - **Hypothesis**
   In small classifiers on simple data, entangling gates add little.
 - **How we would test it**
   Compare the entangling gates' values with the rotations', and retrain a circuit without them.
 
-3. Can gates with low value be removed to make circuits shorter and less noisy on real hardware, without losing accuracy?
+3. How many of the lowest-value gates can be pruned before accuracy falls by more than the variation across random starts, in simulation and under a hardware noise model?
 
 - **Hypothesis**
   Pruning low-value gates keeps accuracy while cutting depth.

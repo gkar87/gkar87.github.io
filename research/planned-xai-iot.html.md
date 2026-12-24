@@ -87,21 +87,21 @@ My IoT identity work fingerprints devices from their traffic. A known risk with 
 
 ## Research questions
 
-1. Which traffic features identify each type of IoT device, and do explanation methods agree on them?
+1. On the UNSW traces, do SHAP and permutation importance agree on the top five features for each device type?
 
 - **Hypothesis**
   Packet sizes and timing identify most devices, and the methods agree on the top features.
 - **How we would test it**
   Train a device classifier on flows from the UNSW traces and compare SHAP with permutation importance.
 
-2. How much accuracy is left once addresses, ports and server names are removed, and what does the model use then?
+2. How much accuracy does each device type lose when addresses, ports and server names are removed, and which features take their place?
 
 - **Hypothesis**
   Accuracy drops for some devices, and the model shifts to sizes and timing.
 - **How we would test it**
   Retrain without identifier fields and compare accuracy and top features per device.
 
-3. Do a device's explanations stay the same across months and firmware updates?
+3. When a model trained on one month of traces explains a later month, how much do each device's top features change, and is the change larger after a firmware update?
 
 - **Hypothesis**
   Explanations drift after firmware updates, which signals when a classifier needs retraining.

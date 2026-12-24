@@ -98,21 +98,21 @@ The idea: the path computed from wheel speed and steering keeps going straight w
 
 ## Research questions
 
-1. How quickly can wheel-speed, steering and yaw-rate data expose a GPS position that disagrees with how the car really moved, and at what false-alarm rate?
+1. On recorded comma2k19 drives with injected spoofing, how many seconds after an attack starts does a test on the car's own wheel-speed, steering and yaw-rate data raise the alarm, at a false-alarm rate fixed in advance on clean drives?
 
 - **Hypothesis**
   Crude position jumps show up within seconds; slow drift is caught only once it outgrows the dead-reckoning error, which itself grows with distance driven.
 - **How we would test it**
-  Replay recorded drives with injected attacks of graded speed, and plot detection delay against false alarms per hour for each attack type.
+  Inject position jumps and drifts of graded speed into recorded drives, fix the alarm threshold on clean drives, and report the detection delay for each attack type.
 
-2. Can the detector run on a phone or an in-vehicle processor in real time, with a memory and power budget an automaker would accept?
+2. Does the detector finish each GPS fix before the next one arrives on a phone and on an embedded board, and how much memory and energy does it use per fix?
 
 - **Hypothesis**
   A Kalman-filter residual test is cheap; any learned component is what has to be sized carefully.
 - **How we would test it**
-  Replay drives in real time on a phone and an embedded board, and profile latency, memory and energy per fix.
+  Replay drives at real speed on a phone and an embedded board, and record latency, memory and energy per fix; the test passes if no fix is still being processed when the next one arrives.
 
-3. How does a careful attacker who drifts the position slowly, or follows the real road network, evade it, and what does it take to catch them?
+3. How far off its true route can an attacker who knows the detector move the car, by drifting slowly or by following real roads, before the alarm fires?
 
 - **Hypothesis**
   To stay under the alarm, a road-following attacker has to mirror the car's real turns, which limits how far it can take the car.

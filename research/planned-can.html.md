@@ -94,21 +94,21 @@ Normal messages repeat on a steady rhythm; injected ones break it. Illustration,
 
 ## Research questions
 
-1. How well do timing-based, content-based and learning-based detectors catch injection, flooding and impersonation attacks on public in-vehicle datasets?
+1. On HCRL Car-Hacking and ROAD, what detection rate do timing-based, content-based and learned detectors reach for each attack type (injection, flooding, impersonation) at the same false-alarm rate?
 
 - **Hypothesis**
   Timing detectors catch flooding and most injections cheaply; impersonation that keeps the rhythm needs content or sender features.
 - **How we would test it**
-  Benchmark the three families on public in-vehicle datasets with one common split and per-attack metrics.
+  Benchmark the three families with one common split, fix the false-alarm rate on normal driving, and report the detection rate per attack type.
 
-2. Do detectors trained on one car still work on another model, or after a software update changes the message rhythm?
+2. How much detection rate does each detector lose when it is trained on one vehicle or software version and tested on another, and how many minutes of clean driving does it need to recover?
 
 - **Hypothesis**
   Learned detectors transfer poorly across vehicles; timing baselines recover after recalibrating on a short drive.
 - **How we would test it**
   Train on one vehicle or software version, test on another, and measure how much clean driving each detector needs to recover.
 
-3. Can a detector small enough for an in-vehicle gateway also say which control unit sent the bad message?
+3. Can a detector that fits a gateway's memory name the control unit that sent an injected message, and how often is it right?
 
 - **Hypothesis**
   Timing and electrical traits together can point to the sending control unit for many attacks.

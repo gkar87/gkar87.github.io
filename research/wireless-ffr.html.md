@@ -119,21 +119,21 @@ The trade-off between speed for most users and fairness for the worst-served ret
 
 Questions this work leaves open. They are directions, not results; each links to the planned project that takes it up.
 
-1. Is one combined score, throughput times fairness, a good way to pick a trade-off, or does it hide which users lose?
+1. When splits are ranked by throughput times fairness, how often is the top-ranked split one that gives edge users less throughput than another split near the top?
 
 - **Why it is open**
   The thesis ranked every split by the product of throughput and Jain's fairness index. A single score can favor a split that gives edge users much less if the center gains enough, and machine learning faces the same question when fairness is tuned with one setting.
 - **Taken up in**
   [fairness tuning](https://gkar87.github.io/research/planned-fairness.html)
 
-2. Do Jain's fairness index and the inequality measures used in machine learning agree on which choice is fairer?
+2. Do Jain's fairness index and a generalized entropy index, the inequality measure used in machine learning fairness work, rank the same subcarrier splits in the same order?
 
 - **Why it is open**
   Jain's index looks at how evenly throughput is shared; fairness work in machine learning measures how evenly benefit is spread across people. The thesis used only the first, so whether the two rank the same choices the same way is untested here.
 - **Taken up in**
   [fairness tuning](https://gkar87.github.io/research/planned-fairness.html)
 
-3. Can a device that lies about where it is, or how good its signal is, pull spectrum toward itself when the split adapts to users?
+3. How far can one device that misreports its position or signal quality shift an adaptive split toward itself?
 
 - **Why it is open**
   The adaptive split follows where users are. A device that misreports its position or signal quality could shift the split, the same kind of false report our vehicle work tries to catch.

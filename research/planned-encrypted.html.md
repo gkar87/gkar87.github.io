@@ -91,21 +91,21 @@ My group already identifies IoT devices from single packet headers (ICISSP 2024)
 
 ## Research questions
 
-1. Which flow metadata (packet sizes, timing, direction, handshake fields) identifies an app or service from encrypted traffic, and how few features are needed?
+1. On ISCX VPN-nonVPN, how few packet-size, timing and direction features does evolutionary selection need to match the accuracy of a model that uses every feature?
 
 - **Hypothesis**
   A small, evolved subset of size and timing features identifies most apps, as feature selection did for device fingerprints.
 - **How we would test it**
   Run evolutionary feature selection on labeled encrypted captures and compare accuracy and feature count with using every feature.
 
-2. Can explanations and language models fine-tuned on traffic make these classifiers more accurate on unseen apps, or easier to audit, and at what cost?
+2. On apps held out of training, does a language model fine-tuned on packet sequences classify traffic more accurately than classical and sequence models, and at what cost in training and inference time?
 
 - **Hypothesis**
-  Explanations show which flow traits drive each decision, and fine-tuned language models help most on apps not seen in training.
+  Fine-tuned language models help most on apps not seen in training, at a much higher compute cost; explanations show which flow traits each model relies on.
 - **How we would test it**
-  Compare classical, sequence and fine-tuned language models on the same splits, auditing each one's top features with explanations.
+  Compare the three kinds of model on the same split with some apps held out, and audit each model's top features with explanations.
 
-3. Which defenses (padding, timing changes, traffic shaping) protect users against these classifiers, and what do they cost in bandwidth and delay?
+3. After the classifier is retrained on defended traffic, how much do padding, timing changes and their combination lower its accuracy, and what does each add in bandwidth and delay?
 
 - **Hypothesis**
   Padding alone leaves timing leaks; combined defenses cut accuracy sharply but cost bandwidth and delay.

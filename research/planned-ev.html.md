@@ -94,21 +94,21 @@ This is a new direction for my group that joins two existing lines: vehicles as 
 
 ## Research questions
 
-1. How much can a coordinated attack on many chargers move the load on a local grid, and which attack patterns matter most?
+1. On standard distribution test feeders driven by ACN-Data charging sessions, what share of chargers must switch together to cause voltage or load violations, and does the timing of the switching matter more than how many chargers switch?
 
 - **Hypothesis**
   Switching a modest share of chargers at once produces load swings large enough to matter for a local feeder, and the timing of the switching matters more than its size.
 - **How we would test it**
   Simulate charging stations on standard distribution test feeders with realistic charging sessions, and measure voltage and load violations as the share of compromised chargers grows.
 
-2. Can anomaly detection on charging sessions and load data catch such attacks early, with few false alarms?
+2. Does a detector on per-station session data catch coordinated switching sooner than one on total feeder load, at the same number of false alarms per day?
 
 - **Hypothesis**
   Coordinated switching leaves sharp, synchronized steps that normal charging does not; a detector on per-station session data catches them sooner than one on total load alone.
 - **How we would test it**
   Train detectors on simulated normal days and test them on graded attacks, reporting detection delay and false alarms per day.
 
-3. Where are the weak points in the protocol stack between charger, operator and vehicle, and which hardening steps matter most?
+3. In a lab model of the protocol between chargers and their management server, which attack paths reach many chargers at once, and which hardening step blocks each one?
 
 - **Hypothesis**
   The management link between charger and operator is the easiest place to start a coordinated attack, because one compromised server reaches many chargers.

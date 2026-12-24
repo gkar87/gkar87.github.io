@@ -96,21 +96,21 @@ Two ideas behind a leak-free benchmark: drop fields that identify the capture ra
 
 ## Research questions
 
-1. Which packet and flow features act as shortcuts in popular IoT and intrusion datasets, and how can they be found automatically?
+1. Which single fields in CICIoT2023 and TON_IoT predict the label far above chance on their own, while describing the capture setup rather than how the device or attack behaves?
 
 - **Hypothesis**
   Fields that describe the capture setup (addresses, ports, timestamps, TTL artifacts) explain much of the accuracy reported on some public datasets.
 - **How we would test it**
-  Train on each field alone; any field that predicts the label without carrying device behavior is flagged and audited.
+  Train a one-field model for every field, flag the fields that score far above chance, and check each flagged field by hand to decide whether it describes the setup or the behavior.
 
-2. How much accuracy do published-style pipelines keep under time-based splits, unseen networks and unseen devices?
+2. By how many points does the accuracy of representative published pipelines fall when a random split is replaced by a time split, an unseen-network split and an unseen-device split?
 
 - **Hypothesis**
   Accuracy falls most for unseen networks, then unseen devices, and least for later traffic from the same network.
 - **How we would test it**
   Re-run representative pipelines under random, time, network and device splits with the same tuning budget, and report the gap for each split.
 
-3. Which features stay useful after the audit, and can a model built on them run on a home or campus gateway?
+3. Using only the features that pass the audit, how close does a model come to the original accuracy on the honest splits, and does it fit the memory and latency of a home or campus gateway?
 
 - **Hypothesis**
   A small set of protocol-behavior features survives the audit and fits on a home or campus gateway.

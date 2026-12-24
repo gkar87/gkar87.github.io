@@ -87,21 +87,21 @@ My perception work asks how a car can see more of the road; this project asks wh
 
 ## Research questions
 
-1. Which heat-map methods for a traffic-sign classifier pass sanity checks, and which look the same for a trained and a randomized model?
+1. On GTSRB, which heat-map methods change clearly when the model's weights are randomized or its labels shuffled, measured by rank correlation with the trained model's maps?
 
 - **Hypothesis**
   Occlusion and Grad-CAM pass; some plain gradient maps look much the same for a randomized model.
 - **How we would test it**
   Compare maps from the trained model, a shuffled-label model and a randomized model with rank correlation on GTSRB.
 
-2. When a sticker-like patch flips the prediction, does the heat map point at the patch?
+2. When a sticker-like patch flips the prediction, what share of each method's heat map falls inside the patch?
 
 - **Hypothesis**
   Faithful methods move to the patch when it changes the answer; others stay on the sign's outline.
 - **How we would test it**
   Add patches of different sizes and places, and measure the share of the map inside the patch when the prediction flips.
 
-3. Do the maps show the model leaning on the background around a sign rather than the sign itself?
+3. For which sign classes does a large share of the heat map fall outside the sign, and does masking the background change accuracy on those classes?
 
 - **Hypothesis**
   For a few classes, part of the evidence comes from around the sign, not from the sign itself.

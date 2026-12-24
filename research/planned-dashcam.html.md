@@ -92,21 +92,21 @@ Detectors such as YOLO and RF-DETR and trackers such as ByteTrack are now far be
 
 ## Research questions
 
-1. How accurately can a dash cam on a moving car count vehicles and estimate their lane and speed with today's detectors and trackers, and how does the error grow with distance?
+1. On BDD100K video from a moving car, how do count, lane and speed error grow with the distance between the dash cam and the vehicle it sees?
 
 - **Hypothesis**
   Counts and lanes stay accurate near the car; speed error grows quickly with distance, so a distance cut-off matters more than the detector.
 - **How we would test it**
   Run two detectors and a tracker on BDD100K video, estimate speeds from a flat-road camera model plus our own speed, and score them by distance and traffic level.
 
-2. Which errors dominate at peak hours: missed detections, hidden cars or lost tracks?
+2. In dense traffic, what share of counting error comes from missed detections, from hidden cars and from lost or restarted tracks?
 
 - **Hypothesis**
   Lost and restarted tracks, not missed boxes, cause most of the counting error in dense traffic.
 - **How we would test it**
   Count ID switches and fragmented tracks per minute, and compare one-stage and two-stage matching on the same detections.
 
-3. Can it all run on in-car hardware in real time, and what does a smaller model or a lower resolution cost in accuracy?
+3. What is the smallest detector size and input resolution that keeps up with the video frame rate on a Jetson-class board, and how much accuracy does it lose against the full model?
 
 - **Hypothesis**
   A small detector at reduced resolution keeps up with the video on an embedded board while losing little accuracy.

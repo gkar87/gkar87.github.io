@@ -92,21 +92,21 @@ My research statement's first direction is exactly this: detecting spoofed, jamm
 
 ## Research questions
 
-1. Which plausibility checks on position, speed and heading catch fake vehicles in V2X messages, and how do they trade detection against false alarms?
+1. On VeReMi and VeReMi Extension, which plausibility checks on position, speed and heading detect each attack type, and what detection rate does each reach at a false-alarm rate fixed in advance?
 
 - **Hypothesis**
   Simple physical checks catch crude ghosts; attackers who obey physics can only be caught with evidence from independent sensors.
 - **How we would test it**
   Evaluate checks on public misbehavior datasets and on simulated attacks of rising sophistication.
 
-2. How much do roadside cameras, radar and other cars' reports add, and where are the coverage gaps an attacker can use?
+2. In simulation, how much does adding roadside cameras, radar and other cars' reports raise the detection of ghosts that obey physics, and which ghosts placed outside sensor coverage go undetected?
 
 - **Hypothesis**
   Fusing independent sensors closes most gaps, and the remaining risk sits where no independent sensor looks.
 - **How we would test it**
   Simulate traffic with roadside and on-board sensor coverage, place attacks inside and outside it, and measure detection.
 
-3. Can misbehavior detection run within the latency and memory budget of roadside and on-board units?
+3. Does each detector process a message before the next broadcast arrives on an embedded board, at the message rates of dense traffic?
 
 - **Hypothesis**
   Single-message checks fit easily on board; fusing several sensors is the costly step and belongs on roadside edge computers.
