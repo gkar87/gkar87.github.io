@@ -34,7 +34,7 @@ E-R modeling, relational design, normalization, SQL, query optimization and conc
 
 [Course site](https://gkar87.github.io/Spring2027_Database/) [Materials on GitHub](https://github.com/gkar87/Spring2027_Database)
 
-CS 5700 · Spring 2027
+CS 4700/5700 · Spring 2027
 
 ### Artificial Intelligence
 

@@ -154,7 +154,11 @@ Across these roles the work has kept one habit: take a signal that a system trea
 
 ### Service
 
-- Department Assessment Coordinator for ABET accreditation, Computer Science and Cybersecurity, UCM
+- Department Assessment Coordinator for ABET accreditation, Computer Science and Cybersecurity, UCM, 2024 – present
+- M.S. Assessment Committee, Department of Computer Science and Cybersecurity, UCM
+- Reviewer, IEEE Internet of Things Journal
+- Reviewer for ACM and MDPI conferences
+- Program committee, EAI ROSENET 2023
 - Member of IEEE and ACM
 
 Get in touch
