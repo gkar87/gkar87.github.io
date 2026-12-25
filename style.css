@@ -1190,3 +1190,82 @@ ul.teach-how li{padding-left:1rem;border-left:3px solid var(--accent)}
 @media (max-width:600px) and (orientation:portrait){
   .live:not(.phone) .ctrl::before,.live.phone-wide .ctrl::before{content:"Turn your phone sideways to see this demo larger.";flex-basis:100%;font-size:.8rem;color:var(--muted)}
 }
+
+/* =====================================================================
+   Dec 2026 refresh: a calmer, more current look carried by shared styles.
+   Clean sans headlines, more air, fewer boxes, a quiet dotted backdrop in
+   place of the animated network, and one accent colour doing most of the work.
+   ===================================================================== */
+:root{--radius:18px;--line:#e7e9ef;--soft:#f4f5f8;--bg:#fcfcfd;--shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -12px rgba(16,24,40,.12)}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--line:#232b38;--bg:#0b0e14;--surface:#11161f;--soft:#141a24}}
+:root[data-theme=dark]{--line:#232b38;--bg:#0b0e14;--surface:#11161f;--soft:#141a24}
+
+/* type: sans headlines with tight tracking; the serif stays for quotes and the thesis line */
+h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.025em}
+h1{font-size:clamp(2rem,1.2rem + 3vw,3rem);line-height:1.05}
+h2{font-size:clamp(1.55rem,1.15rem + 1.4vw,2.05rem);line-height:1.15;margin-bottom:1.2rem}
+h2::after{display:none}
+h3{font-size:1.18rem;letter-spacing:-.015em}
+body{font-size:17px;line-height:1.7}
+.kicker{font-size:.7rem;letter-spacing:.1em;color:var(--muted)}
+section > .kicker,.hero .kicker,.phead > .kicker{display:inline-flex;align-items:center;gap:.45rem;color:var(--accent)}
+section > .kicker::before,.hero .kicker::before,.phead > .kicker::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:currentColor}
+
+/* header: lighter, with a hairline only once the page scrolls under it */
+header.site{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+.navbar nav a{font-weight:500}
+@media (min-width:861px){.navbar nav a.active{color:var(--fg);background:none;box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}}
+
+/* home opening: big name, round portrait, a soft dotted backdrop instead of moving dots */
+.hero-band canvas{display:none}
+.hero-band{border-bottom:0;background:
+  radial-gradient(52rem 26rem at 88% -12%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 62%),
+  radial-gradient(36rem 22rem at -6% 108%,color-mix(in srgb,var(--accent-3) 9%,transparent),transparent 60%),var(--bg)}
+.hero-band::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(color-mix(in srgb,var(--fg) 13%,transparent) 1px,transparent 1.3px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 85%);mask-image:linear-gradient(180deg,#000 10%,transparent 85%)}
+.hero{grid-template-columns:184px 1fr;gap:2.8rem;padding:5rem 0 4.2rem}
+.hero h1{font-size:clamp(2.5rem,1.3rem + 4vw,4.1rem);line-height:1;letter-spacing:-.04em;margin:.5rem 0 .55rem}
+.hero .title{font-size:1.12rem;color:var(--muted)}
+.photo{width:184px;height:184px;border-radius:50%;border:0;box-shadow:0 0 0 6px var(--surface),0 0 0 7px var(--line),var(--shadow)}
+.thesis{border-left:0;padding-left:0;font-size:1.3rem;line-height:1.5;color:var(--fg);max-width:36rem}
+.thesis::before{content:"“";color:var(--accent);margin-right:.08em}
+.thesis::after{content:"”";color:var(--accent);margin-left:.04em}
+a.path{border-radius:16px;background:color-mix(in srgb,var(--surface) 86%,transparent);box-shadow:none;padding:1.05rem 1.15rem 1.1rem}
+a.path b{font-family:var(--sans);font-weight:650;letter-spacing:-.01em;font-size:1.08rem}
+a.path b::after{content:"";display:none}
+a.path::after{content:"→";position:absolute;right:1.05rem;top:.95rem;color:var(--c);transition:transform .2s}
+a.path:hover::after{transform:translateX(3px)}
+.links a{border-color:transparent;background:var(--soft);color:var(--fg);font-weight:500}
+
+/* numbers: one quiet band, no boxes */
+.stats.highlights{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 .5rem}
+.highlights .stat-t{border:0;border-radius:0;background:none;padding:1.4rem 1.2rem 1.3rem;border-left:1px solid var(--line)}
+.highlights .stat-t:first-child{border-left:0;padding-left:0}
+.highlights .stat-t b{font-size:2.3rem;letter-spacing:-.03em;color:var(--fg);font-weight:700}
+.stat-t{border-radius:14px}
+
+/* cards everywhere: softer, bigger radius, no resting shadow */
+.card,.thread,.tcard,a.rcard,a.pcard,.pcard,.live,.rmap,.fig{border-radius:var(--radius)}
+.card,.thread,a.rcard,.pcard{box-shadow:none}
+.card:hover,a.rcard:hover,a.pcard:hover{box-shadow:var(--shadow)}
+
+/* project pages: a lighter opening without the heavy box */
+.phead{border:0;border-radius:0;background:none;padding:2.4rem 0 1.4rem;margin:0;border-bottom:1px solid var(--line)}
+.phead::after{display:none}
+.phead h1{font-size:clamp(2rem,1.3rem + 2.8vw,3.1rem);line-height:1.05;letter-spacing:-.035em;max-width:46rem}
+.phead .lead{font-size:1.15rem;line-height:1.6}
+.phead .facts li{background:var(--soft);border-color:transparent}
+.btn.primary,a.btn.primary{border-radius:999px}
+
+@media (max-width:640px){
+  .hero{grid-template-columns:1fr;gap:1.4rem;padding:2.6rem 0 2.4rem}
+  .photo{width:108px;height:108px}
+  .hero h1{font-size:2.5rem}
+  .thesis{font-size:1.12rem}
+  .stats.highlights{grid-template-columns:1fr 1fr}
+  .highlights .stat-t{border-left:0;padding:1rem 0;border-top:1px solid var(--line)}
+  .highlights .stat-t:nth-child(-n+2){border-top:0}
+  .highlights .stat-t b{font-size:1.9rem}
+  .phead{padding:1.6rem 0 1.1rem}
+}
