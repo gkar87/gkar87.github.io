@@ -1291,3 +1291,11 @@ footer.site-foot h2.fh,ol.steps .sn,.dc h3,ol.steps-detailed p.done span,.cite .
 .dir h4,.feat .venue,.brief h2,.dc h3,.cite .lab,.fitgrid dt,dl.garg dt,.toc span,.toc summary,.grp,footer.site-foot h2.fh{font-size:.84rem}
 .pcard .ms b,.pcard .live-tag,.qs li a .k,ol.steps .sn,ol.steps-detailed p.done span,.tcard .tk,.tcard dl.tsrc dt,ol.stline .stn,a.tch small,.dir .path .lab{font-size:.78rem}
 .pgroup{font-size:1.02rem;color:var(--fg)}
+/* follow-ups from the live check: wrapped labels, card titles, level badges, selected papers */
+.kicker{line-height:1.35}
+section > .kicker,.hero .kicker,.phead > .kicker,.pagehead > .kicker{align-items:baseline}
+section > .kicker::before,.hero .kicker::before,.phead > .kicker::before,.pagehead > .kicker::before{flex:none;transform:translateY(-.08em)}
+.pcard h3{line-height:1.3}
+.lv{text-transform:none;letter-spacing:0;font-size:.74rem}
+.feat a{box-shadow:none}
+.feat a:hover{box-shadow:var(--shadow)}
