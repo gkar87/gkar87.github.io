@@ -1221,7 +1221,7 @@ header.site{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-fil
 .hero-band canvas{display:none}
 .hero-band{border-bottom:0;background:
   radial-gradient(52rem 26rem at 88% -12%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 62%),
-  radial-gradient(36rem 22rem at -6% 108%,color-mix(in srgb,var(--accent-3) 9%,transparent),transparent 60%),var(--bg)}
+  radial-gradient(36rem 20rem at -6% 70%,color-mix(in srgb,var(--accent-3) 7%,transparent),transparent 60%),var(--bg)}
 .hero-band::before{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:radial-gradient(color-mix(in srgb,var(--fg) 13%,transparent) 1px,transparent 1.3px);background-size:22px 22px;
   -webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 85%);mask-image:linear-gradient(180deg,#000 10%,transparent 85%)}
@@ -1252,9 +1252,9 @@ a.path:hover::after{transform:translateX(3px)}
 .card:hover,a.rcard:hover,a.pcard:hover{box-shadow:var(--shadow)}
 
 /* project pages: a lighter opening without the heavy box */
-.phead{border:0;border-radius:0;background:none;padding:2.4rem 0 1.4rem;margin:0;border-bottom:1px solid var(--line)}
+.phead{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;padding:2.4rem 0 1.4rem;margin:0;border-bottom:1px solid var(--line)}
 .phead::after{display:none}
-.phead h1{font-size:clamp(2rem,1.3rem + 2.8vw,3.1rem);line-height:1.05;letter-spacing:-.035em;max-width:46rem}
+.phead h1{font-size:clamp(2rem,1.3rem + 2.8vw,3.1rem);line-height:1.05;letter-spacing:-.035em;max-width:none;text-wrap:balance}
 .phead .lead{font-size:1.15rem;line-height:1.6}
 .phead .facts li{background:var(--soft);border-color:transparent}
 .btn.primary,a.btn.primary{border-radius:999px}
@@ -1283,3 +1283,11 @@ a.path:hover::after{transform:translateX(3px)}
 .pagehead .lede{font-size:1.12rem;line-height:1.65;max-width:46rem}
 .jump a{border-color:transparent;background:var(--soft);color:var(--fg);font-weight:500}
 @media (max-width:640px){.pagehead{padding:2.2rem 0 1.6rem}.pagehead h1{font-size:2.3rem}.pagehead .lede{font-size:1.02rem}}
+
+/* small labels everywhere: sentence case, no wide tracking, a touch larger so they stay readable */
+.dir h4,.dir .path .lab,.feat .venue,.pcard .ms b,.pcard .live-tag,.toc span,.pgroup,.brief h2,.qs li a .k,
+footer.site-foot h2.fh,ol.steps .sn,.dc h3,ol.steps-detailed p.done span,.cite .lab,.toc summary,.grp,.tcard .tk,
+.tcard dl.tsrc dt,ol.stline .stn,.fitgrid dt,dl.garg dt,.wfit b,a.tch small{text-transform:none;letter-spacing:0}
+.dir h4,.feat .venue,.brief h2,.dc h3,.cite .lab,.fitgrid dt,dl.garg dt,.toc span,.toc summary,.grp,footer.site-foot h2.fh{font-size:.84rem}
+.pcard .ms b,.pcard .live-tag,.qs li a .k,ol.steps .sn,ol.steps-detailed p.done span,.tcard .tk,.tcard dl.tsrc dt,ol.stline .stn,a.tch small,.dir .path .lab{font-size:.78rem}
+.pgroup{font-size:1.02rem;color:var(--fg)}
