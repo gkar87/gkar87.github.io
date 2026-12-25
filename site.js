@@ -178,7 +178,7 @@
   // ---- hero: a quiet network of sensing nodes; pulses travel between neighbours,
   //      and the few red nodes stand for devices that do not behave as they claim.
   const cv = document.getElementById('hero-net');
-  if (cv && cv.getContext) {
+  if (cv && cv.getContext && getComputedStyle(cv).display !== 'none') {
     const ctx = cv.getContext('2d');
     let W = 0, H = 0, nodes = [], pulses = [], raf = 0;
     const col = () => {
